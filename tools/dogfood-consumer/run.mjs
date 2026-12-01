@@ -19,7 +19,12 @@
  * upgrading, and a new project being created — and this tool walks both, every time:
  *
  *   released  `house.sh new --preset=angular --firebase [--staging] coach web` from a temporary DETACHED worktree
- *             of --released (default `development`, the integration line: what consumers run today).
+ *             of --released. The released `new` installs its nx-tools from the REGISTRY, so a baseline is a commit
+ *             whose payload version npm has: the default is the newest such commit on the production line (the
+ *             branch model's last stage, its remote copy when there is one — usually its tip; what consumers run
+ *             today), and an explicit --released whose version npm does not have is refused before anything runs.
+ *             Never the integration line by default: it carries bumps that are not published until they reach
+ *             production (0.56.2 on 2026-12-01), and its released `new` dies in the install.
  *   seed      the shapes reporting projects actually grew, ONE COMMIT EACH (SEEDS below — data; a future reporting
  *             project's shape is one more entry).
  *   upgrade   on a work branch, `house.sh upgrade --local --yes .` with the toolkit UNDER TEST: UPGRADE_OK and none
@@ -95,7 +100,8 @@ import { fileURLToPath } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const USAGE = readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(2, 7).map((l) => l.replace(/^ \* ?/, '')).join('\n');
 
-const opts = { released: 'development', toolkit: resolve(HERE, '../..'), only: null, workdir: null, staging: true, keep: false };
+// `released: null` is the newest PUBLISHED baseline (resolveReleased), never a fixed branch name.
+const opts = { released: null, toolkit: resolve(HERE, '../..'), only: null, workdir: null, staging: true, keep: false };
 for (const a of process.argv.slice(2)) {
   const [k, v] = a.includes('=') ? [a.slice(0, a.indexOf('=')), a.slice(a.indexOf('=') + 1)] : [a, undefined];
   if (k === '--released' && v) opts.released = v;
@@ -619,12 +625,63 @@ const consumer = { name: 'coach', app: 'web', staging: opts.staging, dir: join(C
 const ok = { released: false, seed: false, upgrade: false, 'add-layer-postgres': false };
 let baseline = null; // { build: Set<failed task>, lint: … } from the seeded consumer, before the upgrade
 
+// ── the released baseline ─────────────────────────────────────────────────────────────────────────────────
+// What the released side can be: a commit whose payload version the registry serves, because its `new` installs that
+// version from there. Asked of the registry the way installs ask it (npm, the user's own config), once.
+const PAYLOAD_MANIFEST = 'plugins/house/engine/nx-tools/package.json';
+const versionAt = (sha) => JSON.parse(gitOut(TOOLKIT, 'show', `${sha}:${PAYLOAD_MANIFEST}`)).version;
+
+function publishedVersions() {
+  const r = spawnSync('npm', ['view', '@bespunky/nx-tools', 'versions', '--json'], { env: ENV, encoding: 'utf8', timeout: 60_000 });
+  if (r.status !== 0) throw new Error(`could not ask the registry which @bespunky/nx-tools versions are published: ${(r.stderr || r.error?.message || '').trim().split('\n').at(-1)}`);
+  return new Set([JSON.parse(r.stdout)].flat());
+}
+
+/** The production line's ref, from the branch model (its last stage): the remote's copy when there is one — what the
+ *  registry is published from — else the local branch. */
+function productionRef() {
+  const r = spawnSync('node', [join(TOOLKIT, 'plugins/workflow/skills/branch-and-release/scripts/branches.mjs'), 'status', '--json'], { cwd: TOOLKIT, env: ENV, encoding: 'utf8' });
+  const model = (() => { try { return JSON.parse(r.stdout); } catch { return null; } })();
+  if (model?.state !== 'declared') throw new Error(`no declared branch model to find the production line in (${model?.reason ?? r.stderr.trim() ?? `exit ${r.status}`}) — pass --released=<ref>`);
+  const { chain, remote } = model.projection;
+  const line = chain.at(-1);
+  return git(TOOLKIT, 'rev-parse', '--verify', '-q', `refs/remotes/${remote}/${line}`).status === 0 ? `${remote}/${line}` : line;
+}
+
+/**
+ * The released baseline: { sha, label }. An explicit --released must pin a published version; the default is the newest
+ * commit on the production line that does — its tip, unless the tip pins a version not published yet, in which case the
+ * commit just before each bump is tried, newest first.
+ */
+function resolveReleased() {
+  const published = publishedVersions();
+  if (opts.released) {
+    const sha = gitOut(TOOLKIT, 'rev-parse', '--verify', `${opts.released}^{commit}`);
+    const v = versionAt(sha);
+    if (!published.has(v)) throw new Error(`--released=${opts.released} pins nx-tools ${v}, which the registry does not have — its \`new\` installs from there. Omit --released for the newest published baseline`);
+    return { sha, label: `${opts.released} @ ${sha.slice(0, 7)} (nx-tools ${v})` };
+  }
+  const ref = productionRef();
+  const tip = gitOut(TOOLKIT, 'rev-parse', `${ref}^{commit}`);
+  const bumps = gitOut(TOOLKIT, 'log', '--first-parent', '--format=%H', tip, '--', PAYLOAD_MANIFEST).split('\n').filter(Boolean);
+  for (const sha of [tip, ...bumps.map((b) => gitOut(TOOLKIT, 'rev-parse', `${b}^1`))]) {
+    const v = versionAt(sha);
+    if (!published.has(v)) continue;
+    const behind = sha === tip ? '' : `; its tip pins ${versionAt(tip)}, not published yet`;
+    return { sha, label: `${ref} @ ${sha.slice(0, 7)} (nx-tools ${v}, the newest published${behind})` };
+  }
+  throw new Error(`no commit on ${ref} pins an nx-tools version the registry has — pass --released=<ref>`);
+}
+
+let releasedLabel = opts.released ?? 'the newest published baseline';
+
 async function stepReleased() {
   const step = 'released';
-  const sha = git(TOOLKIT, 'rev-parse', '--verify', `${opts.released}^{commit}`);
-  if (sha.status !== 0) return record(step, `resolve --released=${opts.released}`, false, { detail: sha.stderr.trim() });
-  const add = await run('released-worktree', 'git', ['-C', TOOLKIT, 'worktree', 'add', '--detach', RELEASED_TREE, sha.stdout.trim()]);
-  if (!record(step, `worktree of ${opts.released} @ ${sha.stdout.trim().slice(0, 7)}`, add.code === 0, { ms: add.ms, log: add.log, detail: add.code ? why(add.out) : '' })) return false;
+  let base;
+  try { base = resolveReleased(); } catch (e) { return record(step, 'resolve the released baseline', false, { detail: e.message }); }
+  releasedLabel = base.label;
+  const add = await run('released-worktree', 'git', ['-C', TOOLKIT, 'worktree', 'add', '--detach', RELEASED_TREE, base.sha]);
+  if (!record(step, `worktree of ${base.label}`, add.code === 0, { ms: add.ms, log: add.log, detail: add.code ? why(add.out) : '' })) return false;
   const relVer = readJson(join(RELEASED_TREE, 'plugins/house/engine/nx-tools/package.json')).version;
   const flags = ['--preset=angular', '--firebase', ...(consumer.staging ? ['--staging'] : [])];
   const r = await run('released-new', 'bash', [HOUSE(RELEASED_TREE), 'new', ...flags, consumer.dir, consumer.app], { cwd: CONSUMERS });
@@ -1220,13 +1277,13 @@ function summary() {
       console.log(`rerun (engine breaks only — it tells the package manager to skip its engine check):\n  ${reruns.join(' ')} node tools/dogfood-consumer/run.mjs${args ? ` ${args}` : ''}`);
     }
   }
-  console.log(`toolkit under test: ${TOOLKIT} (nx-tools ${TOOLKIT_VERSION}); released: ${opts.released}`);
+  console.log(`toolkit under test: ${TOOLKIT} (nx-tools ${TOOLKIT_VERSION}); released: ${releasedLabel}`);
   console.log(`logs: ${LOGS}${opts.keep ? `\nkept projects: ${CONSUMERS}` : ''}`);
 }
 
 // ── main ──────────────────────────────────────────────────────────────────────────────────────────────────
 const T0 = Date.now();
-console.log(`dogfood-consumer: toolkit ${TOOLKIT} (nx-tools ${TOOLKIT_VERSION}), released ${opts.released}, steps ${[...STEPS].join(',')}`);
+console.log(`dogfood-consumer: toolkit ${TOOLKIT} (nx-tools ${TOOLKIT_VERSION}), released ${releasedLabel}, steps ${[...STEPS].join(',')}`);
 console.log(`workdir ${WORK}\n`);
 try {
   if (STEPS.has('released')) await stepReleased();
