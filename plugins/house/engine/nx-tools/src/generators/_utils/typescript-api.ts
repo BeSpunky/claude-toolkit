@@ -61,6 +61,10 @@ export interface TsVariableDeclaration extends TsNode {
   readonly initializer?: TsNode;
 }
 
+export interface TsVariableStatement extends TsNode {
+  readonly declarationList: { readonly declarations: TsNodeArray<TsVariableDeclaration> };
+}
+
 export interface TsPropertyAssignment extends TsNode {
   readonly name: TsNode;
   readonly initializer: TsNode;
@@ -122,6 +126,7 @@ export interface ClassicTypeScript {
   isIdentifier(node: TsNode): node is TsNamedNode;
   isStringLiteral(node: TsNode): node is TsNamedNode;
   isVariableDeclaration(node: TsNode): node is TsVariableDeclaration;
+  isVariableStatement(node: TsNode): node is TsVariableStatement;
   isObjectLiteralExpression(node: TsNode): node is TsObjectLiteralExpression;
   isPropertyAssignment(node: TsNode): node is TsPropertyAssignment;
   isArrayLiteralExpression(node: TsNode): node is TsArrayLiteralExpression;

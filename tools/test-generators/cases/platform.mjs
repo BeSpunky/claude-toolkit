@@ -34,6 +34,67 @@ export default [
 ];
 `;
 
+// The root config `create-nx-workspace` writes with Nx 24 (24.1.0, verbatim from a `new --preset=angular --firebase`):
+// the array bound to a name, exported by it. Until 0.57.1 the firewall's writer knew only `export default [ … ]` and
+// refused this one, so every house project created on Nx 24 had no firewall, no sync generator, and nothing classified.
+const ESLINT_NX24 = `import nx from "@nx/eslint-plugin";
+
+const eslintConfig = [
+    ...nx.configs["flat/base"],
+    ...nx.configs["flat/typescript"],
+    ...nx.configs["flat/javascript"],
+    {
+        ignores: [
+            "**/dist",
+            "**/out-tsc"
+        ]
+    },
+    {
+        files: [
+            "**/*.ts",
+            "**/*.tsx",
+            "**/*.js",
+            "**/*.jsx"
+        ],
+        rules: {
+            "@nx/enforce-module-boundaries": [
+                "error",
+                {
+                    enforceBuildableLibDependency: true,
+                    allow: [
+                        "^.*/eslint(\\\\.base)?\\\\.config\\\\.[cm]?[jt]s$"
+                    ],
+                    depConstraints: [
+                        {
+                            sourceTag: "*",
+                            onlyDependOnLibsWithTags: [
+                                "*"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        files: [
+            "**/*.ts",
+            "**/*.tsx",
+            "**/*.cts",
+            "**/*.mts",
+            "**/*.js",
+            "**/*.jsx",
+            "**/*.cjs",
+            "**/*.mjs"
+        ],
+        // Override or add rules here
+        rules: {}
+    }
+];
+
+export default eslintConfig;
+`;
+
 const lib = (tree, root, files = {}, json = {}) => {
   writeJson(tree, `${root}/project.json`, { name: root.split('/').pop(), root, projectType: 'library', ...json });
   for (const [file, text] of Object.entries(files)) tree.write(`${root}/${file}`, text);
@@ -321,6 +382,32 @@ export default {
         t.equal(tags(tree, 'blank'), [], 'an evidence-free project is left for a human');
         t.ok((ctx.result?.outOfSyncMessage ?? '').includes('late → platform:web'), `out of sync: ${ctx.result?.outOfSyncMessage}`);
         t.equal([ctx.bare, ctx.bareTags], [undefined, []], 'no firewall, no classification');
+      },
+    },
+    {
+      name: 'the firewall\'s writer: Nx 24\'s root config (the array bound to a name, exported by it) gains the firewall, declared above the binding',
+      setup: () => {
+        const tree = workspace();
+        tree.write('eslint.config.mjs', ESLINT_NX24);
+        lib(tree, 'packages/brand', { 'src/index.ts': "import { getAuth } from 'firebase/auth';\n" });
+        return tree;
+      },
+      run: async (tree, ctx) => {
+        await ctx.load('generators/firebase-emulators/generator').default(tree, { workspaceName: SCOPE });
+      },
+      expect: (tree, t, ctx) => {
+        const out = t.read('eslint.config.mjs');
+        t.ok(!ctx.logs.some((line) => line.includes('Did not insert the platform firewall')), `not refused:\n${ctx.logs.join('\n')}`);
+        t.has('eslint.config.mjs', 'THE PLATFORM FIREWALL');
+        // Declared above the binding: the array calls moduleBoundaries(platformConstraints) as it is evaluated.
+        t.ok(/const platformConstraints = \[[\s\S]*\];\n\n[\s\S]*const moduleBoundaries = [^\n]*\n\nconst eslintConfig = \[\n {4}\/\/ THE PLATFORM FIREWALL/.test(out), `declared before the binding, coverage block first:\n${out}`);
+        t.ok(out.trimEnd().endsWith('export default eslintConfig;'), `the export stays as Nx wrote it:\n${out}`);
+        t.occurrences('eslint.config.mjs', 'moduleBoundaries(platformConstraints)', 2);
+        t.has('eslint.config.mjs', 'enforceBuildableLibDependency: true');
+        t.hasNot('eslint.config.mjs', 'sourceTag: "*"'); // Nx's stock catch-all, hoisted out with the options
+        t.ok(ctx.logs.some((line) => line.includes("removed Nx's stock catch-all")), `the catch-all's removal reported:\n${ctx.logs.join('\n')}`);
+        t.ok(tags(tree, 'brand').includes('platform:web'), `brand (firebase/auth), classified as the firewall arrives: ${tags(tree, 'brand')}`);
+        t.equal(t.json('nx.json')?.sync?.globalGenerators, ['@bespunky/nx-tools:platform-sync'], 'the sync generator registered with it');
       },
     },
     {
