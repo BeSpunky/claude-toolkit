@@ -70,9 +70,11 @@ container_run_as_host_user() {
 CONTAINER_HOME=/tmp
 
 # The global package prefix of the same programs, for the same reason. The image points it at
-# /usr/local/share/npm-global, also uid 1000's, and `yarn create` links its binary there before it runs anything: on a
-# GitHub runner (uid 1001) that was "Cannot create ... due to insufficient permissions" and no project. Nothing later
-# needs what lands here: yarn runs the binary by its full path, and the container is `--rm`.
+# /usr/local/share/npm-global, also uid 1000's, and `yarn create` linked its binary there before it ran anything: on a
+# GitHub runner (uid 1001) that was "Cannot create ... due to insufficient permissions" and no project. `new` now
+# creates through `npx create-nx-workspace@<pinned Nx>`, which installs into the npm cache under HOME instead, so
+# nothing known writes here any more; it stays until the fallback is observed without it (runner-image-e2e.yml), since
+# a global write nobody listed would fail only on a runner. Nothing later needs what lands here: the container is `--rm`.
 CONTAINER_NPM_PREFIX="$CONTAINER_HOME/.npm-global"
 
 # `docker run --rm` the way every launcher runs its program in the image, so a check made through this answers for the
