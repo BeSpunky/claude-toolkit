@@ -7,9 +7,10 @@ import { type Classification, classifyWorkspace, violations } from './classify';
 import { type PlatformExternals, tableExternals, withDeclared } from './externals';
 import { workspaceStacks } from '../adapters/workspace';
 import { addFirewallBans, firewallSnippet, hasPlatformFirewall, insertPlatformFirewall, readDeclaredBans, recordStacks, recordedStacks } from './firewall';
-import { registerPlatformSync } from './sync';
+import { PLATFORM_SYNC, registerPlatformSync } from './sync';
 import { ESLINT_CONFIGS } from '../generators/_utils/lint-inference';
 import { nxInvocation } from '../generators/_utils/nx-host';
+import { reportToUpgrade } from '../generators/_utils/upgrade-report';
 
 export * from './platform';
 export { matchesExternal, isNodeBuiltin, type PlatformExternals, type DeclaredBans } from './externals';
@@ -57,13 +58,16 @@ export interface ClassifyReport {
  * Cloud Functions, a database driver that must never reach a browser bundle). Best-effort, and safe on every run:
  *   - no root ESLint config: nothing to write into, so nothing happens — lint is what enforces the firewall;
  *   - a root ESLint config under another name: the firewall has a single home, so none is written, and the log says so;
- *   - a config it cannot edit safely: left alone, and the reason and a snippet to paste are logged;
+ *   - a config it cannot edit safely: left alone, the reason put on the upgrade's attention list and a snippet to paste
+ *     logged;
  *   - the firewall arriving: it comes over projects nobody classified, so they are classified in the same act
- *     (evidence only, every inference reported, what nothing settles left for a human), and the sync generator that
+ *     (evidence only, every inference reported, what nothing settles left for a human; when there were any, one line
+ *     on the upgrade's attention list says so — lint holds them to it from now on), and the sync generator that
  *     classifies the projects created later on `nx sync` is registered (generators/platform-sync);
  *   - an EXISTING firewall is project state, whichever capability brought it: never re-written here, so a second
- *     capability asking is a no-op. It only gains what a stack it has not met yet bans (`ensureStackBans`). (The 0.49
- *     shape is migration 0.50.0's to upgrade.)
+ *     capability asking is a no-op. It only gains what a stack it has not met yet bans (`ensureStackBans`), and its sync
+ *     generator stays registered — the house's key, which the firewall's own guidance names, and which a firewall pasted
+ *     by hand (what a refusal asks for) never got. (The 0.49 shape is migration 0.50.0's to upgrade.)
  *
  * @param who the generator asking — for the log.
  */
@@ -82,16 +86,18 @@ export function ensurePlatformFirewall(tree: Tree, who: string): void {
   }
   if (hasPlatformFirewall(tree.read(FIREWALL_CONFIG, 'utf8') ?? '')) {
     ensureStackBans(tree, who);
+    if (registerPlatformSync(tree)) logger.info(`[${who}] nx.json: registered ${PLATFORM_SYNC} as a global sync generator — \`${nx} sync\`, which the firewall's guidance names, classifies new projects.`);
     return;
   }
   const externals = platformExternals(tree);
   const edit = insertPlatformFirewall(tree.read(FIREWALL_CONFIG, 'utf8') ?? '', FIREWALL_CONFIG, externals, nx);
   if ('refused' in edit) {
-    logger.warn(
-      `[${who}] Did not insert the platform firewall into ${FIREWALL_CONFIG}: ${edit.refused}. Add it by hand, then ` +
-        `classify every project (${platformCommand(nx, '<project>')}):\n` +
-        firewallSnippet(externals, nx),
+    reportToUpgrade(
+      who,
+      `Did not insert the platform firewall into ${FIREWALL_CONFIG}: ${edit.refused}. Nothing keeps server code out of a browser bundle ` +
+        `until it is added by hand (the snippet follows in the log), then every project classified (${platformCommand(nx, '<project>')}).`,
     );
+    logger.warn(firewallSnippet(externals, nx));
     return;
   }
   if (!edit.changes.length) return;
@@ -99,7 +105,16 @@ export function ensurePlatformFirewall(tree: Tree, who: string): void {
   for (const change of edit.changes) logger.info(`[${who}] ${FIREWALL_CONFIG}: ${change}.`);
   for (const note of edit.notes) logger.warn(`[${who}] ${FIREWALL_CONFIG}: ${note}.`);
   registerPlatformSync(tree);
-  classifyUntaggedProjects(tree, { who, nx, externals });
+  const report = classifyUntaggedProjects(tree, { who, nx, externals });
+  if (report.tagged.length || report.unresolved.length) {
+    reportToUpgrade(
+      who,
+      `${FIREWALL_CONFIG} gained the platform firewall: lint now holds every code project to one platform tag. ` +
+        (report.tagged.length ? `Classified from their evidence: ${report.tagged.map((t) => `${t.project} → ${platformTag(t.platform)}`).join(', ')}. ` : '') +
+        (report.unresolved.length ? `Left without one (lint fails every tagged project that imports them): ${report.unresolved.join(', ')} — ${platformCommand(nx, '<project>', '<web|server|shared>')}. ` : '') +
+        `Each reason is in the log above.`,
+    );
+  }
 }
 
 /** The stacks this workspace wears that ban anything: a stack with an empty list has nothing to give a firewall. */

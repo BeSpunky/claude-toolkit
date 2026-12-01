@@ -1,6 +1,7 @@
 // THE PLATFORM FIREWALL IS NEUTRAL — any capability that brings a second platform may ask for it, and a stack with no
 // Firebase port still classifies. Firebase's own use of the seam is covered by cases/platform.mjs.
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { requireFromRepo } from '../../test-support/payload.mjs';
@@ -27,6 +28,18 @@ const lib = (tree, root, text) => {
 };
 const tags = (tree, name) => getProjects(tree).get(name)?.tags ?? [];
 const seam = (ctx) => ctx.load('platform/index');
+/** Run `fn` with an upgrade attention list kept (house.sh's BESPUNKY_UPGRADE_REPORT), and return its lines. */
+const attentionOf = (fn) => {
+  const dir = mkdtempSync(join(tmpdir(), 'bespunky-report-'));
+  process.env.BESPUNKY_UPGRADE_REPORT = join(dir, 'report');
+  try {
+    fn();
+    try { return readFileSync(join(dir, 'report'), 'utf8').trim().split('\n').filter(Boolean); } catch { return []; }
+  } finally {
+    delete process.env.BESPUNKY_UPGRADE_REPORT;
+    rmSync(dir, { recursive: true, force: true });
+  }
+};
 /** The ban lists the config declares, read back the way the classifier reads them. */
 const bans = (tree, ctx) => ctx.load('platform/firewall').readDeclaredBans(tree.read('eslint.config.mjs', 'utf8'), 'eslint.config.mjs');
 
@@ -298,6 +311,69 @@ export default {
         t.equal(tree.read('eslint.config.mjs', 'utf8'), 'export default makeConfig();\n', 'untouched');
         const warning = ctx.logs.join('\n');
         t.ok(warning.includes(`[${WHO}] Did not insert the platform firewall`) && warning.includes('platformConstraints'), `reason and snippet:\n${warning}`);
+      },
+    },
+    {
+      name: 'a refusal goes on the upgrade\'s attention list — the reason in one line, the snippet only in the log',
+      once: 'it reads a file outside the tree that the first run appended to',
+      setup: () => {
+        const tree = workspace();
+        tree.write('eslint.config.mjs', 'export default makeConfig();\n');
+        return tree;
+      },
+      run: async (tree, ctx) => { ctx.attention = attentionOf(() => seam(ctx).ensurePlatformFirewall(tree, WHO)); },
+      expect: (tree, t, ctx) => {
+        t.equal(ctx.attention.length, 1, `one line: ${ctx.attention.join(' | ')}`);
+        t.ok(ctx.attention[0]?.startsWith(`[${WHO}] Did not insert the platform firewall`) && !ctx.attention[0].includes('platformConstraints'), `the reason, not the snippet: ${ctx.attention[0]}`);
+      },
+    },
+    {
+      name: 'the firewall arriving over projects nobody classified: one line on the upgrade\'s attention list names what it classified and what it left',
+      once: 'it reads a file outside the tree that the first run appended to',
+      setup: () => {
+        const tree = workspace();
+        tree.write('eslint.config.mjs', ESLINT);
+        lib(tree, 'packages/db', "import { Pool } from 'pg';\nexport const p = Pool;\n");
+        lib(tree, 'packages/blank', 'export const x = 1;\n');
+        return tree;
+      },
+      run: async (tree, ctx) => { ctx.attention = attentionOf(() => seam(ctx).ensurePlatformFirewall(tree, WHO)); },
+      expect: (tree, t, ctx) => {
+        t.equal(ctx.attention.length, 1, `one line: ${ctx.attention.join(' | ')}`);
+        const [line = ''] = ctx.attention;
+        t.ok(line.includes('gained the platform firewall') && line.includes('db → platform:server') && line.includes('Left without one') && line.includes('blank'), `classified and left, named: ${line}`);
+      },
+    },
+    {
+      name: 'nothing classified as the firewall arrives (every project already tagged, as in `new`): nothing on the attention list',
+      once: 'it reads a file outside the tree that the first run appended to',
+      setup: () => {
+        const tree = workspace();
+        tree.write('eslint.config.mjs', ESLINT);
+        lib(tree, 'packages/db', "import { Pool } from 'pg';\nexport const p = Pool;\n");
+        writeJson(tree, 'packages/db/project.json', { ...readJson(tree, 'packages/db/project.json'), tags: ['platform:server'] });
+        return tree;
+      },
+      run: async (tree, ctx) => { ctx.attention = attentionOf(() => seam(ctx).ensurePlatformFirewall(tree, WHO)); },
+      expect: (tree, t, ctx) => {
+        t.has('eslint.config.mjs', 'THE PLATFORM FIREWALL');
+        t.equal(ctx.attention, [], 'a firewall over classified projects needs no one');
+      },
+    },
+    {
+      name: 'a firewall pasted by hand (what a refusal asks for) gets its sync generator registered; a second asker changes nothing',
+      setup: (ctx) => {
+        const tree = workspace();
+        tree.write('eslint.config.mjs', ESLINT);
+        seam(ctx).ensurePlatformFirewall(tree, WHO);
+        const nxJson = readJson(tree, 'nx.json');
+        delete nxJson.sync;
+        writeJson(tree, 'nx.json', nxJson);
+        return tree;
+      },
+      run: async (tree, ctx) => seam(ctx).ensurePlatformFirewall(tree, WHO),
+      expect: (tree, t) => {
+        t.equal(readJson(tree, 'nx.json').sync?.globalGenerators, ['@bespunky/nx-tools:platform-sync'], 'registered where the firewall is');
       },
     },
     {
