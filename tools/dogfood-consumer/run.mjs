@@ -385,6 +385,28 @@ const writeJson = (p, v) => writeFileSync(p, JSON.stringify(v, null, 2) + '\n');
 const editJson = (p, fn) => { const v = readJson(p); fn(v); writeJson(p, v); };
 function must(cond, msg) { if (!cond) throw new Error(msg); }
 
+// Where a released tab label draws its badge's text colour, by the shape the toolkit shipped it in, newest first. Each
+// moves the same literal onto the design system's token, the way the file tells the project to, so `survives` asks
+// one question of every baseline.
+const ON_PRIMARY = "getComputedStyle(document.documentElement).getPropertyValue('--ds-color-on-primary').trim()";
+const TAB_LABEL_TEXT = [
+  {
+    // 0.56.0 on: the drawing is the house's region; how the badge LOOKS is `badgeStyle()`, the project's, below it.
+    shape: "0.56+: `text: '#ffffff'` in badgeStyle(), below the house region",
+    test: (src) => /@bespunky\/worktree-tab-label:end[\s\S]*\bfunction badgeStyle\b[\s\S]*text: '#ffffff'/.test(src),
+    tokenise: (src) => {
+      const end = src.indexOf('@bespunky/worktree-tab-label:end');
+      return src.slice(0, end) + src.slice(end).replace("text: '#ffffff'", `text: ${ON_PRIMARY}`);
+    },
+  },
+  {
+    // Before 0.56.0: the whole file was the house's, the colour inline where the initial is drawn.
+    shape: "before 0.56: `ctx.fillStyle = '#ffffff';` inline",
+    test: (src) => src.includes("ctx.fillStyle = '#ffffff';"),
+    tokenise: (src) => src.replace("ctx.fillStyle = '#ffffff';", `ctx.fillStyle = ${ON_PRIMARY};`),
+  },
+];
+
 // ── the consumer's seeds ──────────────────────────────────────────────────────────────────────────────────
 // The shapes reporting projects grew by hand (DOGFOOD-CONSUMER.md, DOGFOOD-CONSUMER-2.md), each ONE COMMIT on the
 // integration line before the upgrade. A seed is data: `apply` makes the shape (throwing when the released scaffold
@@ -535,7 +557,9 @@ export const onInquiryCreated = onDocumentCreated(
       // project does next: `nx sync`, the command the firewall's guidance names. The RELEASED toolkit decides what that means,
       // so the shape stays true on both sides of the firewall: released WITH it, the sync generator tags the library (a tagged
       // lint baseline; a project cannot stay untagged and green); released WITHOUT it, the sync has nothing to do, the library
-      // reaches the upgrade untagged, and the 0.50.0 rung must classify it. `survives` asserts the tag either way.
+      // reaches the upgrade untagged, and the 0.50.0 rung must classify it. Released on Nx 24 by a toolkit before 0.57.1, the
+      // firewall was never written (its writer could not read Nx 24's root config), so the sync has nothing to do there
+      // either, and the firewall the upgrade brings must classify it as it arrives. `survives` asserts the tag every way.
       const [bin, pre] = nx(c.dir);
       const r = await run('seed-brand-lib-generate', bin, [...pre, 'g', '@nx/angular:library', '--directory=packages/brand', '--name=brand',
         `--importPath=@${c.name}/brand`, '--prefix=lib', '--unitTestRunner=none', '--linter=eslint', '--style=css', '--no-interactive'], { cwd: c.dir, timeoutMs: 10 * 60_000 });
@@ -558,8 +582,10 @@ export const onInquiryCreated = onDocumentCreated(
     id: 'customised-shared-files',
     message: 'feat(design-system): our own exports, docs and a tokenised tab label',
     async apply(c) {
-      // The 0.56.0 reporter's shape: the three files the house used to rewrite whole, each extended the way a project is
+      // The 0.56.0 reporter's shape: the three files the house shares with a project, each extended the way a project is
       // told to — exports published from the barrel, a section of its own in STRUCTURE.md, the tab label's colours on tokens.
+      // On a released consumer from before 0.56.0 the whole of each file was the house's; from 0.56.0 on, each carries a
+      // house region and the project's part sits outside it. Either way the project's own lines must survive the upgrade.
       const ds = join(c.dir, 'packages/design-system');
       const barrel = join(ds, 'src/index.ts');
       must(existsSync(barrel), `${barrel} is missing — the released consumer has no design system where expected`);
@@ -569,8 +595,9 @@ export const onInquiryCreated = onDocumentCreated(
       appendFileSync(join(ds, 'STRUCTURE.md'), '\n## Motion\n\nOur motion API: `DsMotion`, and `dsToken()` for any token by name.\n');
       const tab = join(c.dir, `apps/${c.app}/src/app/worktree-tab-label.ts`);
       const src = readFileSync(tab, 'utf8');
-      must(src.includes("ctx.fillStyle = '#ffffff';"), `${tab} has no '#ffffff' to tokenise`);
-      writeFileSync(tab, src.replace("ctx.fillStyle = '#ffffff';", "ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--ds-color-on-primary').trim();"));
+      const shape = TAB_LABEL_TEXT.find((t) => t.test(src));
+      must(shape, `${tab} has none of the badge text colours a released tab label has had (${TAB_LABEL_TEXT.map((t) => t.shape).join('; ')}) to tokenise`);
+      writeFileSync(tab, shape.tokenise(src));
     },
     survives: (c) => {
       const barrel = readFileSync(join(c.dir, 'packages/design-system/src/index.ts'), 'utf8');
@@ -742,6 +769,7 @@ async function stepUpgrade() {
   record(step, 'HOUSE.md stamped with the toolkit version', st.nxTools === TOOLKIT_VERSION, { detail: `nx-tools=${st.nxTools}` });
   const reports = r1.out.split('\n').filter((l) => /re-apply if it was yours|re-classify|override/i.test(l)).length;
   if (gitOut(c.dir, 'status', '--porcelain')) { gitOut(c.dir, 'add', '-A'); gitOut(c.dir, 'commit', '-q', '-m', 'chore: house upgrade (generator output)'); }
+  record(step, ...firewallFact(c.dir));
   for (const s of SEEDS.filter((x) => x.survives)) {
     let res;
     try { res = s.survives(c); } catch (e) { res = [false, e.message.slice(0, 120)]; }
@@ -834,6 +862,15 @@ async function verifyNavigationCore(step, dir) {
   gitOut(dir, 'checkout', '-q', '.');
   gitOut(dir, 'clean', '-fdq');
 }
+/** A second platform (Firebase's functions) brings the platform firewall: in the root ESLint config, its sync generator
+ *  registered. `new` and `upgrade` both log a refusal and carry on, so only this says it is missing — as it was on every
+ *  project Nx 24 created until 0.57.1, whose root config the firewall's writer could not read. */
+function firewallFact(dir) {
+  const config = join(dir, 'eslint.config.mjs');
+  const has = existsSync(config) && readFileSync(config, 'utf8').includes('THE PLATFORM FIREWALL')
+    && (readJson(join(dir, 'nx.json')).sync?.globalGenerators ?? []).includes('@bespunky/nx-tools:platform-sync');
+  return ['the platform firewall in eslint.config.mjs, its sync generator registered', has];
+}
 /** Nx's own "Failed tasks:" list, as task ids. */
 function failedTasks(out) {
   const at = out.indexOf('Failed tasks:');
@@ -855,7 +892,7 @@ async function stepNew(id) {
     p.host === 'wrapper' ? ['wrapper host: ./nx and no package.json', existsSync(join(dir, 'nx')) && !existsSync(join(dir, 'package.json'))]
       : ['node host: package.json pins @bespunky/nx-tools', readJson(join(dir, 'package.json')).devDependencies?.['@bespunky/nx-tools'] === TOOLKIT_VERSION],
     ...(p.app ? [[`apps/${p.app}/project.json`, existsSync(join(dir, `apps/${p.app}/project.json`))]] : []),
-    ...(p.firebase ? [['firebase.json + apps/functions', existsSync(join(dir, 'firebase.json')) && existsSync(join(dir, 'apps/functions/project.json'))]] : []),
+    ...(p.firebase ? [['firebase.json + apps/functions', existsSync(join(dir, 'firebase.json')) && existsSync(join(dir, 'apps/functions/project.json'))], firewallFact(dir)] : []),
   ];
   for (const [what, yes] of facts) record(id, what, yes);
   if (p.verify) {
