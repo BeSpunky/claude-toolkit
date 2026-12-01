@@ -1,6 +1,9 @@
 ---
 effort: claude-home-outside-dot-claude
-summary: Move the house dev container's Claude home out of .claude/data, so the desktop app's worktree copies of .claude/ stop duplicating it (4.7 GB a worktree in zanshin).
+status: concluded
+concluded: 2026-12-01
+summary: The house dev container's Claude home moved from .claude/data to a self-ignoring .devcontainer/.claude-home, so the desktop app's worktree copies of .claude/ no longer duplicate it; the host probe carries the old folder on the next open, a 0.57.0 rung retires the old mount. nx-tools 0.57.0, bespunky-house 0.55.0.
+tags: [house, devcontainer, claude-home, worktrees, host-probe, migration, agent-layer]
 ---
 
 # The dev container's Claude home leaves `.claude/`
@@ -168,3 +171,9 @@ self-upgrade is a separate effort after it (as with 0.56.1).
 
 - A real VS Code "Rebuild Container" of a house project on the new config. The probe and the mount were each run for
   real (above), and zanshin's container is in use, so its rebuild is Shy's to time.
+
+## Landed
+
+Shy, at the merge gate: **"Land it"**. Merged into `development` on 2026-12-01. Not yet published: npm gets 0.57.0 when
+`development` is promoted to `main`. This repo's own self-upgrade to 0.57.0 (and its stale comment above `"mounts"`)
+follows that publish.
