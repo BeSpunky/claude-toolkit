@@ -147,3 +147,24 @@ self-upgrade is a separate effort after it (as with 0.56.1).
 - The generated probe, run on this worktree's real dead copy (1.3 GB): moved in 25 ms; a second open said nothing;
   `git status` saw nothing, even with the root `.gitignore` removed (the home ignores itself); a container mounting the
   new home reads its 18 entries.
+
+## Dogfood: consumers (`tools/dogfood-consumer/run.mjs`)
+
+- `--only=consumer,new` (released = `development`): every `new` preset passed with 0.57.0 — agent, node, angular,
+  angular + firebase, and the postgres and supabase `new` roads up to their real boots, which skip on this host (Ubuntu
+  "resolute"; the closures cover Debian). 92 passed, 6 skipped. The one failure was the RELEASED side: `development`
+  pins nx-tools 0.56.2, which npm does not have (it is bumped on `development` and has not reached `main`, which is
+  what publishes).
+- So the upgrade road ran against what consumers really have, `--released=main` (0.56.1). The `customised-shared-files`
+  seed refuses that baseline (it expects 0.55's tab label, with `'#ffffff'`); dropped for this one run only, not
+  committed. Then: the released Firebase + Angular consumer upgraded with 0.57.0 ran exactly one rung (this one),
+  `UPGRADE_NEXT: rebuild-container`, the rebuild note first under `UPGRADE_ATTENTION`, every other seed survived, the
+  second upgrade was a no-op, and build, lint and test passed. One check failed, independent of this change:
+  `brand-lib` expects the library tagged `platform:web`, but the released 0.56.1 consumer's `nx sync` ran no sync
+  generator, and the 0.50.0 rung that would classify it is outside a 0.56.1 → 0.57.0 ladder.
+- Both seed findings are the dogfood tool's against a ≥ 0.56 baseline, not this effort's: a follow-up.
+
+## Not observed
+
+- A real VS Code "Rebuild Container" of a house project on the new config. The probe and the mount were each run for
+  real (above), and zanshin's container is in use, so its rebuild is Shy's to time.
