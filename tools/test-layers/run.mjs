@@ -821,8 +821,14 @@ checkAsync('every house devcontainer runs the host probe, and the probe makes ea
     c.put(`${HOME_SOURCE}/kept`, 'state');
     c.run(); // a second open never touches an existing source
     const kept = c.read(`${HOME_SOURCE}/kept`) === 'state';
+    // Self-ignoring: with NO rule in the project's .gitignore (a commit that predates the home), git still never sees it.
+    const selfIgnoring = c.read(`${HOME_SOURCE}/.gitignore`) === '*\n';
+    execFileSync('git', ['init', '-q'], { cwd: c.dir });
+    const seen = execFileSync('git', ['status', '--porcelain', '--untracked-files=all'], { cwd: c.dir, encoding: 'utf8' })
+      .split('\n')
+      .filter((line) => line.includes('.claude-home'));
     c.done();
-    return { missing, kept };
+    return { missing, kept, selfIgnoring, seen };
   };
   for (const [label, voice] of [['no voice', false], ['voice', true]]) {
     const tree = wrapperRepo();
@@ -830,9 +836,11 @@ checkAsync('every house devcontainer runs the host probe, and the probe makes ea
     ok(a.dc.initializeCommand?.['bespunky-host-probe'] === 'sh .devcontainer/host-probe.sh', `${label}: the probe is the initializeCommand`);
     ok(bindSourcesOf(a.dc).includes(HOME_SOURCE), `${label}: ${HOME_SOURCE} is a bind source`);
     ok(!a.dc.mounts.some((m) => m.includes('.claude/data')), `${label}: nothing mounts the former home`);
-    const { missing, kept } = freshClone(tree, a.dc);
+    const { missing, kept, selfIgnoring, seen } = freshClone(tree, a.dc);
     ok(missing.length === 0, `${label}: the probe left bind sources missing on a fresh clone: ${missing}`);
     ok(kept, `${label}: a second open clobbered an existing source`);
+    ok(selfIgnoring, `${label}: the Claude home is not self-ignoring`);
+    ok(seen.length === 0, `${label}: git sees the Claude home on a commit whose .gitignore has no rule for it: ${seen}`);
     ok(!tree.exists(`${HOME_SOURCE}/.gitkeep`) && !tree.exists('.claude/data/.gitkeep'), `${label}: a gitignored .gitkeep is not the mechanism (absent on every clone)`);
     ok(a.gitignore.includes('.devcontainer/.host/') === voice, `${label}: the audio state dir is ignored exactly when there is audio state`);
   }
@@ -865,6 +873,7 @@ checkAsync('the host probe carries the former Claude home (.claude/data) to its 
     c.put('.claude/settings.json', '{}');
     let out = c.run();
     ok(c.read(`${HOME_SOURCE}/.credentials.json`) === 'login' && c.read(`${HOME_SOURCE}/projects/a/t.jsonl`) === 'transcript', `${as}: the state was not carried whole: ${out}`);
+    ok(c.read(`${HOME_SOURCE}/.gitignore`) === '*\n', `${as}: the carried home is not made self-ignoring`);
     ok(!existsSync(join(c.dir, '.claude/data')), `${as}: the former home is still there after the carry`);
     ok(c.read('.claude/settings.json') === '{}', `${as}: the project's own .claude/ was touched`);
     ok(/moved \.claude\/data to \.devcontainer\/\.claude-home .*rebuild/.test(out), `${as}: the carry (and the rebuild an old container needs) is not said: ${out}`);

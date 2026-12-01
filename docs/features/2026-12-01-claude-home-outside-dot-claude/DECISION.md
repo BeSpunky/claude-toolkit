@@ -103,6 +103,30 @@ upgrade's notes say so; recovering is the rebuild itself.
 - The rendered probe on a checkout holding `.claude/data` (credentials, a transcript) and `.claude/settings.json`: first
   open says `moved .claude/data to .devcontainer/.claude-home`; a second open says nothing and changes nothing;
   `.claude/settings.json` is untouched. A container with the new mount string reads the state and writes into it.
-- The old and the new mount together: `Duplicate mount point: /home/node/.claude`. That is what the rung prevents.
+- The old and the new mount together: `Duplicate mount point: /home/node/.claude`. (Corrected by the review: the merge
+  never writes both — it keeps the old one — so the rung's real job is the paragraph above.)
 - This repo has the same leak: this session's own worktree (made by the desktop app) carries a 1.3 GB copy of
   `.claude/data`, and an older worktree 269 MB.
+
+## After the sanity review (ledger: `reviews/2026-12-01-sanity-review.md`)
+
+Its fixes are in `57dcfcc4`. Of what it handed back for a decision:
+
+1. **Taken: the home is SELF-IGNORING.** After the move, a commit that predates 0.57 has no `.gitignore` rule for
+   `.devcontainer/.claude-home/` (every commit ever ignored `.claude/data/`). On such a commit — a branch cut before,
+   a bisect — `git add -A` would stage logins and transcripts, and `git clean -fd` or `git stash -u` would take the home
+   from under a running container. That hazard is the move's own (a break by omission), so it ships with it: the probe
+   writes a `.gitignore` of `*` into each real-folder bind source that has none. Checked with a real `git status` on a
+   checkout whose `.gitignore` has no rule for it.
+2. **A desktop-app worktree opened as a container of its own starts with an empty home.** Before, it mounted its own dead
+   copy, so it looked logged in with state that forked from the main home at copy time. The house's model is one
+   container per checkout with worktrees served inside it, so nothing is offered for this; it is said here.
+3. **No `.dockerignore`.** The house's own image builds with BuildKit, which sends only what `COPY` names (measured).
+   The legacy builder (off by default since Docker 23) and a remote Podman would send the home as build context; the
+   house supports neither, so no ignore file is written. Revisit if either is ever supported.
+4. **`movedFrom` has no end date.** It costs one line in the probe, and no one can know when the last clone has opened
+   its container. It stays until a release decides otherwise.
+5. **After the upgrade the new mount sits last, without its comment** (the merge appends a member as bare text; same as
+   0.49.0). Accepted.
+6. **The shared comment-removal helper takes a project's comment directly above the house's mount.** Pre-existing;
+   in this repo that comment explains the removed mount, so taking it is right. Left as is.

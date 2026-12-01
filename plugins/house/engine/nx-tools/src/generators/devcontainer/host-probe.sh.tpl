@@ -24,7 +24,12 @@
 # 1. EVERY WORKSPACE BIND SOURCE EXISTS. The list below is rendered from the composed devcontainer's own mounts
 #    (every `source=${localWorkspaceFolder}/…,type=bind`), so it cannot drift from them. Such a source is
 #    machine-local state — `.devcontainer/.claude-home`, Claude Code's home — and therefore gitignored, so a FRESH
-#    CLONE has none of them. A missing one becomes an empty directory; an existing one (or a link) is never touched.
+#    CLONE has none of them. A missing one becomes an empty directory; an existing one (or a link) is never moved,
+#    emptied or replaced.
+#    Each real folder among them is made SELF-IGNORING (a `.gitignore` of `*` inside, written once): the project's
+#    .gitignore covers a source only on commits made since the house put it there, so on an older commit — a branch
+#    cut before, a bisect — `git add -A` would stage this machine's logins and transcripts, and `git clean -fd` or
+#    `git stash -u` would take the whole folder from under a running container. Never written through a link.
 #
 # 2. AUDIO (only with the voice intent): where is THIS machine's PulseAudio-protocol socket? That is a
 #    per-machine fact (WSLg, native PulseAudio, PipeWire's pulse shim, or nothing at all), so it is resolved
@@ -116,6 +121,9 @@ for source in {{bindSources}}; do
   case "$uncarried" in *"|$source|"*) continue ;; esac
   path="$workspace/$source"
   { [ -e "$path" ] || [ -L "$path" ]; } || mkdir -p "$path" 2>/dev/null || echo "[host-probe] could not create the bind source $source — the container may refuse to start"
+  if [ -d "$path" ] && [ ! -L "$path" ] && [ ! -e "$path/.gitignore" ] && [ ! -L "$path/.gitignore" ]; then
+    printf '*\n' > "$path/.gitignore" 2>/dev/null || echo "[host-probe] could not make $source ignore itself — on a commit whose .gitignore predates it, git would see it"
+  fi
 done
 
 # ── 2. audio (the voice intent) ────────────────────────────────────────────────────────────────────────────
