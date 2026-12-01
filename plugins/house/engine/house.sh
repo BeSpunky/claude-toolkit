@@ -95,7 +95,8 @@ set -euo pipefail
 
 ENGINE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # THE LAYER REGISTRY, as this shell sees it. engine/layers.sh is GENERATED from nx-tools/src/layers/*.ts (the
-# single source of truth) and checked for drift by tools/test-layers/run.mjs. It is a shell projection rather
+# single source of truth), with the Nx pin (HOUSE_NX_VERSION, from versions.ts), and checked for drift by
+# tools/test-layers/run.mjs. It is a shell projection rather
 # than a node call because this outer shell validates the layers BEFORE anything is installed — and on the
 # Docker path the host may have no usable Node at all. It defines data and functions; sourcing runs nothing.
 # Nothing in this script lists layers by hand: ids, ensurability, hints and the --help text all come from it.
@@ -189,8 +190,9 @@ USAGE
   --help, -h        This message (also: house.sh help).
 
 Environment: PROJECTS_DIR (default ~/projects) is where `new` creates the project.
-             NX_CHANNEL=next scaffolds on the Nx beta line.
 USAGE
+  printf '             A floor is laid on the house pin, Nx %s; NX_CHANNEL=<tag|version> lays it on\n' "$HOUSE_NX_VERSION"
+  printf '             another for one run (NX_CHANNEL=next: the Nx beta line).\n'
 }
 
 # --- THE COMMAND: the first token, always ---------------------------------------------------------------------
@@ -383,28 +385,39 @@ detect_package_manager() {
 # copy of THIS PROJECT'S package manager, falls back to the image. Inside a devcontainer this is always
 # true, which is why `upgrade` runs there with no Docker. Mirrors publish.sh's local_node_ok().
 local_node_ok() {
-  command -v node >/dev/null && command -v "$PM" >/dev/null || return 1
+  # npx too: the floor is laid through it (create-nx-workspace, nx init), and a distro Node can come without npm.
+  command -v node >/dev/null && command -v npx >/dev/null && command -v "$PM" >/dev/null || return 1
   local major minor
   major="$(node -p 'process.versions.node.split(".")[0]')" || return 1
   minor="$(node -p 'process.versions.node.split(".")[1]')" || return 1
   [ "$major" -gt 22 ] || { [ "$major" -eq 22 ] && [ "$minor" -ge 18 ]; }
 }
 
-# Nx release channel for the workspace create + the `nx add @nx/angular` step. Empty = latest stable.
-# Set NX_CHANNEL=next to honor the Nx-lag rule: scaffold on a beta Nx that supports a NEWER Angular
-# major than the latest *stable* Nx admits (e.g. Angular 22 on the Nx 23.1-beta line, when stable
-# @nx/angular still peers @angular/build <22). Then `nx migrate` to stable Nx once it ships support.
+# THE Nx THIS RUN LAYS THE FLOOR WITH — create-nx-workspace, `nx init`, and through them every `nx add` after (which
+# matches the installed Nx on its own). The house pin, HOUSE_NX_VERSION (NX_VERSION in nx-tools' versions.ts, projected
+# into layers.sh): a new project is created on the Nx the release dogfood created every preset on, never on whatever Nx
+# was newest that day. That float is how Nx 24's reshaped root ESLint config shipped projects with no platform firewall
+# (docs/features/2026-12-01-pin-nx/).
+#
+# NX_CHANNEL=<dist-tag|version> lays it with another Nx for one run, to honour the Nx-lag rule: scaffold on a beta Nx
+# that supports a NEWER Angular major than the pinned one admits (NX_CHANNEL=next), then `nx migrate` to a stable Nx
+# once one ships support. It reaches the `nx add` steps explicitly too.
 NX_CHANNEL="${NX_CHANNEL:-}"
+# A dist-tag (next) or an exact version, and nothing else: it is spliced into the rendered program as a bare word, where a
+# space, a range or a `;` would be another argument, a redirection or a command.
+case "$NX_CHANNEL" in
+  *[!A-Za-z0-9._+-]* | [!A-Za-z0-9]*)
+    echo "ERROR: NX_CHANNEL='$NX_CHANNEL' is neither an Nx dist-tag (NX_CHANNEL=next) nor an exact version (NX_CHANNEL=24.2.0)." >&2
+    echo "       Unset it to lay the floor on the house pin, Nx $HOUSE_NX_VERSION." >&2
+    exit 1 ;;
+esac
+NX_SPEC="${NX_CHANNEL:-$HOUSE_NX_VERSION}"
 NX_TAG=""
 [ -n "$NX_CHANNEL" ] && NX_TAG="@$NX_CHANNEL"
-# yarn 1.x mishandles `yarn create <pkg>@<tag>` (it tries to run a binary literally named
-# "<pkg>@<tag>" → not found). So use npx for the workspace create when a channel tag is set
-# (npx resolves the dist-tag correctly); the stable path (no tag) keeps the original `yarn create`.
-if [ -n "$NX_TAG" ]; then
-  CREATE_WORKSPACE="npx --yes create-nx-workspace$NX_TAG"
-else
-  CREATE_WORKSPACE="yarn create nx-workspace"
-fi
+# Through npx, always: yarn 1 cannot run `yarn create <pkg>@<version>` (it looks for a binary literally named
+# "<pkg>@<version>"), and a pinned create is never versionless. It builds the workspace `yarn create nx-workspace` built:
+# package.json (its yarn `packageManager` included), nx.json and yarn.lock identical (Nx 24.1.0, 2026-12-01).
+CREATE_WORKSPACE="npx --yes create-nx-workspace@$NX_SPEC"
 
 # Base-image lookup + engine-aware file ownership for the Docker fallback, shared with tools/extract-tool
 # (see the header of container-engine.sh for why it lives beside this script).
@@ -1101,7 +1114,7 @@ INNER_ENV=(
   "HOUSE_ENSURE_LAYERS=${ENSURE_LAYERS:-}"
   "HOUSE_EVIDENT_LAYERS=${EVIDENT:-}"
 )
-[ -n "$NX_CHANNEL" ] && echo "Nx channel: $NX_CHANNEL (Nx-lag rule — beta toolchain accepted)"
+[ -n "$NX_CHANNEL" ] && echo "Nx: NX_CHANNEL=$NX_CHANNEL, not the house pin $HOUSE_NX_VERSION, for any floor this run lays and any Nx plugin it adds (the Nx-lag rule)"
 [ "$FIREBASE" = "1" ] && echo "Firebase: opt-in ENABLED (pinned firebase-tools + Google Cloud CLI + emulator ports)"
 [ "$VOICE" = "1" ] && echo "Voice: opt-in ENABLED (host audio bridge — WSLg or PulseAudio/PipeWire — + espeak-ng in the image + bespunky-voice plugin)"
 
@@ -1923,12 +1936,18 @@ fi"
 # marker block coexists with the house pointer — so this is safe to run in a repo with prior Claude setup.
 # Agent mode is stripped for the one command, as for create-nx-workspace below, and its own AI-agent setup is
 # declined: the house configures Claude itself. The one thing it decides that we override: defaultBase master.
+#
+# NX_USE_LOCAL=true, inline on the one command, is what makes `nx@<pin> init` the pinned init. Without it Nx's init
+# handler installs nx@latest into a temp dir and runs THAT init (init-v2.js initHandler, Nx 23 and 24), which writes
+# its own version and its own floor files: the float this pin exists to end, invisible while latest equals the pin and
+# falling back to the pinned code only when the re-run happens to fail. The same knob as NX_MIGRATE_USE_LOCAL below,
+# and as undocumented: the consumer dogfood's "laid on the pinned Nx" fact is what observes it.
 NX_DEFAULT_BASE_FIX="node -e \"const f='nx.json',j=JSON.parse(require('fs').readFileSync(f,'utf8'));if(j.defaultBase==='master'){j.defaultBase='main';require('fs').writeFileSync(f,JSON.stringify(j,null,2)+'\\\\n');console.log('[layers] ensure nx: defaultBase master -> main')}\" || true"
 if [ "$HOST" = "wrapper" ]; then
   NX_INIT_BLOCK="
 if [ ! -f nx.json ]; then
   echo '[layers] ensure nx: no nx.json and no package.json — initialising Nx through its wrapper, no Node project created'
-  env -u CLAUDECODE -u OPENCODE npx --yes nx@latest init --useDotNxInstallation=true --interactive=false --aiAgents=none --plugins=skip
+  env -u CLAUDECODE -u OPENCODE NX_USE_LOCAL=true npx --yes nx@$NX_SPEC init --useDotNxInstallation=true --interactive=false --aiAgents=none --plugins=skip
   $NX_DEFAULT_BASE_FIX
 fi"
 else
@@ -1953,7 +1972,7 @@ if [ ! -f nx.json ]; then
       npm)  : ;;
     esac
   fi
-  env -u CLAUDECODE -u OPENCODE npx --yes nx@latest init --useDotNxInstallation=false --no-interactive
+  env -u CLAUDECODE -u OPENCODE NX_USE_LOCAL=true npx --yes nx@$NX_SPEC init --useDotNxInstallation=false --no-interactive
   [ -x node_modules/.bin/nx ] || $PM_INSTALL
   $NX_DEFAULT_BASE_FIX
 fi"

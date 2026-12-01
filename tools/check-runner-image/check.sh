@@ -28,7 +28,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 # shellcheck source=../../plugins/house/engine/container-engine.sh
 . "$ROOT/plugins/house/engine/container-engine.sh"
 
-# Why 1: `new` runs `yarn create nx-workspace`, the project it makes declares the yarn it ran on (yarn@1.22.22 on the last
+# Why 1: `new` runs create-nx-workspace with --packageManager=yarn, the project it makes declares the yarn it ran on (yarn@1.22.22 on the last
 # real run; the repo pins none), and a project's own yarn 2+ is reached only through yarn 1's yarnPath dispatch. A runner
 # on a newer yarn would change all three without saying so.
 EXPECTED_YARN_MAJOR=1

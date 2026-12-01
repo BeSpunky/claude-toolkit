@@ -154,6 +154,13 @@ status=0; node "$REPO_ROOT/tools/supabase-cli/check.mjs" || status=$?
   echo "ERROR: the Supabase CLI pin is broken — its own message above says what to move." >&2
   exit 1
 }
+# Nor this one: the Nx every house floor is laid with is still served. A newer Nx is said and stops nothing.
+status=0; node "$REPO_ROOT/tools/nx-pin/check.mjs" || status=$?
+[ "$status" -eq 2 ] && could_not_tell nx-pin
+[ "$status" -eq 0 ] || {
+  echo "ERROR: the Nx pin is broken — its own message above says what to move." >&2
+  exit 1
+}
 
 if [ "$FORCE_DOCKER" = "0" ] && local_node_ok; then
   echo "Node $(node -v) is new enough — publishing locally (no Docker)."

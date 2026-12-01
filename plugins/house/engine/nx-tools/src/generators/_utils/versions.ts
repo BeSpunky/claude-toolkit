@@ -23,6 +23,23 @@
 // rule, the Node grammar, the @angular/fire judge — as every rung shares json-edits.
 
 /**
+ * THE Nx a house FLOOR is laid with: `create-nx-workspace@` this (a `new` with the node layer), `nx@` this `init` (a `new`
+ * without it, and an upgrade of a repo with no nx.json), and so every `nx add` after it, which matches the installed Nx.
+ * It used to be whatever Nx was newest the day a project was created, so the generators met Nx output nobody had run them
+ * on: Nx 24 reshaped the root ESLint config and every Firebase or Postgres project created on it had no platform firewall,
+ * found only by a release dogfood (docs/features/2026-12-01-dogfood-baseline-056/). Now a newer Nx reaches a new project
+ * only when this moves. tools/nx-pin/check.mjs says, weekly, when a newer one is out.
+ *
+ * MOVING IT: an exact version, never a range or a tag (test-layers refuses one). house.sh reads it from engine/layers.sh
+ * (`HOUSE_NX_VERSION`), so run `node tools/test-layers/run.mjs --write`; verify with `node tools/dogfood-consumer/run.mjs`
+ * (it creates every preset on it and checks the Nx each one laid) and `bash tools/test-angular-ts-solution/run.sh` (the
+ * TS-solution create, which the dogfood does not make); then release bespunky-house, which carries house.sh and layers.sh
+ * to consumers, and this payload. NX_CHANNEL=<tag|version> overrides it for one run. Nothing to migrate when it moves:
+ * a project's own Nx is project state, moved by `nx migrate`, never by this.
+ */
+export const NX_VERSION = '24.1.0';
+
+/**
  * THE Playwright version — one number for both of its uses, so they share one Chromium download: the shared
  * browser's own runtime (playwright-core, tools/shared-browser/runtime.mjs) and a JS project's @playwright/test.
  * Chromium's OS packages are projected from it (tools/playwright-deps/project.mjs --write when it moves).

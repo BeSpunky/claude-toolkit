@@ -47,8 +47,10 @@ for host in wrapper node; do
   if [ "$host" = wrapper ]; then prog="$WRAPPER"; else prog="$NODE"; fi
   cd_line="$(printf '%s\n' "$prog" | grep -n '^cd "\$HOUSE_PROJECT_DIR_NAME"' | head -1 | cut -d: -f1)"
   own_line="$(printf '%s\n' "$prog" | grep -n '^_own_repository$' | head -1 | cut -d: -f1)"
-  nx_line="$(printf '%s\n' "$prog" | grep -nvE '^[[:space:]]*#' | grep -E 'nx(@latest)? init|^[0-9]+:\./nx |nx add ' | head -1 | cut -d: -f1)"
-  if [ -n "$cd_line" ] && [ -n "$own_line" ] && [ "$own_line" -gt "$cd_line" ] && { [ -z "$nx_line" ] || [ "$own_line" -lt "$nx_line" ]; }; then
+  nx_line="$(printf '%s\n' "$prog" | grep -nvE '^[[:space:]]*#' | grep -E 'nx(@[^[:space:]]+)? init|^[0-9]+:\./nx |nx add ' | head -1 | cut -d: -f1)"
+  # Both hosts run an nx command after the floor (the wrapper's init, the node host's nx add): none found means this
+  # pattern no longer recognises it, never that the placement is fine.
+  if [ -n "$cd_line" ] && [ -n "$own_line" ] && [ -n "$nx_line" ] && [ "$own_line" -gt "$cd_line" ] && [ "$own_line" -lt "$nx_line" ]; then
     ok "_own_repository runs after the floor's cd (line $cd_line → $own_line) and before any nx (${nx_line:-none})"
   else
     fail "_own_repository placement: cd ${cd_line:-none}, own ${own_line:-none}, first nx ${nx_line:-none}"

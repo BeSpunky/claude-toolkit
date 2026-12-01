@@ -1,10 +1,10 @@
 # The Angular TS-solution TRIPWIRE (tools/test-angular-ts-solution/run.sh): a real TS-solution workspace, the house
-# Angular adapter, `nx sync`, typecheck and build — over the network, against the repo's pinned Nx.
+# Angular adapter, `nx sync`, typecheck and build — over the network, against the Nx every house floor is laid with.
 #
 # It exists because the house hosts Angular in a TS-solution workspace through an UNDOCUMENTED Nx opt-out
 # (NX_IGNORE_UNSUPPORTED_TS_SETUP), which a minor Nx release can drop without notice; see the script's header.
 # Slow and network-bound, so it is deliberately NOT on every push and NOT in the pre-push hook: weekly, on demand,
-# and whenever the code that depends on the opt-out — or the Nx version it is pinned to — changes.
+# and whenever the code that depends on the opt-out — or the house's Nx pin (projected into layers.sh) — changes.
 #
 # Its second job runs the generator fixtures with the framework peers they skip in the per-push run (@nx/js,
 # @nx/angular are optional peers of the payload, not devDependencies of this repo), in --strict mode.
@@ -26,7 +26,8 @@ on:
       - 'plugins/house/engine/compile-generators.mts'
       - 'tools/test-angular-ts-solution/**'
       - 'tools/test-generators/**'
-      - 'package.json' # the pinned Nx the tripwire builds with
+      - 'plugins/house/engine/layers.sh' # HOUSE_NX_VERSION: the pinned Nx the tripwire builds with
+      - 'package.json' # the repo's own Nx, which the fixtures' framework peers are installed at
       - '.github/workflows/angular-ts-solution.yml'
   pull_request:
     paths:
@@ -39,6 +40,7 @@ on:
       - 'plugins/house/engine/compile-generators.mts'
       - 'tools/test-angular-ts-solution/**'
       - 'tools/test-generators/**'
+      - 'plugins/house/engine/layers.sh'
       - 'package.json'
       - '.github/workflows/angular-ts-solution.yml'
 

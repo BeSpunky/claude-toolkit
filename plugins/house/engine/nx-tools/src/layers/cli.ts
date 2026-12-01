@@ -33,6 +33,7 @@ import { getProjects, type Tree } from '@nx/devkit';
 import { DEFAULT_LAYOUT, LAYOUTS, type LayoutId } from '../generators/_utils/workspace-layout';
 import type { LinkingKind } from '../generators/_utils/linking';
 import { readDeclaration } from '../generators/dev/declaration';
+import { NX_VERSION } from '../generators/_utils/versions';
 
 function main(argv: string[]): void {
   const [command, ...rest] = argv;
@@ -224,13 +225,16 @@ export function shellProjection(): string {
       .join(',');
   return [
     '# shellcheck shell=bash',
-    '# GENERATED from the @bespunky/nx-tools layer registry (src/layers/*.ts, via `cli.js shell`). DO NOT EDIT.',
-    '# Regenerate with:  node tools/test-layers/run.mjs --write   (CI fails when this file drifts from the registry.)',
+    '# GENERATED from the @bespunky/nx-tools layer registry (src/layers/*.ts) and its Nx pin (NX_VERSION,',
+    '# src/generators/_utils/versions.ts), via `cli.js shell`. DO NOT EDIT.',
+    '# Regenerate with:  node tools/test-layers/run.mjs --write   (CI fails when this file drifts from either.)',
     '#',
     '# The pure-bash view of the registry for the two readers that cannot load the package: house.sh, which',
-    '# validates the layers to add before anything is installed, and the SessionStart hook, which must stay a few greps.',
-    '# Sourcing it defines variables and functions only; it runs nothing.',
+    '# validates the layers to add before anything is installed and lays every Nx floor on the pin, and the SessionStart',
+    '# hook, which must stay a few greps. Sourcing it defines variables and functions only; it runs nothing.',
     '',
+    '# The Nx every floor is laid with: create-nx-workspace@ and nx@ … init (NX_VERSION, generators/_utils/versions.ts).',
+    `HOUSE_NX_VERSION=${q(NX_VERSION)}`,
     `HOUSE_LAYERS=${q(ids.join(','))}`,
     `HOUSE_LAYER_FLOOR=${q(FLOOR)}`,
     `HOUSE_LAYERS_ENSURABLE_NEW=${q(ensurableIn('new'))}`,
