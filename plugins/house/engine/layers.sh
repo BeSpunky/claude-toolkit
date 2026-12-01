@@ -6,6 +6,8 @@
 # validates the layers to add before anything is installed, and the SessionStart hook, which must stay a few greps.
 # Sourcing it defines variables and functions only; it runs nothing.
 
+# The Nx the floor is laid with (NX_VERSION, generators/_utils/versions.ts).
+HOUSE_NX_VERSION='24.1.0'
 HOUSE_LAYERS='nx,agent,node,js,web,angular,design-system,navigation,firebase,postgres,supabase,ci'
 HOUSE_LAYER_FLOOR='nx'
 HOUSE_LAYERS_ENSURABLE_NEW='nx,agent,node,web,angular,design-system,firebase,postgres,supabase,ci'

@@ -189,7 +189,8 @@ USAGE
   --help, -h        This message (also: house.sh help).
 
 Environment: PROJECTS_DIR (default ~/projects) is where `new` creates the project.
-             NX_CHANNEL=next scaffolds on the Nx beta line.
+             A floor is laid on the house's pinned Nx; NX_CHANNEL=<tag|version> lays it on another
+             for one run (NX_CHANNEL=next: the Nx beta line).
 USAGE
 }
 
@@ -390,21 +391,23 @@ local_node_ok() {
   [ "$major" -gt 22 ] || { [ "$major" -eq 22 ] && [ "$minor" -ge 18 ]; }
 }
 
-# Nx release channel for the workspace create + the `nx add @nx/angular` step. Empty = latest stable.
-# Set NX_CHANNEL=next to honor the Nx-lag rule: scaffold on a beta Nx that supports a NEWER Angular
-# major than the latest *stable* Nx admits (e.g. Angular 22 on the Nx 23.1-beta line, when stable
-# @nx/angular still peers @angular/build <22). Then `nx migrate` to stable Nx once it ships support.
+# THE Nx THIS RUN LAYS THE FLOOR WITH — create-nx-workspace, `nx init`, and through them every `nx add` after (which
+# matches the installed Nx on its own). The house pin, HOUSE_NX_VERSION (NX_VERSION in nx-tools' versions.ts, projected
+# into layers.sh): a new project is created on the Nx the release dogfood created every preset on, never on whatever Nx
+# was newest that day. That float is how Nx 24's reshaped root ESLint config shipped projects with no platform firewall
+# (docs/features/2026-12-01-pin-nx/).
+#
+# NX_CHANNEL=<dist-tag|version> lays it with another Nx for one run, to honour the Nx-lag rule: scaffold on a beta Nx
+# that supports a NEWER Angular major than the pinned one admits (NX_CHANNEL=next), then `nx migrate` to a stable Nx
+# once one ships support. It reaches the `nx add` steps explicitly too.
 NX_CHANNEL="${NX_CHANNEL:-}"
+NX_SPEC="${NX_CHANNEL:-$HOUSE_NX_VERSION}"
 NX_TAG=""
 [ -n "$NX_CHANNEL" ] && NX_TAG="@$NX_CHANNEL"
-# yarn 1.x mishandles `yarn create <pkg>@<tag>` (it tries to run a binary literally named
-# "<pkg>@<tag>" → not found). So use npx for the workspace create when a channel tag is set
-# (npx resolves the dist-tag correctly); the stable path (no tag) keeps the original `yarn create`.
-if [ -n "$NX_TAG" ]; then
-  CREATE_WORKSPACE="npx --yes create-nx-workspace$NX_TAG"
-else
-  CREATE_WORKSPACE="yarn create nx-workspace"
-fi
+# Through npx, always: yarn 1 cannot run `yarn create <pkg>@<version>` (it looks for a binary literally named
+# "<pkg>@<version>"), and a pinned create is never versionless. It builds the workspace `yarn create nx-workspace` built:
+# package.json (its yarn `packageManager` included), nx.json and yarn.lock identical (Nx 24.1.0, 2026-12-01).
+CREATE_WORKSPACE="npx --yes create-nx-workspace@$NX_SPEC"
 
 # Base-image lookup + engine-aware file ownership for the Docker fallback, shared with tools/extract-tool
 # (see the header of container-engine.sh for why it lives beside this script).
@@ -1101,7 +1104,7 @@ INNER_ENV=(
   "HOUSE_ENSURE_LAYERS=${ENSURE_LAYERS:-}"
   "HOUSE_EVIDENT_LAYERS=${EVIDENT:-}"
 )
-[ -n "$NX_CHANNEL" ] && echo "Nx channel: $NX_CHANNEL (Nx-lag rule — beta toolchain accepted)"
+[ -n "$NX_CHANNEL" ] && echo "Nx channel: $NX_CHANNEL, not the house pin $HOUSE_NX_VERSION (Nx-lag rule — beta toolchain accepted)"
 [ "$FIREBASE" = "1" ] && echo "Firebase: opt-in ENABLED (pinned firebase-tools + Google Cloud CLI + emulator ports)"
 [ "$VOICE" = "1" ] && echo "Voice: opt-in ENABLED (host audio bridge — WSLg or PulseAudio/PipeWire — + espeak-ng in the image + bespunky-voice plugin)"
 
@@ -1928,7 +1931,7 @@ if [ "$HOST" = "wrapper" ]; then
   NX_INIT_BLOCK="
 if [ ! -f nx.json ]; then
   echo '[layers] ensure nx: no nx.json and no package.json — initialising Nx through its wrapper, no Node project created'
-  env -u CLAUDECODE -u OPENCODE npx --yes nx@latest init --useDotNxInstallation=true --interactive=false --aiAgents=none --plugins=skip
+  env -u CLAUDECODE -u OPENCODE npx --yes nx@$NX_SPEC init --useDotNxInstallation=true --interactive=false --aiAgents=none --plugins=skip
   $NX_DEFAULT_BASE_FIX
 fi"
 else
@@ -1953,7 +1956,7 @@ if [ ! -f nx.json ]; then
       npm)  : ;;
     esac
   fi
-  env -u CLAUDECODE -u OPENCODE npx --yes nx@latest init --useDotNxInstallation=false --no-interactive
+  env -u CLAUDECODE -u OPENCODE npx --yes nx@$NX_SPEC init --useDotNxInstallation=false --no-interactive
   [ -x node_modules/.bin/nx ] || $PM_INSTALL
   $NX_DEFAULT_BASE_FIX
 fi"

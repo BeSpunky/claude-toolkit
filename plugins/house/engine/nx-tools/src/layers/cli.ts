@@ -33,6 +33,7 @@ import { getProjects, type Tree } from '@nx/devkit';
 import { DEFAULT_LAYOUT, LAYOUTS, type LayoutId } from '../generators/_utils/workspace-layout';
 import type { LinkingKind } from '../generators/_utils/linking';
 import { readDeclaration } from '../generators/dev/declaration';
+import { NX_VERSION } from '../generators/_utils/versions';
 
 function main(argv: string[]): void {
   const [command, ...rest] = argv;
@@ -231,6 +232,8 @@ export function shellProjection(): string {
     '# validates the layers to add before anything is installed, and the SessionStart hook, which must stay a few greps.',
     '# Sourcing it defines variables and functions only; it runs nothing.',
     '',
+    '# The Nx the floor is laid with (NX_VERSION, generators/_utils/versions.ts).',
+    `HOUSE_NX_VERSION=${q(NX_VERSION)}`,
     `HOUSE_LAYERS=${q(ids.join(','))}`,
     `HOUSE_LAYER_FLOOR=${q(FLOOR)}`,
     `HOUSE_LAYERS_ENSURABLE_NEW=${q(ensurableIn('new'))}`,

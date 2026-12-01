@@ -280,7 +280,7 @@ else
 fi
 _prog="$(bash "$HOUSE_SH" new --print-inner --preset=angular --firebase "newproj" "shop" 2>/dev/null)"
 _b="$(_bootstrap "$_prog")"
-if in_text "$_b" -q 'create nx-workspace' && in_text "$_b" -q 'nx add @nx/angular' \
+if in_text "$_b" -q 'create-nx-workspace@' && in_text "$_b" -q 'nx add @nx/angular' \
    && in_text "$_b" -q "nx-tools:app 'apps/shop' --stack=angular" && ! in_text "$_b" -q 'useDotNxInstallation=true' \
    && in_text "$_prog" -q "^ENSURED='nx,agent,node,web,angular,design-system,firebase'$"; then
   ok "--preset=angular --firebase: package.json host, @nx/angular, the first app through the adapter"
@@ -306,6 +306,39 @@ if in_text "$_err" -q '`./nx add @nx/angular`' && ! in_text "$_err" -q '`nx add'
 else
   fail "wrapper host: the not-upgrade-addable hint does not say ./nx:"; printf '%s\n' "$_err" | sed 's/^/         | /'
 fi
+# EVERY FLOOR IS LAID ON THE HOUSE'S PINNED Nx — create-nx-workspace and both `nx init`s. A float coming back would be
+# silent: the scaffold still works, on an Nx nobody ran the generators on (Nx 24's root ESLint config shipped projects
+# with no platform firewall that way). The pin read as house.sh reads it, from layers.sh.
+echo "── the floor is laid on the pinned Nx"
+_nx_pin="$(. "$ENGINE/layers.sh"; printf '%s' "${HOUSE_NX_VERSION:-}")"
+[ -n "$_nx_pin" ] || fail "layers.sh projects no HOUSE_NX_VERSION"
+# A command line (not a comment, not an echoed hint) that would install an Nx nobody chose.
+_floats() { printf '%s\n' "$1" | grep -vE '^[[:space:]]*(#|echo )' | grep -E 'nx@latest|yarn create nx-workspace|create-nx-workspace([[:space:]]|$)'; }
+_prog="$(bash "$HOUSE_SH" new --print-inner --preset=angular "newproj" 2>/dev/null)"
+if in_text "$_prog" -q "npx --yes create-nx-workspace@$_nx_pin " && [ -z "$(_floats "$_prog")" ]; then
+  ok "node scaffold: create-nx-workspace@$_nx_pin, nothing floating"
+else
+  fail "the node scaffold does not create on the pinned Nx $_nx_pin:"; _floats "$_prog" | sed 's/^/         | /'
+fi
+_prog="$(bash "$HOUSE_SH" new --print-inner "newproj" 2>/dev/null)"
+if in_text "$_prog" -q "npx --yes nx@$_nx_pin init --useDotNxInstallation=true" && [ -z "$(_floats "$_prog")" ]; then
+  ok "wrapper scaffold: nx@$_nx_pin init, nothing floating"
+else
+  fail "the wrapper scaffold does not init the pinned Nx $_nx_pin:"; _floats "$_prog" | sed 's/^/         | /'
+fi
+_prog="$(bash "$HOUSE_SH" upgrade --print-inner --yes "$FIX" 2>/dev/null)"
+if in_text "$_prog" -q "npx --yes nx@$_nx_pin init --useDotNxInstallation=false" && [ -z "$(_floats "$_prog")" ]; then
+  ok "node-host upgrade: a repo without nx.json gets nx@$_nx_pin init"
+else
+  fail "the node-host upgrade's floor does not init the pinned Nx $_nx_pin:"; _floats "$_prog" | sed 's/^/         | /'
+fi
+_prog="$(NX_CHANNEL=next bash "$HOUSE_SH" new --print-inner --preset=angular "newproj" 2>/dev/null)"
+if in_text "$_prog" -q 'npx --yes create-nx-workspace@next ' && in_text "$_prog" -q 'nx add @nx/angular@next'; then
+  ok "NX_CHANNEL=next overrides the pin for the create and the nx add"
+else
+  fail "NX_CHANNEL=next does not reach the create and the nx add"
+fi
+
 # THE APP A UPGRADE REFRESHES IS INFERRED BY THE PACKAGE, AT RUN TIME — never by a bash glob over apps/. That glob
 # knew one layout and one project file, and excluded the house's server app (Cloud Functions) by its NAME; a Firebase
 # core with no client app once had its per-app generators run on `functions` ("has nothing to serve"). Which projects
