@@ -89,3 +89,12 @@ upgrade's notes say so; recovering is the rebuild itself.
 
 - `.claude/data/` stays in every existing project's `.gitignore`: a clone whose container has not been opened since
   still holds the old folder until its next open. New projects never get the line (the gitignore generator only adds).
+
+## Observed on real Docker (this host, Docker 29.10, throwaway busybox containers)
+
+- The rendered probe on a checkout holding `.claude/data` (credentials, a transcript) and `.claude/settings.json`: first
+  open says `moved .claude/data to .devcontainer/.claude-home`; a second open says nothing and changes nothing;
+  `.claude/settings.json` is untouched. A container with the new mount string reads the state and writes into it.
+- The old and the new mount together: `Duplicate mount point: /home/node/.claude`. That is what the rung prevents.
+- This repo has the same leak: this session's own worktree (made by the desktop app) carries a 1.3 GB copy of
+  `.claude/data`, and an older worktree 269 MB.
