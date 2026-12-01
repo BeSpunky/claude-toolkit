@@ -24,7 +24,7 @@
  * Needs `yarn install`.
  */
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdirSync, rmSync, existsSync, readFileSync, readdirSync, writeFileSync, mkdtempSync, readlinkSync, lstatSync, symlinkSync } from 'node:fs';
+import { mkdirSync, rmSync, existsSync, readFileSync, readdirSync, writeFileSync, mkdtempSync, readlinkSync, lstatSync, symlinkSync, chmodSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { ASSETS, PAYLOAD, compilePayload, requireFromRepo, requireInstalled } from '../test-support/payload.mjs';
@@ -586,7 +586,8 @@ checkAsync('wrapper-hosted repo (no package.json), nx+agent: neutral base, Node 
   for (const plugin of enabled.filter((p) => p.endsWith('@claude-toolkit') || p.startsWith('nx@'))) {
     ok(a.post.includes(plugin), `${plugin} enabled in settings but not pre-installed`);
   }
-  ok(a.gitignore.includes('.nx/cache') && a.gitignore.includes('.claude/data/'), 'gitignore blocks of nx + agent');
+  ok(a.gitignore.includes('.nx/cache') && a.gitignore.includes('.devcontainer/.claude-home/'), 'gitignore blocks of nx + agent');
+  ok(!a.gitignore.includes('.claude/data'), 'a new project is not given the former Claude home (it never had one)');
   ok(a.house.includes('`./nx`') && a.house.includes('./nx affected -t <target>'), 'HOUSE.md renders the wrapper invocation');
   ok(!/yarn|npm nx|npx nx|4200|Angular|typescript-node|Package manager/.test(a.house), `HOUSE.md names a package manager, Angular or 4200 in a Python repo: ${a.house.split('\n').filter((l) => /yarn|npm nx|npx nx|4200|Angular|typescript-node|Package manager/.test(l)).map((l) => l.slice(0, 160)).join(' || ')}`);
   ok(!/4200|::ng-deep|yarn|npm nx/.test(a.rules), 'HOUSE.rules.md names 4200, ::ng-deep or a package manager');
@@ -794,33 +795,53 @@ checkAsync('voice intent: host probe + bridge composed in; a second run changes 
   ok(JSON.parse(tree.read('.devcontainer/.bespunky-devcontainer.json', 'utf8')).voice === true, 'the marker carries voice forward');
 });
 
-// A gitignored bind source (`.claude/data`) is absent from every fresh clone, and Docker refuses a bind mount
-// whose source is missing — the container does not start. The probe, run on the host before every open, is
-// what makes each one exist; this runs the RENDERED probe against an on-disk "fresh clone" of the output.
+// A gitignored bind source (the Claude home, `.devcontainer/.claude-home`) is absent from every fresh clone, and Docker
+// refuses a bind mount whose source is missing — the container does not start. The probe, run on the host before every
+// open, is what makes each one exist; this runs the RENDERED probe against an on-disk "fresh clone" of the output.
+const HOME_SOURCE = '.devcontainer/.claude-home';
+const bindSourcesOf = (dc) => dc.mounts.flatMap((m) => (/type=bind/.test(m) ? [/source=\$\{localWorkspaceFolder\}\/([^,]+)/.exec(m)?.[1]].filter(Boolean) : []));
+/** A scratch checkout holding only the rendered probe; `run()` opens a container on it (the probe's half). */
+const probeCheckout = (tree, shell = ['sh']) => {
+  const dir = mkdtempSync(join(tmpdir(), 'probe-clone-'));
+  mkdirSync(join(dir, '.devcontainer'));
+  writeFileSync(join(dir, '.devcontainer/host-probe.sh'), tree.read('.devcontainer/host-probe.sh', 'utf8'));
+  const run = () => execFileSync(shell[0], [...shell.slice(1), '.devcontainer/host-probe.sh'], { cwd: dir, env: { PATH: process.env.PATH, HOME: dir }, encoding: 'utf8' });
+  const put = (path, text) => {
+    mkdirSync(dirname(join(dir, path)), { recursive: true });
+    writeFileSync(join(dir, path), text);
+  };
+  const read = (path) => (existsSync(join(dir, path)) ? readFileSync(join(dir, path), 'utf8') : undefined);
+  return { dir, run, put, read, done: () => rmSync(dir, { recursive: true, force: true }) };
+};
 checkAsync('every house devcontainer runs the host probe, and the probe makes each workspace bind source exist', async (ok) => {
-  const sources = (dc) => dc.mounts.flatMap((m) => (/type=bind/.test(m) ? [/source=\$\{localWorkspaceFolder\}\/([^,]+)/.exec(m)?.[1]].filter(Boolean) : []));
   const freshClone = (tree, dc) => {
-    const dir = mkdtempSync(join(tmpdir(), 'probe-clone-'));
-    mkdirSync(join(dir, '.devcontainer'));
-    writeFileSync(join(dir, '.devcontainer/host-probe.sh'), tree.read('.devcontainer/host-probe.sh', 'utf8'));
-    const run = () => execFileSync('sh', ['.devcontainer/host-probe.sh'], { cwd: dir, env: { PATH: process.env.PATH, HOME: dir }, encoding: 'utf8' });
-    run();
-    const missing = sources(dc).filter((s) => !existsSync(join(dir, s)));
-    writeFileSync(join(dir, '.claude/data/kept'), 'state');
-    run(); // a second open never touches an existing source
-    const kept = readFileSync(join(dir, '.claude/data/kept'), 'utf8') === 'state';
-    rmSync(dir, { recursive: true, force: true });
-    return { missing, kept };
+    const c = probeCheckout(tree);
+    c.run();
+    const missing = bindSourcesOf(dc).filter((s) => !existsSync(join(c.dir, s)));
+    c.put(`${HOME_SOURCE}/kept`, 'state');
+    c.run(); // a second open never touches an existing source
+    const kept = c.read(`${HOME_SOURCE}/kept`) === 'state';
+    // Self-ignoring: with NO rule in the project's .gitignore (a commit that predates the home), git still never sees it.
+    const selfIgnoring = c.read(`${HOME_SOURCE}/.gitignore`) === '*\n';
+    execFileSync('git', ['init', '-q'], { cwd: c.dir });
+    const seen = execFileSync('git', ['status', '--porcelain', '--untracked-files=all'], { cwd: c.dir, encoding: 'utf8' })
+      .split('\n')
+      .filter((line) => line.includes('.claude-home'));
+    c.done();
+    return { missing, kept, selfIgnoring, seen };
   };
   for (const [label, voice] of [['no voice', false], ['voice', true]]) {
     const tree = wrapperRepo();
     const a = await artifacts(tree, ['nx', 'agent'], { voice });
     ok(a.dc.initializeCommand?.['bespunky-host-probe'] === 'sh .devcontainer/host-probe.sh', `${label}: the probe is the initializeCommand`);
-    ok(sources(a.dc).includes('.claude/data'), `${label}: .claude/data is a bind source`);
-    const { missing, kept } = freshClone(tree, a.dc);
+    ok(bindSourcesOf(a.dc).includes(HOME_SOURCE), `${label}: ${HOME_SOURCE} is a bind source`);
+    ok(!a.dc.mounts.some((m) => m.includes('.claude/data')), `${label}: nothing mounts the former home`);
+    const { missing, kept, selfIgnoring, seen } = freshClone(tree, a.dc);
     ok(missing.length === 0, `${label}: the probe left bind sources missing on a fresh clone: ${missing}`);
     ok(kept, `${label}: a second open clobbered an existing source`);
-    ok(!tree.exists('.claude/data/.gitkeep'), `${label}: a gitignored .gitkeep is not the mechanism (absent on every clone)`);
+    ok(selfIgnoring, `${label}: the Claude home is not self-ignoring`);
+    ok(seen.length === 0, `${label}: git sees the Claude home on a commit whose .gitignore has no rule for it: ${seen}`);
+    ok(!tree.exists(`${HOME_SOURCE}/.gitkeep`) && !tree.exists('.claude/data/.gitkeep'), `${label}: a gitignored .gitkeep is not the mechanism (absent on every clone)`);
     ok(a.gitignore.includes('.devcontainer/.host/') === voice, `${label}: the audio state dir is ignored exactly when there is audio state`);
   }
   // Adopted: a project's own STRING initializeCommand is kept, lifted beside the probe.
@@ -829,6 +850,186 @@ checkAsync('every house devcontainer runs the host probe, and the probe makes ea
   const a = await artifacts(tree, ['nx', 'agent']);
   ok(a.dc.initializeCommand?.project === 'echo theirs' && a.dc.initializeCommand['bespunky-host-probe'], `adopted: theirs kept beside the probe: ${JSON.stringify(a.dc.initializeCommand)}`);
   ok(freshClone(tree, a.dc).missing.length === 0, 'adopted: bind sources exist after the probe');
+});
+
+// The Claude home lived at `.claude/data` until 0.57.0, where the desktop app's worktree copies of `.claude/` duplicated
+// it. That folder is machine-local, so no migration can reach it: the probe carries it (the mount's `movedFrom`) on the
+// next open, in the checkout that holds it. Every case runs the RENDERED probe on disk.
+// "POSIX sh, so any host shell can run it": every carry case runs under each POSIX shell this machine has (dash is CI's
+// sh; busybox and bash --posix are what a NAS, an Alpine host or a macOS sh look like).
+const POSIX_SHELLS = [['sh'], ['dash'], ['busybox', 'sh'], ['bash', '--posix']].filter(([bin, ...args]) => spawnSync(bin, [...args, '-c', 'true']).status === 0);
+checkAsync('the host probe carries the former Claude home (.claude/data) to its new place, once, and never forks it', async (ok) => {
+  const tree = wrapperRepo();
+  await artifacts(tree, ['nx', 'agent']);
+  const probe = tree.read('.devcontainer/host-probe.sh', 'utf8');
+  ok(probe.includes("carry '.claude/data' '.devcontainer/.claude-home'"), 'the probe is rendered with the carry from the mount\'s movedFrom');
+  ok(!/claude/.test(readFileSync(join(ASSETS, 'nx-tools/src/generators/devcontainer/host-probe.sh.tpl'), 'utf8').replace(/^#.*$/gm, '')), 'the template names no path of its own: the carry comes from the mounts');
+
+  for (const shell of POSIX_SHELLS) {
+    const as = shell.join(' ');
+    let c = probeCheckout(tree, shell);
+    c.put('.claude/data/.credentials.json', 'login');
+    c.put('.claude/data/projects/a/t.jsonl', 'transcript');
+    c.put('.claude/settings.json', '{}');
+    let out = c.run();
+    ok(c.read(`${HOME_SOURCE}/.credentials.json`) === 'login' && c.read(`${HOME_SOURCE}/projects/a/t.jsonl`) === 'transcript', `${as}: the state was not carried whole: ${out}`);
+    ok(c.read(`${HOME_SOURCE}/.gitignore`) === '*\n', `${as}: the carried home is not made self-ignoring`);
+    ok(!existsSync(join(c.dir, '.claude/data')), `${as}: the former home is still there after the carry`);
+    ok(c.read('.claude/settings.json') === '{}', `${as}: the project's own .claude/ was touched`);
+    ok(/moved \.claude\/data to \.devcontainer\/\.claude-home .*rebuild/.test(out), `${as}: the carry (and the rebuild an old container needs) is not said: ${out}`);
+    out = c.run();
+    ok(!/moved|both exist/.test(out) && c.read(`${HOME_SOURCE}/.credentials.json`) === 'login', `${as}: a second open is not a no-op: ${out}`);
+    c.done();
+
+    c = probeCheckout(tree, shell); // an EMPTY current home (made by hand, or by an older probe run with this config) is no state
+    c.put('.claude/data/.credentials.json', 'login');
+    mkdirSync(join(c.dir, HOME_SOURCE), { recursive: true });
+    c.run();
+    ok(c.read(`${HOME_SOURCE}/.credentials.json`) === 'login' && !existsSync(join(c.dir, `${HOME_SOURCE}/data`)), `${as}: an empty current home was not replaced (or the state landed nested inside it)`);
+    c.done();
+
+    c = probeCheckout(tree, shell); // an EMPTY former home (what an older probe left after a branch switch) is removed, silently
+    mkdirSync(join(c.dir, '.claude/data'), { recursive: true });
+    c.put(`${HOME_SOURCE}/.credentials.json`, 'login');
+    out = c.run();
+    ok(!existsSync(join(c.dir, '.claude/data')) && c.read(`${HOME_SOURCE}/.credentials.json`) === 'login' && !/both exist/.test(out), `${as}: an empty former home was not just removed: ${out}`);
+    c.done();
+
+    c = probeCheckout(tree, shell); // both hold state: neither is touched, and the probe says so
+    c.put('.claude/data/.credentials.json', 'old');
+    c.put(`${HOME_SOURCE}/.credentials.json`, 'new');
+    out = c.run();
+    ok(c.read('.claude/data/.credentials.json') === 'old' && c.read(`${HOME_SOURCE}/.credentials.json`) === 'new', `${as}: a home holding state was overwritten or merged`);
+    ok(/both exist/.test(out), `${as}: two homes holding state are not said: ${out}`);
+    c.done();
+
+    c = probeCheckout(tree, shell); // a FILE where the home goes: Docker cannot mount it, and the probe says that, not "both exist"
+    c.put('.claude/data/.credentials.json', 'login');
+    c.put(HOME_SOURCE, 'oops');
+    out = c.run();
+    ok(c.read('.claude/data/.credentials.json') === 'login' && c.read(HOME_SOURCE) === 'oops', `${as}: a file at the current source was replaced, or the state moved`);
+    ok(/is not a folder/.test(out) && !/both exist/.test(out), `${as}: a file at the current source is not named as such: ${out}`);
+    c.done();
+
+    // A LINK is never moved (a relative one would point elsewhere from its new place) — and the state behind it is never
+    // left behind an empty home either: the current source is not made, so Docker refuses, under the probe's line.
+    for (const [label, link] of [['the former home', '.claude/data'], ['a folder on the way to it', '.claude']]) {
+      c = probeCheckout(tree, shell);
+      c.put('elsewhere/data/.credentials.json', 'login');
+      if (link === '.claude') symlinkSync('elsewhere', join(c.dir, '.claude'));
+      else {
+        mkdirSync(join(c.dir, '.claude'));
+        symlinkSync('../elsewhere/data', join(c.dir, '.claude/data'));
+      }
+      out = c.run();
+      ok(lstatSync(join(c.dir, link)).isSymbolicLink() && c.read('elsewhere/data/.credentials.json') === 'login', `${as}: ${label} linked: it was moved`);
+      ok(!existsSync(join(c.dir, HOME_SOURCE)), `${as}: ${label} linked, holding state: an empty home was made beside it (a logged-out fork): ${out}`);
+      ok(/\.claude\/data is reached through a link/.test(out), `${as}: ${label} linked: the probe does not say what to do: ${out}`);
+      c.done();
+    }
+    c = probeCheckout(tree, shell); // a link to an EMPTY folder holds nothing: left as it is, and the home is made
+    mkdirSync(join(c.dir, 'elsewhere'));
+    mkdirSync(join(c.dir, '.claude'));
+    symlinkSync('../elsewhere', join(c.dir, '.claude/data'));
+    out = c.run();
+    ok(lstatSync(join(c.dir, '.claude/data')).isSymbolicLink() && existsSync(join(c.dir, HOME_SOURCE)) && !/link/.test(out), `${as}: a link to nothing held was not simply left: ${out}`);
+    c.done();
+
+    if (process.getuid?.() === 0) {
+      console.log(`  skip  ${as}: a failed carry (root reads and renames a mode-000 folder)`);
+      continue;
+    }
+    // A carry that FAILS never becomes an empty home: the source stays missing, so Docker refuses. The former home at
+    // mode 000 is the real "root owns it" shape: it cannot be listed (so it is not taken for empty) and cannot be renamed
+    // into another folder (that rewrites its `..`), while .devcontainer stays writable — so only the uncarried skip
+    // stands between step 1 and an empty home.
+    c = probeCheckout(tree, shell);
+    c.put('.claude/data/.credentials.json', 'login');
+    chmodSync(join(c.dir, '.claude/data'), 0o000);
+    try {
+      out = c.run();
+    } finally {
+      chmodSync(join(c.dir, '.claude/data'), 0o755);
+    }
+    ok(!existsSync(join(c.dir, HOME_SOURCE)), `${as}: a failed carry was papered over with an empty home: ${out}`);
+    ok(!/could not create the bind source/.test(out), `${as}: step 1 tried to make the source a failed carry must leave missing: ${out}`);
+    ok(c.read('.claude/data/.credentials.json') === 'login', `${as}: a failed carry lost the state`);
+    ok(/could not move \.claude\/data to \.devcontainer\/\.claude-home .*mv '\.claude\/data' '\.devcontainer\/\.claude-home'/.test(out), `${as}: a failed carry does not say what to do: ${out}`);
+    c.done();
+  }
+});
+
+// The carries come from the house's declared mounts; what Docker mounts is the MERGED file. A former place that file
+// still mounts (a project's own mount of it) is never carried away from under that mount: the generator leaves it out
+// of the probe and says so.
+checkAsync('the probe never carries a former place the written devcontainer.json still mounts', async (ok) => {
+  const tree = wrapperRepo();
+  tree.write('.devcontainer/devcontainer.json', '{\n  "image": "python:3.12",\n  "mounts": ["source=${localWorkspaceFolder}/.claude/data,target=/srv/claude-data,type=bind"]\n}\n');
+  const warnings = [];
+  const { logger } = require_('@nx/devkit');
+  const warn = logger.warn;
+  logger.warn = (line) => warnings.push(String(line));
+  try {
+    await artifacts(tree, ['nx', 'agent']);
+  } finally {
+    logger.warn = warn;
+  }
+  const probe = tree.read('.devcontainer/host-probe.sh', 'utf8');
+  ok(!probe.includes("carry '.claude/data'"), 'the probe carries a folder the devcontainer still mounts');
+  ok(warnings.some((w) => /still mounts \.claude\/data/.test(w)), `not said: ${warnings.join(' | ')}`);
+  ok(tree.read('.devcontainer/devcontainer.json', 'utf8').includes('.claude-home'), 'the house home was not mounted');
+});
+
+// `movedFrom` names a folder the probe EMPTIES on every machine: a slip there moves something nobody meant to move.
+checkAsync('movedFrom is refused where the probe would move the wrong thing', async (ok) => {
+  const home = registry.layer('agent').devcontainer.mounts.find((m) => m.movedFrom);
+  const original = home.movedFrom;
+  const refused = async (movedFrom) => {
+    home.movedFrom = movedFrom;
+    try {
+      await artifacts(wrapperRepo(), ['nx', 'agent']);
+      return undefined;
+    } catch (error) {
+      return String(error.message);
+    } finally {
+      home.movedFrom = original;
+    }
+  };
+  for (const [movedFrom, why] of [
+    [['.devcontainer'], 'an ancestor of the source (the whole devcontainer would go into the home)'],
+    [['.devcontainer/.claude-home/old'], 'inside the source itself'],
+    [['.devcontainer/.claude-home'], 'the source itself'],
+    [['.'], 'the workspace'],
+    [['../elsewhere'], 'outside the workspace'],
+    [['.git/claude'], "git's own folder"],
+    [["it's"], 'a path that breaks out of the probe\'s quotes'],
+    [['.claude/data', '.claude/data/x'], 'two former places inside one another'],
+  ]) {
+    ok(await refused(movedFrom), `${why} (${JSON.stringify(movedFrom)}) was accepted`);
+  }
+  ok((await refused(['.claude/data'])) === undefined, 'the real movedFrom is refused');
+});
+
+// The rebuild detector skips the container's own state BY NAME (_utils/container-state.ts), and every workspace bind
+// source is such state: a layer declaring a new one must name it there, or the detector reads it as an input.
+checkAsync('every workspace bind source a devcontainer can declare is container state the rebuild detector skips', async (ok) => {
+  const { isContainerState } = require_(join(BUILD, 'src/generators/_utils/container-state'));
+  const tree = wrapperRepo();
+  const fragments = registry.LAYERS.flatMap((l) => {
+    try {
+      return l.devcontainer ? [typeof l.devcontainer === 'function' ? l.devcontainer(tree, registry.LAYERS.map((x) => x.id)) : l.devcontainer] : [];
+    } catch {
+      return []; // a fragment that needs a fuller workspace than this one declares its mounts the same way
+    }
+  });
+  const declared = fragments.flatMap((f) => (f.mounts ?? []).map(({ mount }) => mount));
+  const voiced = (await artifacts(wrapperRepo(), ['nx', 'agent'], { voice: true })).dc.mounts;
+  const sources = [...declared, ...voiced].flatMap((m) => {
+    const source = /type=bind/.test(m) && /source=\$\{localWorkspaceFolder\}\/([^,]+)/.exec(m)?.[1];
+    return source ? [source.replace(/\/+$/, '')] : [];
+  });
+  ok(sources.includes(HOME_SOURCE) && sources.includes('.devcontainer/.host/pulse'), `the check would pass on nothing: ${sources}`);
+  for (const source of sources) ok(isContainerState(source), `${source} is not in CONTAINER_STATE_DIRS`);
 });
 
 // The image is BUILT from the house Dockerfile so the OS packages are one cached layer; ONE installer serves the image

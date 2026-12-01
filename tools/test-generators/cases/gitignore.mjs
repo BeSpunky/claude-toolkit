@@ -25,6 +25,18 @@ export default {
         t.equal(lines.filter((l) => l.includes('.pnpm-store')), ['/.pnpm-store'], 'the existing line stands, unrepeated');
       },
     },
+    {
+      // A comment naming a path ignores nothing: this repo's own .gitignore explained where the Claude home moved, with
+      // the new path in the comment, and a substring match took that for the rule and never added it.
+      name: 'a path mentioned only in a comment is still added as a rule',
+      setup: () => {
+        const tree = workspace();
+        tree.write('.gitignore', '# the pnpm store (.pnpm-store) lands here on a subfolder install\n');
+        return tree;
+      },
+      run,
+      expect: (tree, t) => t.has('.gitignore', '\n.pnpm-store\n'),
+    },
   ])(async (tree, ctx) => {
     await ctx.load('generators/gitignore/generator').default(tree, { layers: 'nx' });
   }),

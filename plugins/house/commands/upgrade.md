@@ -401,12 +401,18 @@ report it as pre-existing.
 ### Relay what needs a human — `UPGRADE_ATTENTION`
 
 If the output carries an `UPGRADE_ATTENTION:` block, **relay every line under it** in your report, as it is — each
-names a project target, what the run did to the project's own value there, and what to do. They are the house-target
-merge's findings (`.bespunky/house-targets.json`): a value of the project's replaced because the house changed the
-same key, a value with no record to tell an edit from an older house value, a deploy-contract value re-asserted, or
-a target of the project's own kept over the house's. None of them failed the run, and none is yours to "fix" by
-editing the targets on the user's behalf: whether an edit is re-applied, or a target of their own renamed so the
-house's applies, is their call.
+says what the run did and what a human must do or decide. Two kinds land there:
+
+- **A migration's instruction** (the line starts with its rung, e.g. `[0.57.0 retire-claude-data-mount]`): something
+  only the user can do, such as *how* to take a container change. It is more specific than `UPGRADE_NEXT` and wins
+  over its generic wording: when a line says to **rebuild, not reopen**, say so plainly, because a plain reopen of
+  the old container will fail to start.
+- **The house-target merge's findings** (`.bespunky/house-targets.json`), each naming a project target: a value of
+  the project's replaced because the house changed the same key, a value with no record to tell an edit from an
+  older house value, a deploy-contract value re-asserted, or a target of the project's own kept over the house's.
+
+None of them failed the run, and none is yours to "fix" on the user's behalf: whether an edit is re-applied, or a
+target of their own renamed so the house's applies, is their call.
 
 ### First, close the gap the run left open — `UPGRADE_RELOAD`
 

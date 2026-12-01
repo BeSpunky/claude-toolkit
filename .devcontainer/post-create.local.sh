@@ -12,8 +12,9 @@ set -euo pipefail
 WS="$(pwd)"
 
 # --- Reclaim the bind-mounted Claude config dir ---
-# `.claude/data` is bind-mounted to /home/node/.claude. If Docker created the mount point as root (e.g. the
-# host dir was missing on a fresh clone), the `node` user can't write auth/plugin state. Idempotent.
+# `.devcontainer/.claude-home` (`.claude/data` before nx-tools 0.57.0) is bind-mounted to /home/node/.claude. If
+# Docker created the mount point as root (e.g. the host dir was missing on a fresh clone), the `node` user can't write
+# auth/plugin state. Idempotent.
 #
 # NOT covered by the house script: that one reclaims /home/node/.cache, a different directory serving a
 # different purpose (sibling tool caches). This mount is specific to how THIS repo persists Claude state.

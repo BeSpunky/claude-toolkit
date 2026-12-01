@@ -49,7 +49,7 @@ export default async function claudeSettingsGenerator(tree: Tree, options: Claud
 
   tree.write(CLAUDE_SETTINGS, `${JSON.stringify(merged, null, 2)}\n`);
 
-  // The devcontainer's `.claude/data` bind source is NOT created here: it is gitignored, so anything written now
+  // The devcontainer's Claude home (`.devcontainer/.claude-home`) is NOT created here: it is gitignored, so anything written now
   // exists on this machine only and a fresh clone would still lack it. The devcontainer's host probe creates it
   // on the host before every container open — the one place that holds on every machine.
 

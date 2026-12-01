@@ -8,7 +8,9 @@
 // changed nothing, and a boundary that fires for nothing is one everyone learns to ignore.
 //
 // So the question is asked of CONTENT: every file under `.devcontainer/` (the house's and the project's own — an
-// `os-packages.txt` line or a `post-create.local.sh` edit is as much an input as a house one), minus the records,
+// `os-packages.txt` line or a `post-create.local.sh` edit is as much an input as a house one), minus the records and
+// minus the container's own STATE (`_utils/container-state.ts`: the Claude home, the probe's facts — what a container
+// WRITES, never what it is built from, and gigabytes of it in a Claude home; skipped by name, not only by .gitignore),
 // each reduced to what its consumer actually reads:
 //   - JSON / JSONC (devcontainer.json, devcontainer-lock.json, a feature's manifest) → its parsed value; comments
 //     and formatting are nothing the CLI reads.
@@ -28,6 +30,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { basename, join, posix } from 'node:path';
 import { parse, type ParseError } from 'jsonc-parser';
 import { DEVCONTAINER_MARKER } from '../_utils/devcontainer-provenance';
+import { isContainerState } from '../_utils/container-state';
 
 export const CONTAINER_DIR = '.devcontainer';
 
@@ -69,7 +72,7 @@ export function containerInputsDiffer(before: Record<string, string>, after: Rec
 }
 
 function isContainerInput(path: string): boolean {
-  return path.startsWith(`${CONTAINER_DIR}/`) && !CONTAINER_RECORDS.includes(path);
+  return path.startsWith(`${CONTAINER_DIR}/`) && !CONTAINER_RECORDS.includes(path) && !isContainerState(path);
 }
 
 function parsedJson(raw: string): string | undefined {
@@ -113,6 +116,7 @@ export function snapshotAt(base: string, cwd = process.cwd()): Record<string, st
   const files: Record<string, string> = {};
   // `ls-tree` and `<rev>:./<path>` both speak paths relative to the cwd, as `git diff --relative` does in house.sh.
   for (const path of paths(git(cwd, ['ls-tree', '-r', '-z', '--name-only', base, '--', CONTAINER_DIR]))) {
+    if (isContainerState(path)) continue;
     files[path] = decode(path, git(cwd, ['cat-file', 'blob', `${base}:./${path}`]));
   }
   return files;
@@ -122,6 +126,7 @@ export function snapshotAt(base: string, cwd = process.cwd()): Record<string, st
 export function snapshotNow(cwd = process.cwd()): Record<string, string> {
   const files: Record<string, string> = {};
   for (const path of paths(git(cwd, ['ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', CONTAINER_DIR]))) {
+    if (isContainerState(path)) continue;
     const file = join(cwd, path);
     if (existsSync(file) && statSync(file).isFile()) files[path] = decode(path, readFileSync(file));
   }

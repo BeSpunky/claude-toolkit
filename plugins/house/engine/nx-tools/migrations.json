@@ -347,6 +347,12 @@
       "layer": "design-system",
       "description": "The design system's src/index.ts barrel and STRUCTURE.md, and every Angular app's worktree-tab-label.ts (the angular layer's, migrated here too, with or without a design system), were rewritten whole by every upgrade, deleting a project's own exports, docs and tokens. The generators now rewrite only a house region (`@bespunky/<name>:start` … `:end`). A file still in a stock shape gets the 0.56.0 shape; a changed barrel has the house's own export statements moved into a region; anything else is the project's, left as it is but for the header that said otherwise, and reported.",
       "implementation": "./src/migrations/0.56.0/mark-house-regions"
+    },
+    "retire-claude-data-mount": {
+      "version": "0.57.0",
+      "layer": "agent",
+      "description": "The dev container's Claude home moves from .claude/data to .devcontainer/.claude-home, because the desktop app copies .claude/ into every worktree it creates. Removes every .claude/data mount at ~/.claude from devcontainer.json, in any spelling (the merge keeps one mount per target, so the old one would stay and the new home would never be mounted) and says to rebuild: the host probe moves the folder itself on that open, in each checkout and on each machine that has one.",
+      "implementation": "./src/migrations/0.57.0/retire-claude-data-mount"
     }
   }
 }

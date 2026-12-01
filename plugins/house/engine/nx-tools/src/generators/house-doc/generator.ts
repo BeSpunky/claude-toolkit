@@ -26,7 +26,7 @@
 //
 // WHY THE STAMP LIVES IN HOUSE.md, and not in a file of its own. The hook's whole premise is that the stamp
 // reaches every clone, so it must be COMMITTED — which rules out `.claude/`, the conventional home for LOCAL
-// Claude state (this project's own generators already gitignore `.claude/data/` and `.claude/skills/`), where
+// Claude state (this project's own generators already gitignore `.claude/skills/`, and `.claude/data/` before 0.57.0), where
 // one entirely reasonable `.gitignore` line would silently delete the stamp from every other checkout and
 // leave the hook nagging forever with no way to fix it. HOUSE.md is the opposite: root-level, unambiguously
 // committed, generator-owned, rewritten on every sync — and already the file the hook stats to decide
