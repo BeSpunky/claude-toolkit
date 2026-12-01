@@ -33,7 +33,10 @@ import {
   type Contributor,
   HOUSE_DOCKERFILE,
   type ImageSource,
+  PLAIN_PATH,
   compose,
+  mountField,
+  proveShell,
   renderDevcontainerJson,
   renderHouseDockerfile,
   renderOsPackagesScript,
@@ -52,6 +55,7 @@ import { assertNodeImage, nodeVersionFile, projectNodeMajor, LIVE_NODE_FACTS } f
 import { devcontainerNode } from '../_utils/node-spec';
 import { packageManagerSpec } from '../_utils/package-manager';
 import { HOST_STATE_DIR } from '../_utils/container-state';
+import { reportToUpgrade } from '../_utils/upgrade-report';
 
 type Json = Record<string, unknown>;
 
@@ -102,7 +106,7 @@ const VOICE: DevcontainerFragment = {
   ],
   mounts: [
     {
-      mount: 'source=${localWorkspaceFolder}/.devcontainer/.host/pulse,target=/run/bespunky/host/pulse,type=bind',
+      mount: `source=\${localWorkspaceFolder}/${HOST_STATE_DIR}/pulse,target=/run/bespunky/host/pulse,type=bind`,
       why:
         'Host audio (bespunky-voice). The source is the FIXED path the host probe just pointed at this machine\'s\n' +
         'socket folder — or an empty dir when the host has no audio — so the mount is valid on every host.',
@@ -489,26 +493,68 @@ interface BindSource {
  */
 function workspaceBindSources(contributors: readonly Contributor[]): BindSource[] {
   const found = new Map<string, Set<string>>();
+  const claimed = new Map<string, string>(); // former place → the source that claims it
   for (const { id, fragment } of contributors) {
     for (const { mount, movedFrom = [] } of fragment.mounts ?? []) {
-      const source = /(?:^|,)type=bind(?:,|$)/.test(mount) ? /(?:^|,)source=\$\{localWorkspaceFolder\}\/([^,]+)/.exec(mount)?.[1] : undefined;
+      const source = mountField(mount, 'type') === 'bind' ? /^\$\{localWorkspaceFolder\}\/(.+)$/.exec(mountField(mount, 'source') ?? '')?.[1] : undefined;
       if (!source) {
         if (movedFrom.length) throw new Error(`[devcontainer] ${id}: \`movedFrom\` is for a workspace bind mount; "${mount}" is not one.`);
         continue;
       }
       const at = source.replace(/\/+$/, '');
+      if (!probePath(at)) throw new Error(`[devcontainer] ${id}: the bind source "${source}" is not a plain workspace-relative path the host probe can make.`);
       const former = found.get(at) ?? new Set<string>();
       for (const old of movedFrom) {
         const from = old.replace(/\/+$/, '');
-        if (!/^[A-Za-z0-9._][A-Za-z0-9._/-]*$/.test(from) || from.split('/').includes('..') || from === at) {
-          throw new Error(`[devcontainer] ${id}: "${old}" cannot be a former place of ${at} (a plain workspace-relative path, not the source itself).`);
-        }
+        if (!probePath(from)) throw new Error(`[devcontainer] ${id}: "${old}" cannot be a former place of ${at}: not a plain workspace-relative path.`);
+        if (claimed.has(from) && claimed.get(from) !== at) throw new Error(`[devcontainer] ${id}: "${from}" is a former place of both ${claimed.get(from)} and ${at}.`);
+        claimed.set(from, at);
         former.add(from);
       }
       found.set(at, former);
     }
   }
+  // A former place the probe empties must share nothing with a place a mount still uses, or with another former place:
+  // `movedFrom: ['.claude']` would carry the project's own committed `.claude/` into the Claude home.
+  const overlaps = (a: string, b: string) => a === b || a.startsWith(`${b}/`) || b.startsWith(`${a}/`);
+  for (const [from, at] of claimed) {
+    const clash = [...found.keys(), ...[...claimed.keys()].filter((other) => other !== from)].find((other) => overlaps(from, other));
+    if (clash) throw new Error(`[devcontainer] "${from}" (a former place of ${at}) overlaps ${clash}: the probe would move one with the other.`);
+  }
   return [...found].map(([source, former]) => ({ source, movedFrom: [...former] }));
+}
+
+/** A workspace-relative path the probe may quote and act on: plain characters, and no `.`, `..`, `.git` or empty segment. */
+function probePath(path: string): boolean {
+  return PLAIN_PATH.test(path) && path.split('/').every((segment) => segment !== '' && segment !== '.' && segment !== '..' && segment !== '.git');
+}
+
+/**
+ * The former places of a source that the devcontainer as WRITTEN still mounts — kept out of the probe's carries. The
+ * carries come from the house's declared mounts, but what Docker mounts is the merged file, where a project (or a
+ * mount no rung could recognise) may still name a former place: carrying it away would leave that mount without a
+ * source, and the container would not start. Kept where it is, and said.
+ */
+function stillMounted(tree: Tree, bindSources: readonly BindSource[]): Set<string> {
+  const parsed = tree.exists(DEVCONTAINER) ? tryParse(tree.read(DEVCONTAINER, 'utf8') ?? '') : undefined;
+  const mounts = Array.isArray(parsed?.mounts) ? parsed.mounts : [];
+  const sources = mounts.flatMap((mount) => {
+    const source = typeof mount === 'string' ? mountField(mount, 'source') : isPlainObject(mount) && typeof mount.source === 'string' ? mount.source : undefined;
+    const relative = source && /^\$\{localWorkspaceFolder\}\/(.+)$/.exec(source)?.[1];
+    return relative ? [relative.replace(/\/+$/, '')] : [];
+  });
+  const kept = new Set<string>();
+  for (const { source, movedFrom } of bindSources) {
+    for (const from of movedFrom.filter((former) => sources.includes(former))) {
+      kept.add(from);
+      reportToUpgrade(
+        'devcontainer',
+        `${DEVCONTAINER} still mounts ${from}, so the host probe does not move it to ${source} (its new place): that mount ` +
+          `would lose its source and the container would not start. Point that mount at ${source}, or remove it.`,
+      );
+    }
+  }
+  return kept;
 }
 
 /**
@@ -522,11 +568,18 @@ function workspaceBindSources(contributors: readonly Contributor[]): BindSource[
  * committing it would hand one developer's symlink to every teammate's host.
  */
 function writeHostProbe(tree: Tree, bindSources: readonly BindSource[], audio: boolean): void {
-  const carries = bindSources.flatMap(({ source, movedFrom }) => movedFrom.map((from) => `carry '${from}' '${source}'`));
-  const rendered = readFileSync(join(__dirname, 'host-probe.sh.tpl'), 'utf8')
-    .replace('{{carries}}', carries.join('\n') || ': # no bind source has moved')
-    .replace('{{bindSources}}', bindSources.map(({ source }) => `'${source}'`).join(' '))
-    .replace('{{audio}}', audio ? '1' : '0');
+  const kept = stillMounted(tree, bindSources);
+  const carries = bindSources.flatMap(({ source, movedFrom }) =>
+    movedFrom.filter((from) => !kept.has(from)).map((from) => `carry '${from}' '${source}'`),
+  );
+  // split/join, not `.replace(string, string)`: a replacement string's `$&` / `$'` are patterns, never literal text.
+  const fill = (text: string, slot: string, value: string) => text.split(`{{${slot}}}`).join(value);
+  let rendered = readFileSync(join(__dirname, 'host-probe.sh.tpl'), 'utf8');
+  rendered = fill(rendered, 'carries', carries.join('\n') || ': # no bind source has moved');
+  rendered = fill(rendered, 'bindSources', bindSources.map(({ source }) => `'${source}'`).join(' '));
+  rendered = fill(rendered, 'audio', audio ? '1' : '0');
+  rendered = fill(rendered, 'hostStateDir', HOST_STATE_DIR);
+  proveShell(rendered, 'sh', 'host-probe.sh');
   // 0o755: the probe is invoked as `sh <path>`, so the mode is not load-bearing — it is set so a human can
   // run it directly when debugging, and so the shebang/mode checker's rule holds in the output.
   tree.write(HOST_PROBE_PATH, rendered, { mode: 0o755 });

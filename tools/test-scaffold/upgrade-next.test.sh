@@ -218,7 +218,7 @@ printf '{"version":2}\n' > "$r/.devcontainer/.claude-home/installed_plugins.json
 git -C "$r" add -A >/dev/null 2>&1 && git -C "$r" commit -qm "track runtime state"
 git -C "$r" rev-parse HEAD > "$r/.base"
 printf '{"version":3}\n' > "$r/.devcontainer/.claude-home/installed_plugins.json"
-check "…and TRACKED there, the verdict (same: the home is never an input) keeps it from a rebuild" "$r" none "" same
+check "…and TRACKED there, the reporter defers to the verdict, which says same (the detector skips the home: test-generators devcontainer-rebuild)" "$r" none "" same
 
 r="$(fixture nested-name)"
 mkdir -p "$r/docs/.devcontainer"

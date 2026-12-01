@@ -269,12 +269,12 @@ export function homeOf(user: string): string {
 }
 
 /** One `key=value` field of a mount spec. */
-function mountField(mount: string, key: string): string | undefined {
+export function mountField(mount: string, key: string): string | undefined {
   return new RegExp(`(?:^|,)${key}=([^,]+)`).exec(mount)?.[1];
 }
 
-/** A path the post-create may write UNQUOTED-safe inside double quotes: no `$`, quote, backtick or backslash. */
-const PLAIN_PATH = /^[A-Za-z0-9._/@+-]+$/;
+/** A path a generated script may write safely inside quotes: no `$`, quote, backtick or backslash. */
+export const PLAIN_PATH = /^[A-Za-z0-9._/@+-]+$/;
 
 /**
  * The ownership a `type=volume` mount needs (none for any other type). DERIVED, so a layer that adds a volume gets
@@ -745,7 +745,7 @@ export function renderHouseDockerfile(c: Composition): string {
  * when no bash is reachable from the generator's own process, which says nothing about the script.
  */
 /** Refuse to write a generated script its own shell cannot parse (when that shell is available to ask). */
-function proveShell(script: string, shell: 'bash' | 'sh', name: string): void {
+export function proveShell(script: string, shell: 'bash' | 'sh', name: string): void {
   const result = spawnSync(shell, ['-n'], { input: script, encoding: 'utf8' });
   if (result.error) return;
   if (result.status !== 0) {

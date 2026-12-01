@@ -14,10 +14,12 @@
 #      - a former folder holding state is renamed into place when the current one is missing or empty;
 #      - an EMPTY former folder (what an older probe left) is removed;
 #      - both holding state: both left as they are, said on every open (the container mounts the current one);
-#      - a link is never moved: a relative link would point somewhere else from its new place.
-#    A carry that FAILS keeps step 1 from making an empty current source, so Docker refuses to start and names it,
-#    under this script's own line saying what to move. A container that started anyway would mount an empty folder
-#    there (an empty Claude home looks logged out) and fork the state.
+#      - a former place reached through a LINK (itself, or a folder on the way to it) is never moved: a relative link
+#        would point somewhere else from its new place, and the folder it reaches may be outside this checkout, which
+#        this script never touches.
+#    A carry that FAILS, or state left behind a link, keeps step 1 from making an empty current source, so Docker
+#    refuses to start and names it, under this script's own line saying what to do. A container that started anyway
+#    would mount an empty folder there (an empty Claude home looks logged out) and fork the state.
 #
 # 1. EVERY WORKSPACE BIND SOURCE EXISTS. The list below is rendered from the composed devcontainer's own mounts
 #    (every `source=${localWorkspaceFolder}/…,type=bind`), so it cannot drift from them. Such a source is
@@ -47,7 +49,7 @@
 # a symlink out of the workspace into /mnt/wslg has not been tested.
 #
 # It never fails the container start itself — every exit is 0 (the one refusal it causes on purpose is Docker's,
-# after a carry failed: see 0). POSIX sh, so any host shell can run it.
+# after a carry failed or with state behind a link: see 0). POSIX sh, so any host shell can run it.
 
 # Resolve relative to this script, not the caller's cwd (initializeCommand runs from the workspace folder,
 # but a human re-running it by hand might not).
@@ -56,27 +58,55 @@ workspace=$(dirname -- "$here")
 
 # ── 0. a bind source that moved is carried to its new place (rendered from the composed mounts) ─────────────
 uncarried=''
-# Empty only when it can be LISTED and lists nothing — an unreadable folder may well hold state.
-empty_dir() { [ -d "$1" ] && [ ! -L "$1" ] && listing=$(ls -A -- "$1" 2>/dev/null) && [ -z "$listing" ]; }
+workspace_real=$(CDPATH= cd -P -- "$workspace" 2>/dev/null && pwd -P) || workspace_real=$workspace
+# Holds nothing only when it can be LISTED and lists nothing — an unreadable folder may well hold state. The trailing
+# `/` lists what a link points at.
+holds_nothing() { listing=$(ls -A -- "$1/" 2>/dev/null) && [ -z "$listing" ]; }
+# Is this workspace-relative path, or a folder on the way to it, a link? (Then where it really is may be outside.)
+linked() {
+  [ -L "$workspace/$1" ] && return 0
+  parent=$(dirname -- "$1")
+  parent_real=$(CDPATH= cd -P -- "$workspace/$parent" 2>/dev/null && pwd -P) || return 0
+  if [ "$parent" = . ]; then [ "$parent_real" != "$workspace_real" ]; else [ "$parent_real" != "$workspace_real/$parent" ]; fi
+}
+not_carried() {   # not_carried <former> <current> <why>: step 1 then leaves <current> missing, so Docker refuses to start
+  uncarried="$uncarried|$2|"
+  echo "[host-probe] could not move $1 to $2 ($3) — the container will not start until it is moved. In $workspace: mv '$1' '$2' (with sudo if root owns it)"
+}
 carry() {   # carry <former> <current> — both relative to the workspace
   from="$workspace/$1"
   to="$workspace/$2"
-  { [ -d "$from" ] && [ ! -L "$from" ]; } || return 0
-  if empty_dir "$from"; then
-    rmdir -- "$from" 2>/dev/null
+  [ -d "$from" ] || return 0                     # absent, a file, or a link to nothing: there is nothing to carry
+  if holds_nothing "$from"; then                 # an empty folder (what an older probe left) goes; a link to one stays
+    [ -L "$from" ] || rmdir -- "$from" 2>/dev/null
     return 0
   fi
   if [ -e "$to" ] || [ -L "$to" ]; then
-    if ! { empty_dir "$to" && rmdir -- "$to" 2>/dev/null; }; then
+    if [ -d "$to" ] && [ ! -L "$to" ] && holds_nothing "$to"; then
+      rmdir -- "$to" 2>/dev/null || { not_carried "$1" "$2" "$2 is an empty folder this script cannot replace: remove it first"; return 0; }
+    elif [ -d "$to" ]; then
       echo "[host-probe] $1 and $2 both exist — the container mounts $2; $1 is left as it is (merge or remove it by hand)"
+      return 0
+    else
+      echo "[host-probe] $2 is not a folder (a file, or a link to nothing), so the container cannot mount it: remove it, and the next open moves $1 there"
       return 0
     fi
   fi
-  if mkdir -p -- "$(dirname -- "$to")" 2>/dev/null && mv -- "$from" "$to" 2>/dev/null; then
-    echo "[host-probe] moved $1 to $2"
-  else
+  if linked "$1"; then
     uncarried="$uncarried|$2|"
-    echo "[host-probe] could not move $1 to $2 — the container will not start until it is moved. In $workspace: mv '$1' '$2' (with sudo if root owns it)"
+    echo "[host-probe] $1 is reached through a link, so it is not moved — the container will not start until $2 holds that state. In $workspace: make $2 a link to the same folder, or move that folder to $2"
+    return 0
+  fi
+  if ! mkdir -p -- "$(dirname -- "$to")" 2>/dev/null; then
+    not_carried "$1" "$2" "its folder could not be made"
+  elif linked "$2"; then
+    not_carried "$1" "$2" "a folder on the way to $2 is a link"
+  elif mv -- "$from" "$to" 2>/dev/null; then
+    echo "[host-probe] moved $1 to $2 (a container created before this open still mounts $1: if it then fails to start, rebuild it)"
+  elif [ -e "$to" ]; then
+    not_carried "$1" "$2" "$2 now holds a partial copy: remove it first"
+  else
+    not_carried "$1" "$2" "the move failed"
   fi
 }
 {{carries}}
@@ -91,7 +121,7 @@ done
 # ── 2. audio (the voice intent) ────────────────────────────────────────────────────────────────────────────
 [ "{{audio}}" = "1" ] || exit 0
 
-host_dir="$here/.host"
+host_dir="$workspace/{{hostStateDir}}"
 link="$host_dir/pulse"
 
 mkdir -p "$host_dir" 2>/dev/null || exit 0

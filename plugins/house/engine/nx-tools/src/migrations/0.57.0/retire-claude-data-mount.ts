@@ -3,23 +3,27 @@
 // WHY. The Claude Code desktop app copies a project's gitignored `.claude/` contents into every worktree it creates, so
 // with the home at `.claude/data` every worktree got a full copy of it (4.7 GB each in one project, about 66 GB on one
 // laptop), which nothing ever read. The agent layer now mounts `.devcontainer/.claude-home` at ~/.claude. The devcontainer
-// merge only ADDS members, so without this rung the new mount would join the old one on the same target, and Docker
-// refuses a duplicate mount point: the container would not start.
+// merge treats two string mounts on one target as the same mount (`sameMember`), so it never ADDS the new one beside the
+// old: without this rung the file would keep mounting `.claude/data`, the new home would never be mounted, and the
+// house's move of the folder would have nowhere to land.
 //
-// WHAT IT TAKES: that mount and the `//` lines above it, WHOEVER wrote it. It is superseded by the home the agent layer
-// now mounts at the same target, so nothing can depend on it (the 0.43.0 / 0.49.0 precedent). A mount at ~/.claude with
-// any OTHER source is the project's design: kept, and reported, since it collides with the house's.
+// WHAT IT TAKES: every mount of `${localWorkspaceFolder}/.claude/data` at a home's `.claude`, in any spelling (string,
+// keys in any order, or object form) and the `//` lines above it, WHOEVER wrote it. It is superseded by the home the
+// agent layer now mounts at the same target, so nothing can depend on it (the 0.43.0 / 0.49.0 precedent). A ~/.claude
+// mount with any OTHER source is the project's design and stays: as a string, the merge keeps it as the home, exactly as
+// before; as an object, the merge adds the house's string beside it, which Docker refuses, so that one is reported.
 //
 // WHAT IT CANNOT MOVE: the folder. It is machine-local and gitignored, so it exists only in the checkout a container
 // mounts, on each machine, and this rung runs once, in the upgrade's own fresh worktree, which has none of it. The host
 // probe carries `.claude/data` to `.devcontainer/.claude-home` on the next container open, wherever it is (the mount's
-// `movedFrom` in the agent layer). So what a human must hear is about that open, and it goes on the upgrade's attention
-// list: it must be a REBUILD. A plain reopen runs the new probe, which moves the folder, and then starts the old
-// container, whose mount still names `.claude/data`: Docker refuses ("bind source path does not exist").
+// `movedFrom` in the agent layer) — unless the devcontainer still mounts `.claude/data` somewhere, which the generator
+// reports. So what a human must hear is about that open, and it goes on the upgrade's attention list: it must be a
+// REBUILD. A plain reopen runs the new probe, which moves the folder, and then starts the old container, whose mount
+// still names `.claude/data`: Docker refuses ("bind source path does not exist").
 //
 // Values are FROZEN here, as every rung's are: the paths below are what 0.56 wrote and where 0.57 puts the home.
 import { type Tree, logger } from '@nx/devkit';
-import { findNodeAtLocation, getNodeValue } from 'jsonc-parser';
+import { type Node, findNodeAtLocation, getNodeValue } from 'jsonc-parser';
 import { removeMemberWithLeadingComment } from '../../generators/_utils/jsonc-remove-member';
 import { parseJsoncStrict } from '../../generators/_utils/jsonc-strict';
 import { reportToUpgrade } from '../../generators/_utils/upgrade-report';
@@ -28,59 +32,79 @@ import { isPresent } from '../../layers/registry';
 const WHO = '0.57.0 retire-claude-data-mount';
 const TAG = `[${WHO}]`;
 const DEVCONTAINER = '.devcontainer/devcontainer.json';
-/** The mount the house wrote through 0.56 (the target followed the image's user). */
-const OLD = /^source=\$\{localWorkspaceFolder\}\/\.claude\/data\/?,target=[^,]+\/\.claude\/?,type=bind(,consistency=cached)?$/;
-/** The mount the house writes from 0.57 — present on a re-run, never reported. */
-const NEW = /(?:^|,)source=\$\{localWorkspaceFolder\}\/\.devcontainer\/\.claude-home\/?(?:,|$)/;
-/** Any mount whose target is a home's `.claude` — string or object form. */
-const targetsClaudeHome = (mount: unknown): boolean => {
-  const target = typeof mount === 'string' ? /(?:^|,)target=([^,]+)/.exec(mount)?.[1] : (mount as { target?: unknown } | null)?.target;
-  return typeof target === 'string' && /\/\.claude\/?$/.test(target);
+/** The former home, as a mount source (a trailing slash allowed). */
+const FORMER = /^\$\{localWorkspaceFolder\}\/\.claude\/data\/?$/;
+/** A container user's home `.claude` (`/root/.claude`, `/home/<user>/.claude`) — where the house mounts the Claude home. */
+const HOME_CLAUDE = /^\/(?:root|home\/[^/]+)\/\.claude\/?$/;
+
+/** A mount's source and target, from its string form (`key=value`, any order) or its object form. */
+function fieldsOf(mount: unknown): { source?: unknown; target?: unknown } {
+  if (typeof mount === 'string') {
+    const field = (key: string) => new RegExp(`(?:^|,)${key}=([^,]+)`).exec(mount)?.[1];
+    return { source: field('source'), target: field('target') };
+  }
+  return mount && typeof mount === 'object' ? (mount as { source?: unknown; target?: unknown }) : {};
+}
+const atHome = (mount: unknown) => {
+  const { target } = fieldsOf(mount);
+  return typeof target === 'string' && HOME_CLAUDE.test(target);
+};
+const isFormerHome = (mount: unknown) => {
+  const { source } = fieldsOf(mount);
+  return atHome(mount) && typeof source === 'string' && FORMER.test(source);
+};
+const mountsOf = (text: string): Node[] | undefined => {
+  const root = parseJsoncStrict(text);
+  return root ? (findNodeAtLocation(root, ['mounts'])?.children ?? []) : undefined;
 };
 
 export default async function retireClaudeDataMount(tree: Tree): Promise<void> {
   if (!tree.exists(DEVCONTAINER) || !isPresent(tree, 'agent')) return;
-  const text = tree.read(DEVCONTAINER, 'utf8') ?? '';
-  const root = parseJsoncStrict(text);
-  const mounts = root && findNodeAtLocation(root, ['mounts']);
-  if (!root || !mounts?.children) {
-    if (!root && text.includes('.claude/data')) {
-      reportToUpgrade(WHO, `Left in place: ${DEVCONTAINER} could not be parsed as JSONC. Remove its ".claude/data" mount by hand — the house now mounts .devcontainer/.claude-home at ~/.claude, and two mounts on one target stop the container from starting.`);
+  let text = tree.read(DEVCONTAINER, 'utf8') ?? '';
+  let mounts = mountsOf(text);
+  if (!mounts) {
+    if (text.includes('.claude/data')) {
+      reportToUpgrade(WHO, `Left in place: ${DEVCONTAINER} could not be parsed as JSONC. Remove its ".claude/data" mount by hand — the house now mounts .devcontainer/.claude-home at ~/.claude, and the host probe moves the folder there.`);
     }
     return;
   }
-  for (const other of mounts.children) {
+  for (const other of mounts) {
     const value = getNodeValue(other);
-    if (targetsClaudeHome(value) && !(typeof value === 'string' && (OLD.test(value) || NEW.test(value)))) {
+    if (typeof value !== 'string' && atHome(value) && !isFormerHome(value)) {
       reportToUpgrade(
         WHO,
-        `Left in place: the mount ${JSON.stringify(value)} in ${DEVCONTAINER} is the project's own (not the .claude/data one the house wrote). ` +
-          'The house mounts .devcontainer/.claude-home at ~/.claude too, and Docker refuses two mounts on one target: keep one of them.',
+        `Left in place: the mount ${JSON.stringify(value)} in ${DEVCONTAINER} is the project's own Claude home. The house ` +
+          'adds its own (.devcontainer/.claude-home) at ~/.claude beside an object-form mount, and Docker refuses two ' +
+          'mounts on one target: keep one of them.',
       );
     }
   }
-  const index = mounts.children.findIndex((item) => typeof item.value === 'string' && OLD.test(item.value));
-  if (index === -1) return;
-  const member = mounts.children[index].value as string;
-  // Cut as TEXT (the member, its comma, the house's `//` lines above it): jsonc's own removal also took the comment of
-  // the NEXT mount with it, which may be the project's.
-  const next = removeMemberWithLeadingComment(text, mounts.children[index]);
-  const after = parseJsoncStrict(next);
-  if (!after || findNodeAtLocation(after, ['mounts'])?.children?.length !== mounts.children.length - 1) {
-    reportToUpgrade(WHO, `Left in place: removing "${member}" from ${DEVCONTAINER} would not leave the file intact. Remove it by hand — two mounts on ~/.claude stop the container from starting.`);
-    return;
+  const removed: string[] = [];
+  // One at a time, re-parsed after each cut: every offset after a removal has moved.
+  for (let node = mounts.find((item) => isFormerHome(getNodeValue(item))); node; node = mounts.find((item) => isFormerHome(getNodeValue(item)))) {
+    const member = JSON.stringify(getNodeValue(node));
+    // Cut as TEXT (the member, its comma, the house's `//` lines above it): jsonc's own removal also took the comment of
+    // the NEXT mount with it, which may be the project's.
+    const next = removeMemberWithLeadingComment(text, node);
+    const after = mountsOf(next);
+    if (!after || after.length !== mounts.length - 1) {
+      reportToUpgrade(WHO, `Left in place: removing ${member} from ${DEVCONTAINER} would not leave the file intact. Remove it by hand — the host probe moves .claude/data away on the next open, and that mount would then have no source.`);
+      break;
+    }
+    text = next;
+    mounts = after;
+    removed.push(member);
   }
-  tree.write(DEVCONTAINER, next);
-  logger.info(`${TAG} removed the mount "${member}" from ${DEVCONTAINER}.`);
+  if (!removed.length) return;
+  tree.write(DEVCONTAINER, text);
+  for (const member of removed) logger.info(`${TAG} removed the mount ${member} from ${DEVCONTAINER}.`);
   reportToUpgrade(
     WHO,
-    "Claude Code's home in the dev container moved from .claude/data to .devcontainer/.claude-home (the desktop app copies " +
-      '.claude/ into every worktree it creates, so each worktree carried a full copy of the old home). REBUILD the container ' +
-      'to take it, not a plain reopen: on that open the host probe moves .claude/data to .devcontainer/.claude-home, in each ' +
-      'checkout and on each machine that has one, so logins, plugins and transcripts come along. A plain reopen runs the ' +
-      'same probe and then starts the old container, whose mount still names .claude/data, and Docker refuses it ("bind ' +
-      'source path does not exist"): rebuild then. Until the rebuild, the running container keeps working. Worktrees made ' +
-      'before this keep their own copy at .claude/worktrees/*/.claude/data, which nothing reads unless that worktree was ' +
-      'opened as a container of its own: delete those copies by hand.',
+    "Claude Code's home in the dev container moved from .claude/data to .devcontainer/.claude-home (the desktop app " +
+      'copies .claude/ into every worktree it creates). REBUILD the container, not a plain reopen: on that open the host ' +
+      'probe moves .claude/data there, in each checkout and on each machine that has one, so logins, plugins and ' +
+      'transcripts come along — and a container created before it still mounts .claude/data, which Docker then refuses ' +
+      '("bind source path does not exist"). The desktop app\'s worktrees made before this hold dead copies at ' +
+      '.claude/worktrees/*/.claude/data, unless one was opened as a container of its own: delete them by hand.',
   );
 }

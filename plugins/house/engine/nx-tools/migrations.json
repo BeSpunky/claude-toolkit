@@ -351,7 +351,7 @@
     "retire-claude-data-mount": {
       "version": "0.57.0",
       "layer": "agent",
-      "description": "The dev container's Claude home moves from .claude/data to .devcontainer/.claude-home, because the desktop app copies .claude/ into every worktree it creates. Removes the house's .claude/data mount from devcontainer.json (it would share ~/.claude with the new one, which stops the container from starting) and says to rebuild: the host probe moves the folder itself on that open, in each checkout and on each machine that has one.",
+      "description": "The dev container's Claude home moves from .claude/data to .devcontainer/.claude-home, because the desktop app copies .claude/ into every worktree it creates. Removes every .claude/data mount at ~/.claude from devcontainer.json, in any spelling (the merge keeps one mount per target, so the old one would stay and the new home would never be mounted) and says to rebuild: the host probe moves the folder itself on that open, in each checkout and on each machine that has one.",
       "implementation": "./src/migrations/0.57.0/retire-claude-data-mount"
     }
   }

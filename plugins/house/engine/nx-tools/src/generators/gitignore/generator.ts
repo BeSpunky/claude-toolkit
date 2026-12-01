@@ -28,11 +28,13 @@ export default async function gitignoreGenerator(tree: Tree, options: GitignoreS
  *
  * Substring matching is deliberate and sufficient here: these are distinctive paths, and the question being
  * asked is "does this repo already deal with this?", not "is there an exactly-equal line". A repo that
- * ignores `.nx/` wholesale already covers `.nx/cache`, and re-adding it would be noise.
+ * ignores `.nx/` wholesale already covers `.nx/cache`, and re-adding it would be noise. Only RULE lines count: a
+ * comment that mentions a path (one explaining where something moved, say) ignores nothing.
  */
 function ensureIgnored(tree: Tree, heading: string, entries: string[]): void {
   const current = tree.exists('.gitignore') ? (tree.read('.gitignore', 'utf8') ?? '') : '';
-  const missing = entries.filter((entry) => !current.includes(entry));
+  const rules = current.split('\n').filter((line) => !line.trimStart().startsWith('#'));
+  const missing = entries.filter((entry) => !rules.some((rule) => rule.includes(entry)));
 
   const appended =
     missing.length === 0

@@ -63,16 +63,24 @@ declares valid on this machine". So:
   does for the sources it creates; the template names no path.
 - The probe's new first step **carries** a former source to the current one: a non-empty former folder is renamed into
   place when the current one is absent or empty; an empty former folder (what an older probe left) is removed; both
-  non-empty → both left, said on every open. A link is left alone (moving a relative link would retarget it).
+  non-empty → both left, said on every open. A link is left alone (moving a relative link would retarget it) — and,
+  since the sanity review, so is a former place reached through a linked parent; state behind either is treated like a
+  failed carry (below), never as nothing to carry.
 - **A carry that fails never becomes an empty home**: the probe then does not create the current source, so Docker
   refuses to start with the source named, under the probe's own line saying what to move by hand. A container that
   starts logged out and silently forks Claude's state is worse than one that does not start.
 - The carry is one-way and reads nothing: the container never mounts the old path again, so it is not a fallback reader.
 
 What still needs a **migration** is the committed shape: `devcontainer.json`'s old mount. The devcontainer merge only adds
-members, so without a rung the new mount would join the old one on the same target, and Docker refuses a duplicate mount
-point. Rung `0.57.0/move-claude-home-mount` removes the house's `.claude/data` mount (owned or adopted, whoever wrote it:
-it is superseded, nothing can depend on it), and reports one to `~/.claude` with any other source.
+members, and it takes two string mounts on one target for the same mount (`sameMember`), so without a rung the old mount
+would stay, the new one would never be added, and the probe would move the folder out from under the mount that is still
+declared. (This paragraph first said the two would sit side by side and Docker would refuse the duplicate; the sanity
+review found the merge dedups by target — the duplicate is what Docker says when both are given to it directly, below.)
+Rung `0.57.0/retire-claude-data-mount` removes every `.claude/data` mount at a home's `.claude`, in any spelling (owned
+or adopted, whoever wrote it: it is superseded, nothing can depend on it). A project's own `~/.claude` mount with another
+source stays the home, as it did before; only an object-form one is reported, because the merge adds the house's string
+beside it. And the generator never renders a carry for a former place the written devcontainer.json still mounts: it
+reports it instead, so the probe cannot leave a declared mount without its source.
 
 ### Measured before choosing (a throwaway busybox container on this host)
 

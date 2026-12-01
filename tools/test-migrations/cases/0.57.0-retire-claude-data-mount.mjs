@@ -1,11 +1,13 @@
-// 0.57.0 — the house's `.claude/data` → ~/.claude mount goes (the Claude home moved to `.devcontainer/.claude-home`); a
-// project's own ~/.claude mount stays, reported; the rebuild note reaches the upgrade's attention list.
+// 0.57.0 — every `.claude/data` → ~/.claude mount goes (the Claude home moved to `.devcontainer/.claude-home`); a
+// project's own ~/.claude mount stays; the rebuild note reaches the upgrade's attention list.
 //
 // The shapes it meets: an OWNED devcontainer as 0.56 rendered it (the mount, its house comment above, a project mount
-// after it), the same with the mount LAST, an adopted one whose mount the house added and recorded, an adopted one with
-// the identical mount and no record (pre-0.41, or hand-copied), an older image user (`/home/vscode`, no `consistency`),
-// a ~/.claude mount with the project's own source (string and object form), a workspace without the agent layer, and an
-// unparseable file. The folder itself is never this rung's: the host probe carries it (tools/test-layers covers that).
+// after it), the same with the mount LAST, an adopted one whose mount the house added and recorded, the agent base
+// image's user (`/home/vscode`), the same mount spelled another way (keys reordered, other options, object form — the
+// probe moves the folder whoever mounts it), CRLF, a ~/.claude mount with the project's own source (string: silent, the
+// merge keeps it as the home; object: reported, the merge adds the house's beside it), a `.claude/data` mount somewhere
+// other than ~/.claude (not this rung's: the generator keeps the probe off it), a workspace without the agent layer, and
+// an unparseable file. The folder itself is never this rung's: the host probe carries it (tools/test-layers covers that).
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -41,6 +43,7 @@ const OWNED_AFTER = `{
 const LAST = `{\n  "mounts": [\n    "source=mydata,target=/data,type=volume",\n    "${OLD}"\n  ]\n}\n`;
 const THEIRS = `{\n  "mounts": [\n    "source=\${localEnv:HOME}/.claude,target=/home/node/.claude,type=bind"\n  ]\n}\n`;
 const THEIRS_OBJECT = `{\n  "mounts": [\n    { "source": "claude-home", "target": "/home/node/.claude", "type": "volume" }\n  ]\n}\n`;
+const ELSEWHERE = `{\n  "mounts": [\n    "source=\${localWorkspaceFolder}/.claude/data,target=/srv/claude-data,type=bind"\n  ]\n}\n`;
 const MOVED = `{\n  "mounts": [\n    "source=\${localWorkspaceFolder}/.devcontainer/.claude-home,target=/home/node/.claude,type=bind,consistency=cached"\n  ]\n}\n`;
 
 const owned = (text) => (tree) => {
@@ -87,40 +90,63 @@ export default {
         t.ok(tree.read(DC, 'utf8').replace(/\s+/g, '') === '{"mounts":["source=mydata,target=/data,type=volume"]}', `unexpected file:\n${tree.read(DC, 'utf8')}`),
     },
     {
-      name: 'adopted, the house ADDED it and recorded it: removed',
+      name: 'adopted, the house ADDED it (recorded or not — pre-0.41, or copied by hand): superseded — removed, the marker left to the generator',
       setup: (tree) => {
         tree.write(DC, LAST);
         tree.write(MARKER, marker(false, [{ path: ['mounts'], member: OLD }]));
       },
-      expect: (tree, t) => t.hasNot(DC, '.claude/data'),
-    },
-    {
-      name: 'adopted, the same mount with NO record (pre-0.41, or copied by hand): superseded — removed too',
-      setup: (tree) => {
-        tree.write(DC, LAST);
-        tree.write(MARKER, marker(false, []));
+      expect: (tree, t) => {
+        t.hasNot(DC, '.claude/data');
+        t.ok(tree.read(MARKER, 'utf8') === marker(false, [{ path: ['mounts'], member: OLD }]), 'the marker was edited (the generator re-records what holds)');
       },
+    },
+    {
+      name: "the agent base image's user (/home/vscode): still the house mount — removed",
+      setup: owned(`{\n  "mounts": ["source=\${localWorkspaceFolder}/.claude/data,target=/home/vscode/.claude,type=bind,consistency=cached"]\n}\n`),
       expect: (tree, t) => t.hasNot(DC, '.claude/data'),
     },
     {
-      name: 'an older image user and no consistency field: still the house mount — removed',
-      setup: owned(`{\n  "mounts": ["source=\${localWorkspaceFolder}/.claude/data,target=/home/vscode/.claude,type=bind"]\n}\n`),
-      expect: (tree, t) => t.hasNot(DC, '.claude/data'),
+      name: 'the same mount spelled another way (keys reordered, other options, a trailing slash, object form): all removed',
+      setup: owned(`{
+  "mounts": [
+    "target=/home/node/.claude,source=\${localWorkspaceFolder}/.claude/data/,type=bind,consistency=delegated",
+    { "source": "\${localWorkspaceFolder}/.claude/data", "target": "/home/node/.claude", "type": "bind" },
+    "source=mydata,target=/data,type=volume"
+  ]
+}
+`),
+      expect: (tree, t) => {
+        t.hasNot(DC, '.claude/data');
+        t.ok(tree.read(DC, 'utf8').includes('"source=mydata,target=/data,type=volume"'), `a neighbour went with them:\n${tree.read(DC, 'utf8')}`);
+      },
     },
     {
-      name: "a ~/.claude mount with the project's OWN source: kept, and the collision with the house's reported",
+      name: 'CRLF: removed, line endings kept',
+      setup: owned(OWNED.replace(/\n/g, '\r\n')),
+      expect: (tree, t) => t.ok(tree.read(DC, 'utf8') === OWNED_AFTER.replace(/\n/g, '\r\n'), `unexpected file:\n${JSON.stringify(tree.read(DC, 'utf8'))}`),
+    },
+    {
+      name: 'a .claude/data mount somewhere else than ~/.claude: not the home — untouched, nothing said (the generator keeps the probe off it)',
+      setup: owned(ELSEWHERE),
+      expect: (tree, t, lines) => {
+        unchanged(ELSEWHERE, 'a mount that is not the home was edited')(tree, t);
+        t.ok(!said(lines, /retire-claude-data-mount/), `it was reported: ${lines.join(' | ')}`);
+      },
+    },
+    {
+      name: "a ~/.claude mount with the project's OWN source (string): kept as the home, as the merge always did — nothing said",
       setup: owned(THEIRS),
       expect: (tree, t, lines) => {
         unchanged(THEIRS, "a project's own mount was edited")(tree, t);
-        t.ok(said(lines, /^\[warn\] .*Left in place: the mount .*localEnv:HOME.*two mounts on one target/), `the collision is not reported: ${lines.join(' | ')}`);
+        t.ok(!said(lines, /retire-claude-data-mount/), `a mount the merge keeps as the home was reported as a collision: ${lines.join(' | ')}`);
       },
     },
     {
-      name: "the same in object form: kept, reported",
+      name: "the same in object form: kept, and reported (the merge adds the house's string beside it)",
       setup: owned(THEIRS_OBJECT),
       expect: (tree, t, lines) => {
         unchanged(THEIRS_OBJECT, "a project's own object mount was edited")(tree, t);
-        t.ok(said(lines, /^\[warn\] .*Left in place: the mount \{"source":"claude-home"/), `the object-form collision is not reported: ${lines.join(' | ')}`);
+        t.ok(said(lines, /^\[warn\] .*Left in place: the mount \{"source":"claude-home".*two mounts on one target/), `the object-form collision is not reported: ${lines.join(' | ')}`);
       },
     },
     {
