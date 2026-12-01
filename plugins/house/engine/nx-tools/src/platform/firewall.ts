@@ -529,10 +529,10 @@ function constraintsOf(ts: ClassicTypeScript, options: TsObjectLiteralExpression
 
 /**
  * Write the firewall: the `platformConstraints` declaration and the workspace's hoisted options above the statement
- * that holds the exported array (the `export default`, or the binding it exports — `exportedArray`), the workspace's entry for the rule replaced by `moduleBoundaries(platformConstraints)`
- * (or, when it configures the rule nowhere, a block of the firewall's own), the scoped blocks after the exported
- * array's last element — plus any `extra` removals (the upgrade's), applied in the same pass, inside the hoisted
- * options or elsewhere.
+ * that holds the exported array (the `export default`, or the binding it exports — `exportedArray`), the workspace's
+ * entry for the rule replaced by `moduleBoundaries(platformConstraints)` (or, when it configures the rule nowhere, a
+ * block of the firewall's own), the scoped blocks after the exported array's last element — plus any `extra` removals
+ * (the upgrade's), applied in the same pass, inside the hoisted options or elsewhere.
  */
 function spliceFirewall(
   source: string,
