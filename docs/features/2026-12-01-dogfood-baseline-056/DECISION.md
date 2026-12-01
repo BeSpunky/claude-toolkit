@@ -1,6 +1,9 @@
 ---
 effort: dogfood-baseline-056
-summary: The consumer dogfood's upgrade road passes again against the published (≥ 0.56) baseline consumers actually have, without weakening any seed's promise.
+status: concluded
+concluded: 2026-12-01
+summary: The consumer dogfood passes again against the newest published baseline (its new default), every seed's promise intact; its brand-lib seed exposed that no house project created on Nx 24 had a platform firewall (the writer could not read Nx 24's root config), fixed with the arrival reported on upgrade. nx-tools 0.57.1, bespunky-house 0.55.1.
+tags: [dogfood, house, platform-firewall, eslint, nx-24, release-gate, seeds]
 ---
 
 # The consumer dogfood against a ≥ 0.56 baseline
