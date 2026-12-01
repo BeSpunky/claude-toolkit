@@ -1,6 +1,9 @@
 ---
 effort: pin-nx
-summary: A house floor (create-nx-workspace, nx init) is laid on a pinned Nx instead of whatever is newest, and a weekly check says when a newer Nx is out.
+status: concluded
+concluded: 2026-12-02
+summary: Every house floor (create-nx-workspace, both nx inits) is laid on a pinned Nx, NX_VERSION 24.1.0, instead of whatever is newest; nx init needed NX_USE_LOCAL=true to honour it; a weekly check fails when npm stops serving the pin and notices a newer Nx. Chosen by the user over a narrower ESLint-config tripwire. nx-tools 0.57.2, bespunky-house 0.56.0.
+tags: [house, nx, pin, floor, upstream-check, nx-init, release-gate]
 ---
 
 # Pin the Nx a house floor is laid with
