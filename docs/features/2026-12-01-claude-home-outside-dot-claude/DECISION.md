@@ -1,0 +1,91 @@
+---
+effort: claude-home-outside-dot-claude
+summary: Move the house dev container's Claude home out of .claude/data, so the desktop app's worktree copies of .claude/ stop duplicating it (4.7 GB a worktree in zanshin).
+---
+
+# The dev container's Claude home leaves `.claude/`
+
+## Why (observed in zanshin, 2026-12-01, relayed by its coordinator session)
+
+- The generated `devcontainer.json` bind-mounts `${localWorkspaceFolder}/.claude/data` as the container's Claude home
+  (`target=/home/node/.claude`); `host-probe.sh` creates it when missing.
+- The Claude Code desktop app copies a project's gitignored `.claude/` contents into every worktree it creates. So every
+  worktree got a full copy of `.claude/data`: 4.7 GB, 4.2 GB of it `projects/` transcripts plus a whisper model.
+- Nothing ever wrote to those copies (the shared container mounts only the main checkout's). About 66 GB of dead copies
+  on one laptop, deleted by hand.
+
+Shy: **"Yes, fix it"** (relayed by the coordinator).
+
+The desktop app's copy is not documented (code.claude.com/docs/en/desktop.md lists no copied files; worktrees.md says a
+fresh worktree checks out tracked files only and documents `.worktreeinclude` as the way to copy gitignored ones). It is
+an observed fact: zanshin has no `.worktreeinclude`, and the copies were there. Nothing documented copies `.devcontainer/`.
+
+## Where the home goes: `.devcontainer/.claude-home/`, a gitignored host folder
+
+| Candidate | Rebuild | Fresh clone | Host probe | Verdict |
+| --- | --- | --- | --- | --- |
+| named volume `<folder>-claude` | survives | volume made on first create | nothing to do | rejected — see below |
+| `.devcontainer/.claude-home/` bind | survives (host folder) | probe creates it | creates it, as it did `.claude/data` | **chosen** |
+
+- **Not a volume, because Shy already chose a host folder for this home** (2026-10-06, `persist-auth`): offered folding
+  Claude into the `~/.config` volume, the answer was **"B"** — keep a plain host folder, which survives a Docker volume
+  prune. Nothing here changes that reason. A volume would also be unreachable for the move below: the host cannot write
+  into a volume without Docker, and moving 4.7 GB into one from inside the container is a copy, not a rename.
+- **`.devcontainer/` is where the concept belongs.** `.claude/` is the project's Claude Code *configuration* (settings,
+  skills, agents), and the desktop app treats it as such. The container's Claude home is the *dev container's runtime
+  state*. `.devcontainer/.host/` (the probe's audio link) is the precedent for gitignored machine-local state there.
+- **It is in the image's build context, and that costs nothing.** `house.Dockerfile` builds with `context: "."` (the
+  `.devcontainer/` folder). Measured on this host (Docker 29.10, BuildKit): a 300 MB folder beside the Dockerfile,
+  `COPY` naming one small file → `transferring context: 39B`. BuildKit sends only what `COPY` names.
+- **It is excluded from the rebuild detector's inputs by name** (`container-inputs.ts`), not only by `.gitignore`: it is
+  state the container writes, never a file it is built from, and reading 4.7 GB of transcripts to compare them would be
+  the failure if a project ever stopped ignoring it.
+
+## Who moves the data: the host probe — not a ladder migration (a departure from the brief)
+
+The brief asked for a migration that moves `.claude/data` on `house.sh upgrade`. That cannot reach the data:
+
+1. **The upgrade runs in a fresh worktree** (`/bespunky-house:upgrade` step 3: `git worktree add .claude/worktrees/<slug>`).
+   `git worktree add` checks out tracked files only, so that tree has no `.claude/data`: the rung would find nothing, the
+   branch would land, and the next rebuild would mount an empty home (logged out, no plugins, transcripts out of view).
+2. **The state is per checkout and per machine; the ladder is per repository.** The migration runs once, in one tree,
+   and the stamp it leaves is committed. Every other clone (another laptop, a teammate) pulls the new config and never
+   runs a rung.
+3. **Reaching into the main checkout from the upgrade's tree** would move the data before that checkout's config names
+   the new place: a rebuild there before landing makes an empty `.claude/data`, and an abandoned upgrade strands the data.
+
+The one step that runs **in the checkout the container mounts, on each machine, right before a container is created from
+the new config** is the host probe (`initializeCommand`). Its job already is "make every bind source this devcontainer
+declares valid on this machine". So:
+
+- A mount declares where its bind source used to live: **`movedFrom`** on the layer descriptor's mount (the agent
+  layer's home: `movedFrom: ['.claude/data']`). The generator renders the probe from the composed mounts, as it already
+  does for the sources it creates; the template names no path.
+- The probe's new first step **carries** a former source to the current one: a non-empty former folder is renamed into
+  place when the current one is absent or empty; an empty former folder (what an older probe left) is removed; both
+  non-empty → both left, said on every open. A link is left alone (moving a relative link would retarget it).
+- **A carry that fails never becomes an empty home**: the probe then does not create the current source, so Docker
+  refuses to start with the source named, under the probe's own line saying what to move by hand. A container that
+  starts logged out and silently forks Claude's state is worse than one that does not start.
+- The carry is one-way and reads nothing: the container never mounts the old path again, so it is not a fallback reader.
+
+What still needs a **migration** is the committed shape: `devcontainer.json`'s old mount. The devcontainer merge only adds
+members, so without a rung the new mount would join the old one on the same target, and Docker refuses a duplicate mount
+point. Rung `0.57.0/move-claude-home-mount` removes the house's `.claude/data` mount (owned or adopted, whoever wrote it:
+it is superseded, nothing can depend on it), and reports one to `~/.claude` with any other source.
+
+### Measured before choosing (a throwaway busybox container on this host)
+
+- Renaming the bind source of a running container's mount, from inside it: the mount follows the folder; writes land in
+  the new place.
+- Then restarting that container without recreating it: `bind source path does not exist: …/.claude/data`. Docker
+  re-resolves the source path on start.
+
+So after the upgrade lands, the next open must be a **rebuild**: a plain reopen of the old container runs the new probe
+(initializeCommand runs on every start), which carries the folder, and the old container's mount then has no source. The
+upgrade's notes say so; recovering is the rebuild itself.
+
+## What stays
+
+- `.claude/data/` stays in every existing project's `.gitignore`: a clone whose container has not been opened since
+  still holds the old folder until its next open. New projects never get the line (the gitignore generator only adds).
