@@ -9,6 +9,9 @@
 #     a publish: the images move on their own schedule, and a publish is not when that reaches anyone.
 #   - tools/supabase-cli/check.mjs → the pinned Supabase CLI's downloads, each against its sha256 (GitHub). A newer release (npm) and the
 #     native runtime's stage (supabase.com) are ::notice:: lines and can fail nothing. No table and no --write.
+#   - tools/nx-pin/check.mjs → the Nx every house floor is laid with (NX_VERSION) is still served, undeprecated, as nx and
+#     create-nx-workspace (npm). A newer Nx is a ::notice:: line and fails nothing: moving the pin is a release the consumer
+#     dogfood verifies. No table and no --write.
 #
 # ON A SCHEDULE, NOT ON EVERY PUSH. These checks fail when UPSTREAM moves (a new @angular/fire, a new Node LTS), not
 # when a commit is wrong. In the per-push test job they turned every unrelated PR red the day upstream released, and —
@@ -37,6 +40,7 @@ on:
       - 'plugins/house/engine/container-engine.sh'
       - 'tools/postgres-debs/**'
       - 'tools/supabase-cli/**'
+      - 'tools/nx-pin/**'
       - 'plugins/house/engine/nx-tools/src/generators/_utils/firebase-compat.ts'
       - 'plugins/house/engine/nx-tools/src/generators/_utils/gcloud-archive.ts'
       - 'plugins/house/engine/nx-tools/src/generators/_utils/node-facts.ts'
@@ -77,3 +81,6 @@ jobs:
       - name: Check the pinned Supabase CLI downloads and matches (GitHub); a newer release and the native runtime's stage are notices (npm, supabase.com)
         if: always()
         run: node tools/supabase-cli/check.mjs
+      - name: Check the pinned Nx is still served (npm); a newer Nx is a notice
+        if: always()
+        run: node tools/nx-pin/check.mjs
