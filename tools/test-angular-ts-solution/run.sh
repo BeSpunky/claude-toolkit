@@ -23,15 +23,16 @@
 # Slow and network-bound by nature, so it is NOT in the pre-push hook and not on every push: it runs weekly, and
 # on changes to the Angular adapter or the linking seam (.github/workflows/angular-ts-solution.yml).
 #
-# Nx is pinned to the repo's own `nx` devDependency (override with NX_VERSION=…), so a failure means "this Nx
-# broke the hybrid", not "latest moved under us"; bumping the repo's Nx is what moves the tripwire forward.
+# Nx is the one every house floor is laid with, NX_VERSION in the payload's versions.ts as engine/layers.sh projects it
+# (override with NX_VERSION=…): the Nx a `new --linking=workspaces` creates on, so a failure means "the Nx house projects
+# are created on broke the hybrid", not "latest moved under us"; moving the pin is what moves the tripwire forward.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(cd "$HERE/../.." && pwd)"
 ASSETS="$REPO/plugins/house/engine"
 PAYLOAD="$ASSETS/nx-tools"
-NX_VERSION="${NX_VERSION:-$(node -p "require('$REPO/package.json').devDependencies.nx")}"
+NX_VERSION="${NX_VERSION:-$(. "$ASSETS/layers.sh"; printf '%s' "$HOUSE_NX_VERSION")}"
 WS_NAME=tssol
 
 WORK="$(mktemp -d "${TMPDIR:-/tmp}/angular-ts-solution.XXXXXX")"
