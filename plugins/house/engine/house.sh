@@ -2139,11 +2139,6 @@ echo \"[layers] active (union)        : \${ACTIVE:-none}\""
 # fd 9, not stdin: nx g may read stdin, and would swallow the rest of the plan.
 PLAN_RUN_BLOCK="
 _UPGRADE_PARTIAL=\${_UPGRADE_PARTIAL:-0}
-# THE ATTENTION LIST (nx-tools _utils/upgrade-report.ts): a generator that replaced a value in the project's own
-# targets (or kept a target of the project's over the house's) names it in this file too, and the outer summary
-# prints every line under UPGRADE_ATTENTION — the warning alone drowns in the generators' output. Inside the
-# self-ignoring upgrade lock, so it crosses the Docker boundary and goes with the lock.
-[ -d .bespunky-upgrade.lock ] && export BESPUNKY_UPGRADE_REPORT=\"\$PWD/.bespunky-upgrade.lock/report\"
 _plan=\"\$(node '$NXT_DIR/src/layers/cli.js' plan --mode=$MODE --active=\"\$ACTIVE\" --ensured=\"\$ENSURED\" --project=$PROJECT --app=\"\$APP\" --voice=$VOICE --staging=$STAGING --nx-tools-version=$NX_TOOLS_VERSION --plugin-version=$PLUGIN_VERSION --package-manager=$PM --branch-projection=\"\${_bm_projection:-}\")\" || {
   echo 'ERROR: the layer planner failed — no house generators were run, and nothing has been stamped.' >&2
   exit 1
@@ -2328,6 +2323,12 @@ $NX_INIT_BLOCK
 $NX_RUNTIME_BLOCK
 _stage install
 $INSTALL_NX_TOOLS
+# THE ATTENTION LIST (nx-tools _utils/upgrade-report.ts): a rung or a generator with something only a human can do or
+# decide (a container to rebuild, a value replaced in the project's own targets, a target of the project's kept over
+# the house's) names it in this file too, and the outer summary prints every line under UPGRADE_ATTENTION — the
+# warning alone drowns in the run's output. Exported BEFORE the ladder, so the rungs reach it as the generators do.
+# Inside the self-ignoring upgrade lock, so it crosses the Docker boundary and goes with the lock.
+[ -d .bespunky-upgrade.lock ] && export BESPUNKY_UPGRADE_REPORT=\"\$PWD/.bespunky-upgrade.lock/report\"
 _stage migrate
 $MIGRATE_RUN
 [ -d .bespunky-upgrade.lock ] && printf 'migrations=%s\n' \"\${_expected:-0}\" >> .bespunky-upgrade.lock/state 2>/dev/null || true
@@ -2738,14 +2739,16 @@ _upgrade_next() {   # <target> <base-sha|''> [container verdict: same|changed|''
   UPGRADE_NEXT="none"
   # THE ANCHORS ARE LOAD-BEARING — do not relax `^\.claude/settings\.json$` to `^\.claude/`.
   #
-  # The house devcontainer bind-mounts `${localWorkspaceFolder}/.claude/data` onto `/home/node/.claude`, so
-  # Claude Code's entire runtime state — the plugin cache, installed_plugins.json, auth — physically lives
-  # INSIDE the project this function is diffing. And `/bespunky-house:upgrade` step 1 runs `claude plugin update`, which writes
-  # there on the way in. Match `.claude/` as a prefix and every upgrade ever run reports `restart-session`,
-  # earned by nothing but the upgrade's own bookkeeping — and a boundary that fires on every run is a boundary
-  # everyone learns to ignore, which is exactly what this line exists to prevent. `.claude/data/` is also
-  # gitignored, so this is belt and braces; the anchor is the half that does not depend on a project having
-  # been upgraded yet.
+  # The house devcontainer bind-mounts a workspace folder onto `/home/node/.claude`, so Claude Code's entire
+  # runtime state — the plugin cache, installed_plugins.json, auth — physically lives INSIDE the project this
+  # function is diffing: `.devcontainer/.claude-home` since 0.57.0, `.claude/data` before it (and still, in a clone
+  # whose container has not been opened since). And `/bespunky-house:upgrade` step 1 runs `claude plugin update`,
+  # which writes there on the way in. Match `.claude/` as a prefix and every upgrade on an unmoved clone reports
+  # `restart-session`, earned by nothing but the upgrade's own bookkeeping — and a boundary that fires on every run
+  # is a boundary everyone learns to ignore, which is exactly what this line exists to prevent. Both homes are
+  # gitignored, so this is belt and braces; the anchor is the half that does not depend on a project having been
+  # upgraded yet. The rebuild check below has the same two halves for the new home: .gitignore, and the CONTAINER
+  # verdict, which skips the Claude home by name (container-inputs.ts: state a container writes, never an input).
   # A REBUILD IS DECIDED BY WHAT THE CONTAINER IS BUILT FROM, not by which paths moved: `.devcontainer/` also holds
   # the house's ownership record (its `layers` list moves with every layer added) and prose comments, and neither is
   # read by a container build. The program's content comparison (CONTAINER_VERDICT_BLOCK) says `same` when every
@@ -2766,15 +2769,16 @@ _upgrade_next() {   # <target> <base-sha|''> [container verdict: same|changed|''
 }
 # ---8<--- UPGRADE_NEXT
 
-# What the generators need a HUMAN to look at (nx-tools _utils/upgrade-report.ts): a value of the project's replaced
-# inside a house target, a value with no record to tell an edit from an older house value, a deploy-contract value
-# re-asserted, a target of the project's own kept over the house's. Generators append one line each to the report
-# file in the upgrade lock (BESPUNKY_UPGRADE_REPORT, exported by the plan runner); their warnings alone drown in the
-# run's output. Each line says what happened and what to do; none of it failed the run. Silent when there is none.
+# What the rungs and generators need a HUMAN to look at (nx-tools _utils/upgrade-report.ts): something only a human
+# can do (a container to rebuild, and how), a value of the project's replaced inside a house target, a value with no
+# record to tell an edit from an older house value, a deploy-contract value re-asserted, a target of the project's own
+# kept over the house's. Each appends one line to the report file in the upgrade lock (BESPUNKY_UPGRADE_REPORT,
+# exported before the ladder); their warnings alone drown in the run's output. Each line says what happened and what
+# to do; none of it failed the run. Silent when there is none.
 # --->8--- UPGRADE_ATTENTION
 _upgrade_attention() {   # <upgrade lock dir, or ''>
   [ -n "$1" ] && [ -s "$1/report" ] || return 0
-  echo "UPGRADE_ATTENTION: $(grep -c . "$1/report") thing(s) this run changed or kept in the project's own targets — read each:"
+  echo "UPGRADE_ATTENTION: $(grep -c . "$1/report") thing(s) this run did or needs from you — read each:"
   sed 's/^/  /' "$1/report"
 }
 # ---8<--- UPGRADE_ATTENTION

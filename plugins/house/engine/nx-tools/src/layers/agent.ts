@@ -11,6 +11,7 @@
 // detects `agent` and writes a devcontainer nobody asked for. The devcontainer's marker is written on BOTH the
 // owned and the adopted path and is committed; the window-identity marker is the second witness.
 import { DEVCONTAINER_FEATURE_GITHUB_CLI, DEVCONTAINER_FEATURE_NODE } from '../generators/_utils/versions';
+import { CLAUDE_HOME_SOURCE } from '../generators/_utils/container-state';
 import type { LayerDescriptor, PlanContext } from './descriptor';
 
 const DEVCONTAINER_MARKER = '.devcontainer/.bespunky-devcontainer.json';
@@ -87,8 +88,13 @@ export const agent: LayerDescriptor = {
     ],
     mounts: [
       {
-        mount: 'source=${localWorkspaceFolder}/.claude/data,target={{home}}/.claude,type=bind,consistency=cached',
-        why: "Claude Code's state, persisted across container rebuilds (the target follows the image's user).",
+        mount: `source=\${localWorkspaceFolder}/${CLAUDE_HOME_SOURCE},target={{home}}/.claude,type=bind,consistency=cached`,
+        // It lived at `.claude/data` until 0.57.0, where the desktop app's worktree copies of `.claude/` duplicated it.
+        movedFrom: ['.claude/data'],
+        why:
+          "Claude Code's home (logins, plugins, transcripts), persisted across container rebuilds in a host folder; the\n" +
+          "target follows the image's user. In .devcontainer/, never .claude/: the Claude Code desktop app copies .claude/\n" +
+          'into every worktree it creates.',
       },
       {
         mount: 'source=${localWorkspaceFolderBasename}-config,target={{home}}/.config,type=volume',
@@ -166,7 +172,9 @@ export const agent: LayerDescriptor = {
     'bespunky-vscode-identity@claude-toolkit',
     'bespunky-communication@claude-toolkit',
   ],
-  gitignore: [{ heading: 'Claude Code local state', entries: ['.claude/data/'] }],
+  // `.claude/data/` (the home until 0.57.0) is not listed: an existing project keeps its line, which still covers a clone
+  // whose container has not been opened since (the probe moves the folder then), and a new project never had the folder.
+  gitignore: [{ heading: "Claude Code's home in the dev container (machine-local, never shared)", entries: [`${CLAUDE_HOME_SOURCE}/`] }],
 };
 
 /**

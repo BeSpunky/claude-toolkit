@@ -51,6 +51,7 @@ import {
 import { assertNodeImage, nodeVersionFile, projectNodeMajor, LIVE_NODE_FACTS } from '../_utils/node-version';
 import { devcontainerNode } from '../_utils/node-spec';
 import { packageManagerSpec } from '../_utils/package-manager';
+import { HOST_STATE_DIR } from '../_utils/container-state';
 
 type Json = Record<string, unknown>;
 
@@ -452,13 +453,11 @@ set -euo pipefail
 `;
 
 const HOST_PROBE_PATH = '.devcontainer/host-probe.sh';
-/** The probe's machine-local audio output: the `pulse` bind source and `host.env`. Never committed. */
-const HOST_STATE_DIR = '.devcontainer/.host/';
 
 /**
  * The host probe's share of the container: the `initializeCommand` entry that runs it. No layer's — it is
  * contributed whenever the declared mounts name a workspace bind source (see `workspaceBindSources`), which
- * every house devcontainer does (`agent`'s `.claude/data`): the one step every container open runs on the
+ * every house devcontainer does (`agent`'s Claude home): the one step every container open runs on the
  * HOST before Docker resolves a mount.
  */
 const HOST_PROBE: DevcontainerFragment = {
@@ -467,29 +466,49 @@ const HOST_PROBE: DevcontainerFragment = {
       name: 'bespunky-host-probe',
       command: 'sh .devcontainer/host-probe.sh',
       why:
-        'The host probe makes every workspace bind mount valid before Docker resolves it: a missing source (a fresh\n' +
-        'clone has no gitignored .claude/data) becomes an empty dir. With voice it also points .devcontainer/.host/pulse\n' +
+        'The host probe makes every workspace bind mount valid before Docker resolves it: a source that moved is carried\n' +
+        'from its old place (this checkout\'s own state, on this machine), and a missing one (a fresh clone has none of\n' +
+        'these gitignored folders) becomes an empty dir. With voice it also points .devcontainer/.host/pulse\n' +
         "at this machine's PulseAudio-protocol socket folder, or leaves an empty dir there. A probe + fixed paths,\n" +
         'because `${localEnv:…}` is resolved before this command runs. It always exits 0.',
     },
   ],
 };
 
+/** A workspace bind source (workspace-relative) and the places it used to live, which the probe carries it from. */
+interface BindSource {
+  source: string;
+  movedFrom: readonly string[];
+}
+
 /**
  * The workspace-relative sources of every BIND mount the contributors declare (`source=${localWorkspaceFolder}/…`)
- * — what the probe must make exist. Read from the declared fragments, so a new layer's mount is covered by
- * declaring it, with nothing to keep in step. A source outside the workspace (`${localEnv:HOME}/…`) is the
- * host's own and not ours to create.
+ * — what the probe must make exist — each with its former places (`movedFrom`), which the probe carries it from.
+ * Read from the declared fragments, so a new layer's mount is covered by declaring it, with nothing to keep in step.
+ * A source outside the workspace (`${localEnv:HOME}/…`) is the host's own and not ours to create.
  */
-function workspaceBindSources(contributors: readonly Contributor[]): string[] {
-  const sources = contributors.flatMap(({ fragment }) =>
-    (fragment.mounts ?? []).flatMap(({ mount }) => {
-      if (!/(?:^|,)type=bind(?:,|$)/.test(mount)) return [];
-      const source = /(?:^|,)source=\$\{localWorkspaceFolder\}\/([^,]+)/.exec(mount)?.[1];
-      return source ? [source.replace(/\/+$/, '')] : [];
-    }),
-  );
-  return [...new Set(sources)];
+function workspaceBindSources(contributors: readonly Contributor[]): BindSource[] {
+  const found = new Map<string, Set<string>>();
+  for (const { id, fragment } of contributors) {
+    for (const { mount, movedFrom = [] } of fragment.mounts ?? []) {
+      const source = /(?:^|,)type=bind(?:,|$)/.test(mount) ? /(?:^|,)source=\$\{localWorkspaceFolder\}\/([^,]+)/.exec(mount)?.[1] : undefined;
+      if (!source) {
+        if (movedFrom.length) throw new Error(`[devcontainer] ${id}: \`movedFrom\` is for a workspace bind mount; "${mount}" is not one.`);
+        continue;
+      }
+      const at = source.replace(/\/+$/, '');
+      const former = found.get(at) ?? new Set<string>();
+      for (const old of movedFrom) {
+        const from = old.replace(/\/+$/, '');
+        if (!/^[A-Za-z0-9._][A-Za-z0-9._/-]*$/.test(from) || from.split('/').includes('..') || from === at) {
+          throw new Error(`[devcontainer] ${id}: "${old}" cannot be a former place of ${at} (a plain workspace-relative path, not the source itself).`);
+        }
+        former.add(from);
+      }
+      found.set(at, former);
+    }
+  }
+  return [...found].map(([source, former]) => ({ source, movedFrom: [...former] }));
 }
 
 /**
@@ -497,14 +516,16 @@ function workspaceBindSources(contributors: readonly Contributor[]): string[] {
  * before every container start. An OWNED template artifact: regenerated on every sync, on the owned and the
  * adopted path alike (the adopted merge adds the `initializeCommand` entry that calls it — see
  * `composeCommand`), because a gitignored bind source exists on a fresh clone only once the probe has run.
- * Rendered with the sources it guarantees and whether it bridges audio.
+ * Rendered with the sources it guarantees, the places it carries them from, and whether it bridges audio.
  *
  * Its audio output is a machine fact (this host's socket, or none), so `.devcontainer/.host/` is ignored —
  * committing it would hand one developer's symlink to every teammate's host.
  */
-function writeHostProbe(tree: Tree, bindSources: readonly string[], audio: boolean): void {
+function writeHostProbe(tree: Tree, bindSources: readonly BindSource[], audio: boolean): void {
+  const carries = bindSources.flatMap(({ source, movedFrom }) => movedFrom.map((from) => `carry '${from}' '${source}'`));
   const rendered = readFileSync(join(__dirname, 'host-probe.sh.tpl'), 'utf8')
-    .replace('{{bindSources}}', bindSources.map((source) => `'${source}'`).join(' '))
+    .replace('{{carries}}', carries.join('\n') || ': # no bind source has moved')
+    .replace('{{bindSources}}', bindSources.map(({ source }) => `'${source}'`).join(' '))
     .replace('{{audio}}', audio ? '1' : '0');
   // 0o755: the probe is invoked as `sh <path>`, so the mode is not load-bearing — it is set so a human can
   // run it directly when debugging, and so the shebang/mode checker's rule holds in the output.
@@ -512,11 +533,11 @@ function writeHostProbe(tree: Tree, bindSources: readonly string[], audio: boole
   if (!audio) return;
 
   const gitignore = tree.exists('.gitignore') ? (tree.read('.gitignore', 'utf8') ?? '') : '';
-  if (gitignore.includes(HOST_STATE_DIR)) return;
+  if (gitignore.includes(`${HOST_STATE_DIR}/`)) return;
   const sep = gitignore === '' || gitignore.endsWith('\n') ? '' : '\n';
   tree.write(
     '.gitignore',
-    `${gitignore}${sep}\n# Devcontainer host probe — this machine's audio-socket link (machine-local, never shared)\n${HOST_STATE_DIR}\n`
+    `${gitignore}${sep}\n# Devcontainer host probe — this machine's audio-socket link (machine-local, never shared)\n${HOST_STATE_DIR}/\n`
   );
 }
 

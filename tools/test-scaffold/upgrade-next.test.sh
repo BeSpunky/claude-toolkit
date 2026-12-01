@@ -180,9 +180,10 @@ r="$(fixture settings-local)"
 printf '{}\n' > "$r/.claude/settings.local.json"
 check "a machine-local settings file is not a boundary" "$r" none
 
-# THE ONE THAT WOULD POISON THE WHOLE LINE. The house devcontainer bind-mounts
-# `${localWorkspaceFolder}/.claude/data` onto `/home/node/.claude`, so the plugin cache, the installed-plugin
-# manifest and Claude's auth all sit INSIDE the project being upgraded — and `/bespunky-house:upgrade` step 1 writes there itself
+# THE ONE THAT WOULD POISON THE WHOLE LINE. The house devcontainer bind-mounts a workspace folder onto
+# `/home/node/.claude` — `.devcontainer/.claude-home` since 0.57.0, `.claude/data` before it, and still in a clone
+# whose container has not been opened since — so the plugin cache, the installed-plugin manifest and Claude's auth
+# all sit INSIDE the project being upgraded, and `/bespunky-house:upgrade` step 1 writes there itself
 # (`claude plugin update`) before the upgrade even starts. If the detection ever widened from
 # `^\.claude/settings\.json$` to `^\.claude/`, every upgrade would report `restart-session` earned by nothing
 # but its own bookkeeping, and the verdict would become noise nobody reads. Untracked AND tracked, because
@@ -199,6 +200,25 @@ git -C "$r" add -A >/dev/null 2>&1 && git -C "$r" commit -qm "track runtime stat
 git -C "$r" rev-parse HEAD > "$r/.base"
 printf '{"version":3}\n' > "$r/.claude/data/installed_plugins.json"
 check "…even when the project TRACKS .claude/data/" "$r" none
+
+# The same churn in the NEW home, which lives under `.devcontainer/` — the rebuild prefix. Two halves keep it from
+# reading as a rebuild: .gitignore (the agent layer's line), and the container verdict, which skips the Claude home by
+# name (container-inputs.ts). Without a verdict an unignored home over-reports a rebuild, the recoverable direction.
+r="$(fixture claude-home-ignored)"
+printf '.devcontainer/.claude-home/\n' >> "$r/.gitignore"
+git -C "$r" add .gitignore >/dev/null 2>&1 && git -C "$r" commit -qm "ignore the claude home"
+git -C "$r" rev-parse HEAD > "$r/.base"
+mkdir -p "$r/.devcontainer/.claude-home/plugins"
+printf '{"version":2}\n' > "$r/.devcontainer/.claude-home/plugins/installed_plugins.json"
+check "plugin-cache churn in the IGNORED .devcontainer/.claude-home is NOT a rebuild, even with no verdict" "$r" none
+
+r="$(fixture claude-home-tracked)"
+mkdir -p "$r/.devcontainer/.claude-home"
+printf '{"version":2}\n' > "$r/.devcontainer/.claude-home/installed_plugins.json"
+git -C "$r" add -A >/dev/null 2>&1 && git -C "$r" commit -qm "track runtime state"
+git -C "$r" rev-parse HEAD > "$r/.base"
+printf '{"version":3}\n' > "$r/.devcontainer/.claude-home/installed_plugins.json"
+check "…and TRACKED there, the verdict (same: the home is never an input) keeps it from a rebuild" "$r" none "" same
 
 r="$(fixture nested-name)"
 mkdir -p "$r/docs/.devcontainer"

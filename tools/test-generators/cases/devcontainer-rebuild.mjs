@@ -88,6 +88,10 @@ export default {
       differs('a file that appears', {}, { [`${D}/post-create.local.sh`]: 'echo mine\n' });
       differs('a JSON file that does not parse is compared raw', { [`${D}/devcontainer.json`]: '{ "a": ' }, { [`${D}/devcontainer.json`]: '{  "a": ' });
       same('nothing outside .devcontainer/', { 'README.md': 'a' }, { 'README.md': 'b' });
+      // The container's own STATE lives under .devcontainer/ too: what it writes, never what it is built from.
+      same('the Claude home (plugin cache churn, a transcript)', { [`${D}/.claude-home/plugins/installed_plugins.json`]: '{"version":2}' }, { [`${D}/.claude-home/plugins/installed_plugins.json`]: '{"version":3}', [`${D}/.claude-home/projects/a.jsonl`]: 'x' });
+      same("the host probe's facts", {}, { [`${D}/.host/host.env`]: 'BESPUNKY_HOST_PULSE_SOCKET=' });
+      differs('a file merely NAMED like the home is still an input', {}, { [`${D}/.claude-home.md`]: 'x' });
     }),
 
     // The CLI's two snapshots — the committed base and the working tree — in a project that is a SUBDIRECTORY of its
@@ -120,6 +124,10 @@ export default {
           t.equal(containerInputsDiffer(snapshotAt(base, project), snapshotNow(project)), [], 'records and comments: same');
           write('web/.devcontainer/os-packages.txt', 'jq\n');
           t.equal(containerInputsDiffer(snapshotAt(base, project), snapshotNow(project)), ['.devcontainer/os-packages.txt'], 'an UNTRACKED package list: changed');
+          // The Claude home — even unignored (a project that dropped the line): never read, never a change.
+          write('web/.devcontainer/.claude-home/plugins/installed_plugins.json', '{"version":3}\n');
+          t.ok(!Object.keys(snapshotNow(project)).some((path) => path.includes('.claude-home')), 'the Claude home is read as an input');
+          t.equal(containerInputsDiffer(snapshotAt(base, project), snapshotNow(project)), ['.devcontainer/os-packages.txt'], 'Claude home churn: still only the package list');
           const empty = git('hash-object', '-t', 'tree', '/dev/null');
           t.ok(containerInputsDiffer(snapshotAt(empty, project), snapshotNow(project)).length > 0, 'against the empty tree (no commits yet): changed');
         } finally {
