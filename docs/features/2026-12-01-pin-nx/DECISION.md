@@ -45,3 +45,22 @@ The user chose **"Pin + notice"**.
    `npx --yes create-nx-workspace@24.1.0` and `yarn create nx-workspace` (latest = 24.1.0) built identical workspaces —
    the same files, package.json (its `packageManager: yarn@1.22.22` included), nx.json and yarn.lock.
 3. **A weekly notice, not an alarm, for a newer Nx** — the trigger becomes "Nx released", not the calendar.
+4. **Nothing to migrate.** A project's own Nx is project state, moved by `nx migrate`; the pin decides only the Nx a
+   floor is *laid* with. Moving it is still a release, of `bespunky-house` (house.sh and layers.sh reach consumers through
+   it) and of the payload (versions.ts holds it).
+5. **Kept on purpose:** the `npx nx@latest init` recovery hint in house.sh's NX_RUNTIME_BLOCK (advice for an existing
+   wrapper project, whose Nx is its own); the generated firebase-compat/angularfire comments saying create-nx-workspace
+   installs Nx's newest TypeScript (still true of Nx's own TypeScript); `NPM_CONFIG_PREFIX` in container-engine.sh, until
+   runner-image-e2e observes the Docker fallback without it. The `generator-fixtures-with-peers` CI job stays on the repo's
+   own Nx (23.1.0), because its framework peers must match the repo's installed `@nx/devkit`; so the per-push generator
+   tests run on another Nx major than every new project, a gap the consumer dogfood closes before each release.
+
+## Found in the sanity review (2026-12-01)
+
+- **`nx@<pin> init` was not the pinned init.** Nx's init handler (`init-v2.js` `initHandler`, Nx 23 and 24) installs
+  `nx@latest` into a temp dir and runs *that* init unless `NX_USE_LOCAL=true`; it fell back to the pinned code only when
+  the re-run failed. While latest equals the pin nothing can tell, so every check that ran passed. Both inits now run
+  with `NX_USE_LOCAL=true` inline (observed: `NX_USE_LOCAL=true npx nx@24.0.4 init` writes `installation.version`
+  24.0.4 and fetches nothing). The knob is undocumented, so the consumer dogfood now checks the Nx each `new` laid,
+  which is what will notice the day it stops working, provided the pin then lags Nx's latest.
+- The review's ledger: `reviews/2026-12-01T-sanity-review.md`.

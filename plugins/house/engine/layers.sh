@@ -1,12 +1,13 @@
 # shellcheck shell=bash
-# GENERATED from the @bespunky/nx-tools layer registry (src/layers/*.ts, via `cli.js shell`). DO NOT EDIT.
-# Regenerate with:  node tools/test-layers/run.mjs --write   (CI fails when this file drifts from the registry.)
+# GENERATED from the @bespunky/nx-tools layer registry (src/layers/*.ts) and its Nx pin (NX_VERSION,
+# src/generators/_utils/versions.ts), via `cli.js shell`. DO NOT EDIT.
+# Regenerate with:  node tools/test-layers/run.mjs --write   (CI fails when this file drifts from either.)
 #
 # The pure-bash view of the registry for the two readers that cannot load the package: house.sh, which
-# validates the layers to add before anything is installed, and the SessionStart hook, which must stay a few greps.
-# Sourcing it defines variables and functions only; it runs nothing.
+# validates the layers to add before anything is installed and lays every Nx floor on the pin, and the SessionStart
+# hook, which must stay a few greps. Sourcing it defines variables and functions only; it runs nothing.
 
-# The Nx the floor is laid with (NX_VERSION, generators/_utils/versions.ts).
+# The Nx every floor is laid with: create-nx-workspace@ and nx@ … init (NX_VERSION, generators/_utils/versions.ts).
 HOUSE_NX_VERSION='24.1.0'
 HOUSE_LAYERS='nx,agent,node,js,web,angular,design-system,navigation,firebase,postgres,supabase,ci'
 HOUSE_LAYER_FLOOR='nx'

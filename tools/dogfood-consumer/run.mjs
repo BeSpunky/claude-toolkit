@@ -34,7 +34,9 @@
  *             upgraded workspace builds, lints and passes its tests (`UPGRADE_OK` says the run completed, never that its output
  *             compiles — house.sh says so itself, in UPGRADE_VERIFY).
  *   new-*     a real `house.sh new --local` with the toolkit under test for EVERY preset: agent, node, angular and
- *             angular + --firebase, each with its sanity facts, and build + lint + test where there is an app to build.
+ *             angular + --firebase, each with its sanity facts (among them the Nx it laid, which must be the house's
+ *             pin, NX_VERSION: an NX_CHANNEL in the caller's shell is dropped), and build + lint + test where there is
+ *             an app to build.
  *   new-postgres, new-postgres-node
  *             the `postgres` layer on each host (wrapper, node), from nothing: `new --local --add-layer=postgres`; the project
  *             gains a served app and an upgrade, so the GENERATORS seed its `.bespunky/dev.json`; then a real `nx serve` with
@@ -329,6 +331,14 @@ const ENV = {
 };
 ENV.FORCE_COLOR = '0';   // logs a human reads in an editor, and verdict lines matched by regex
 ENV.NO_COLOR = '1';
+// THE Nx A `new` MUST LAY, read as house.sh reads it: a release that moves NX_VERSION is verified here, so every `new`
+// checks the Nx it actually installed. An NX_CHANNEL left in the caller's shell would lay another, and a PASS table would
+// then vouch for an Nx the release does not ship: it is dropped, and said. Empty for a toolkit that pins no Nx.
+const NX_PIN = spawnSync('bash', ['-c', '. "$1"; printf %s "${HOUSE_NX_VERSION:-}"', '_', join(TOOLKIT, 'plugins/house/engine/layers.sh')], { encoding: 'utf8' }).stdout;
+if (ENV.NX_CHANNEL) {
+  console.log(`dogfood-consumer: ignoring NX_CHANNEL=${ENV.NX_CHANNEL}: every \`new\` here is laid on the pin (${NX_PIN || 'none'}) the release ships.`);
+  delete ENV.NX_CHANNEL;
+}
 
 // ── running things ────────────────────────────────────────────────────────────────────────────────────────
 let logSeq = 0;
@@ -961,6 +971,16 @@ function firewallFact(dir) {
     return [check, false, { detail: e.message.slice(0, 160) }];
   }
 }
+/** The Nx a `new` laid: what the root installed on a node host, what nx.json's wrapper installs on the other. */
+function laidNx(dir, host) {
+  try {
+    return host === 'wrapper' ? readJson(join(dir, 'nx.json')).installation?.version : readJson(join(dir, 'node_modules/nx/package.json')).version;
+  } catch {
+    return undefined;
+  }
+}
+/** The fact that the floor is the pinned Nx, or none for a toolkit that pins none. */
+const pinnedNxFact = (dir, host) => (NX_PIN ? [[`laid on the pinned Nx ${NX_PIN}`, laidNx(dir, host) === NX_PIN, { detail: `nx ${laidNx(dir, host) ?? 'unread'}` }]] : []);
 /** Nx's own "Failed tasks:" list, as task ids. */
 function failedTasks(out) {
   const at = out.indexOf('Failed tasks:');
@@ -981,6 +1001,7 @@ async function stepNew(id) {
     ['a git repo with a clean tree', git(dir, 'status', '--porcelain').stdout === '' && git(dir, 'rev-parse', 'HEAD').status === 0],
     p.host === 'wrapper' ? ['wrapper host: ./nx and no package.json', existsSync(join(dir, 'nx')) && !existsSync(join(dir, 'package.json'))]
       : ['node host: package.json pins @bespunky/nx-tools', readJson(join(dir, 'package.json')).devDependencies?.['@bespunky/nx-tools'] === TOOLKIT_VERSION],
+    ...pinnedNxFact(dir, p.host),
     ...(p.app ? [[`apps/${p.app}/project.json`, existsSync(join(dir, `apps/${p.app}/project.json`))]] : []),
     ...(p.firebase ? [['firebase.json + apps/functions', existsSync(join(dir, 'firebase.json')) && existsSync(join(dir, 'apps/functions/project.json'))], firewallFact(dir)] : []),
   ];
@@ -1161,6 +1182,7 @@ async function stepNewPostgres(id) {
   const missing = road.layers.filter((l) => !st.layers.includes(l));
   record(id, `layers include ${road.layers.join(',')}`, missing.length === 0, { detail: `stamped ${st.layers.join(',')}` });
   record(id, `${road.host} host`, road.host === 'wrapper' ? existsSync(join(dir, 'nx')) && !existsSync(join(dir, 'package.json')) : existsSync(join(dir, 'package.json')));
+  for (const [what, yes, more] of pinnedNxFact(dir, road.host)) record(id, what, yes, more);
   record(id, 'the launcher, the targets and what the provider seeds', ['tools/postgres/postgres.mjs', 'tools/dev/dev.mjs', 'postgres/project.json', ...local.files].every((f) => existsSync(join(dir, f))));
   if (road.provider === 'supabase') record(id, 'one place says the major: config.toml', !existsSync(join(dir, '.bespunky/postgres.json')));
   record(id, 'nothing served yet: no .bespunky/dev.json', !existsSync(join(dir, '.bespunky/dev.json')));

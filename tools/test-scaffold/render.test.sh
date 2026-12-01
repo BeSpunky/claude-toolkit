@@ -308,35 +308,49 @@ else
 fi
 # EVERY FLOOR IS LAID ON THE HOUSE'S PINNED Nx — create-nx-workspace and both `nx init`s. A float coming back would be
 # silent: the scaffold still works, on an Nx nobody ran the generators on (Nx 24's root ESLint config shipped projects
-# with no platform firewall that way). The pin read as house.sh reads it, from layers.sh.
+# with no platform firewall that way). The pin read as house.sh reads it, from layers.sh. An ALLOW-list, not a deny-list:
+# every Nx a command line installs must be the one this run was asked for, so a float nobody thought to name (a tag, an
+# empty version, a versionless init beside the pinned one) fails as surely as `@latest`.
 echo "── the floor is laid on the pinned Nx"
 _nx_pin="$(. "$ENGINE/layers.sh"; printf '%s' "${HOUSE_NX_VERSION:-}")"
 [ -n "$_nx_pin" ] || fail "layers.sh projects no HOUSE_NX_VERSION"
-# A command line (not a comment, not an echoed hint) that would install an Nx nobody chose.
-_floats() { printf '%s\n' "$1" | grep -vE '^[[:space:]]*(#|echo )' | grep -E 'nx@latest|yarn create nx-workspace|create-nx-workspace([[:space:]]|$)'; }
-_prog="$(bash "$HOUSE_SH" new --print-inner --preset=angular "newproj" 2>/dev/null)"
-if in_text "$_prog" -q "npx --yes create-nx-workspace@$_nx_pin " && [ -z "$(_floats "$_prog")" ]; then
-  ok "node scaffold: create-nx-workspace@$_nx_pin, nothing floating"
+# Every Nx install a command line spells (comments and echoed hints are prose): `create-nx-workspace[@v]`, `nx[@v] init`,
+# `nx add <plugin>[@v]`.
+_nx_installs() { printf '%s\n' "$1" | grep -vE '^[[:space:]]*(#|echo )' | grep -oE 'create-nx-workspace(@[^[:space:]]*)?|nx(@[^[:space:]]*)? init|nx add [^[:space:]]+'; }
+# Those that are not <spec> (the create and the inits) or <tag> on `nx add` ('' — it matches the installed Nx on its own).
+_off_spec() {
+  _nx_installs "$1" | while IFS= read -r _i; do
+    case "$_i" in
+      "create-nx-workspace@$2" | "nx@$2 init") ;;
+      "nx add "*) _v="${_i#nx add ?}"; case "$_v" in *@*) _v="@${_v#*@}" ;; *) _v="" ;; esac
+                  [ "$_v" = "$3" ] || printf '%s\n' "$_i" ;;
+      *) printf '%s\n' "$_i" ;;
+    esac
+  done
+}
+# Each init runs Nx's LOCAL implementation: without NX_USE_LOCAL=true, `nx@<pin> init` runs nx@latest's init instead.
+_local_init() { [ -z "$(printf '%s\n' "$1" | grep -vE '^[[:space:]]*(#|echo )' | grep -E 'nx(@[^[:space:]]*)? init' | grep -v 'NX_USE_LOCAL=true npx --yes nx@')" ]; }
+_pinned() { # <what> <program> <the line it must hold> [spec] [tag]
+  local off; off="$(_off_spec "$2" "${4:-$_nx_pin}" "${5:-}")"
+  if in_text "$2" -qF "$3" && [ -z "$off" ] && _local_init "$2"; then
+    ok "$1: ${4:-$_nx_pin}, nothing else"
+  else
+    fail "$1 does not lay the floor on ${4:-$_nx_pin} alone (expected: $3):"; printf '%s\n' "${off:-(an init without NX_USE_LOCAL=true, or the line is missing)}" | sed 's/^/         | /'
+  fi
+}
+_pinned "node scaffold" "$(bash "$HOUSE_SH" new --print-inner --preset=angular "newproj" 2>/dev/null)" "npx --yes create-nx-workspace@$_nx_pin '"
+_pinned "TS-solution scaffold" "$(bash "$HOUSE_SH" new --print-inner --linking=workspaces --preset=angular "newproj" 2>/dev/null)" "npx --yes create-nx-workspace@$_nx_pin '"
+_pinned "wrapper scaffold" "$(bash "$HOUSE_SH" new --print-inner "newproj" 2>/dev/null)" "NX_USE_LOCAL=true npx --yes nx@$_nx_pin init --useDotNxInstallation=true"
+_pinned "wrapper upgrade" "$(bash "$HOUSE_SH" upgrade --print-inner --yes "$FIXW" 2>/dev/null)" "NX_USE_LOCAL=true npx --yes nx@$_nx_pin init --useDotNxInstallation=true"
+_pinned "node-host upgrade" "$(bash "$HOUSE_SH" upgrade --print-inner --yes "$FIX" 2>/dev/null)" "NX_USE_LOCAL=true npx --yes nx@$_nx_pin init --useDotNxInstallation=false"
+_pinned "NX_CHANNEL=next, node scaffold" "$(NX_CHANNEL=next bash "$HOUSE_SH" new --print-inner --preset=angular "newproj" 2>/dev/null)" "npx --yes create-nx-workspace@next '" next @next
+_pinned "NX_CHANNEL=<version>, wrapper scaffold" "$(NX_CHANNEL=24.0.2 bash "$HOUSE_SH" new --print-inner "newproj" 2>/dev/null)" "NX_USE_LOCAL=true npx --yes nx@24.0.2 init" 24.0.2 @24.0.2
+# The channel is spliced into the program as a bare word: anything but a tag or a version is refused before a render.
+_err="$(NX_CHANNEL='next;touch pwned' bash "$HOUSE_SH" new --print-inner "newproj" 2>&1 >/dev/null)" && _rc=0 || _rc=$?
+if [ "$_rc" -ne 0 ] && in_text "$_err" -q "NX_CHANNEL='next;touch pwned' is neither"; then
+  ok "an NX_CHANNEL that is not a tag or a version is refused"
 else
-  fail "the node scaffold does not create on the pinned Nx $_nx_pin:"; _floats "$_prog" | sed 's/^/         | /'
-fi
-_prog="$(bash "$HOUSE_SH" new --print-inner "newproj" 2>/dev/null)"
-if in_text "$_prog" -q "npx --yes nx@$_nx_pin init --useDotNxInstallation=true" && [ -z "$(_floats "$_prog")" ]; then
-  ok "wrapper scaffold: nx@$_nx_pin init, nothing floating"
-else
-  fail "the wrapper scaffold does not init the pinned Nx $_nx_pin:"; _floats "$_prog" | sed 's/^/         | /'
-fi
-_prog="$(bash "$HOUSE_SH" upgrade --print-inner --yes "$FIX" 2>/dev/null)"
-if in_text "$_prog" -q "npx --yes nx@$_nx_pin init --useDotNxInstallation=false" && [ -z "$(_floats "$_prog")" ]; then
-  ok "node-host upgrade: a repo without nx.json gets nx@$_nx_pin init"
-else
-  fail "the node-host upgrade's floor does not init the pinned Nx $_nx_pin:"; _floats "$_prog" | sed 's/^/         | /'
-fi
-_prog="$(NX_CHANNEL=next bash "$HOUSE_SH" new --print-inner --preset=angular "newproj" 2>/dev/null)"
-if in_text "$_prog" -q 'npx --yes create-nx-workspace@next ' && in_text "$_prog" -q 'nx add @nx/angular@next'; then
-  ok "NX_CHANNEL=next overrides the pin for the create and the nx add"
-else
-  fail "NX_CHANNEL=next does not reach the create and the nx add"
+  fail "NX_CHANNEL='next;touch pwned' was not refused (exit $_rc)"
 fi
 
 # THE APP A UPGRADE REFRESHES IS INFERRED BY THE PACKAGE, AT RUN TIME — never by a bash glob over apps/. That glob

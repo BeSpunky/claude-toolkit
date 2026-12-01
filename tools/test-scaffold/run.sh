@@ -27,6 +27,9 @@ export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=init.defaultBranch GIT_CONFIG_VALUE_0
 # Nor must the machine's CI variable. Every runner sets CI=true, and `house.sh upgrade` refuses under it, so a test
 # that runs an upgrade passed on a laptop and failed in CI. A test about that refusal sets CI itself.
 unset CI
+# Nor an NX_CHANNEL left in a developer's shell from a beta-line `new`: house.sh lays every floor on it instead of the pin,
+# so the pin assertions would fail there and nowhere else. A test about the channel sets it itself.
+unset NX_CHANNEL
 
 status=0
 for t in "${tests[@]}"; do

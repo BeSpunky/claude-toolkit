@@ -21,7 +21,8 @@
 # an import across the link, then `nx sync`, typecheck and build — and fails loudly the day any of that breaks.
 #
 # Slow and network-bound by nature, so it is NOT in the pre-push hook and not on every push: it runs weekly, and
-# on changes to the Angular adapter or the linking seam (.github/workflows/angular-ts-solution.yml).
+# on changes to the Angular adapter, the linking seam or the Nx pin (.github/workflows/angular-ts-solution.yml). Run
+# it by hand on every move of the pin, before the release: the consumer dogfood never makes a --preset=ts create.
 #
 # Nx is the one every house floor is laid with, NX_VERSION in the payload's versions.ts as engine/layers.sh projects it
 # (override with NX_VERSION=…): the Nx a `new --linking=workspaces` creates on, so a failure means "the Nx house projects

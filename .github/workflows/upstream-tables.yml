@@ -9,9 +9,9 @@
 #     a publish: the images move on their own schedule, and a publish is not when that reaches anyone.
 #   - tools/supabase-cli/check.mjs → the pinned Supabase CLI's downloads, each against its sha256 (GitHub). A newer release (npm) and the
 #     native runtime's stage (supabase.com) are ::notice:: lines and can fail nothing. No table and no --write.
-#   - tools/nx-pin/check.mjs → the Nx every house floor is laid with (NX_VERSION) is still served, undeprecated, as nx and
-#     create-nx-workspace (npm). A newer Nx is a ::notice:: line and fails nothing: moving the pin is a release the consumer
-#     dogfood verifies. No table and no --write.
+#   - tools/nx-pin/check.mjs → the Nx every house floor is laid with (NX_VERSION) is still served, undeprecated, as every
+#     package a floor installs at it (npm). A newer Nx is a ::notice:: line and fails nothing: moving the pin is a release the
+#     consumer dogfood and the Angular TS-solution tripwire verify. No table and no --write.
 #
 # ON A SCHEDULE, NOT ON EVERY PUSH. These checks fail when UPSTREAM moves (a new @angular/fire, a new Node LTS), not
 # when a commit is wrong. In the per-push test job they turned every unrelated PR red the day upstream released, and —

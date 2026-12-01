@@ -10,7 +10,7 @@
 // TWO ONLY INFORM, and never fail, since neither is wrong with anything shipped. A newer release: moving the pin is a release decision,
 // with `tools/test-supabase/run.mjs` to run first. The native runtime's stage: the layer rests on an alpha, and this says when that
 // changes or can no longer be read. Moving off alpha is news for the docs; it changes no code.
-import { readFileSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -125,4 +125,6 @@ async function main() {
   console.log(`ok: the Supabase CLI ${pin}'s ${pins.length} downloads match their sha256, and the registry has its ${artifacts.length} linux artifacts (latest ${latest ?? 'unread'}; the native runtime is ${stage ?? 'unread'})`);
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) await main();
+// Compared by REAL path: run through a symlinked spelling of the repo, a plain comparison is false and the check would
+// pass by doing nothing.
+if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) await main();

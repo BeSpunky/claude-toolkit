@@ -20,7 +20,7 @@
  * ONE MARK. The check also refuses the brand glyph typed into any mod source outside its projection: a mod
  * that re-types the mark has forked the brand, whatever the projection says.
  */
-import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -122,7 +122,9 @@ function hookSources(dir) {
   );
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+// Compared by REAL path: run through a symlinked spelling of the repo, a plain comparison is false and the tool would
+// pass by doing nothing.
+if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
   const rootArg = process.argv.indexOf('--root');
   const root = rootArg > 0 ? resolve(process.argv[rootArg + 1]) : REPO;
   if (process.argv.includes('--write')) {

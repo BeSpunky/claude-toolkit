@@ -325,26 +325,31 @@ passes "pnpm present in the image is not refused by version"
 grep -qx version "$CALLS" && fail "asked for a version of a non-yarn package manager" || ok "…asking no version"
 
 # The native path has its own road to the same report. Its fake npx is the program's first real command (the create, on
-# the pinned Nx), and yarn is faked alike so the native path never depends on the host having one; the real Node stays,
-# because that is what chooses the native path.
+# the pinned Nx) and dies with 7; yarn is faked too, so the native path never depends on the host having one, and dies
+# with 9 should anything reach it first. The real Node stays, because that is what chooses the native path.
 echo "── native: the program dies"
 mkdir -p "$TMP/native-bin"; cp "$TMP/bin/"* "$TMP/native-bin/"
-for tool in npx yarn; do
-  cat > "$TMP/native-bin/$tool" <<'FAKE'
+cat > "$TMP/native-bin/npx" <<'FAKE'
 #!/usr/bin/env bash
+echo "$*" >> "$CALLS.npx"
 [ -z "${FAKE_CREATES:-}" ] || mkdir -p "$FAKE_CREATES"
 exit 7
 FAKE
-  chmod +x "$TMP/native-bin/$tool"
-done
+cat > "$TMP/native-bin/yarn" <<'FAKE'
+#!/usr/bin/env bash
+exit 9
+FAKE
+chmod +x "$TMP/native-bin/npx" "$TMP/native-bin/yarn"
 native() {
-  : > "$CALLS"
+  : > "$CALLS"; : > "$CALLS.npx"
   out="$(env PATH="$TMP/native-bin:$PATH" PROJECTS_DIR="$TMP/projects" "$@" bash "$HOUSE_SH" new --github --preset=angular shop 2>&1)"
   rc=$?
 }
 native
 grep -qF "running the generators natively" <<< "$out" && ok "takes the native path" || fail "not native, so this case tests nothing: $out"
 [ "$rc" -eq 7 ] && ok "the program's own exit code" || fail "exit $rc, not 7: $out"
+nx_pin="$(. "$ENGINE/layers.sh"; printf '%s' "$HOUSE_NX_VERSION")"
+grep -q "^--yes create-nx-workspace@$nx_pin shop " "$CALLS.npx" && ok "…from its first command, the create on the pinned Nx" || fail "npx was asked: $(cat "$CALLS.npx")"
 grep -q "^NEW_FAILED $TMP/projects/shop (exit 7)" <<< "$out" && ok "NEW_FAILED, naming the project" || fail "no NEW_FAILED: $out"
 grep -qF "not created" <<< "$out" && ok "says nothing was created" || fail "does not say what is left: $out"
 grep -qF "UPGRADE_FAILED" <<< "$out" && fail "a scaffold reported as an upgrade" || ok "no upgrade advice"

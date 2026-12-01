@@ -1400,6 +1400,28 @@ checkAsync('persistence: an archive tool needs no mount, and no layer mounts ove
 // The Postgres closures table, OFFLINE (tools/postgres-debs/project.mjs re-asks the archive on a schedule and before a
 // publish): it covers the pins, it is exactly what the tool writes (so a hand-edit shows), and the selection rules hold
 // against indexes with the futures that would break them.
+// THE Nx PIN, offline: house.sh hands it to npx as it is, so a range or a tag here floats every floor again while each
+// render still looks pinned; and its weekly check must read the pin the payload holds and judge the registry truthfully.
+checkAsync('the Nx pin: an exact version, read by its check as the payload pins it, judged offline', async (ok) => {
+  const { NX_VERSION } = require_(join(BUILD, 'src/generators/_utils/versions'));
+  const { parseVersion } = (await import('../check-release-invariants/rules.cjs')).default;
+  ok(parseVersion(NX_VERSION) !== null, `NX_VERSION is '${NX_VERSION}', not an exact version`);
+  const nxPin = await import('../nx-pin/check.mjs');
+  ok(nxPin.pinnedNx(readFileSync(join(PAYLOAD, 'src/generators/_utils/versions.ts'), 'utf8')) === NX_VERSION, 'the check reads the Nx version the payload pins');
+  const plugins = nxPin.layerPlugins(PROJECTION);
+  ok(plugins.join() === registry.LAYERS.map((l) => l.nxPlugin).filter(Boolean).join(), `the check reads the layers' Nx plugins from layers.sh: ${plugins}`);
+  const served = (latest, deprecated = {}) => Object.fromEntries(['nx', 'create-nx-workspace'].map((name) => [name, { 'dist-tags': { latest }, versions: { '1.2.0': deprecated[name] ? { deprecated: deprecated[name] } : {} } }]));
+  const packages = ['nx', 'create-nx-workspace'];
+  const fine = nxPin.judge('1.2.0', served('1.2.0'), packages);
+  ok(fine.faults.length === 0 && fine.notices.length === 0, `served and current: nothing said (${JSON.stringify(fine)})`);
+  ok(nxPin.judge('1.2.0', served('1.1.0'), packages).notices.length === 0, 'an older `latest` is no news');
+  ok(/1\.3\.0 is out and/.test(nxPin.judge('1.2.0', served('1.3.0'), packages).notices.join()), 'a newer Nx is said');
+  ok(/2\.0\.0 is out, a new MAJOR,/.test(nxPin.judge('1.2.0', served('2.0.0'), packages).notices.join()), 'a newer major is said as one');
+  ok(nxPin.judge('1.2.0', { nx: { versions: { '1.2.0': {} } }, 'create-nx-workspace': { versions: { '1.2.0': {} } } }, packages).notices.length === 1, 'an unread `latest` is said');
+  ok(/create-nx-workspace@1\.2\.0 is not on the registry/.test(nxPin.judge('1.2.0', { nx: served('1.2.0').nx }, packages).faults.join()), 'a package without the pin is a fault');
+  ok(/nx@1\.2\.0 is deprecated: pulled/.test(nxPin.judge('1.2.0', served('1.2.0', { nx: 'pulled' }), packages).faults.join()), 'a deprecated pin is a fault');
+  ok(/not an exact version/.test(nxPin.judge('^1.2.0', served('1.2.0'), packages).faults.join()), 'a range is a fault, never a throw');
+});
 checkAsync('postgres closures: the table covers the pins, is exactly what its tool renders, and libpq5 is selected by major', async (ok) => {
   const { buildClosure, parsePackages, pinnedDownloads, render, selectPackages, signedBy } = await import('../postgres-debs/closure.mjs');
   {

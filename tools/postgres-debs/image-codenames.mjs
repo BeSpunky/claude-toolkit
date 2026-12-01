@@ -20,7 +20,7 @@
 // the message names which table lacks the release and how to add it; then release. Exit 0 ok, 1 a table lacks it, 2 could not tell.
 //
 //   node tools/postgres-debs/image-codenames.mjs
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, realpathSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pinnedList } from './closure.mjs';
@@ -140,7 +140,9 @@ async function main() {
   console.log(`ok: all ${images.length} composed images are on a release ${tables.map(({ what, covers }) => `${what} cover (${covers.join(', ')})`).join(' and ')}, or stated above`);
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+// Compared by REAL path: run through a symlinked spelling of the repo, a plain comparison is false and the check would
+// pass by doing nothing.
+if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
   main().catch((error) => {
     console.error(`could not tell: ${error.message}`);
     process.exit(2);

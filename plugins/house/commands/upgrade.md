@@ -346,7 +346,7 @@ mid-way. Step 1 may matter again, and the gate is cheap.
   fail: preflight requires a clean tree, so the restore point is simply `HEAD`.)
 
 - **`[layers] ensure nx: …`** — the repo had no `nx.json`, so the upgrade laid the **Nx floor** in place
-  (`nx init`). Not an error: the floor is always ensured, because every house generator and migration runs
+  (`nx init`, on the house's pinned Nx, never the newest). Not an error: the floor is always ensured, because every house generator and migration runs
   through Nx; everything *above* it stays opt-in. Relay which host it chose, since it decides what the repo
   gained. With a `package.json`, Nx went into `node_modules` through the project's own package manager. With
   **none** (a Python, Go or docs repo), Nx came through its **wrapper**: the repo gains `nx.json`, `./nx`,
