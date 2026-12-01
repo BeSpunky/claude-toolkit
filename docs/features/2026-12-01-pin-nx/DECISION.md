@@ -64,3 +64,33 @@ The user chose **"Pin + notice"**.
   24.0.4 and fetches nothing). The knob is undocumented, so the consumer dogfood now checks the Nx each `new` laid,
   which is what will notice the day it stops working, provided the pin then lags Nx's latest.
 - The review's ledger: `reviews/2026-12-01T-sanity-review.md`.
+
+## The review's open items, decided (2026-12-02)
+
+- **The node-host `nx init`** (an upgrade of a `package.json` repo with no nx.json) is rendered by the tests but run by no
+  dogfood road. Observed by hand instead, through house.sh, on a bare `package.json` repo: `UPGRADE_OK`, Nx 24.1.0.
+  Not made a road: its floor is one command the render test pins, and a road costs every dogfood minutes.
+- **`NX_USE_LOCAL` has an observer only while the pin lags Nx's latest.** Observed through house.sh on both hosts with
+  `NX_CHANNEL=24.0.7` (older than latest): the node host installed nx 24.0.7, the wrapper `new` wrote
+  `installation.version` 24.0.7. Accepted: the day it lags, the weekly notice says so and the next dogfood checks it.
+- **The concluded `dogfood-baseline-056` record** still lists this as a follow-up. Left as written (a concluded record
+  is not rewritten); this package names it as its origin.
+- **The Angular tripwire's override stays `NX_VERSION`** — one script, one exact version — beside house.sh's
+  `NX_CHANNEL`, which also takes a dist-tag.
+- **Reported, not fixed:** the main guard that compares paths without resolving symlinks also lives in shipped files of
+  other plugins (voice's hooks and MCP server, workflow's `standing.mjs`, the payload's shared-browser runtime); each
+  fix owes its own plugin's release.
+
+## Verification (2026-12-02)
+
+- `node tools/dogfood-consumer/run.mjs --only=consumer,new-agent,new-node,new-angular,new-angular-firebase` → PASS,
+  95/95 in 7m31s: the released consumer upgraded with this tree (second upgrade a no-op; build, lint, test), then a
+  real `new --local` for agent, node, angular and angular + firebase, each "laid on the pinned Nx 24.1.0", the Firebase
+  one with its platform firewall. Not run: the postgres and supabase roads, whose floors are the agent and node ones.
+- `bash tools/test-angular-ts-solution/run.sh` → ok on Nx 24.1.0 (before the review; the review changed its header only).
+- `node tools/nx-pin/check.mjs` → ok for create-nx-workspace, nx, @nx/workspace, @nx/devkit and @nx/angular at 24.1.0.
+- test-layers 118 passed; test-scaffold all files; check-runner-image test PASS; release invariants hold (payload
+  0.57.2, bespunky-house 0.56.0).
+- The self-upgrade (`house.sh upgrade --local .`): the stamp and the `@bespunky/nx-tools` pin moved to 0.57.2, as this
+  release owes. The rest of its diff was the 0.57.0 Claude-home move this repo has not taken yet (a container rebuild);
+  not this effort's, so not committed, as the last release did.
