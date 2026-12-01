@@ -45,10 +45,12 @@ import {
   loadTypeScript,
   type ClassicTypeScript,
   type TsArrayLiteralExpression,
+  type TsExportAssignment,
   type TsNode,
   type TsObjectLiteralExpression,
   type TsPropertyAssignment,
   type TsSourceFile,
+  type TsVariableStatement,
 } from '../generators/_utils/typescript-api';
 import { type Platform, PLATFORMS, PLATFORM_MEANING, platformTag, reachable } from './platform';
 import { type DeclaredBans, type PlatformExternals, matchesExternal } from './externals';
@@ -238,8 +240,9 @@ export type FirewallEdit =
 /**
  * Insert the whole firewall into a config that declares none. Unchanged (no `changes`) when the firewall — or the
  * 0.49 shape, which is the migration's to upgrade — is already there; `refused` when the config cannot be edited
- * safely (no `export default [ … ]`, the rule configured in more than one place or by an expression, no usable
- * TypeScript) — the reason says which.
+ * safely (no exported array it can find — `exportedArray` —, the rule configured in more than one place or by an
+ * expression, options that read a name declared where the firewall must already be in force — `declarationsAnchor` —,
+ * no usable TypeScript) — the reason says which.
  */
 export function insertPlatformFirewall(source: string, sourcePath: string, externals: PlatformExternals, nx: string): FirewallEdit {
   if (hasPlatformFirewall(source) || legacyConstraints(source, sourcePath)?.length) return { source, changes: [], notes: [] };
@@ -527,11 +530,11 @@ function constraintsOf(ts: ClassicTypeScript, options: TsObjectLiteralExpression
 }
 
 /**
- * Write the firewall: the `platformConstraints` declaration and the workspace's hoisted options above the
- * `export default` statement, the workspace's entry for the rule replaced by `moduleBoundaries(platformConstraints)`
- * (or, when it configures the rule nowhere, a block of the firewall's own), the scoped blocks after the exported
- * array's last element — plus any `extra` removals (the upgrade's), applied in the same pass, inside the hoisted
- * options or elsewhere.
+ * Write the firewall: the `platformConstraints` declaration and the workspace's hoisted options above the first
+ * statement that calls `moduleBoundaries` (`declarationsAnchor`), the workspace's entry for the rule replaced by
+ * `moduleBoundaries(platformConstraints)` (or, when it configures the rule nowhere, a block of the firewall's own),
+ * the scoped blocks after the exported array's last element — plus any `extra` removals (the upgrade's), applied in
+ * the same pass, inside the hoisted options or elsewhere.
  */
 function spliceFirewall(
   source: string,
@@ -544,7 +547,7 @@ function spliceFirewall(
   if (!ts) return { refused: 'no usable TypeScript to read it with' };
   const sf = parse(ts, source, sourcePath);
   const exported = exportedArray(ts, sf);
-  if (!exported) return { refused: 'it has no `export default [ … ]` (or `export default fn([ … ])`) to extend' };
+  if (!exported) return { refused: `it exports no array to extend (${EXTENDABLE})` };
   for (const name of [OPTIONS, ENTRY]) {
     if (identifierUsed(ts, sf, name)) return { refused: `it already uses the name \`${name}\`, which the firewall declares` };
   }
@@ -552,6 +555,8 @@ function spliceFirewall(
   if ('refused' in entries) return entries;
   const entry = entries[0];
   const { statement, array } = exported;
+  const anchor = declarationsAnchor(ts, sf, source, statement, entry);
+  if ('refused' in anchor) return anchor;
 
   const changes: string[] = [];
   const notes: string[] = [];
@@ -592,7 +597,9 @@ function spliceFirewall(
   } else {
     edits.push(...extra);
     const pluginImport = defaultImportOf(ts, sf, PLUGIN);
-    plugin = pluginImport ?? (identifierUsed(ts, sf, 'nx') ? 'nxPlugin' : 'nx');
+    const read = new Set(identifiersIn(ts, sf));
+    plugin = pluginImport ?? PLUGIN_NAMES.find((name) => !read.has(name));
+    if (!plugin) return { refused: `it already uses ${PLUGIN_NAMES.map((name) => `\`${name}\``).join(' and ')}, the names the firewall imports ${PLUGIN} as` };
     if (!pluginImport) {
       const imports = sf.statements.filter((s) => ts.isImportDeclaration(s));
       const at = imports.length ? imports[imports.length - 1].getEnd() : 0;
@@ -602,7 +609,7 @@ function spliceFirewall(
   }
   changes.push(`scoped by file: tests and tool configs are not judged; the SSR server half of a web app may reach server code`);
 
-  const statementStart = lineStart(source, statement.getStart(sf));
+  const statementStart = anchor.at;
   const blankBefore = statementStart === 0 || /\n[ \t]*\n$/.test(source.slice(0, statementStart)) ? '' : '\n';
   const declarations = [...constraintsDeclaration(bans, nx), '', ...optionsDeclaration(options, severity)];
   edits.push({ type: ChangeType.Insert, index: statementStart, text: `${blankBefore}${declarations.join('\n')}\n\n` });
@@ -634,16 +641,89 @@ function dedent(text: string, indent: string): string {
     .join('\n');
 }
 
-/** `export default [ … ]`, or `export default someConfig([ … ], …)` (defineConfig and the like) — its array. */
+/** What the firewall can extend: a config whose exported array it can find (`exportedArray`). Said in every refusal. */
+const EXTENDABLE = '`export default [ … ]`, `export default fn([ … ])`, or `export default <name>` where `<name>` is a top-level `const` holding either';
+
+/** The names the firewall imports @nx/eslint-plugin as, when the config does not import it — the first one free. */
+const PLUGIN_NAMES = ['nx', 'nxPlugin'];
+
+/**
+ * The array the config exports, and the statement that holds it: `export default [ … ]`, `export default
+ * someConfig([ … ], …)` (defineConfig and the like), or either one bound to a top-level `const` the config exports by
+ * name — `const eslintConfig = [ … ];\nexport default eslintConfig;`, the root config Nx writes since 24 (frozen in
+ * tools/test-generators/cases/platform.mjs). Only a `const`: a `let` or `var` can be given another array before it is
+ * exported, and the firewall's blocks would land in the one that is not.
+ */
 function exportedArray(ts: ClassicTypeScript, sf: TsSourceFile): { statement: TsNode; array: TsArrayLiteralExpression } | null {
-  for (const statement of sf.statements) {
-    if (!ts.isExportAssignment(statement)) continue;
-    const expression = statement.expression;
-    if (ts.isArrayLiteralExpression(expression)) return { statement, array: expression };
-    if (ts.isCallExpression(expression) && expression.arguments[0] && ts.isArrayLiteralExpression(expression.arguments[0])) {
-      return { statement, array: expression.arguments[0] };
-    }
+  const statement = sf.statements.find((s) => ts.isExportAssignment(s)) as TsExportAssignment | undefined;
+  if (!statement) return null;
+  const direct = configArray(ts, statement.expression);
+  if (direct) return { statement, array: direct };
+  if (!ts.isIdentifier(statement.expression)) return null;
+  const name = statement.expression.text;
+  for (const declaring of sf.statements) {
+    if (!ts.isVariableStatement(declaring) || !(declaring.declarationList.flags & ts.NodeFlags.Const)) continue;
+    const binding = declaring.declarationList.declarations.find((d) => ts.isIdentifier(d.name) && d.name.text === name);
+    const array = binding?.initializer && configArray(ts, binding.initializer);
+    if (array) return { statement: declaring, array };
   }
+  return null;
+}
+
+/**
+ * Where the firewall's declarations go (the start of a line): above the first top-level statement that calls
+ * `moduleBoundaries` as it is evaluated — the one holding the exported array, or an earlier one holding the workspace's
+ * rule entry (`const base = [ …the rule… ];\nconst eslintConfig = [...base];`) — since a `const` read before its
+ * declaration throws. An entry inside a function runs where the function is called, not where it is written, so it
+ * does not move that point. Above the JSDoc attached to that statement too, which documents it (`/** @type … *\/`), not
+ * the firewall. Refused when the hoisted options read a name a top-level variable declares at or after that point (a
+ * statement sharing its line included): they would read it before it exists.
+ */
+function declarationsAnchor(
+  ts: ClassicTypeScript,
+  sf: TsSourceFile,
+  source: string,
+  exported: TsNode,
+  entry: RuleEntry | undefined,
+): { at: number } | { refused: string } {
+  const statements = [...sf.statements];
+  const holding = (node: TsNode) => statements.findIndex((s) => s.getStart(sf) <= node.getStart(sf) && node.getEnd() <= s.getEnd());
+  const inFunction = (node: TsNode) => {
+    for (let up = node.parent; up && up !== sf; up = up.parent) if (ts.isFunctionLike(up)) return true;
+    return false;
+  };
+  const statement = statements[Math.min(statements.indexOf(exported), entry && !inFunction(entry.value) ? holding(entry.value) : Infinity)];
+  const trivia = source.slice(statement.getFullStart(), statement.getStart(sf));
+  const doc = statement.getFullStart() + trivia.lastIndexOf('/**');
+  const attached = doc >= statement.getFullStart() && /^[ \t]*$/.test(source.slice(lineStart(source, doc), doc)) && /^\/\*\*[\s\S]*?\*\/[ \t]*(\r?\n[ \t]*)?$/.test(source.slice(doc, statement.getStart(sf)));
+  const at = lineStart(source, attached ? doc : statement.getStart(sf));
+  if (entry?.options) {
+    const declaredFromHere = new Set(
+      statements.filter((s) => s.getEnd() > at && ts.isVariableStatement(s)).flatMap((s) => (s as TsVariableStatement).declarationList.declarations.flatMap((d) => identifiersIn(ts, d.name))),
+    );
+    const read = identifiersIn(ts, entry.options).find((name) => declaredFromHere.has(name));
+    if (read) return { refused: `its ${RULE} options read \`${read}\`, which it declares no earlier than the statement the firewall's declarations must precede` };
+  }
+  return { at };
+}
+
+/** The names read under `node`, in source order — every identifier but a property's key and a member's name. */
+function identifiersIn(ts: ClassicTypeScript, node: TsNode): string[] {
+  const names: string[] = [];
+  const visit = (child: TsNode): void => {
+    if (ts.isIdentifier(child)) names.push(child.text);
+    else if (ts.isPropertyAssignment(child)) visit(child.initializer);
+    else if (ts.isPropertyAccessExpression(child)) visit(child.expression);
+    else ts.forEachChild(child, visit);
+  };
+  visit(node);
+  return names;
+}
+
+/** `[ … ]`, or `fn([ … ], …)` — the config array an expression is. */
+function configArray(ts: ClassicTypeScript, expression: TsNode): TsArrayLiteralExpression | null {
+  if (ts.isArrayLiteralExpression(expression)) return expression;
+  if (ts.isCallExpression(expression) && expression.arguments[0] && ts.isArrayLiteralExpression(expression.arguments[0])) return expression.arguments[0];
   return null;
 }
 

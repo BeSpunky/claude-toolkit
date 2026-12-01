@@ -4,7 +4,7 @@
  *
  *   node tools/dogfood-consumer/run.mjs [--released=<ref>] [--toolkit=<path>] [--only=<steps>]
  *                                       [--workdir=<dir>] [--no-staging] [--keep]
- *   node tools/dogfood-consumer/run.mjs --self-test          (the upstream-cause recognisers on recorded output; offline)
+ *   node tools/dogfood-consumer/run.mjs --self-test          (the recognisers and the baseline's pure logic; offline)
  *
  * NETWORK, MINUTES (~20–45), npm registry + yarn installs. NOT CI and NOT the pre-push hook — a release gate a
  * human (or the agent doing the release) runs before bumping `engine/nx-tools/package.json`. Node built-ins only.
@@ -19,7 +19,13 @@
  * upgrading, and a new project being created — and this tool walks both, every time:
  *
  *   released  `house.sh new --preset=angular --firebase [--staging] coach web` from a temporary DETACHED worktree
- *             of --released (default `development`, the integration line: what consumers run today).
+ *             of --released. The released `new` installs its nx-tools from the REGISTRY, so a baseline is a commit
+ *             whose payload version npm has: the default is the newest such commit on the production line (as the
+ *             branch model's projection names it, its remote copy when there is one — usually its tip; what consumers
+ *             run today; the label says when the registry has a newer one, i.e. the remote is not fetched), and an
+ *             explicit --released whose version npm does not have is refused before anything runs (exit 2).
+ *             Never the integration line by default: it carries bumps that are not published until they reach
+ *             production (0.56.2 on 2026-12-01), and its released `new` dies in the install.
  *   seed      the shapes reporting projects actually grew, ONE COMMIT EACH (SEEDS below — data; a future reporting
  *             project's shape is one more entry).
  *   upgrade   on a work branch, `house.sh upgrade --local --yes .` with the toolkit UNDER TEST: UPGRADE_OK and none
@@ -86,6 +92,7 @@ import {
   appendFileSync, closeSync, existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, readdirSync, readlinkSync,
   rmSync, writeFileSync,
 } from 'node:fs';
+import { createRequire } from 'node:module';
 import { connect, createServer } from 'node:net';
 import { homedir, tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
@@ -93,9 +100,12 @@ import { fileURLToPath } from 'node:url';
 
 // ── arguments ─────────────────────────────────────────────────────────────────────────────────────────────
 const HERE = dirname(fileURLToPath(import.meta.url));
+// The repo's one version ordering (the release invariants' rule), not a second copy of semver.
+const { compareVersions } = createRequire(import.meta.url)('../check-release-invariants/rules.cjs');
 const USAGE = readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(2, 7).map((l) => l.replace(/^ \* ?/, '')).join('\n');
 
-const opts = { released: 'development', toolkit: resolve(HERE, '../..'), only: null, workdir: null, staging: true, keep: false };
+// `released: null` is the newest PUBLISHED baseline (resolveReleased), never a fixed branch name.
+const opts = { released: null, toolkit: resolve(HERE, '../..'), only: null, workdir: null, staging: true, keep: false };
 for (const a of process.argv.slice(2)) {
   const [k, v] = a.includes('=') ? [a.slice(0, a.indexOf('=')), a.slice(a.indexOf('=') + 1)] : [a, undefined];
   if (k === '--released' && v) opts.released = v;
@@ -150,6 +160,50 @@ function classifyUpstream(out) {
   return found;
 }
 
+// ── the baseline's pure logic (here, above --self-test, which checks it offline) ─────────────────────────────
+// Where a released tab label draws its badge's text colour, by the shape the toolkit shipped it in, newest first. One
+// pattern per shape, both finding the literal and replacing it, so the two can never disagree about where it is. Each
+// moves the same literal onto the design system's token, the way the file tells the project to, so `survives` asks
+// one question of every baseline.
+const ON_PRIMARY = "getComputedStyle(document.documentElement).getPropertyValue('--ds-color-on-primary').trim()";
+const TAB_LABEL_TEXT = [
+  // 0.56.0 on: the drawing is the house's region; how the badge LOOKS is `badgeStyle()`, the project's, below it.
+  { shape: "0.56+: `text: '#ffffff'` in badgeStyle(), below the house region", at: /(@bespunky\/worktree-tab-label:end[\s\S]*?\bfunction badgeStyle\b[\s\S]*?\btext: )'#ffffff'/ },
+  // Before 0.56.0: the whole file was the house's, the colour inline where the initial is drawn.
+  { shape: "before 0.56: `ctx.fillStyle = '#ffffff';` inline", at: /(\bctx\.fillStyle = )'#ffffff'(?=;)/ },
+];
+/** The tab label with its badge text colour on the token, or null when it has none of the shapes above. */
+function tokeniseTabLabel(src) {
+  const shape = TAB_LABEL_TEXT.find((t) => t.at.test(src));
+  return shape ? src.replace(shape.at, (_, head) => `${head}${ON_PRIMARY}`) : null;
+}
+
+/** What `npm view <pkg> versions --json` answered: { versions } (a lone version is printed as a bare string), or
+ *  { error }: the cause, from the error object `--json` writes to stdout — stderr's last line is only the debug log. */
+function registryAnswer({ status, stdout, stderr, error }) {
+  let json;
+  try { json = JSON.parse(stdout); } catch { /* not JSON */ }
+  if (status === 0 && json != null && !json.error) return { versions: [json].flat() };
+  const lines = (stderr ?? '').split('\n').map((l) => l.replace(/^npm (?:error|ERR!)\s*/, '').trim()).filter((l) => l && !/complete log of this run/i.test(l));
+  const said = /^code \S+$/.test(lines[0] ?? '') && lines[1] ? `${lines[0].slice(5)}: ${lines[1]}` : lines[0];
+  return { error: json?.error ? [json.error.code, String(json.error.summary ?? '').split('\n')[0]].filter(Boolean).join(': ') : error?.message || said || `no answer (exit ${status})` };
+}
+
+/** The first commit of `history` (newest first, lazy) whose payload version the registry has — or null. */
+function newestPublished(history, versions) {
+  for (const commit of history) if (versions.has(commit.version)) return commit;
+  return null;
+}
+
+/** What the run says it tests against: the ref, the commit, its version — and why that is not the tip, or not the
+ *  registry's newest, whenever either is so (an unfetched remote picks an older baseline than consumers have). */
+function baselineLabel({ ref, pick, tip, newest }) {
+  const notes = [`the newest published on ${ref}`];
+  if (pick.sha !== tip.sha) notes.push(`its tip pins ${tip.version}, not published yet`);
+  if (newest !== pick.version) notes.push(`the registry's newest is ${newest}: is ${ref} fetched?`);
+  return `${ref} @ ${pick.sha.slice(0, 7)} (nx-tools ${pick.version}, ${notes.join('; ')})`;
+}
+
 if (opts.selfTest) {
   const cases = [
     ['yarn', 'error @firebase/ai@3.0.0: The engine "node" is incompatible with this module. Expected version ">=24.12.0". Got "22.23.2"\nerror Found incompatible module.',
@@ -163,13 +217,40 @@ if (opts.selfTest) {
     ['unrecognised', 'NX   Cannot find module @nx/angular\nerror Command failed with exit code 1.', [], undefined],
   ];
   let bad = 0;
+  const check = (name, okCase, said) => { if (!okCase) bad++; console.log(`${okCase ? 'ok  ' : 'FAIL'}  ${name}: ${said}`); };
   for (const [name, out, want, rerun] of cases) {
     const got = classifyUpstream(out);
-    const okCase = JSON.stringify(got.map((g) => g.text)) === JSON.stringify(want) && (got[0]?.cause.rerun === rerun);
-    if (!okCase) bad++;
-    console.log(`${okCase ? 'ok  ' : 'FAIL'}  ${name}: ${JSON.stringify(got.map((g) => g.text))}${got[0]?.cause.rerun ? ` (rerun: ${got[0].cause.rerun})` : ''}`);
+    check(name, JSON.stringify(got.map((g) => g.text)) === JSON.stringify(want) && (got[0]?.cause.rerun === rerun),
+      `${JSON.stringify(got.map((g) => g.text))}${got[0]?.cause.rerun ? ` (rerun: ${got[0].cause.rerun})` : ''}`);
   }
-  console.log(bad ? `${bad} self-test case(s) failed` : 'self-test: every upstream recogniser OK');
+  // The seed's tab label, against every shape the toolkit has shipped it in: today's template, and the stock shapes the
+  // 0.56.0 rung recognises — this script's own repo, whatever --toolkit says. A template that moves its colour fails
+  // here, in a second, not twenty minutes into a run.
+  const payloadSrc = join(HERE, '../../plugins/house/engine/nx-tools/src');
+  const stockDir = join(payloadSrc, 'migrations/0.56.0/house-regions/stock/tab-label');
+  const labels = [join(payloadSrc, 'generators/worktree-tab-label/files/worktree-tab-label.ts.tpl'), ...readdirSync(stockDir).map((f) => join(stockDir, f))];
+  for (const file of labels) {
+    const src = readFileSync(file, 'utf8');
+    const out = tokeniseTabLabel(src);
+    check(`tab label ${file.slice(payloadSrc.length + 1)}`, TAB_LABEL_TEXT.filter((t) => t.at.test(src)).length === 1 && out?.includes(ON_PRIMARY) && !out.includes("'#ffffff'"),
+      out ? 'one shape, tokenised' : 'no shape matches');
+  }
+  const registry = [
+    ['npm view, one version', { status: 0, stdout: '"0.56.1"\n' }, { versions: ['0.56.1'] }],
+    ['npm view, several', { status: 0, stdout: '["0.55.0", "0.56.1"]\n' }, { versions: ['0.55.0', '0.56.1'] }],
+    ['npm view, unreachable', { status: 1, stdout: '{"error":{"code":"ECONNREFUSED","summary":"request to http://127.0.0.1:9/@bespunky%2fnx-tools failed, reason: connect ECONNREFUSED 127.0.0.1:9","detail":"x"}}\n', stderr: 'npm error code ECONNREFUSED\nnpm error A complete log of this run can be found in: /x/debug-0.log\n' },
+      { error: 'ECONNREFUSED: request to http://127.0.0.1:9/@bespunky%2fnx-tools failed, reason: connect ECONNREFUSED 127.0.0.1:9' }],
+    ['npm view, stderr only', { status: 1, stdout: '', stderr: 'npm error code E404\nnpm error 404 Not Found\nnpm error A complete log of this run can be found in: /x/debug-0.log\n' }, { error: 'E404: 404 Not Found' }],
+    ['npm view, timed out', { status: null, stdout: '', stderr: '', error: new Error('spawnSync npm ETIMEDOUT') }, { error: 'spawnSync npm ETIMEDOUT' }],
+  ];
+  for (const [name, answer, want] of registry) check(name, JSON.stringify(registryAnswer(answer)) === JSON.stringify(want), JSON.stringify(registryAnswer(answer)));
+  const history = [{ sha: 'c'.repeat(40), version: '0.57.1' }, { sha: 'b'.repeat(40), version: '0.56.1' }, { sha: 'a'.repeat(40), version: '0.55.0' }];
+  const pick = newestPublished(history, new Set(['0.55.0', '0.56.1']));
+  check('baseline: the tip unpublished', pick?.version === '0.56.1' && baselineLabel({ ref: 'origin/main', pick, tip: history[0], newest: '0.56.1' }) === 'origin/main @ bbbbbbb (nx-tools 0.56.1, the newest published on origin/main; its tip pins 0.57.1, not published yet)', pick?.version);
+  const stale = newestPublished(history.slice(1), new Set(['0.56.1', '0.57.1']));
+  check('baseline: the ref behind the registry', baselineLabel({ ref: 'origin/main', pick: stale, tip: history[1], newest: '0.57.1' }).endsWith("the registry's newest is 0.57.1: is origin/main fetched?)"), stale?.version);
+  check('baseline: nothing published', newestPublished(history, new Set(['0.1.0'])) === null, 'null');
+  console.log(bad ? `${bad} self-test case(s) failed` : 'self-test: every recogniser and the baseline logic OK');
   process.exit(bad ? 1 : 0);
 }
 
@@ -529,7 +610,9 @@ export const onInquiryCreated = onDocumentCreated(
       // project does next: `nx sync`, the command the firewall's guidance names. The RELEASED toolkit decides what that means,
       // so the shape stays true on both sides of the firewall: released WITH it, the sync generator tags the library (a tagged
       // lint baseline; a project cannot stay untagged and green); released WITHOUT it, the sync has nothing to do, the library
-      // reaches the upgrade untagged, and the 0.50.0 rung must classify it. `survives` asserts the tag either way.
+      // reaches the upgrade untagged, and the 0.50.0 rung must classify it. Released on Nx 24 by a toolkit before 0.57.1, the
+      // firewall was never written (its writer could not read Nx 24's root config), so the sync has nothing to do there
+      // either, and the firewall the upgrade brings must classify it as it arrives. `survives` asserts the tag every way.
       const [bin, pre] = nx(c.dir);
       const r = await run('seed-brand-lib-generate', bin, [...pre, 'g', '@nx/angular:library', '--directory=packages/brand', '--name=brand',
         `--importPath=@${c.name}/brand`, '--prefix=lib', '--unitTestRunner=none', '--linter=eslint', '--style=css', '--no-interactive'], { cwd: c.dir, timeoutMs: 10 * 60_000 });
@@ -552,8 +635,10 @@ export const onInquiryCreated = onDocumentCreated(
     id: 'customised-shared-files',
     message: 'feat(design-system): our own exports, docs and a tokenised tab label',
     async apply(c) {
-      // The 0.56.0 reporter's shape: the three files the house used to rewrite whole, each extended the way a project is
+      // The 0.56.0 reporter's shape: the three files the house shares with a project, each extended the way a project is
       // told to — exports published from the barrel, a section of its own in STRUCTURE.md, the tab label's colours on tokens.
+      // On a released consumer from before 0.56.0 the whole of each file was the house's; from 0.56.0 on, each carries a
+      // house region and the project's part sits outside it. Either way the project's own lines must survive the upgrade.
       const ds = join(c.dir, 'packages/design-system');
       const barrel = join(ds, 'src/index.ts');
       must(existsSync(barrel), `${barrel} is missing — the released consumer has no design system where expected`);
@@ -562,23 +647,23 @@ export const onInquiryCreated = onDocumentCreated(
       appendFileSync(barrel, "\nexport { DsMotion } from './lib/ds-motion';\nexport { dsToken } from './lib/ds-token';\n");
       appendFileSync(join(ds, 'STRUCTURE.md'), '\n## Motion\n\nOur motion API: `DsMotion`, and `dsToken()` for any token by name.\n');
       const tab = join(c.dir, `apps/${c.app}/src/app/worktree-tab-label.ts`);
-      const src = readFileSync(tab, 'utf8');
-      must(src.includes("ctx.fillStyle = '#ffffff';"), `${tab} has no '#ffffff' to tokenise`);
-      writeFileSync(tab, src.replace("ctx.fillStyle = '#ffffff';", "ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--ds-color-on-primary').trim();"));
+      const tokenised = tokeniseTabLabel(readFileSync(tab, 'utf8'));
+      must(tokenised, `${tab} has none of the badge text colours a released tab label has had (${TAB_LABEL_TEXT.map((t) => t.shape).join('; ')}) to tokenise`);
+      writeFileSync(tab, tokenised);
     },
     survives: (c) => {
       const barrel = readFileSync(join(c.dir, 'packages/design-system/src/index.ts'), 'utf8');
       const structure = readFileSync(join(c.dir, 'packages/design-system/STRUCTURE.md'), 'utf8');
       const tab = readFileSync(join(c.dir, `apps/${c.app}/src/app/worktree-tab-label.ts`), 'utf8');
-      // The barrel was stock plus the project's exports, so the house's statements moved into a region above them —
-      // the house keeps maintaining its half, and its comments are not left behind twice.
+      // Before 0.56.0 the barrel was stock plus the project's exports, and the upgrade moves the house's statements into a
+      // region above them; from 0.56.0 the region is already there. Either way the house keeps its half, its comments once.
       const end = barrel.indexOf('@bespunky/design-system-api:end');
       return [
         /export \{ DsMotion \}/.test(barrel) && /export \{ dsToken \}/.test(barrel) && (barrel.match(/\bDsTheme\b/g) ?? []).length === 1
           && barrel.includes('@bespunky/design-system-api:start') && end !== -1 && barrel.indexOf('export { DsMotion }') > end
           && (barrel.match(/\/\/ Mode:/g) ?? []).length === 1
           && structure.includes('## Motion') && tab.includes("getPropertyValue('--ds-color-on-primary')"),
-        "the barrel's own exports sit below its new house region (DsTheme exported once, the house's comments once), STRUCTURE.md's own section and the tokenised tab label survive",
+        "the barrel's own exports sit below its house region (DsTheme exported once, the house's comments once), STRUCTURE.md's own section and the tokenised tab label survive",
       ];
     },
   },
@@ -619,12 +704,95 @@ const consumer = { name: 'coach', app: 'web', staging: opts.staging, dir: join(C
 const ok = { released: false, seed: false, upgrade: false, 'add-layer-postgres': false };
 let baseline = null; // { build: Set<failed task>, lint: … } from the seeded consumer, before the upgrade
 
+// ── the released baseline ─────────────────────────────────────────────────────────────────────────────────
+// What the released side can be: a commit whose payload version the registry serves, because its `new` installs that
+// version from there. Asked of the registry the way installs ask it (npm, the user's own config), once.
+const PAYLOAD_MANIFEST = 'plugins/house/engine/nx-tools/package.json';
+const versionAt = (sha) => JSON.parse(gitOut(TOOLKIT, 'show', `${sha}:${PAYLOAD_MANIFEST}`)).version;
+
+/** The versions the registry has, and its newest — or the cause it could not say. */
+function publishedVersions() {
+  const answer = registryAnswer(spawnSync('npm', ['view', '@bespunky/nx-tools', 'versions', '--json'], { env: ENV, encoding: 'utf8', timeout: 60_000 }));
+  if (answer.error) throw new Error(`could not ask the registry which @bespunky/nx-tools versions are published: ${answer.error}`);
+  if (!answer.versions.length) throw new Error('the registry lists no @bespunky/nx-tools version at all');
+  return { versions: new Set(answer.versions), newest: answer.versions.reduce((a, b) => (compareVersions(a, b) >= 0 ? a : b)) };
+}
+
+/** The production line's ref, as the branch model's projection names it: the remote's copy when there is one — what
+ *  the registry is published from — else the local branch. */
+function productionRef() {
+  const r = spawnSync(process.execPath, [join(TOOLKIT, 'plugins/workflow/skills/branch-and-release/scripts/branches.mjs'), 'status', '--json'], { cwd: TOOLKIT, env: ENV, encoding: 'utf8' });
+  const model = (() => { try { return JSON.parse(r.stdout); } catch { return null; } })();
+  if (model?.state !== 'declared') {
+    const said = (r.stderr ?? '').split('\n').map((l) => l.trim()).filter(Boolean);
+    const why = model?.reason || r.error?.message || said.find((l) => /^\w*Error\b/.test(l)) || said[0] || `exit ${r.status}`;
+    throw new Error(`no declared branch model to find the production line in (${why}) — pass --released=<ref>`);
+  }
+  const { production: [line], remote } = model.projection;
+  if (!line) throw new Error(`the branch model names no production line (${model.projection.summary}) — pass --released=<ref>`);
+  const refs = [...(remote ? [`${remote}/${line}`] : []), line];
+  const ref = refs.find((name) => git(TOOLKIT, 'rev-parse', '--verify', '-q', `refs/${name === line ? 'heads' : 'remotes'}/${name}^{commit}`).status === 0);
+  if (!ref) throw new Error(`the production line is ${line}, and ${TOOLKIT} has no ${refs.join(' or ')} — fetch it, or pass --released=<ref>`);
+  return ref;
+}
+
+/**
+ * The production line's history, newest first, one commit per payload version it pinned: its tip, then the commit just
+ * before each change to the payload's manifest (first parents: the line's own history). Lazy — git is asked only as far
+ * as the walk goes — and it ends where the history does, a shallow clone's edge or before the manifest existed:
+ * `ended` says which.
+ */
+function payloadHistory(tip) {
+  const walk = {
+    ended: 'the end of its history',
+    *[Symbol.iterator]() {
+      yield tip;
+      for (const change of gitOut(TOOLKIT, 'log', '--first-parent', '--format=%H', tip.sha, '--', PAYLOAD_MANIFEST).split('\n').filter(Boolean)) {
+        const parent = git(TOOLKIT, 'rev-parse', '--verify', '-q', `${change}^1^{commit}`);
+        if (parent.status !== 0) {
+          walk.ended = gitOut(TOOLKIT, 'rev-parse', '--is-shallow-repository') === 'true' ? `a shallow clone, cut at ${change.slice(0, 7)}` : `its first commit, ${change.slice(0, 7)}`;
+          return;
+        }
+        const sha = parent.stdout.trim();
+        if (git(TOOLKIT, 'cat-file', '-e', `${sha}:${PAYLOAD_MANIFEST}`).status !== 0) { walk.ended = `${change.slice(0, 7)}, before which there is no ${PAYLOAD_MANIFEST}`; return; }
+        yield { sha, version: versionAt(sha) };
+      }
+    },
+  };
+  return walk;
+}
+
+/**
+ * The released baseline: { sha, label }. An explicit --released must pin a published version; the default is the newest
+ * commit on the production line that does — its tip, unless the tip pins a version not published yet, in which case the
+ * commit just before each bump is tried, newest first.
+ */
+function resolveReleased() {
+  const registry = publishedVersions();
+  if (opts.released) {
+    const sha = gitOut(TOOLKIT, 'rev-parse', '--verify', `${opts.released}^{commit}`);
+    const v = versionAt(sha);
+    if (!registry.versions.has(v)) throw new Error(`--released=${opts.released} pins nx-tools ${v}, which the registry does not have (its newest: ${registry.newest}) — its \`new\` installs from there. Omit --released for the newest published baseline`);
+    return { sha, label: `${opts.released} @ ${sha.slice(0, 7)} (nx-tools ${v})` };
+  }
+  const ref = productionRef();
+  const tipSha = gitOut(TOOLKIT, 'rev-parse', `${ref}^{commit}`);
+  const tip = { sha: tipSha, version: versionAt(tipSha) };
+  const history = payloadHistory(tip);
+  const pick = newestPublished(history, registry.versions);
+  if (!pick) throw new Error(`no commit on ${ref} pins an nx-tools version the registry has, back to ${history.ended} — pass --released=<ref>`);
+  return { sha: pick.sha, label: baselineLabel({ ref, pick, tip, newest: registry.newest }) };
+}
+
+// Resolved in main, before anything runs: { sha, label }, or { error } for a default that could not be.
+let releasedBase = null;
+let releasedLabel = STEPS.has('released') ? 'unresolved' : 'none (no released step)';
+
 async function stepReleased() {
   const step = 'released';
-  const sha = git(TOOLKIT, 'rev-parse', '--verify', `${opts.released}^{commit}`);
-  if (sha.status !== 0) return record(step, `resolve --released=${opts.released}`, false, { detail: sha.stderr.trim() });
-  const add = await run('released-worktree', 'git', ['-C', TOOLKIT, 'worktree', 'add', '--detach', RELEASED_TREE, sha.stdout.trim()]);
-  if (!record(step, `worktree of ${opts.released} @ ${sha.stdout.trim().slice(0, 7)}`, add.code === 0, { ms: add.ms, log: add.log, detail: add.code ? why(add.out) : '' })) return false;
+  if (releasedBase.error) return record(step, 'resolve the released baseline', false, { detail: releasedBase.error });
+  const add = await run('released-worktree', 'git', ['-C', TOOLKIT, 'worktree', 'add', '--detach', RELEASED_TREE, releasedBase.sha]);
+  if (!record(step, `worktree of ${releasedBase.label}`, add.code === 0, { ms: add.ms, log: add.log, detail: add.code ? why(add.out) : '' })) return false;
   const relVer = readJson(join(RELEASED_TREE, 'plugins/house/engine/nx-tools/package.json')).version;
   const flags = ['--preset=angular', '--firebase', ...(consumer.staging ? ['--staging'] : [])];
   const r = await run('released-new', 'bash', [HOUSE(RELEASED_TREE), 'new', ...flags, consumer.dir, consumer.app], { cwd: CONSUMERS });
@@ -685,6 +853,7 @@ async function stepUpgrade() {
   record(step, 'HOUSE.md stamped with the toolkit version', st.nxTools === TOOLKIT_VERSION, { detail: `nx-tools=${st.nxTools}` });
   const reports = r1.out.split('\n').filter((l) => /re-apply if it was yours|re-classify|override/i.test(l)).length;
   if (gitOut(c.dir, 'status', '--porcelain')) { gitOut(c.dir, 'add', '-A'); gitOut(c.dir, 'commit', '-q', '-m', 'chore: house upgrade (generator output)'); }
+  record(step, ...firewallFact(c.dir));
   for (const s of SEEDS.filter((x) => x.survives)) {
     let res;
     try { res = s.survives(c); } catch (e) { res = [false, e.message.slice(0, 120)]; }
@@ -777,6 +946,21 @@ async function verifyNavigationCore(step, dir) {
   gitOut(dir, 'checkout', '-q', '.');
   gitOut(dir, 'clean', '-fdq');
 }
+/** A layer that brings a second platform brings the platform firewall wherever there is a root ESLint config (Firebase's
+ *  functions here; postgres too, though no postgres road has such a config): in it, its sync generator registered. `new`
+ *  and `upgrade` both log a refusal and carry on, so only this says it is missing — as it was on every project Nx 24
+ *  created until 0.57.1, whose root config the firewall's writer could not read. A [check, ok, { detail }] record. */
+function firewallFact(dir) {
+  const check = 'the platform firewall in eslint.config.mjs, its sync generator registered';
+  try {
+    const config = join(dir, 'eslint.config.mjs');
+    const has = existsSync(config) && readFileSync(config, 'utf8').includes('THE PLATFORM FIREWALL')
+      && (readJson(join(dir, 'nx.json')).sync?.globalGenerators ?? []).includes('@bespunky/nx-tools:platform-sync');
+    return [check, has, {}];
+  } catch (e) {
+    return [check, false, { detail: e.message.slice(0, 160) }];
+  }
+}
 /** Nx's own "Failed tasks:" list, as task ids. */
 function failedTasks(out) {
   const at = out.indexOf('Failed tasks:');
@@ -798,9 +982,9 @@ async function stepNew(id) {
     p.host === 'wrapper' ? ['wrapper host: ./nx and no package.json', existsSync(join(dir, 'nx')) && !existsSync(join(dir, 'package.json'))]
       : ['node host: package.json pins @bespunky/nx-tools', readJson(join(dir, 'package.json')).devDependencies?.['@bespunky/nx-tools'] === TOOLKIT_VERSION],
     ...(p.app ? [[`apps/${p.app}/project.json`, existsSync(join(dir, `apps/${p.app}/project.json`))]] : []),
-    ...(p.firebase ? [['firebase.json + apps/functions', existsSync(join(dir, 'firebase.json')) && existsSync(join(dir, 'apps/functions/project.json'))]] : []),
+    ...(p.firebase ? [['firebase.json + apps/functions', existsSync(join(dir, 'firebase.json')) && existsSync(join(dir, 'apps/functions/project.json'))], firewallFact(dir)] : []),
   ];
-  for (const [what, yes] of facts) record(id, what, yes);
+  for (const [what, yes, more] of facts) record(id, what, yes, more);
   if (p.verify) {
     await verify(id, dir);
     await verifyDsComponent(id, dir);
@@ -1216,17 +1400,35 @@ function summary() {
     console.log(`upstream: ${broken.join('; ')}`);
     const reruns = [...new Set(upstream.map((u) => u.cause.rerun).filter(Boolean))];
     if (reruns.length) {
-      const args = process.argv.slice(2).map((a) => (/^[\w@%+=:,./-]+$/.test(a) ? a : `'${a.replace(/'/g, `'\\''`)}'`)).join(' ');
+      // The same baseline, pinned: a default re-resolved later could be another one (a publish in between).
+      const argv = [...process.argv.slice(2), ...(!opts.released && releasedBase?.sha ? [`--released=${releasedBase.sha}`] : [])];
+      const args = argv.map((a) => (/^[\w@%+=:,./-]+$/.test(a) ? a : `'${a.replace(/'/g, `'\\''`)}'`)).join(' ');
       console.log(`rerun (engine breaks only — it tells the package manager to skip its engine check):\n  ${reruns.join(' ')} node tools/dogfood-consumer/run.mjs${args ? ` ${args}` : ''}`);
     }
   }
-  console.log(`toolkit under test: ${TOOLKIT} (nx-tools ${TOOLKIT_VERSION}); released: ${opts.released}`);
+  console.log(`toolkit under test: ${TOOLKIT} (nx-tools ${TOOLKIT_VERSION}); released: ${releasedLabel}`);
   console.log(`logs: ${LOGS}${opts.keep ? `\nkept projects: ${CONSUMERS}` : ''}`);
 }
 
 // ── main ──────────────────────────────────────────────────────────────────────────────────────────────────
 const T0 = Date.now();
-console.log(`dogfood-consumer: toolkit ${TOOLKIT} (nx-tools ${TOOLKIT_VERSION}), released ${opts.released}, steps ${[...STEPS].join(',')}`);
+if (STEPS.has('released')) {
+  try {
+    releasedBase = resolveReleased();
+    releasedLabel = releasedBase.label;
+  } catch (e) {
+    // An explicit --released that cannot be the baseline (unknown, unpublished, or the registry cannot say) stops the run
+    // now, not after every other road; the workdir holds nothing yet, so a made-up one goes with it.
+    if (opts.released) {
+      console.error(`dogfood-consumer: ${e.message}`);
+      cleanup();
+      if (!opts.workdir) rmSync(WORK, { recursive: true, force: true });
+      process.exit(2);
+    }
+    releasedBase = { error: e.message };
+  }
+}
+console.log(`dogfood-consumer: toolkit ${TOOLKIT} (nx-tools ${TOOLKIT_VERSION}), released ${releasedLabel}, steps ${[...STEPS].join(',')}`);
 console.log(`workdir ${WORK}\n`);
 try {
   if (STEPS.has('released')) await stepReleased();

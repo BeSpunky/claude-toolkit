@@ -31,6 +31,8 @@ export interface TsNode {
   getEnd(): number;
   /** Where the node's own text starts (past leading trivia) — needs the source file unless parents are set. */
   getStart(sourceFile?: TsSourceFile): number;
+  /** Where its leading trivia starts — the comments above it (the platform firewall reads a statement's JSDoc). */
+  getFullStart(): number;
   readonly parent?: TsNode;
 }
 
@@ -59,6 +61,11 @@ export interface TsObjectLiteralExpression extends TsNode {
 export interface TsVariableDeclaration extends TsNode {
   readonly name: TsNode;
   readonly initializer?: TsNode;
+}
+
+export interface TsVariableStatement extends TsNode {
+  /** `flags` says `const` / `let` / `var` (`NodeFlags`). */
+  readonly declarationList: { readonly flags: number; readonly declarations: TsNodeArray<TsVariableDeclaration> };
 }
 
 export interface TsPropertyAssignment extends TsNode {
@@ -116,12 +123,14 @@ export interface ClassicTypeScript {
   readonly ScriptTarget: { readonly Latest: number };
   readonly ScriptKind: { readonly TS: number; readonly JS: number; readonly TSX: number; readonly JSX: number };
   readonly SyntaxKind: { readonly ImportKeyword: number };
+  readonly NodeFlags: { readonly Const: number };
 
   forEachChild(node: TsNode, cbNode: (node: TsNode) => void): void;
 
   isIdentifier(node: TsNode): node is TsNamedNode;
   isStringLiteral(node: TsNode): node is TsNamedNode;
   isVariableDeclaration(node: TsNode): node is TsVariableDeclaration;
+  isVariableStatement(node: TsNode): node is TsVariableStatement;
   isObjectLiteralExpression(node: TsNode): node is TsObjectLiteralExpression;
   isPropertyAssignment(node: TsNode): node is TsPropertyAssignment;
   isArrayLiteralExpression(node: TsNode): node is TsArrayLiteralExpression;
@@ -131,6 +140,8 @@ export interface ClassicTypeScript {
   isExportAssignment(node: TsNode): node is TsExportAssignment;
   isPropertyAccessExpression(node: TsNode): node is TsPropertyAccessExpression;
   isNamedImports(node: TsNode): node is TsNamedImports;
+  /** A function, arrow, method or accessor — code that runs where it is called, not where it is written. */
+  isFunctionLike(node: TsNode): boolean;
 }
 
 let cached: ClassicTypeScript | null | undefined;

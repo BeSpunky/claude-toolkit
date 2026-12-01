@@ -6,6 +6,10 @@
 //   2. every project the house creates is born classified — publishable-lib (the stack's platform, or --platform),
 //      the app generator (the stack's);
 //   3. `platform <project>` — the command the firewall's guidance names — infers, states, and refuses a mixed project.
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { requireFromRepo } from '../../test-support/payload.mjs';
 import { workspace, angularWorkspace, SCOPE } from '../workspaces.mjs';
 
@@ -33,6 +37,219 @@ export default [
   },
 ];
 `;
+
+// The root config `create-nx-workspace` writes with Nx 24 (24.1.0, verbatim from a `new --preset=angular --firebase`):
+// the array bound to a name, exported by it. Until 0.57.1 the firewall's writer knew only `export default [ … ]` and
+// refused this one, so every house project created on Nx 24 had no firewall, no sync generator, and nothing classified.
+const ESLINT_NX24 = `import nx from "@nx/eslint-plugin";
+
+const eslintConfig = [
+    ...nx.configs["flat/base"],
+    ...nx.configs["flat/typescript"],
+    ...nx.configs["flat/javascript"],
+    {
+        ignores: [
+            "**/dist",
+            "**/out-tsc"
+        ]
+    },
+    {
+        files: [
+            "**/*.ts",
+            "**/*.tsx",
+            "**/*.js",
+            "**/*.jsx"
+        ],
+        rules: {
+            "@nx/enforce-module-boundaries": [
+                "error",
+                {
+                    enforceBuildableLibDependency: true,
+                    allow: [
+                        "^.*/eslint(\\\\.base)?\\\\.config\\\\.[cm]?[jt]s$"
+                    ],
+                    depConstraints: [
+                        {
+                            sourceTag: "*",
+                            onlyDependOnLibsWithTags: [
+                                "*"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        files: [
+            "**/*.ts",
+            "**/*.tsx",
+            "**/*.cts",
+            "**/*.mts",
+            "**/*.js",
+            "**/*.jsx",
+            "**/*.cjs",
+            "**/*.mjs"
+        ],
+        // Override or add rules here
+        rules: {}
+    }
+];
+
+export default eslintConfig;
+`;
+
+// The first thing ESLint does with a root config is EVALUATE it. A declaration placed after its first use still parses
+// (the harness checks that much) and throws on load — and then every lint in the workspace is dead, while the generator
+// reported success. So the firewall's output is LOADED here, against a stub @nx/eslint-plugin, and what it exports
+// summarised: the blocks that configure the rule, in order.
+const RULE = '@nx/enforce-module-boundaries';
+async function loaded(source) {
+  const dir = mkdtempSync(join(tmpdir(), 'firewall-load-'));
+  try {
+    const plugin = join(dir, 'node_modules/@nx/eslint-plugin');
+    mkdirSync(plugin, { recursive: true });
+    writeFileSync(join(plugin, 'package.json'), JSON.stringify({ name: '@nx/eslint-plugin', type: 'module', main: 'index.js' }));
+    writeFileSync(join(plugin, 'index.js'), 'export default { configs: new Proxy({}, { get: () => [] }) };\n');
+    writeFileSync(join(dir, 'eslint.config.mjs'), source);
+    const blocks = (await import(pathToFileURL(join(dir, 'eslint.config.mjs')).href)).default;
+    const ruled = (Array.isArray(blocks) ? blocks : []).filter((block) => block?.rules?.[RULE]);
+    const web = (block) => block.rules[RULE][1].depConstraints.some((c) => c.sourceTag === 'platform:web' && c.onlyDependOnLibsWithTags);
+    return {
+      array: Array.isArray(blocks),
+      coverageFirst: Array.isArray(blocks) && !!blocks[0]?.rules?.[RULE] && web(blocks[0]),
+      scopedLast: Array.isArray(blocks) && !!blocks.at(-1)?.ignores && !!blocks.at(-1)?.rules?.[RULE],
+      firewalled: ruled.filter(web).length,
+    };
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+// The shapes the writer meets beyond the stock ones, each either extended into a config that LOADS — `firewalled`: how
+// many blocks hold the whole platform constraints (the coverage block, and the workspace's own entry when it has one)
+// — or refused by a reason that names the problem. Refused, the config is left as it was and a human is handed the snippet.
+const WRITER_SHAPES = [
+  {
+    name: 'the rule configured in a piece the exported binding spreads: declared above that piece',
+    source: `import nx from '@nx/eslint-plugin';
+
+const baseConfig = [
+  ...nx.configs['flat/base'],
+  {
+    files: ['**/*.ts'],
+    rules: {
+      '@nx/enforce-module-boundaries': ['error', { depConstraints: [{ sourceTag: '*', onlyDependOnLibsWithTags: ['*'] }] }],
+    },
+  },
+];
+
+const eslintConfig = [...baseConfig, { ignores: ['dist'] }];
+
+export default eslintConfig;
+`,
+    firewalled: 2,
+    shape: (out) => out.indexOf('const platformConstraints') < out.indexOf('const baseConfig'),
+  },
+  {
+    name: 'a call bound to a documented const, the rule configured nowhere: the plugin imported, the JSDoc kept on its binding',
+    source: `const config = (...blocks) => blocks.flat();
+
+/** @type {import('eslint').Linter.Config[]} */
+const eslintConfig = config([
+  { files: ['**/*.ts'] },
+]);
+
+export default eslintConfig;
+`,
+    firewalled: 1,
+    shape: (out) => out.startsWith("import nx from '@nx/eslint-plugin';") && out.includes("/** @type {import('eslint').Linter.Config[]} */\nconst eslintConfig = config([") && out.includes("plugins: { '@nx': nx }"),
+  },
+  {
+    name: 'a JSDoc sharing a line with the statement before it: the declarations go below that statement, whose name the options read',
+    source: `import nx from '@nx/eslint-plugin';
+
+const allowList = ['^x$']; /** @type {any} */
+export default [...nx.configs['flat/base'], { files: ['**/*.ts'], rules: { '@nx/enforce-module-boundaries': ['error', { allow: allowList, depConstraints: [] }] } }];
+`,
+    firewalled: 2,
+    shape: (out) => out.indexOf("const allowList = ['^x$'];") < out.indexOf('const moduleBoundaryOptions'),
+  },
+  {
+    name: 'the rule configured inside a function the export calls: it runs there, so the declarations go above the export',
+    source: `import nx from '@nx/eslint-plugin';
+
+function rules() {
+  return { '@nx/enforce-module-boundaries': ['error', { allow: allowed(), depConstraints: [] }] };
+}
+function allowed() {
+  return LIST;
+}
+const LIST = ['^x$'];
+
+export default [...nx.configs['flat/base'], { files: ['**/*.ts'], rules: rules() }];
+`,
+    firewalled: 2,
+    shape: (out) => out.indexOf('const LIST') < out.indexOf('const platformConstraints'),
+  },
+  {
+    name: 'a name taken only as an object key is not taken: the plugin imported as the first free name',
+    source: `const nx = { configs: {} };
+
+export default [{ settings: { nxPlugin: true } }];
+`,
+    firewalled: 1,
+    shape: (out) => out.startsWith("import nxPlugin from '@nx/eslint-plugin';") && out.includes("plugins: { '@nx': nxPlugin }"),
+  },
+  {
+    name: 'options that read a destructured name declared beside the binding: refused, the name said',
+    source: `import nx from '@nx/eslint-plugin';
+
+const { allow } = { allow: ['^x$'] }, eslintConfig = [...nx.configs['flat/base'], { files: ['**/*.ts'], rules: { '@nx/enforce-module-boundaries': ['error', { allow, depConstraints: [] }] } }];
+
+export default eslintConfig;
+`,
+    refused: /read `allow`/,
+  },
+  {
+    name: 'a `let` binding, which can be given another array before it is exported: refused',
+    source: `import nx from '@nx/eslint-plugin';
+
+let eslintConfig = [];
+eslintConfig = [...nx.configs['flat/base'], { files: ['**/*.ts'], rules: { '@nx/enforce-module-boundaries': ['error', { depConstraints: [] }] } }];
+
+export default eslintConfig;
+`,
+    refused: /top-level `const`/,
+  },
+  {
+    name: 'options that read a name declared beside the binding: refused, the name said',
+    source: `import nx from '@nx/eslint-plugin';
+
+const allowList = ['^x$'], eslintConfig = [...nx.configs['flat/base'], { files: ['**/*.ts'], rules: { '@nx/enforce-module-boundaries': ['error', { allow: allowList, depConstraints: [] }] } }];
+
+export default eslintConfig;
+`,
+    refused: /read `allowList`/,
+  },
+  {
+    name: 'an exported name it cannot follow (an import): refused, saying what it can extend',
+    source: `import config from './base.mjs';
+
+export default config;
+`,
+    refused: /exports no array to extend \(`export default \[ … \]`/,
+  },
+  {
+    name: 'both names it would import the plugin as already taken: refused, not a duplicate declaration',
+    source: `import nx from './nx.mjs';
+import nxPlugin from './nx-plugin.mjs';
+
+export default [{ ignores: ['dist'] }];
+`,
+    refused: /already uses `nx` and `nxPlugin`/,
+  },
+];
 
 const lib = (tree, root, files = {}, json = {}) => {
   writeJson(tree, `${root}/project.json`, { name: root.split('/').pop(), root, projectType: 'library', ...json });
@@ -321,6 +538,56 @@ export default {
         t.equal(tags(tree, 'blank'), [], 'an evidence-free project is left for a human');
         t.ok((ctx.result?.outOfSyncMessage ?? '').includes('late → platform:web'), `out of sync: ${ctx.result?.outOfSyncMessage}`);
         t.equal([ctx.bare, ctx.bareTags], [undefined, []], 'no firewall, no classification');
+      },
+    },
+    {
+      name: 'the firewall\'s writer: Nx 24\'s root config (the array bound to a name, exported by it) gains the firewall, declared above the binding',
+      setup: () => {
+        const tree = workspace();
+        tree.write('eslint.config.mjs', ESLINT_NX24);
+        lib(tree, 'packages/brand', { 'src/index.ts': "import { getAuth } from 'firebase/auth';\n" });
+        return tree;
+      },
+      run: async (tree, ctx) => {
+        await ctx.load('generators/firebase-emulators/generator').default(tree, { workspaceName: SCOPE });
+      },
+      expect: async (tree, t, ctx) => {
+        const out = t.read('eslint.config.mjs');
+        t.ok(!ctx.logs.some((line) => line.includes('Did not insert the platform firewall')), `not refused:\n${ctx.logs.join('\n')}`);
+        t.equal(await loaded(out), { array: true, coverageFirst: true, scopedLast: true, firewalled: 2 }, `it loads, the firewall in force:\n${out}`);
+        t.has('eslint.config.mjs', 'THE PLATFORM FIREWALL');
+        // Declared above the binding: the array calls moduleBoundaries(platformConstraints) as it is evaluated.
+        t.ok(/const platformConstraints = \[[\s\S]*\];\n\n[\s\S]*const moduleBoundaries = [^\n]*\n\nconst eslintConfig = \[\n {4}\/\/ THE PLATFORM FIREWALL/.test(out), `declared before the binding, coverage block first:\n${out}`);
+        t.ok(out.trimEnd().endsWith('export default eslintConfig;'), `the export stays as Nx wrote it:\n${out}`);
+        t.occurrences('eslint.config.mjs', 'moduleBoundaries(platformConstraints)', 2);
+        t.has('eslint.config.mjs', 'enforceBuildableLibDependency: true');
+        t.hasNot('eslint.config.mjs', 'sourceTag: "*"'); // Nx's stock catch-all, hoisted out with the options
+        t.ok(ctx.logs.some((line) => line.includes("removed Nx's stock catch-all")), `the catch-all's removal reported:\n${ctx.logs.join('\n')}`);
+        t.ok(tags(tree, 'brand').includes('platform:web'), `brand (firebase/auth), classified as the firewall arrives: ${tags(tree, 'brand')}`);
+        t.equal(t.json('nx.json')?.sync?.globalGenerators, ['@bespunky/nx-tools:platform-sync'], 'the sync generator registered with it');
+      },
+    },
+    {
+      name: 'the firewall\'s writer: every config it extends still LOADS, the firewall in force; what it cannot extend safely is refused by name',
+      setup: () => workspace(),
+      run: (tree, ctx) => {
+        const fw = ctx.load('platform/firewall');
+        const table = ctx.load('platform/externals').tableExternals([]);
+        ctx.written = WRITER_SHAPES.map((shape) => fw.insertPlatformFirewall(shape.source, 'eslint.config.mjs', table, 'yarn nx'));
+      },
+      expect: async (tree, t, ctx) => {
+        for (const [i, shape] of WRITER_SHAPES.entries()) {
+          const edit = ctx.written[i];
+          if (shape.refused) {
+            t.ok('refused' in edit && shape.refused.test(edit.refused), `${shape.name}: ${edit.refused ?? `written:\n${edit.source}`}`);
+            continue;
+          }
+          if ('refused' in edit) { t.ok(false, `${shape.name}: refused — ${edit.refused}`); continue; }
+          let result;
+          try { result = await loaded(edit.source); } catch (error) { result = `does not load: ${error.message}`; }
+          t.equal(result, { array: true, coverageFirst: true, scopedLast: true, firewalled: shape.firewalled }, `${shape.name}:\n${edit.source}`);
+          t.ok(shape.shape(edit.source), `${shape.name} — its shape:\n${edit.source}`);
+        }
       },
     },
     {
