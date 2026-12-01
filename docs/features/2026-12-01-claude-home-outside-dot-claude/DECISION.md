@@ -130,3 +130,20 @@ Its fixes are in `57dcfcc4`. Of what it handed back for a decision:
    0.49.0). Accepted.
 6. **The shared comment-removal helper takes a project's comment directly above the house's mount.** Pre-existing;
    in this repo that comment explains the removed mount, so taking it is right. Left as is.
+
+## Dogfood: this repo, upgraded from the working tree (`house.sh upgrade --yes --local .`, at 48f9ba63)
+
+`--yes` because no terminal was attached; this repo's CLAUDE.md requires this run for every payload release. Its result
+is NOT committed: it pins `@bespunky/nx-tools` 0.57.0, which npm does not have until the publish, so this repo's own
+self-upgrade is a separate effort after it (as with 0.56.1).
+
+- The ladder ran one rung, `retire-claude-data-mount`: the `.claude/data` mount left `devcontainer.json` (this repo's is
+  adopted), the generator added `.devcontainer/.claude-home` at `/home/node/.claude`, the marker recorded it as the
+  house's. `.gitignore` gained the rule (it would NOT have without the review's fix: this repo's own comment named the
+  path). `HOUSE.md` says where the home is.
+- `UPGRADE_NEXT: rebuild-container`, and `UPGRADE_ATTENTION` printed the rung's rebuild note in the summary.
+- Left for the self-upgrade effort: this repo's own comment above `"mounts"` still describes `.claude/data` and the
+  `.gitkeep` (the rung takes only comments directly above the mount it removes).
+- The generated probe, run on this worktree's real dead copy (1.3 GB): moved in 25 ms; a second open said nothing;
+  `git status` saw nothing, even with the root `.gitignore` removed (the home ignores itself); a container mounting the
+  new home reads its 18 entries.
