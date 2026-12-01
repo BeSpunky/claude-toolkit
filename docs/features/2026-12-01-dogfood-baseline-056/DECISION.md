@@ -60,3 +60,29 @@ eslint.config.mjs, its sync generator registered", so a refusal logged and carri
 - `--released`: the default is now the newest commit on the production line (the branch model's last stage, its
   remote copy when there is one) whose nx-tools version the registry has; an explicit ref whose version is not
   published is refused before anything runs, saying so.
+
+## Sanity review (2026-12-01) — ledger in `reviews/`
+
+Its fixes, committed as `review: …`: the widened writer could write configs that THROW on load (a rule entry in an
+earlier statement, a reassigned `let`, options reading a later name), so the declarations now go above the first
+statement that evaluates `moduleBoundaries`, only a `const` binding is followed, and a written config is loaded against
+a stub plugin in the tests; the dogfood's baseline resolution got cleaner errors, a lazy walk that ends at a shallow
+clone, an explicit `--released` refused before any step (exit 2), and `--self-test` coverage.
+
+Its open items, decided:
+
+- **Taken — the firewall's arrival and refusal go on `UPGRADE_ATTENTION`.** 0.57.1 brings the firewall into every
+  Nx 24 firebase/postgres project on its next upgrade, over projects nobody classified; what was classified and what
+  was left (lint fails what imports those) lived only in the log. One line each now; nothing when every project was
+  already tagged, as in `new`.
+- **Taken — a firewall pasted by hand gets its sync generator.** The refusal told every Nx 24 project to paste the
+  snippet by hand; such a firewall never got the `platform-sync` registration its own guidance names, so `nx sync`
+  did nothing. Where the firewall exists, the registration is kept (the house's key in `nx.json`; no rung — the
+  generators re-assert it on every upgrade).
+- **Not taken — making the tab-label seed also prove the house region's refresh.** On a ≥ 0.56 baseline the regions
+  are already current, so the upgrade rewrites nothing in them. The seed's promise is that the PROJECT's half
+  survives, which it still proves; the refresh is the house-region generator cases' and the 0.56.0 rung's fixture
+  case's. A pre-0.56 baseline (`--released=<a 0.55 ref>`) still walks the old road with the same seed.
+- **A follow-up of its own — the Nx major floats in `new`** (`yarn create nx-workspace`, no pin), so the next reshape of
+  Nx's root config will again be found only by a release dogfood. A weekly tripwire (a real `create-nx-workspace` at
+  latest, then the firewall inserted and loaded) belongs beside the other upstream checks.
