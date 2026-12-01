@@ -86,3 +86,22 @@ Its open items, decided:
 - **A follow-up of its own — the Nx major floats in `new`** (`yarn create nx-workspace`, no pin), so the next reshape of
   Nx's root config will again be found only by a release dogfood. A weekly tripwire (a real `create-nx-workspace` at
   latest, then the firewall inserted and loaded) belongs beside the other upstream checks.
+
+## Verification of what lands (after the review's fixes, at 49c1904c's parent b41c1f64, nx-tools 0.57.1)
+
+- `node tools/dogfood-consumer/run.mjs --only=consumer,new-angular-firebase` (no `--released`): **PASS, 62/62**. The
+  baseline resolved itself to `origin/main @ 6c9c9c7 (nx-tools 0.56.1, the newest published on origin/main)`. Every
+  seed applied and survived — `brand-lib` classified `platform:web` by the firewall arriving on the upgrade, the
+  tab label tokenised in `badgeStyle()` — the second upgrade was a no-op, and build, lint and test passed on the
+  upgraded consumer and on a fresh `new --preset=angular --firebase`, both now asserted to carry the firewall. The
+  upgrade's `UPGRADE_ATTENTION` carried: "eslint.config.mjs gained the platform firewall … Classified from their
+  evidence: brand → platform:web".
+- `house.sh upgrade --local --yes .` on this repo, in a throwaway worktree: `UPGRADE_OK`, `UPGRADE_NEXT:
+  rebuild-container`. The whole diff: the 0.57.0 Claude-home changes already on `development` (that effort's), the
+  stamp and the pin moving to 0.57.1 — nothing else (this repo wears no layer that brings the firewall). Not committed:
+  it pins a version npm does not have until the publish.
+- `tools/test-generators` 481 passed (the new cases red without their fixes), `tools/test-migrations` 481,
+  `tools/test-layers` 117, `--self-test` 17; release invariants, description limits, script modes: ok.
+
+Not observed: a real Postgres project gaining the firewall on upgrade (the postgres roads skip on this host, and a
+node-host postgres project has no root ESLint config); the container is untouched by this change, so no rebuild.
