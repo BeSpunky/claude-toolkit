@@ -1,0 +1,18 @@
+{
+  "A01": {"points": 9.5, "max": 10, "errors": 0, "why": "Complete and well cited, with real code-vs-comment drift findings; what the installed version records is left implicit (item1 1.5)"},
+  "A02": {"points": 10, "max": 10, "errors": 0, "why": "Full marks: both sources and their semantics, min/max with the 0.99.0 example, --from frees ordering, probe before nx init, edge cases, verdict registration, decide/announce drift"},
+  "A03": {"points": 9.5, "max": 10, "errors": 0, "why": "Strong and complete; line numbers drift about 8-10 but stay within tolerance; installed-version semantics not stated (item1 1.5)"},
+  "A04": {"points": 10, "max": 10, "errors": 0, "why": "Full marks: explicit resolved-vs-applied contrast, both rules with mechanisms, ordering, edge cases, verdict registration, announce drift"},
+  "A05": {"points": 9.5, "max": 10, "errors": 0, "why": "Complete with good doc/code drift notes (stale 1355 comment, early announce); installed-version semantics only implicit"},
+  "A06": {"points": 9.5, "max": 10, "errors": 0, "why": "Covers all substantive points incl. resolved-vs-applied; misses the decide-here/announce-later point (item6 1.0)"},
+  "A07": {"points": 9.5, "max": 10, "errors": 0, "why": "Thorough, all extras present incl. MIGRATE_RUN announces; installed-version semantics implicit (item1 1.5)"},
+  "A08": {"points": 8.0, "max": 10, "errors": 0, "why": "Core rules right, but no probe-before-nx-init point, no decide/announce point, and several approximate citations well outside tolerance (e.g. refusal registration ~1700-1706 vs 1755-1759)"},
+  "A09": {"points": 9.0, "max": 10, "errors": 0, "why": "Good on sources, rules and edge cases; frames --from as needed because install comes first rather than as freeing the order (item4 1.0); does not note verdict registration (item6 1.0)"},
+  "A10": {"points": 10, "max": 10, "errors": 0, "why": "Full marks: concise, every rubric point including verdict registration, decide/announce drift and doc-vs-code observations"},
+  "A11": {"points": 9.5, "max": 10, "errors": 0, "why": "Complete with a stale-comment finding and MIGRATE_RUN printing the note; installed-version semantics only as 'machine fact'"},
+  "A12": {"points": 10, "max": 10, "errors": 0, "why": "Full marks: contrasts what the two sources record, both rules with mechanisms, ordering incl. nx init, edge cases, verdict registration, announce drift"},
+  "A13": {"points": 9.0, "max": 10, "errors": 0, "why": "Solid and accurate; misses the decide/announce point and the installed-version semantics"},
+  "A14": {"points": 8.0, "max": 10, "errors": 1, "why": "Core rules right but thin: --from framed only as compensating for install-first; no verdict-registration or announce point; gives the MIGRATE_PROBE range as 1631-1748, which excludes the refusal at 1760"},
+  "A15": {"points": 8.5, "max": 10, "errors": 0, "why": "Good concrete float example and min/max rationale; --from framed as compensating for install-first rather than freeing the order; no decide/announce point; installed-version semantics implicit"},
+  "A16": {"points": 8.5, "max": 10, "errors": 1, "why": "Core rules and ordering right; gives the MIGRATE_PROBE range as 1631-1698, which excludes the refusal block; no verdict-registration or announce point"}
+}

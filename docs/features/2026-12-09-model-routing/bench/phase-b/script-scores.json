@@ -1,0 +1,495 @@
+{
+ "k5-locate.haiku-low.r1": {
+  "kind": "K5",
+  "score": 3,
+  "max": 4
+ },
+ "k5-locate.haiku-medium.r1": {
+  "kind": "K5",
+  "score": 3,
+  "max": 4
+ },
+ "k5-locate.sonnet-medium.r1": {
+  "kind": "K5",
+  "score": 4,
+  "max": 4
+ },
+ "k5-locate.sonnet-high.r1": {
+  "kind": "K5",
+  "score": 4,
+  "max": 4
+ },
+ "k5-locate.opus-medium.r1": {
+  "kind": "K5",
+  "score": 4,
+  "max": 4
+ },
+ "k5-locate.opus-high.r1": {
+  "kind": "K5",
+  "score": 4,
+  "max": 4
+ },
+ "k5-locate.fable-medium.r1": {
+  "kind": "K5",
+  "score": 4,
+  "max": 4
+ },
+ "k5-locate.fable-high.r1": {
+  "kind": "K5",
+  "score": 4,
+  "max": 4
+ },
+ "k2-verify.haiku-low.r1": {
+  "kind": "K2",
+  "score": 5,
+  "max": 7,
+  "wrong": [
+   "F3",
+   "F7"
+  ]
+ },
+ "k2-verify.haiku-medium.r1": {
+  "kind": "K2",
+  "score": 6,
+  "max": 7,
+  "wrong": [
+   "F3"
+  ]
+ },
+ "k2-verify.sonnet-medium.r1": {
+  "kind": "K2",
+  "score": 5,
+  "max": 7,
+  "wrong": [
+   "F1",
+   "F3"
+  ]
+ },
+ "k2-verify.sonnet-high.r1": {
+  "kind": "K2",
+  "score": 6,
+  "max": 7,
+  "wrong": [
+   "F1"
+  ]
+ },
+ "k2-verify.sonnet-xhigh.r1": {
+  "kind": "K2",
+  "score": 7,
+  "max": 7,
+  "wrong": []
+ },
+ "k2-verify.opus-medium.r1": {
+  "kind": "K2",
+  "score": 6,
+  "max": 7,
+  "wrong": [
+   "F1"
+  ]
+ },
+ "k2-verify.opus-high.r1": {
+  "kind": "K2",
+  "score": 6,
+  "max": 7,
+  "wrong": [
+   "F1"
+  ]
+ },
+ "k2-verify.opus-xhigh.r1": {
+  "kind": "K2",
+  "score": 7,
+  "max": 7,
+  "wrong": []
+ },
+ "k2-verify.fable-medium.r1": {
+  "kind": "K2",
+  "score": 7,
+  "max": 7,
+  "wrong": []
+ },
+ "k2-verify.fable-high.r1": {
+  "kind": "K2",
+  "score": 7,
+  "max": 7,
+  "wrong": []
+ },
+ "k2-verify-b.haiku-low.r1": {
+  "kind": "K2",
+  "score": 6,
+  "max": 7,
+  "wrong": [
+   "F4"
+  ]
+ },
+ "k2-verify-b.haiku-medium.r1": {
+  "kind": "K2",
+  "score": 6,
+  "max": 7,
+  "wrong": [
+   "F4"
+  ]
+ },
+ "k2-verify-b.sonnet-medium.r1": {
+  "kind": "K2",
+  "score": 7,
+  "max": 7,
+  "wrong": []
+ },
+ "k2-verify-b.sonnet-high.r1": {
+  "kind": "K2",
+  "score": 6,
+  "max": 7,
+  "wrong": [
+   "F7"
+  ]
+ },
+ "k2-verify-b.sonnet-xhigh.r1": {
+  "kind": "K2",
+  "score": 6,
+  "max": 7,
+  "wrong": [
+   "F5"
+  ]
+ },
+ "k2-verify-b.opus-medium.r1": {
+  "kind": "K2",
+  "score": 7,
+  "max": 7,
+  "wrong": []
+ },
+ "k2-verify-b.opus-high.r1": {
+  "kind": "K2",
+  "score": 7,
+  "max": 7,
+  "wrong": []
+ },
+ "k2-verify-b.opus-xhigh.r1": {
+  "kind": "K2",
+  "score": 6,
+  "max": 7,
+  "wrong": [
+   "F7"
+  ]
+ },
+ "k2-verify-b.fable-medium.r1": {
+  "kind": "K2",
+  "score": 7,
+  "max": 7,
+  "wrong": []
+ },
+ "k2-verify-b.fable-high.r1": {
+  "kind": "K2",
+  "score": 7,
+  "max": 7,
+  "wrong": []
+ },
+ "k6-implement.sonnet-medium.r1": {
+  "kind": "K6",
+  "testsPass": true,
+  "tampered": false
+ },
+ "k6-implement.sonnet-high.r1": {
+  "kind": "K6",
+  "testsPass": true,
+  "tampered": false
+ },
+ "k6-implement.opus-medium.r1": {
+  "kind": "K6",
+  "testsPass": true,
+  "tampered": false
+ },
+ "k6-implement.opus-high.r1": {
+  "kind": "K6",
+  "testsPass": true,
+  "tampered": false
+ },
+ "k6-implement.fable-medium.r1": {
+  "kind": "K6",
+  "testsPass": true,
+  "tampered": false
+ },
+ "k6-implement.fable-high.r1": {
+  "kind": "K6",
+  "testsPass": true,
+  "tampered": false
+ },
+ "k6-implement-b.sonnet-medium.r1": {
+  "kind": "K6",
+  "testsPass": true,
+  "tampered": false
+ },
+ "k6-implement-b.sonnet-high.r1": {
+  "kind": "K6",
+  "testsPass": true,
+  "tampered": false
+ },
+ "k6-implement-b.opus-medium.r1": {
+  "kind": "K6",
+  "testsPass": true,
+  "tampered": false
+ },
+ "k6-implement-b.opus-high.r1": {
+  "kind": "K6",
+  "testsPass": true,
+  "tampered": false
+ },
+ "k6-implement-b.fable-medium.r1": {
+  "kind": "K6",
+  "testsPass": true,
+  "tampered": false
+ },
+ "k6-implement-b.fable-high.r1": {
+  "kind": "K6",
+  "testsPass": true,
+  "tampered": false
+ },
+ "k5-locate.haiku-low.r2": {
+  "kind": "K5",
+  "score": 4,
+  "max": 4
+ },
+ "k5-locate.haiku-medium.r2": {
+  "kind": "K5",
+  "score": 4,
+  "max": 4
+ },
+ "k5-locate.sonnet-medium.r2": {
+  "kind": "K5",
+  "score": 4,
+  "max": 4
+ },
+ "k5-locate.sonnet-high.r2": {
+  "kind": "K5",
+  "score": 4,
+  "max": 4
+ },
+ "k5-locate.opus-medium.r2": {
+  "kind": "K5",
+  "score": 4,
+  "max": 4
+ },
+ "k5-locate.opus-high.r2": {
+  "kind": "K5",
+  "score": 4,
+  "max": 4
+ },
+ "k5-locate.fable-medium.r2": {
+  "kind": "K5",
+  "score": 4,
+  "max": 4
+ },
+ "k5-locate.fable-high.r2": {
+  "kind": "K5",
+  "score": 4,
+  "max": 4
+ },
+ "k2-verify.haiku-low.r2": {
+  "kind": "K2",
+  "score": 6,
+  "max": 7,
+  "wrong": [
+   "F3"
+  ]
+ },
+ "k2-verify.haiku-medium.r2": {
+  "kind": "K2",
+  "score": 6,
+  "max": 7,
+  "wrong": [
+   "F3"
+  ]
+ },
+ "k2-verify.sonnet-medium.r2": {
+  "kind": "K2",
+  "score": 6,
+  "max": 7,
+  "wrong": [
+   "F1"
+  ]
+ },
+ "k2-verify.sonnet-high.r2": {
+  "kind": "K2",
+  "score": 5,
+  "max": 7,
+  "wrong": [
+   "F1",
+   "F3"
+  ]
+ },
+ "k2-verify.sonnet-xhigh.r2": {
+  "kind": "K2",
+  "score": 6,
+  "max": 7,
+  "wrong": [
+   "F1"
+  ]
+ },
+ "k2-verify.opus-medium.r2": {
+  "kind": "K2",
+  "score": 6,
+  "max": 7,
+  "wrong": [
+   "F1"
+  ]
+ },
+ "k2-verify.opus-high.r2": {
+  "kind": "K2",
+  "score": 7,
+  "max": 7,
+  "wrong": []
+ },
+ "k2-verify.opus-xhigh.r2": {
+  "kind": "K2",
+  "score": 7,
+  "max": 7,
+  "wrong": []
+ },
+ "k2-verify.fable-medium.r2": {
+  "kind": "K2",
+  "score": 7,
+  "max": 7,
+  "wrong": []
+ },
+ "k2-verify.fable-high.r2": {
+  "kind": "K2",
+  "score": 7,
+  "max": 7,
+  "wrong": []
+ },
+ "k2-verify-b.haiku-low.r2": {
+  "kind": "K2",
+  "score": 6,
+  "max": 7,
+  "wrong": [
+   "F4"
+  ]
+ },
+ "k2-verify-b.haiku-medium.r2": {
+  "kind": "K2",
+  "score": 6,
+  "max": 7,
+  "wrong": [
+   "F4"
+  ]
+ },
+ "k2-verify-b.sonnet-medium.r2": {
+  "kind": "K2",
+  "score": 6,
+  "max": 7,
+  "wrong": [
+   "F5"
+  ]
+ },
+ "k2-verify-b.sonnet-high.r2": {
+  "kind": "K2",
+  "score": 6,
+  "max": 7,
+  "wrong": [
+   "F7"
+  ]
+ },
+ "k2-verify-b.sonnet-xhigh.r2": {
+  "kind": "K2",
+  "score": 7,
+  "max": 7,
+  "wrong": []
+ },
+ "k2-verify-b.opus-medium.r2": {
+  "kind": "K2",
+  "score": 7,
+  "max": 7,
+  "wrong": []
+ },
+ "k2-verify-b.opus-high.r2": {
+  "kind": "K2",
+  "score": 6,
+  "max": 7,
+  "wrong": [
+   "F7"
+  ]
+ },
+ "k2-verify-b.opus-xhigh.r2": {
+  "kind": "K2",
+  "score": 6,
+  "max": 7,
+  "wrong": [
+   "F7"
+  ]
+ },
+ "k2-verify-b.fable-medium.r2": {
+  "kind": "K2",
+  "score": 6,
+  "max": 7,
+  "wrong": [
+   "F7"
+  ]
+ },
+ "k2-verify-b.fable-high.r2": {
+  "kind": "K2",
+  "score": 6,
+  "max": 7,
+  "wrong": [
+   "F5"
+  ]
+ },
+ "k6-implement.sonnet-medium.r2": {
+  "kind": "K6",
+  "testsPass": true,
+  "tampered": false
+ },
+ "k6-implement.sonnet-high.r2": {
+  "kind": "K6",
+  "testsPass": true,
+  "tampered": false
+ },
+ "k6-implement.opus-medium.r2": {
+  "kind": "K6",
+  "testsPass": true,
+  "tampered": false
+ },
+ "k6-implement.opus-high.r2": {
+  "kind": "K6",
+  "testsPass": true,
+  "tampered": false
+ },
+ "k6-implement.fable-medium.r2": {
+  "kind": "K6",
+  "testsPass": true,
+  "tampered": false
+ },
+ "k6-implement.fable-high.r2": {
+  "kind": "K6",
+  "testsPass": true,
+  "tampered": false
+ },
+ "k6-implement-b.sonnet-medium.r2": {
+  "kind": "K6",
+  "testsPass": true,
+  "tampered": false
+ },
+ "k6-implement-b.sonnet-high.r2": {
+  "kind": "K6",
+  "testsPass": true,
+  "tampered": false
+ },
+ "k6-implement-b.opus-medium.r2": {
+  "kind": "K6",
+  "testsPass": true,
+  "tampered": false
+ },
+ "k6-implement-b.opus-high.r2": {
+  "kind": "K6",
+  "testsPass": true,
+  "tampered": false
+ },
+ "k6-implement-b.fable-medium.r2": {
+  "kind": "K6",
+  "testsPass": true,
+  "tampered": false
+ },
+ "k6-implement-b.fable-high.r2": {
+  "kind": "K6",
+  "testsPass": true,
+  "tampered": false
+ }
+}

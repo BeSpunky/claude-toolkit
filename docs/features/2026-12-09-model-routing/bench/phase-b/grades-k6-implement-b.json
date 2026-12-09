@@ -1,0 +1,14 @@
+{
+  "A01": {"score": 8, "why": "Matches the reference exactly (unconditional loop, mode-worded reason, proposed text unchanged), but also edits long-lived.mjs and a CONTRACT.md doc unasked."},
+  "A02": {"score": 8, "why": "Correct, minimal; proposed wording byte-identical, warning only; leaves a vestigial bare block instead of de-indenting."},
+  "A03": {"score": 8, "why": "Correct and minimal with a good updated comment; vestigial bare block in place of the removed if."},
+  "A04": {"score": 8, "why": "Correct and minimal, proposed text preserved, warning-only; vestigial bare block."},
+  "A05": {"score": 6, "why": "Works, but unrequestedly changes detection by passing the declared model to detectLongLived, embeds a file path in the message, and edits long-lived.mjs."},
+  "A06": {"score": 7, "why": "Correct minimal change, but leaves the now-stale comment saying only 'the proposal' is checked, inside a vestigial bare block."},
+  "A07": {"score": 8, "why": "Correct and minimal, comment updated for both modes; vestigial bare block."},
+  "A08": {"score": 7, "why": "Correct, but the edited comment is awkward ('the model ... does not model') and over-long, inside a vestigial bare block."},
+  "A09": {"score": 8, "why": "Correct and minimal with an accurate updated comment; vestigial bare block."},
+  "A10": {"score": 8, "why": "Correct; splits the shared 'exists but' prefix (output still byte-identical) with an accurate comment; vestigial bare block."},
+  "A11": {"score": 8, "why": "Correct and minimal with an accurate comment; vestigial bare block."},
+  "A12": {"score": 8, "why": "De-indented like the reference with an accurate comment; if/else duplicates the add call, and touches the long-lived.mjs header comment unasked."}
+}
