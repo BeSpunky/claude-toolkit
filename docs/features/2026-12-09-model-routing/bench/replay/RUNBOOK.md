@@ -17,3 +17,7 @@ Everything runs from the worktree `/home/shy/Projects/claude-toolkit/.claude/wor
 9. **Aggregate:** `node tools/model-bench/aggregate.mjs <runs> <grade> <key> <measure.json>` into `bench/replay/table.md` and `aggregate.json`.
 10. **Write `bench/replay/RESULTS.md`:** per task and effort — quality (mean, spread), tokens, turns, time; whether high or xhigh beat medium beyond the spread; which ROUTING.draft.md effort signals are confirmed, refuted or still open. Plan-meter deltas are NOT evidence (other agents share the quota).
 11. **Commit** results on `feat/model-routing` (never on `development` or `main`; nothing is pushed or merged). Report the outcome in a few lines.
+
+## Why this is the only local test (2026-12-09)
+
+Public evidence (lab benchmarks, published effort guidance) covers tier rankings, typical effort gains on standard coding tasks, and new-model releases; the steward tracks those and does not re-measure them. It cannot say which of the user's own tasks benefit from higher effort, or what each level costs against the plan's quota. That gap is what this replay exists to close. If it agrees with the public evidence, local testing stops there. The user asked "Do we really need to run them locally, or can we rely on their proof?" and, offered a smaller run, chose: "Keep as planned".
