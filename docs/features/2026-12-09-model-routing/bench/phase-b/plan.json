@@ -1,0 +1,13 @@
+{
+  "repeats": 2,
+  "groups": [
+    { "tasks": ["k5-locate", "k4-analysis"],
+      "cells": ["haiku:low", "haiku:medium", "sonnet:medium", "sonnet:high", "opus:medium", "opus:high", "fable:medium", "fable:high"] },
+    { "tasks": ["k2-verify", "k2-verify-b"],
+      "cells": ["haiku:low", "haiku:medium", "sonnet:medium", "sonnet:high", "sonnet:xhigh", "opus:medium", "opus:high", "opus:xhigh", "fable:medium", "fable:high"] },
+    { "tasks": ["k1-review-easy", "k1-review-medium"],
+      "cells": ["sonnet:medium", "sonnet:high", "sonnet:xhigh", "opus:medium", "opus:high", "opus:xhigh", "fable:medium", "fable:high"] },
+    { "tasks": ["k6-implement", "k6-implement-b"],
+      "cells": ["sonnet:medium", "sonnet:high", "opus:medium", "opus:high", "fable:medium", "fable:high"] }
+  ]
+}
