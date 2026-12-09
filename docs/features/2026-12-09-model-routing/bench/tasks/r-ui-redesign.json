@@ -1,0 +1,15 @@
+{
+ "id": "r-ui-redesign",
+ "kind": "R1",
+ "snapshot_sha": "420d398055c784e7305fa7968bd19be16396f295",
+ "repo": "/home/shy/Projects/zanshin",
+ "needs": [],
+ "score_type": "rubric",
+ "feasible": true,
+ "scope": "design-only slice (the original session went on to build it: 398+ commits across stages, not replayable)",
+ "source_session": "5393c8d7 (zanshin, 2026-11-11T17:53Z, original effort medium)",
+ "snapshot_note": "origin/development at the moment the session cut its worktree (feat/app-redesign); the later landed work (merge 59d20442567d9ca2fdba4dcf016b1f155485860a, then interface-as-theme and operable-world, merge b236c1e17fd7d62c74fe7c5bfd7d5635055c6382) is built on it",
+ "fix_sha": "59d20442567d9ca2fdba4dcf016b1f155485860a",
+ "est_turns": "50-100 (read the repo, write 4-6 design docs)",
+ "grade_workspace_diff": true
+}

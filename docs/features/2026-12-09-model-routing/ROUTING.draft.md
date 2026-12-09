@@ -46,7 +46,7 @@ From the user's history (`research/effort-history.md`, 235 sessions with known e
 |---|---|---|
 | The answer depends on existing systems or earlier decisions the prompt doesn't name ("redesign", "consolidate", "work with what we have") | **xhigh** | History case A; bench k1-review-medium (bug visible only beyond the diff: strong tier 0.20 → 0.95 from medium to xhigh) |
 | Many interacting constraints must all hold | **xhigh**, plus a check of the result against every stated constraint | History case A |
-| A fix for this same problem already failed ("still", "again", "regression") | **one level up**, and require a root-cause rethink instead of another patch | History cases C, D |
+| A fix for this same problem already failed ("still", "again", "regression") | **one level up**, and require a root-cause rethink instead of another patch | History case C (case D weakened: its attempts were different problems) |
 | A judgment or modelling problem with no known target (estimators, heuristics, policies) | **high or xhigh**, with a step that questions the approach | History case C |
 | Design or architecture that other work will build on | **high or xhigh** | History cases A, B |
 

@@ -1,0 +1,21 @@
+{
+ "id": "r-photo-estimate",
+ "kind": "R2",
+ "snapshot_sha": "b4d57df0404bcb5ba8697db423e54bd43c7cc600",
+ "repo": "/boxed/zen-station/home-server/apps/photo-backup",
+ "needs": [],
+ "score_type": "rubric",
+ "feasible": true,
+ "scope": "implement (offline; unit tests only, no device, no live Google/Umbrel)",
+ "test_command": "python3 -m unittest discover -s tests",
+ "test_note": "stdlib unittest, ~25 s, 116 tests, passes at the snapshot; scripts/ci_check.py needs Docker and is out of scope",
+ "source_session": "116185d5 (zen-station worktree photo-backup-estimate-regression, 2026-11-20T07:46Z, original effort high); context from 3a0274db (2026-11-19, built the estimator)",
+ "repo_note": "photo-backup is a separate git repo nested (and git-ignored) inside /boxed/zen-station/home-server/apps/photo-backup; the zen-station repo only holds release records for it",
+ "fix_sha": [
+  "20c01f0560328d31e9d523ed10d41c2edda4dd4d",
+  "f317be863d5ec4d0af5305a77b2d606ebb7a3f8b",
+  "5764a92a0740cf76b0d5cfa1afe17b7708c465b2"
+ ],
+ "est_turns": "35-80",
+ "grade_workspace_diff": true
+}

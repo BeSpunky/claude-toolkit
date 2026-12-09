@@ -55,6 +55,11 @@ Date: 2026-12-09. Read-only analysis of the user's transcripts across 19 stores 
 
 How to read this: the correction counts are small. One long session moves a cell by a whole point, and the efforts differ in model, period and task mix, so **none of the raw differences is evidence about effort.**
 
+## Errata (2026-12-09, from building the replay tasks)
+
+- **Case A:** the medium-effort redesign session did land on mainline (merge `59d20442`). Its later "briefing" home was replaced on 19 Nov, so what survived is the contract/SDK, design-system and interface-as-theme layers. The missed-infrastructure corrections stand.
+- **Case D:** the 26 Sep pop-ups (`6ae9d75e`) were test-suite dialogs, a different problem from the in-app alert cards fixed later (`eee88a15`, root cause `d858a36`/`365f56d`: alerts never auto-resolved). "Three attempts at one problem" is not supported; case D is weaker evidence than stated below.
+
 ## Natural experiments
 
 No task was attempted twice at different effort levels. The lexical similarity search (`pairs.py`) found no near-identical openings across effort levels in the same project, and no shared feature branches. What exists instead are **task lines**: the same problem carried across several sessions, sometimes at different levels.
