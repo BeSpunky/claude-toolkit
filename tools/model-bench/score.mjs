@@ -80,17 +80,29 @@ for (const [taskId, list] of rubricRuns) {
     if (t.kind === 'K6') {
       for (const need of t.needs.filter((n) => n.revert_to_parent)) {
         const base = join(dir, `.base-${label}`);
-        writeFileSync(base, execFileSync('git', ['-C', repo, 'show', `${need.parent_sha}:${need.revert_to_parent}`]));
+        writeFileSync(base, execFileSync('git', ['-C', t.repo ?? repo, 'show', `${need.parent_sha}:${need.revert_to_parent}`]));
         const d = spawnSync('diff', ['-u', base, join(run.runDir, 'workspace', need.revert_to_parent)], { encoding: 'utf8' }).stdout;
         writeFileSync(join(dir, `${label}.diff`), d);
         spawnSync('rm', ['-f', base]);
       }
     }
   });
+  // Replayed tasks change a whole repo: grade the full change against a fresh export of the snapshot.
+  if (t.grade_workspace_diff) {
+    const pristine = join(gradeDir, `.pristine-${taskId}`);
+    mkdirSync(pristine, { recursive: true });
+    execFileSync('tar', ['-x', '-C', pristine], { input: execFileSync('git', ['-C', t.repo ?? repo, 'archive', t.snapshot_sha], { maxBuffer: 1 << 30 }) });
+    shuffled.forEach((run, i) => {
+      const label = `A${String(i + 1).padStart(2, '0')}`;
+      const d = spawnSync('diff', ['-ruN', '-x', 'node_modules', '-x', 'ANSWER.md', '-x', '.git', pristine, join(run.runDir, 'workspace')], { encoding: 'utf8', maxBuffer: 1 << 28 }).stdout;
+      writeFileSync(join(dir, `${label}.diff`), d);
+    });
+    spawnSync('rm', ['-rf', pristine]);
+  }
   if (t.kind === 'K6') {
     const need = t.needs.find((n) => n.revert_to_parent);
     writeFileSync(join(dir, 'reference.diff'),
-      execFileSync('git', ['-C', repo, 'diff', `${t.snapshot_sha}^`, t.snapshot_sha, '--', need.revert_to_parent]));
+      execFileSync('git', ['-C', t.repo ?? repo, 'diff', `${t.snapshot_sha}^`, t.snapshot_sha, '--', need.revert_to_parent]));
   }
 }
 

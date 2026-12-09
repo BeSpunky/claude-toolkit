@@ -24,7 +24,9 @@ const ws = join(runDir, 'workspace');
 if (existsSync(runDir)) rmSync(runDir, { recursive: true });
 mkdirSync(ws, { recursive: true });
 
-const git = (...a) => execFileSync('git', ['-C', repo, ...a], { maxBuffer: 1 << 28 });
+// A task may name its own repo (tasks replayed from other projects); otherwise --repo / the cwd.
+const source = task.repo ?? repo;
+const git = (...a) => execFileSync('git', ['-C', source, ...a], { maxBuffer: 1 << 28 });
 execFileSync('tar', ['-x', '-C', ws], { input: git('archive', task.snapshot_sha) });
 
 for (const need of task.needs ?? []) {
