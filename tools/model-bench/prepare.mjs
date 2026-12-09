@@ -1,0 +1,52 @@
+#!/usr/bin/env node
+// Prepares one bench run's workspace: a history-free export of the task's pinned commit (`git archive`),
+// with the task's `needs` applied (a diff to review, implementation files reverted to their parent).
+// History-free on purpose: an agent must not be able to read the answer out of a later commit.
+//
+// Usage: node tools/model-bench/prepare.mjs <tasks-dir> <task-id> <run-dir> [--repo=<path>]
+// Prints the workspace path and the prompt the agent receives.
+
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { mkdirSync, readFileSync, writeFileSync, existsSync, rmSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+
+const [tasksDir, taskId, runDirArg] = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+const repo = (process.argv.find((a) => a.startsWith('--repo=')) ?? `--repo=${process.cwd()}`).slice(7);
+if (!tasksDir || !taskId || !runDirArg) {
+  console.error('usage: prepare.mjs <tasks-dir> <task-id> <run-dir> [--repo=<path>]');
+  process.exit(2);
+}
+
+const task = JSON.parse(readFileSync(join(tasksDir, `${taskId}.json`), 'utf8'));
+const runDir = resolve(runDirArg);
+const ws = join(runDir, 'workspace');
+if (existsSync(runDir)) rmSync(runDir, { recursive: true });
+mkdirSync(ws, { recursive: true });
+
+const git = (...a) => execFileSync('git', ['-C', repo, ...a], { maxBuffer: 1 << 28 });
+execFileSync('tar', ['-x', '-C', ws], { input: git('archive', task.snapshot_sha) });
+
+for (const need of task.needs ?? []) {
+  if (need.file === 'change.diff') {
+    writeFileSync(join(ws, 'change.diff'), git('diff', `${task.snapshot_sha}^`, task.snapshot_sha));
+  } else if (need.revert_to_parent) {
+    writeFileSync(join(ws, need.revert_to_parent), git('show', `${need.parent_sha}:${need.revert_to_parent}`));
+  } else if (need.tamper_check) {
+    const got = createHash('sha256').update(readFileSync(join(ws, need.tamper_check))).digest('hex');
+    if (got !== need.sha256) throw new Error(`tamper check failed before the run: ${need.tamper_check}`);
+  } else {
+    throw new Error(`unknown need: ${JSON.stringify(need)}`);
+  }
+}
+
+const prompt = [
+  `You are working in ONE directory: ${ws}`,
+  'Read and change files only inside it. Do not read anything outside it — no other directories, no git history,',
+  'no web — and do not launch other agents. It has no git history by design.',
+  `When you finish, write your answer to ${join(ws, 'ANSWER.md')}, then reply with one line saying you are done.`,
+  '',
+  readFileSync(join(tasksDir, `${taskId}.prompt.md`), 'utf8'),
+].join('\n');
+writeFileSync(join(runDir, 'prompt.md'), prompt);
+console.log(JSON.stringify({ workspace: ws, prompt: join(runDir, 'prompt.md') }));

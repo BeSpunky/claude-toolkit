@@ -1,0 +1,1 @@
+{"id":"k5-locate","kind":"K5","snapshot_sha":"00b01ece3d0ca66bd30e47b96f5a42c16530a8e9","needs":[],"score_type":"script","scorer":"k5-locate.score.mjs","answer_format":"4 lines 'Qn: path:start-end'"}
