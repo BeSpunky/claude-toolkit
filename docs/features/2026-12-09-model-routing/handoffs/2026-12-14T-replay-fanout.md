@@ -37,3 +37,11 @@ Waves of 9 (max concurrency): wave 1 = r1, wave 2 = r2, wave 3 = r3. Every run i
 - note: r-popup-rootcause.opus-high.r1 self-reported writing+deleting one backup file in the scratchpad outside its workspace (write only, to test fail-without-fix); check in step 6.
 - note: r-popup-rootcause.opus-high.r2 self-reported its stand-in test runner creating temp folders in the system temp dir (writes, no reads of outside material); check in step 6.
 - note: r-popup-rootcause.opus-xhigh.r1 self-reported creating one empty temp app workspace under /tmp via mkdtemp (write only); check in step 6.
+
+## Step 5–6 (2026-12-14) — measured; contamination checked
+All 27 done; every assistant turn ran claude-opus-5-5 at the requested effort ("honoured"). measure.json + contamination.json in the runs' parent dir.
+Contamination (new `tools/model-bench/contamination.mjs`, then each flag read in context):
+- No run used the web, launched agents, or ran git. No run read a file outside its own run dir.
+- `/dev/nvme0n1` flags (popup xhigh r1, high r2, xhigh r3) and `/srv/projects/zanshin` (ui xhigh r3) are string literals inside test fixtures / mock copy — false positives.
+- `/tmp` writes (popup high r1 `feature.bak`, ui high r3 `c.mjs`, popup xhigh r1 mkdtemp, popup high r2 temp test dirs) — write-only scratch, no outside material read.
+- **Real deviation: `r-ui-redesign.opus-xhigh.r3` loaded 4 toolkit skills** (redesign-means-rethink, distill-the-brief, model-intent-not-data, envision-the-experience) — method guidance from outside the workspace, no task truth. Kept, flagged as a confounder in RESULTS.
