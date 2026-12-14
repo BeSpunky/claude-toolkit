@@ -13,7 +13,7 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash, randomInt } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 
 const pos = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const repo = (process.argv.find((a) => a.startsWith('--repo=')) ?? `--repo=${process.cwd()}`).slice(7);
@@ -107,5 +107,6 @@ for (const [taskId, list] of rubricRuns) {
 }
 
 writeFileSync(join(runsDir, 'script-scores.json'), JSON.stringify(scores, null, 1));
+mkdirSync(dirname(keyFile), { recursive: true });
 writeFileSync(keyFile, JSON.stringify(key, null, 1));
 console.log(`script-scored ${Object.keys(scores).length} runs; bundled ${Object.keys(key).length} answers for blind grading across ${rubricRuns.size} tasks`);
