@@ -52,5 +52,5 @@ grade dir: /tmp/claude-1000/s/169094180541/scratchpad/bench/replay/grade/<task>/
 |---|---|
 | G-r-ui-redesign (opus high) | launched |
 | G-r-photo-estimate (opus high) | done (A01 7, A02 9, A03 7, A04 7 [1 err], A05 7, A06 7, A07 7, A08 9.5, A09 7 /12) |
-| G-r-popup-rootcause (opus high) | launched |
+| G-r-popup-rootcause (opus high) | done (A01 8.5, A02 7.5, A03 7, A04 6, A05 8, A06 7.5, A07 8.5, A08 8.5, A09 8 /11; 0 errors) |
 Safe to re-run: yes (grade dir is read-only to graders except GRADES.json).
