@@ -1,0 +1,10 @@
+{
+ "id": "v-crane-icon",
+ "kind": "V",
+ "workspace": "empty",
+ "include": ["v-RULES.md"],
+ "deliverable": "index.html",
+ "score_type": "user-visual",
+ "feasible": true,
+ "source": "see bench/visual/research/candidates.md"
+}

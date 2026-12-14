@@ -1,0 +1,10 @@
+{
+  "repeats": 3,
+  "groups": [
+    { "tasks": ["v-soft-light", "v-cloud-plane", "v-light-axis", "v-rose-home", "v-coupon-drag", "v-ship-rhythm", "v-crane-icon"],
+      "cells": ["fable:medium", "fable:high", "fable:xhigh", "fable:max",
+                "opus:medium", "opus:high", "opus:xhigh", "opus:max",
+                "sonnet:medium", "sonnet:high", "sonnet:xhigh",
+                "haiku:medium", "haiku:high", "haiku:xhigh"] }
+  ]
+}

@@ -2,6 +2,9 @@
 // Prepares one bench run's workspace: a history-free export of the task's pinned commit (`git archive`),
 // with the task's `needs` applied (a diff to review, implementation files reverted to their parent).
 // History-free on purpose: an agent must not be able to read the answer out of a later commit.
+// A task with `"workspace": "empty"` (a mock made from a prompt alone) starts from an empty folder instead.
+// `include` names shared prompt files (in the tasks dir) placed before the task's own prompt, so a family
+// of tasks states its rules once; `deliverable` names the file the run must finish by writing (ANSWER.md).
 //
 // Usage: node tools/model-bench/prepare.mjs <tasks-dir> <task-id> <run-dir> [--repo=<path>]
 // Prints the workspace path and the prompt the agent receives.
@@ -27,7 +30,8 @@ mkdirSync(ws, { recursive: true });
 // A task may name its own repo (tasks replayed from other projects); otherwise --repo / the cwd.
 const source = task.repo ?? repo;
 const git = (...a) => execFileSync('git', ['-C', source, ...a], { maxBuffer: 1 << 28 });
-execFileSync('tar', ['-x', '-C', ws], { input: git('archive', task.snapshot_sha) });
+if (task.workspace !== 'empty') execFileSync('tar', ['-x', '-C', ws], { input: git('archive', task.snapshot_sha) });
+const deliverable = task.deliverable ?? 'ANSWER.md';
 
 for (const need of task.needs ?? []) {
   if (need.file === 'change.diff') {
@@ -46,8 +50,9 @@ const prompt = [
   `You are working in ONE directory: ${ws}`,
   'Read and change files only inside it. Do not read anything outside it — no other directories, no git history,',
   'no web — and do not launch other agents. It has no git history by design.',
-  `When you finish, write your answer to ${join(ws, 'ANSWER.md')}, then reply with one line saying you are done.`,
+  `When you finish, write your answer to ${join(ws, deliverable)}, then reply with one line saying you are done.`,
   '',
+  ...(task.include ?? []).map((f) => readFileSync(join(tasksDir, f), 'utf8')),
   readFileSync(join(tasksDir, `${taskId}.prompt.md`), 'utf8'),
 ].join('\n');
 writeFileSync(join(runDir, 'prompt.md'), prompt);
