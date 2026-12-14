@@ -45,3 +45,12 @@ Contamination (new `tools/model-bench/contamination.mjs`, then each flag read in
 - `/dev/nvme0n1` flags (popup xhigh r1, high r2, xhigh r3) and `/srv/projects/zanshin` (ui xhigh r3) are string literals inside test fixtures / mock copy — false positives.
 - `/tmp` writes (popup high r1 `feature.bak`, ui high r3 `c.mjs`, popup xhigh r1 mkdtemp, popup high r2 temp test dirs) — write-only scratch, no outside material read.
 - **Real deviation: `r-ui-redesign.opus-xhigh.r3` loaded 4 toolkit skills** (redesign-means-rethink, distill-the-brief, model-intent-not-data, envision-the-experience) — method guidance from outside the workspace, no task truth. Kept, flagged as a confounder in RESULTS.
+
+## Step 7–8 — bundled blind; graders launched
+grade dir: /tmp/claude-1000/s/169094180541/scratchpad/bench/replay/grade/<task>/ (A01–A09 shuffled); key OUTSIDE it at …/replay/key/replay-key.json. Script-scored: 0 (all rubric tasks).
+| grader | status |
+|---|---|
+| G-r-ui-redesign (opus high) | launched |
+| G-r-photo-estimate (opus high) | launched |
+| G-r-popup-rootcause (opus high) | launched |
+Safe to re-run: yes (grade dir is read-only to graders except GRADES.json).
