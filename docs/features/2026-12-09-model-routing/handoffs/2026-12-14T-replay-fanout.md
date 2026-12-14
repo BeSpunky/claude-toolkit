@@ -14,7 +14,7 @@ Waves of 9 (max concurrency): wave 1 = r1, wave 2 = r2, wave 3 = r3. Every run i
 | r-photo-estimate.opus-high.r1 | done |
 | r-photo-estimate.opus-xhigh.r1 | launched |
 | r-popup-rootcause.opus-medium.r1 | done |
-| r-popup-rootcause.opus-high.r1 | launched |
+| r-popup-rootcause.opus-high.r1 | done |
 | r-popup-rootcause.opus-xhigh.r1 | launched |
 | r-ui-redesign.opus-medium.r2 | launched |
 | r-ui-redesign.opus-high.r2 | queued |
@@ -34,3 +34,4 @@ Waves of 9 (max concurrency): wave 1 = r1, wave 2 = r2, wave 3 = r3. Every run i
 | r-popup-rootcause.opus-medium.r3 | queued |
 | r-popup-rootcause.opus-high.r3 | queued |
 | r-popup-rootcause.opus-xhigh.r3 | queued |
+- note: r-popup-rootcause.opus-high.r1 self-reported writing+deleting one backup file in the scratchpad outside its workspace (write only, to test fail-without-fix); check in step 6.
