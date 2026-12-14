@@ -61,6 +61,6 @@ First-round (unblinded) grades kept at …/replay/grade-unblinded (key …/key/r
 Re-bundled with fresh labels → …/replay/grade, key …/key/replay-key.json. Leak grep: 0 files.
 | grader (round 2, blind) | status |
 |---|---|
-| G2-r-ui-redesign | launched |
+| G2-r-ui-redesign | done (A01 11, A02 12, A03 11.5, A04 12, A05 12, A06 12, A07 12, A08 10.5, A09 11.5 /16; 0 errors; no leak seen) |
 | G2-r-photo-estimate | done (A01 6.5, A02 7, A03 9 [1e], A04 6.5, A05 6.5, A06 9.5 [1e], A07 6 [1e], A08 6.5, A09 6.5 /12; no leak seen) |
 | G2-r-popup-rootcause | done (A01 8.5, A02 8, A03 6, A04 8.5, A05 7.5, A06 8.5, A07 7, A08 8.5, A09 8 /11; 0 errors; no leak seen) |
