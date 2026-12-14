@@ -13,7 +13,7 @@
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
 button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer}
-button:hover{border-color:#454a52}button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button:hover{border-color:#454a52}button:disabled{opacity:.5;cursor:default}button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 kbd{font:600 11px/1 Inter,sans-serif;color:var(--dim);border:1px solid var(--line);border-radius:4px;padding:2px 4px;margin-inline-start:6px}
 .app{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%}
@@ -129,6 +129,7 @@ function renderHome() {
   $('prog').textContent = `${all} / ${total}`;
   $('list').innerHTML = man.tasks.map((t, i) => {
     const d = done(t), n = t.order.length;
+    if (!n) return `<button class="task" disabled><span class="t">${esc(t.title)}</span><span class="n">No mocks yet</span><span class="k">${esc(t.kind)}</span></button>`;
     return `<button class="task" data-i="${i}"><span class="t">${esc(t.title)}</span><span class="n">${d === n ? 'Done' : `${d} / ${n}`}</span><span class="k">${esc(t.kind)}</span><span class="bar"><i style="width:${(100 * d / n).toFixed(1)}%"></i></span></button>`;
   }).join('');
 }
@@ -195,7 +196,7 @@ async function score(n) {
   try {
     await db.doc(`scores/${keyOf(task.id, pos)}`).set(row);
     scores.set(keyOf(task.id, pos), row);
-    pos++; show();
+    pos++; vp = task.viewport; show();
   } catch (e) { toast('Not saved: ' + (e?.message ?? 'try again')); }
   busy = false;
 }
@@ -211,7 +212,7 @@ async function undo() {
   busy = false;
 }
 
-function step(d) { if (!task) return; pos = Math.max(0, Math.min(task.order.length - 1, pos + d)); show(); }
+function step(d) { if (!task) return; pos = Math.max(0, Math.min(task.order.length - 1, pos + d)); vp = task.viewport; show(); }
 function toggle(t) { if (!task) return; tags.has(t) ? tags.delete(t) : tags.add(t); for (const b of document.querySelectorAll('.tags button')) b.setAttribute('aria-pressed', tags.has(b.dataset.t)); }
 function replay() { if (frame) { frame.src = frame.src; } }
 function flip() { if (!task) return; vp = vp === 'phone' ? 'desktop' : 'phone'; show(); }

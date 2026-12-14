@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Craft facts for visual-bench mocks: what a headless browser can say WITHOUT judging how anything looks.
 // Per run and viewport: uncaught errors, console errors, failed or off-limits requests, whether anything
-// rendered, horizontal overflow, and animation frame rate. The judge never sees these; they sit beside the
+// rendered, horizontal overflow, and animation frame rate (headless, software GL: comparable between mocks
+// checked under the same concurrency, never a real-device figure). The judge never sees these; they sit beside the
 // judge's scores in the report, never in place of them.
 //
 // Each workspace is served by a throwaway static server on a random free port, torn down by its handle.
@@ -32,7 +33,9 @@ const browser = await chromium.launch({ executablePath: flag('chrome', '/usr/bin
 function serve(root) {
   return new Promise((resolve) => {
     const server = createServer((req, res) => {
-      const p = normalize(join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname)));
+      const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+      if (path === '/favicon.ico') { res.writeHead(204).end(); return; } // the browser asks; no mock owes one
+      const p = normalize(join(root, path));
       if (!p.startsWith(root) || !existsSync(p)) { res.writeHead(404).end(); return; }
       try { res.writeHead(200, { 'content-type': TYPES[extname(p)] ?? 'application/octet-stream' }).end(readFileSync(p)); }
       catch { res.writeHead(404).end(); }

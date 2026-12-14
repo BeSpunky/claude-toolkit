@@ -79,7 +79,7 @@ writeFileSync(keyFile, JSON.stringify(key, null, 1));
 
 const n = Object.keys(key).length;
 console.log(`bundled ${n} mocks into ${manifest.tasks.length} tasks; ${manifest.tasks.reduce((s, t) => s + t.order.length, 0)} showings incl. duplicates`);
-if (missing.length) console.log(`no index.html (${missing.length}): ${missing.join(' ')}`);
+if (missing.length) console.log(`no index.html yet: ${missing.length} runs${process.argv.includes('--list-missing') ? '\n  ' + missing.join(' ') : ' (--list-missing names them)'}`);
 if (refused.length) {
   console.log(`REFUSED (${refused.length}) — would unblind the judge:`);
   for (const r of refused) console.log(`  ${r.run}\n    ${r.tells.slice(0, 3).join('\n    ')}`);
