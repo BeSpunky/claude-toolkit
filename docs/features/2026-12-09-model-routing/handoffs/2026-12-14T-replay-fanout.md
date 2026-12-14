@@ -26,7 +26,7 @@ Waves of 9 (max concurrency): wave 1 = r1, wave 2 = r2, wave 3 = r3. Every run i
 | r-popup-rootcause.opus-high.r2 | done |
 | r-popup-rootcause.opus-xhigh.r2 | launched |
 | r-ui-redesign.opus-medium.r3 | done |
-| r-ui-redesign.opus-high.r3 | launched |
+| r-ui-redesign.opus-high.r3 | done |
 | r-ui-redesign.opus-xhigh.r3 | launched |
 | r-photo-estimate.opus-medium.r3 | done |
 | r-photo-estimate.opus-high.r3 | done |
