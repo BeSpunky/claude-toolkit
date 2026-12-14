@@ -2,9 +2,14 @@
  "id": "v-ship-rhythm",
  "kind": "V",
  "workspace": "empty",
- "include": ["v-RULES.md"],
+ "include": [
+  "v-RULES.md"
+ ],
  "deliverable": "index.html",
  "score_type": "user-visual",
  "feasible": true,
- "source": "see bench/visual/research/candidates.md"
+ "source": "see bench/visual/research/candidates.md",
+ "title": "How this product ships",
+ "kind_label": "Data \u00b7 clarity",
+ "viewport": "desktop"
 }

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock judging</title>
+<meta name="claude:search" content="A fast, blind scoring tool for design mocks. Each mock fills the screen and runs live; the judge presses 1 to 5, optionally tags it, and moves to the next. Progress is saved per task, so judging can stop and resume on any device. Similar to a photo culling or rating app.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e0f11;--panel:#17191c;--line:#2a2d32;--ink:#eceef0;--dim:#9aa0a8;--acc:#ffcf3f;--b:#ff6b5a;--g:#8d96a3;--w:#7ee0b5}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover{border-color:#454a52}button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+kbd{font:600 11px/1 Inter,sans-serif;color:var(--dim);border:1px solid var(--line);border-radius:4px;padding:2px 4px;margin-inline-start:6px}
+.app{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%}
+header{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+header h1{font-size:15px;font-weight:600;margin:0 auto 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .prog{color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+header button{min-height:36px;padding:0 10px;font-size:13px}
+.stage{position:relative;display:grid;place-items:center;overflow:hidden;background:#000}
+.frame{position:absolute;top:0;left:0;transform-origin:0 0;border:0;background:#fff}
+.stage .phone{border-radius:28px;box-shadow:0 0 0 10px #1d1f23,0 0 0 11px #33363c}
+footer{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.sc{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;padding:4px}
+.sc b{font-size:20px;line-height:1}.sc span{font-size:12px;color:var(--dim)}
+.sc:hover b{color:var(--acc)}
+.tags{display:flex;gap:6px}
+.tags button{min-width:44px;padding:0 8px;font-weight:600}
+.tags [data-t=B][aria-pressed=true]{background:var(--b);border-color:var(--b)}
+.tags [data-t=G][aria-pressed=true]{background:var(--g);border-color:var(--g)}
+.tags [data-t=W][aria-pressed=true]{background:var(--w);border-color:var(--w)}
+@media(max-width:700px){footer{grid-template-columns:repeat(5,minmax(0,1fr))}.tags{grid-column:1/-1;justify-content:center}kbd{display:none}}
+.home{overflow:auto;padding:28px 16px}
+.home .in{max-width:880px;margin:0 auto}
+.home h2{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px}
+.home p.lead{color:var(--dim);max-width:62ch;margin:0 0 24px}
+.list{display:grid;gap:10px}
+.task{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;text-align:start;padding:14px 16px;min-height:72px}
+.task .t{font-weight:600;font-size:16px}.task .k{color:var(--dim);font-size:13px}
+.task .bar{grid-column:1/-1;height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.task .bar i{display:block;height:100%;background:var(--acc)}
+.task .n{font-variant-numeric:tabular-nums;color:var(--dim);grid-row:1/3;grid-column:2}
+.keys{margin-top:28px;color:var(--dim);font-size:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 20px}
+.sheet{position:fixed;inset:0;background:rgb(0 0 0/.6);display:grid;place-items:center;padding:16px;z-index:5}
+.sheet .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;max-width:720px;width:100%;max-height:86vh;overflow:auto;padding:22px}
+.sheet h3{margin:0 0 4px;font-size:22px}.sheet .k{color:var(--dim);margin:0 0 14px}
+.sheet .txt p{margin:0 0 10px}.sheet .txt li{margin-bottom:4px}
+.sheet .row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-weight:500;opacity:0;transition:opacity .2s;pointer-events:none;z-index:6}
+.toast.on{opacity:1}
+.warn{background:#5a1d14;color:#ffd9d2;padding:10px 14px;border-radius:10px;margin-bottom:16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header>
+    <button id="homeBtn" title="All tasks">All tasks</button>
+    <h1 id="title">Mock judging</h1>
+    <span class="prog" id="prog"></span>
+    <button id="promptBtn" hidden>Prompt<kbd>?</kbd></button>
+    <button id="vpBtn" hidden>Phone<kbd>P</kbd></button>
+    <button id="replayBtn" hidden>Replay<kbd>R</kbd></button>
+    <button id="backBtn" hidden title="Previous mock">←</button>
+    <button id="undoBtn" hidden>Undo<kbd>Z</kbd></button>
+  </header>
+  <main class="home" id="home"><div class="in">
+    <div class="warn" id="warn" hidden></div>
+    <h2>Score the mocks</h2>
+    <p class="lead">Each mock runs live, full screen. Give it 1–5 for “would I take this as the starting point?”, and it moves on. Nothing tells you who made it, and some mocks come back a second time on purpose. Stop whenever you like; it resumes here.</p>
+    <div class="list" id="list"><p class="k">Loading…</p></div>
+    <div class="keys">
+      <span><kbd>1</kbd>–<kbd>5</kbd> score and go on</span>
+      <span><kbd>B</kbd> broken · <kbd>G</kbd> generic · <kbd>W</kbd> wow</span>
+      <span><kbd>R</kbd> replay · <kbd>P</kbd> phone/desktop</span>
+      <span><kbd>Z</kbd> undo · <kbd>←</kbd> <kbd>→</kbd> step</span>
+    </div>
+  </div></main>
+  <section class="stage" id="stage" hidden><div id="holder"></div></section>
+  <footer id="foot" hidden>
+    <button class="sc" data-s="1"><b>1</b><span>Unusable</span></button>
+    <button class="sc" data-s="2"><b>2</b><span>Weak</span></button>
+    <button class="sc" data-s="3"><b>3</b><span>Okay</span></button>
+    <button class="sc" data-s="4"><b>4</b><span>Good</span></button>
+    <button class="sc" data-s="5"><b>5</b><span>Keep as is</span></button>
+    <div class="tags">
+      <button data-t="B" aria-pressed="false" title="Broken">B</button>
+      <button data-t="G" aria-pressed="false" title="Generic">G</button>
+      <button data-t="W" aria-pressed="false" title="Wow">W</button>
+    </div>
+  </footer>
+</div>
+<div class="sheet" id="sheet" hidden><div class="card">
+  <h3 id="shTitle"></h3><p class="k" id="shKind"></p>
+  <div class="txt" id="shText"></div>
+  <div class="row"><button id="shGo">Start scoring</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const VP = { desktop: [1440, 900], phone: [390, 844] };
+let man = null, db = null, scores = new Map(); // key: task~pos → {score,tags,...}
+let task = null, pos = 0, vp = 'desktop', tags = new Set(), shownAt = 0, frame = null, busy = false;
+
+const keyOf = (t, p) => `${t}~${p}`;
+const toast = (m) => { const e = $('toast'); e.textContent = m; e.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => e.classList.remove('on'), 1400); };
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const done = (t) => t.order.filter((_, i) => scores.has(keyOf(t.id, i))).length;
+
+function md(text) { // the task prompt: paragraphs and bullet lists, all escaped
+  return text.trim().split(/\n{2,}/).map((b) => /^- /m.test(b)
+    ? '<ul>' + b.split('\n').filter((l) => l.startsWith('- ')).map((l) => `<li>${fmt(l.slice(2))}</li>`).join('') + '</ul>'
+    : `<p>${fmt(b.replace(/\n/g, ' '))}</p>`).join('');
+}
+function fmt(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
+
+function renderHome() {
+  task = null; frame = null; $('holder').replaceChildren();
+  $('home').hidden = false; $('stage').hidden = $('foot').hidden = true;
+  for (const id of ['promptBtn', 'vpBtn', 'replayBtn', 'backBtn', 'undoBtn']) $(id).hidden = true;
+  $('title').textContent = 'Mock judging';
+  const total = man.tasks.reduce((s, t) => s + t.order.length, 0), all = man.tasks.reduce((s, t) => s + done(t), 0);
+  $('prog').textContent = `${all} / ${total}`;
+  $('list').innerHTML = man.tasks.map((t, i) => {
+    const d = done(t), n = t.order.length;
+    return `<button class="task" data-i="${i}"><span class="t">${esc(t.title)}</span><span class="n">${d === n ? 'Done' : `${d} / ${n}`}</span><span class="k">${esc(t.kind)}</span><span class="bar"><i style="width:${(100 * d / n).toFixed(1)}%"></i></span></button>`;
+  }).join('');
+}
+
+function openTask(i) {
+  task = man.tasks[i]; vp = task.viewport;
+  pos = task.order.findIndex((_, p) => !scores.has(keyOf(task.id, p)));
+  if (pos < 0) pos = 0;
+  $('home').hidden = true; $('stage').hidden = $('foot').hidden = false;
+  for (const id of ['promptBtn', 'vpBtn', 'replayBtn', 'backBtn', 'undoBtn']) $(id).hidden = false;
+  $('title').textContent = task.title;
+  showPrompt();
+  show();
+}
+
+function showPrompt() {
+  $('shTitle').textContent = task.title; $('shKind').textContent = task.kind + ' · what every maker was asked';
+  $('shText').innerHTML = md(task.prompt);
+  $('sheet').hidden = false; $('shGo').focus();
+}
+
+function show() {
+  const n = task.order.length;
+  if (pos >= n) { // finished: back home with a word
+    toast(`${task.title}: done`); renderHome(); return;
+  }
+  const label = task.order[pos];
+  const s = scores.get(keyOf(task.id, pos));
+  tags = new Set(s?.tags ?? []);
+  for (const b of document.querySelectorAll('.tags button')) b.setAttribute('aria-pressed', tags.has(b.dataset.t));
+  for (const b of document.querySelectorAll('.sc')) b.setAttribute('aria-pressed', s?.score === +b.dataset.s);
+  $('prog').textContent = `${Math.min(pos + 1, n)} / ${n}${s ? ' · scored ' + s.score : ''}`;
+  $('vpBtn').firstChild.textContent = vp === 'phone' ? 'Desktop' : 'Phone';
+  const f = document.createElement('iframe');
+  f.className = 'frame' + (vp === 'phone' ? ' phone' : '');
+  f.src = `m/${label}/index.html`;
+  f.title = 'Mock';
+  f.setAttribute('allow', 'fullscreen');
+  f.addEventListener('load', () => {
+    shownAt = performance.now();
+    try { f.contentWindow.addEventListener('keydown', onKey); } catch {}
+  });
+  $('holder').replaceChildren(f); frame = f; fit();
+  const next = task.order[pos + 1];
+  if (next) { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = `m/${next}/index.html`; document.head.append(l); }
+}
+
+function fit() {
+  if (!frame) return;
+  const [w, h] = VP[vp], st = $('stage'), pad = vp === 'phone' ? 28 : 0;
+  const k = Math.min((st.clientWidth - pad) / w, (st.clientHeight - pad) / h, vp === 'phone' ? 1 : Infinity);
+  Object.assign(frame.style, { width: w + 'px', height: h + 'px', transform: `scale(${k})` });
+  const holder = $('holder');
+  Object.assign(holder.style, { position: 'relative', width: w * k + 'px', height: h * k + 'px' });
+}
+const ro = new ResizeObserver(fit); ro.observe($('stage'));
+
+async function score(n) {
+  if (!task || busy || !db || !$('sheet').hidden) return;
+  busy = true;
+  const label = task.order[pos];
+  const firstShow = task.order.indexOf(label) === pos;
+  const row = { task: task.id, pos, label, score: n, tags: [...tags], ms: Math.round(performance.now() - shownAt), viewport: vp, repeat: !firstShow, at: Date.now() };
+  try {
+    await db.doc(`scores/${keyOf(task.id, pos)}`).set(row);
+    scores.set(keyOf(task.id, pos), row);
+    pos++; show();
+  } catch (e) { toast('Not saved: ' + (e?.message ?? 'try again')); }
+  busy = false;
+}
+
+async function undo() {
+  if (!task || busy) return;
+  // the last scored showing at or before here
+  let p = pos; while (p >= 0 && !scores.has(keyOf(task.id, p))) p--;
+  if (p < 0) { toast('Nothing to undo'); return; }
+  busy = true;
+  try { await db.doc(`scores/${keyOf(task.id, p)}`).delete(); scores.delete(keyOf(task.id, p)); pos = p; show(); toast('Undone'); }
+  catch (e) { toast('Could not undo'); }
+  busy = false;
+}
+
+function step(d) { if (!task) return; pos = Math.max(0, Math.min(task.order.length - 1, pos + d)); show(); }
+function toggle(t) { if (!task) return; tags.has(t) ? tags.delete(t) : tags.add(t); for (const b of document.querySelectorAll('.tags button')) b.setAttribute('aria-pressed', tags.has(b.dataset.t)); }
+function replay() { if (frame) { frame.src = frame.src; } }
+function flip() { if (!task) return; vp = vp === 'phone' ? 'desktop' : 'phone'; show(); }
+
+function onKey(e) {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (!$('sheet').hidden) { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); $('sheet').hidden = true; } return; }
+  if (!task) return;
+  const k = e.key.toLowerCase();
+  if ('12345'.includes(k) && k.length === 1) { e.preventDefault(); score(+k); }
+  else if (k === 'b' || k === 'g' || k === 'w') { e.preventDefault(); toggle(k.toUpperCase()); }
+  else if (k === 'r') replay();
+  else if (k === 'p') flip();
+  else if (k === 'z') undo();
+  else if (k === '?') showPrompt();
+  else if (e.key === 'ArrowLeft') step(-1);
+  else if (e.key === 'ArrowRight') step(1);
+}
+
+document.addEventListener('keydown', onKey);
+$('list').addEventListener('click', (e) => { const b = e.target.closest('.task'); if (b) openTask(+b.dataset.i); });
+$('homeBtn').addEventListener('click', () => man && renderHome());
+$('promptBtn').addEventListener('click', showPrompt);
+$('shGo').addEventListener('click', () => { $('sheet').hidden = true; });
+$('vpBtn').addEventListener('click', flip);
+$('replayBtn').addEventListener('click', replay);
+$('backBtn').addEventListener('click', () => step(-1));
+$('undoBtn').addEventListener('click', undo);
+for (const b of document.querySelectorAll('.sc')) b.addEventListener('click', () => score(+b.dataset.s));
+for (const b of document.querySelectorAll('.tags button')) b.addEventListener('click', () => toggle(b.dataset.t));
+
+async function start() {
+  try { man = await (await fetch('manifest.json')).json(); }
+  catch { $('list').innerHTML = '<p class="warn">The mock list did not load. Reload the page.</p>'; return; }
+  renderHome();
+  const timer = setTimeout(() => { $('warn').hidden = false; $('warn').textContent = 'Still connecting to where scores are saved…'; }, 10000);
+  try { db = await window.claude?.use?.('db'); } catch { db = null; }
+  clearTimeout(timer);
+  if (!db) { $('warn').hidden = false; $('warn').textContent = 'Scores can’t be saved in this view. Open the page signed in on claude.ai to score.'; return; }
+  try {
+    const snap = await db.collection('scores').get();
+    for (const d of snap.docs) { const r = d.data(); scores.set(keyOf(r.task, r.pos), r); }
+    $('warn').hidden = true;
+  } catch { $('warn').hidden = false; $('warn').textContent = 'Saved scores did not load. Reload before scoring, so nothing is overwritten.'; db = null; }
+  renderHome();
+}
+start();
+}
+</script>
+</body>
+</html>

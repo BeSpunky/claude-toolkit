@@ -2,9 +2,14 @@
  "id": "v-soft-light",
  "kind": "V",
  "workspace": "empty",
- "include": ["v-RULES.md"],
+ "include": [
+  "v-RULES.md"
+ ],
  "deliverable": "index.html",
  "score_type": "user-visual",
  "feasible": true,
- "source": "see bench/visual/research/candidates.md"
+ "source": "see bench/visual/research/candidates.md",
+ "title": "A light that emits Zanshin",
+ "kind_label": "Glow \u00b7 slow motion",
+ "viewport": "desktop"
 }

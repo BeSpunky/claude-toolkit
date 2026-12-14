@@ -2,9 +2,14 @@
  "id": "v-crane-icon",
  "kind": "V",
  "workspace": "empty",
- "include": ["v-RULES.md"],
+ "include": [
+  "v-RULES.md"
+ ],
  "deliverable": "index.html",
  "score_type": "user-visual",
  "feasible": true,
- "source": "see bench/visual/research/candidates.md"
+ "source": "see bench/visual/research/candidates.md",
+ "title": "A paper-crane app icon",
+ "kind_label": "Illustration \u00b7 icon",
+ "viewport": "desktop"
 }
