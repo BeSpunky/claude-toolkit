@@ -15,6 +15,19 @@ import { createHash, randomInt } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
+// A grader must not learn which run wrote an answer. Diff headers carry both compared paths, and a run's
+// directory is named for its model, effort and repeat, so every path is rewritten to a neutral prefix, and
+// the file is refused outright if the run's id survives anywhere in it.
+function writeBlind(file, text, run, prefixes) {
+  let out = text;
+  for (const [from, to] of prefixes) out = out.split(from).join(to);
+  out = out.split(run.runDir).join('<run>');
+  // File times say how long a run took, which leaks its effort: keep the header, drop the time.
+  out = out.replace(/^((?:---|\+\+\+) [^\t\n]+)\t.*$/gm, '$1');
+  if (out.includes(run.id)) throw new Error(`${file} would unblind the grader: it still names ${run.id}`);
+  writeFileSync(file, out);
+}
+
 const pos = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const repo = (process.argv.find((a) => a.startsWith('--repo=')) ?? `--repo=${process.cwd()}`).slice(7);
 const [runsDir, tasksDir, gradeDir, keyFile] = pos;
@@ -75,14 +88,14 @@ for (const [taskId, list] of rubricRuns) {
   shuffled.forEach((run, i) => {
     const label = `A${String(i + 1).padStart(2, '0')}`;
     key[`${taskId}/${label}`] = run.id;
-    if (existsSync(answerOf(run))) copyFileSync(answerOf(run), join(dir, `${label}.answer.md`));
+    if (existsSync(answerOf(run))) writeBlind(join(dir, `${label}.answer.md`), readFileSync(answerOf(run), 'utf8'), run, [[join(run.runDir, 'workspace'), '<workspace>']]);
     else writeFileSync(join(dir, `${label}.answer.md`), '(no answer was written)\n');
     if (t.kind === 'K6') {
       for (const need of t.needs.filter((n) => n.revert_to_parent)) {
         const base = join(dir, `.base-${label}`);
         writeFileSync(base, execFileSync('git', ['-C', t.repo ?? repo, 'show', `${need.parent_sha}:${need.revert_to_parent}`]));
         const d = spawnSync('diff', ['-u', base, join(run.runDir, 'workspace', need.revert_to_parent)], { encoding: 'utf8' }).stdout;
-        writeFileSync(join(dir, `${label}.diff`), d);
+        writeBlind(join(dir, `${label}.diff`), d, run, [[base, `a/${need.revert_to_parent}`], [join(run.runDir, 'workspace'), 'b']]);
         spawnSync('rm', ['-f', base]);
       }
     }
@@ -94,8 +107,9 @@ for (const [taskId, list] of rubricRuns) {
     execFileSync('tar', ['-x', '-C', pristine], { input: execFileSync('git', ['-C', t.repo ?? repo, 'archive', t.snapshot_sha], { maxBuffer: 1 << 30 }) });
     shuffled.forEach((run, i) => {
       const label = `A${String(i + 1).padStart(2, '0')}`;
-      const d = spawnSync('diff', ['-ruN', '-x', 'node_modules', '-x', 'ANSWER.md', '-x', '.git', pristine, join(run.runDir, 'workspace')], { encoding: 'utf8', maxBuffer: 1 << 28 }).stdout;
-      writeFileSync(join(dir, `${label}.diff`), d);
+      const ws = join(run.runDir, 'workspace');
+      const d = spawnSync('diff', ['-ruN', '-x', 'node_modules', '-x', 'ANSWER.md', '-x', '.git', '-x', '__pycache__', '-x', '*.pyc', pristine, ws], { encoding: 'utf8', maxBuffer: 1 << 28 }).stdout;
+      writeBlind(join(dir, `${label}.diff`), d, run, [[pristine, 'a'], [ws, 'b']]);
     });
     spawnSync('rm', ['-rf', pristine]);
   }
