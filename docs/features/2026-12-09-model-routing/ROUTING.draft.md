@@ -1,15 +1,15 @@
-# Agent model & effort routing — DRAFT v1 (2026-12-09)
+# Agent model & effort routing — DRAFT v2 (2026-12-14)
 
 > The single source of truth for which model and effort an agent gets. Skills and agents point here and never name a model themselves. When models change, only **Part 2** changes; Part 1 changes only when new evidence says the logic is wrong.
 >
-> Status: draft for the user's approval. Evidence lives in this package: `research/models-and-effort.md` (public, fact-checked), `research/taxonomy.md` (1,036 real runs), `bench/pilot/` and `bench/phase-b/` (138 local runs, blind-graded).
+> Status: draft for the user's approval. Evidence lives in this package: `research/models-and-effort.md` (public, fact-checked), `research/taxonomy.md` (1,036 real runs), `bench/pilot/` and `bench/phase-b/` (138 local runs, blind-graded), `bench/replay/` (27 replays of three real past tasks at medium / high / xhigh, blind-graded; v2 applies its findings).
 
 ## Part 1 — The logic (model-agnostic)
 
 ### Three rules that always hold
 
 1. **Every agent launch names BOTH a tier and an effort.** A session's effort does not carry over to an agent on a different model, and Claude Code's own default is `medium`. *(VERIFIED, models-and-effort.md §2, §6.)*
-2. **`medium` is the default for routine, well-scoped work, and specific conditions raise it** (see *When to raise effort*). On short, clear tasks medium matched high and xhigh at about 0.5–0.7× the tokens *(phase-b/RESULTS.md)* — but most of those tasks sat at the ceiling, so they cannot show where effort helps; the conditions below come from the user's own history and one bench task. Never `max`: two public sources put it at or below xhigh on agentic coding, and in the history it did not rescue ambiguous work *(models-and-effort.md §2; effort-history.md case H)*.
+2. **`medium` is the default for routine, well-scoped work, and specific conditions raise it** (see *When to raise effort*). On short, clear tasks medium matched high and xhigh at about 0.5–0.7× the tokens *(phase-b/RESULTS.md)* — and on three real past tasks replayed from their original commit, medium came within 1–2 rubric points of xhigh at ⅓–⅙ of the tokens *(replay/RESULTS.md)*. Effort bought completeness and a steadier floor, not missed judgment. Never `max`: two public sources put it at or below xhigh on agentic coding, and in the history it did not rescue ambiguous work *(models-and-effort.md §2; effort-history.md case H)*.
 3. **To buy quality, go up a tier before going up in effort.** The only task where effort helped (a review that needs reading beyond the diff) was solved at `medium` by the top tier, which used under half the tokens of the strong tier at `xhigh` (0.30M vs 0.83M, scores 0.90 vs 0.95). *(phase-b table.md, k1-review-medium.)*
 
 ### Tiers
@@ -38,19 +38,19 @@ Kinds come from what 1,036 real agent runs were asked to do (taxonomy.md). "Evid
 | **Web / docs research** (0.2%) | "find out from the web / docs" | **strong · medium** | Untested locally; default rule. |
 | **Anything else** | — | **strong · medium** | Default. |
 
-### When to raise effort — HYPOTHESES, being tested
+### When to raise effort
 
-From the user's history (`research/effort-history.md`, 235 sessions with known effort, outcomes judged on their own evidence, never on the setting) plus one bench task. No case is a controlled comparison yet, so each is a hypothesis until the replay test confirms it.
+Tested 2026-12-14 by a controlled replay: three real tasks from the user's history at medium, high and xhigh on the top tier, 3 repeats each, blind-graded *(bench/replay/RESULTS.md)*. Only two conditions survived:
 
 | Signal in the task | Effort | Backed by |
 |---|---|---|
-| The answer depends on existing systems or earlier decisions the prompt doesn't name ("redesign", "consolidate", "work with what we have") | **xhigh** | History case A; bench k1-review-medium (bug visible only beyond the diff: strong tier 0.20 → 0.95 from medium to xhigh) |
-| Many interacting constraints must all hold | **xhigh**, plus a check of the result against every stated constraint | History case A |
-| A fix for this same problem already failed ("still", "again", "regression") | **one level up**, and require a root-cause rethink instead of another patch | History case C (case D weakened: its attempts were different problems) |
-| A judgment or modelling problem with no known target (estimators, heuristics, policies) | **high or xhigh**, with a step that questions the approach | History case C |
-| Design or architecture that other work will build on | **high or xhigh** | History cases A, B |
+| A fix for this same problem already failed ("still", "again", "regression") | **high** (one level up, not xhigh), and require a root-cause rethink instead of another patch | Replay, pop-up task: high removed medium's weak runs (floor 7.5 vs 6 of 11) at ~2× the tokens; xhigh added 0.3 more at ~3× high's cost. History case C. |
+| A modelling problem with no known target (estimators, heuristics, policies) | **xhigh**, with an explicit step that questions the model, and a review of the result | Replay, photo estimator: only xhigh went beyond the patch into the cost model (2 of 3 runs; mean 8.3 vs 6.5 of 12), at ~3× the tokens; high was identical to medium. Both of those xhigh runs also carried a wrong premise, hence the review. n = 3: direction, not proof. |
 
-Not a reason to raise effort: repetitive procedures, executing a complete written brief, or an ambiguous request — clarify or mock it first (cases F, G, H).
+**Not reasons to raise effort** — keep `medium`:
+- **The answer depends on existing systems or earlier decisions, or many constraints must all hold** (e.g. "redesign"). Refuted by the replay: on the redesign, every run at every effort found the existing infrastructure and missed the same core requirement; xhigh bought +1 of 16 points of plan completeness at 5.5× the tokens. The miss is ambiguity about scope — **ask or mock first**.
+- **Design or architecture others build on.** Replay: +0.8 (high) / +1.0 (xhigh) of 16, all in plan completeness. Use a review pass instead.
+- Repetitive procedures, executing a complete written brief, or an ambiguous request — clarify or mock it first (history cases F, G, H).
 
 ### When a result comes back weak
 
@@ -68,12 +68,12 @@ The main session's model and effort are the user's choice. This file governs age
 | strong | **Sonnet 5.5** (`sonnet`) | |
 | fast | **Haiku 5.5** (`haiku`) | No kind is routed here yet: it was not cheaper in tokens, and its quota weight is unmeasured. |
 
-Efforts in use: `medium` by default; `high` / `xhigh` on the signals above; `max` never.
+Efforts in use: `medium` by default; `high` after a failed fix; `xhigh` for open modelling problems; `max` never.
 
 ## Open questions — what the steward measures next
 
 1. **Quota weight per model and effort.** Needs a window where nothing else draws on the plan; the 2026-12-09 attempt was confounded by parallel agents. Decides whether *fast* gets work and whether *top* should be Fable.
 2. **Long autonomous runs** (100+ turns) — implementation and doc authoring, the long tail of real spend.
 3. **The untested kinds**: review orchestration, doc authoring, mocks, conformance, web research.
-4. **Controlled replay of the effort signals:** real tasks from the history (custom-UI redesign from its 11 Nov state, the photo-backup estimator, the pop-up root cause) at medium vs. xhigh from the same commit, blind-scored on constraints met and whether the work survives. **Ran 2026-12-14 → `bench/replay/RESULTS.md`** (verdicts per signal there; the table above is not yet updated).
+4. **Controlled replay of the effort signals:** real tasks from the history (custom-UI redesign from its 11 Nov state, the photo-backup estimator, the pop-up root cause) at medium vs. xhigh from the same commit, blind-scored on constraints met and whether the work survives. **Done 2026-12-14 (`bench/replay/RESULTS.md`), applied in v2.** Still open from it: whether a forced "check against every stated constraint" step (no effort raise) closes the redesign miss; grader noise on the same answer (one grader per task).
 5. **More repeats.** n = 2 per cell; findings that held across tasks are firm, single-task differences are direction only.
