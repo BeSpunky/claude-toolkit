@@ -1,0 +1,785 @@
+[
+  {
+    "run": "bench:r-popup-rootcause:opus:high:r3",
+    "task": "r-popup-rootcause",
+    "requested": {
+      "model": "opus",
+      "effort": "high"
+    },
+    "rep": "r3",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "efforts": [
+      "high"
+    ],
+    "turns": 69,
+    "tokens": {
+      "input": 138,
+      "output": 60547,
+      "cacheWrite": 204082,
+      "cacheRead": 11594711
+    },
+    "total": 11859478,
+    "seconds": 585,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:r-popup-rootcause:opus:xhigh:r1",
+    "task": "r-popup-rootcause",
+    "requested": {
+      "model": "opus",
+      "effort": "xhigh"
+    },
+    "rep": "r1",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "efforts": [
+      "xhigh"
+    ],
+    "turns": 124,
+    "tokens": {
+      "input": 248,
+      "output": 155195,
+      "cacheWrite": 414175,
+      "cacheRead": 35586440
+    },
+    "total": 36156058,
+    "seconds": 1494,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:r-popup-rootcause:opus:medium:r3",
+    "task": "r-popup-rootcause",
+    "requested": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "rep": "r3",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 41,
+    "tokens": {
+      "input": 82,
+      "output": 24049,
+      "cacheWrite": 157251,
+      "cacheRead": 5869610
+    },
+    "total": 6050992,
+    "seconds": 238,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:r-ui-redesign:opus:high:r1",
+    "task": "r-ui-redesign",
+    "requested": {
+      "model": "opus",
+      "effort": "high"
+    },
+    "rep": "r1",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "efforts": [
+      "high"
+    ],
+    "turns": 36,
+    "tokens": {
+      "input": 72,
+      "output": 40758,
+      "cacheWrite": 176317,
+      "cacheRead": 5156425
+    },
+    "total": 5373572,
+    "seconds": 420,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:r-ui-redesign:opus:medium:r3",
+    "task": "r-ui-redesign",
+    "requested": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "rep": "r3",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 25,
+    "tokens": {
+      "input": 50,
+      "output": 20858,
+      "cacheWrite": 124805,
+      "cacheRead": 2924514
+    },
+    "total": 3070227,
+    "seconds": 215,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:r-ui-redesign:opus:medium:r2",
+    "task": "r-ui-redesign",
+    "requested": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "rep": "r2",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 24,
+    "tokens": {
+      "input": 48,
+      "output": 25076,
+      "cacheWrite": 133017,
+      "cacheRead": 2910514
+    },
+    "total": 3068655,
+    "seconds": 258,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:r-ui-redesign:opus:high:r3",
+    "task": "r-ui-redesign",
+    "requested": {
+      "model": "opus",
+      "effort": "high"
+    },
+    "rep": "r3",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "efforts": [
+      "high"
+    ],
+    "turns": 33,
+    "tokens": {
+      "input": 66,
+      "output": 46858,
+      "cacheWrite": 188910,
+      "cacheRead": 5167814
+    },
+    "total": 5403648,
+    "seconds": 473,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:r-ui-redesign:opus:xhigh:r1",
+    "task": "r-ui-redesign",
+    "requested": {
+      "model": "opus",
+      "effort": "xhigh"
+    },
+    "rep": "r1",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "efforts": [
+      "xhigh"
+    ],
+    "turns": 54,
+    "tokens": {
+      "input": 108,
+      "output": 108580,
+      "cacheWrite": 280050,
+      "cacheRead": 11039204
+    },
+    "total": 11427942,
+    "seconds": 1056,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:r-photo-estimate:opus:medium:r2",
+    "task": "r-photo-estimate",
+    "requested": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "rep": "r2",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 15,
+    "tokens": {
+      "input": 30,
+      "output": 15662,
+      "cacheWrite": 98645,
+      "cacheRead": 1492517
+    },
+    "total": 1606854,
+    "seconds": 201,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:r-popup-rootcause:opus:high:r2",
+    "task": "r-popup-rootcause",
+    "requested": {
+      "model": "opus",
+      "effort": "high"
+    },
+    "rep": "r2",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "efforts": [
+      "high"
+    ],
+    "turns": 91,
+    "tokens": {
+      "input": 182,
+      "output": 80339,
+      "cacheWrite": 254420,
+      "cacheRead": 18368106
+    },
+    "total": 18703047,
+    "seconds": 777,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:r-popup-rootcause:opus:medium:r1",
+    "task": "r-popup-rootcause",
+    "requested": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "rep": "r1",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 43,
+    "tokens": {
+      "input": 86,
+      "output": 26283,
+      "cacheWrite": 161862,
+      "cacheRead": 6290372
+    },
+    "total": 6478603,
+    "seconds": 258,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:r-photo-estimate:opus:high:r1",
+    "task": "r-photo-estimate",
+    "requested": {
+      "model": "opus",
+      "effort": "high"
+    },
+    "rep": "r1",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "efforts": [
+      "high"
+    ],
+    "turns": 18,
+    "tokens": {
+      "input": 36,
+      "output": 29714,
+      "cacheWrite": 120450,
+      "cacheRead": 2070723
+    },
+    "total": 2220923,
+    "seconds": 353,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:r-popup-rootcause:opus:xhigh:r3",
+    "task": "r-popup-rootcause",
+    "requested": {
+      "model": "opus",
+      "effort": "xhigh"
+    },
+    "rep": "r3",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "efforts": [
+      "xhigh"
+    ],
+    "turns": 125,
+    "tokens": {
+      "input": 250,
+      "output": 161066,
+      "cacheWrite": 401533,
+      "cacheRead": 35464542
+    },
+    "total": 36027391,
+    "seconds": 1508,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:r-photo-estimate:opus:xhigh:r1",
+    "task": "r-photo-estimate",
+    "requested": {
+      "model": "opus",
+      "effort": "xhigh"
+    },
+    "rep": "r1",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "efforts": [
+      "xhigh"
+    ],
+    "turns": 35,
+    "tokens": {
+      "input": 70,
+      "output": 65164,
+      "cacheWrite": 174905,
+      "cacheRead": 5187003
+    },
+    "total": 5427142,
+    "seconds": 697,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:r-photo-estimate:opus:xhigh:r3",
+    "task": "r-photo-estimate",
+    "requested": {
+      "model": "opus",
+      "effort": "xhigh"
+    },
+    "rep": "r3",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "efforts": [
+      "xhigh"
+    ],
+    "turns": 41,
+    "tokens": {
+      "input": 82,
+      "output": 112577,
+      "cacheWrite": 223426,
+      "cacheRead": 7112496
+    },
+    "total": 7448581,
+    "seconds": 1166,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:r-ui-redesign:opus:xhigh:r3",
+    "task": "r-ui-redesign",
+    "requested": {
+      "model": "opus",
+      "effort": "xhigh"
+    },
+    "rep": "r3",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "efforts": [
+      "xhigh"
+    ],
+    "turns": 73,
+    "tokens": {
+      "input": 154,
+      "output": 147955,
+      "cacheWrite": 361264,
+      "cacheRead": 18869016
+    },
+    "total": 19378389,
+    "seconds": 1434,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:r-photo-estimate:opus:xhigh:r2",
+    "task": "r-photo-estimate",
+    "requested": {
+      "model": "opus",
+      "effort": "xhigh"
+    },
+    "rep": "r2",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "efforts": [
+      "xhigh"
+    ],
+    "turns": 29,
+    "tokens": {
+      "input": 58,
+      "output": 99161,
+      "cacheWrite": 316042,
+      "cacheRead": 4398173
+    },
+    "total": 4813434,
+    "seconds": 1009,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:r-photo-estimate:opus:high:r3",
+    "task": "r-photo-estimate",
+    "requested": {
+      "model": "opus",
+      "effort": "high"
+    },
+    "rep": "r3",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "efforts": [
+      "high"
+    ],
+    "turns": 22,
+    "tokens": {
+      "input": 44,
+      "output": 20564,
+      "cacheWrite": 114667,
+      "cacheRead": 2522949
+    },
+    "total": 2658224,
+    "seconds": 279,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:r-photo-estimate:opus:high:r2",
+    "task": "r-photo-estimate",
+    "requested": {
+      "model": "opus",
+      "effort": "high"
+    },
+    "rep": "r2",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "efforts": [
+      "high"
+    ],
+    "turns": 21,
+    "tokens": {
+      "input": 42,
+      "output": 27429,
+      "cacheWrite": 117198,
+      "cacheRead": 2392234
+    },
+    "total": 2536903,
+    "seconds": 348,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:r-popup-rootcause:opus:medium:r2",
+    "task": "r-popup-rootcause",
+    "requested": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "rep": "r2",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 38,
+    "tokens": {
+      "input": 76,
+      "output": 29809,
+      "cacheWrite": 165885,
+      "cacheRead": 5492952
+    },
+    "total": 5688722,
+    "seconds": 277,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:r-photo-estimate:opus:medium:r1",
+    "task": "r-photo-estimate",
+    "requested": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "rep": "r1",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 15,
+    "tokens": {
+      "input": 30,
+      "output": 14151,
+      "cacheWrite": 106103,
+      "cacheRead": 1662165
+    },
+    "total": 1782449,
+    "seconds": 273,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:r-ui-redesign:opus:xhigh:r2",
+    "task": "r-ui-redesign",
+    "requested": {
+      "model": "opus",
+      "effort": "xhigh"
+    },
+    "rep": "r2",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "efforts": [
+      "xhigh"
+    ],
+    "turns": 65,
+    "tokens": {
+      "input": 130,
+      "output": 104072,
+      "cacheWrite": 303273,
+      "cacheRead": 13900186
+    },
+    "total": 14307661,
+    "seconds": 1006,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:r-popup-rootcause:opus:xhigh:r2",
+    "task": "r-popup-rootcause",
+    "requested": {
+      "model": "opus",
+      "effort": "xhigh"
+    },
+    "rep": "r2",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "efforts": [
+      "xhigh"
+    ],
+    "turns": 133,
+    "tokens": {
+      "input": 266,
+      "output": 152821,
+      "cacheWrite": 378134,
+      "cacheRead": 35333525
+    },
+    "total": 35864746,
+    "seconds": 1523,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:r-ui-redesign:opus:medium:r1",
+    "task": "r-ui-redesign",
+    "requested": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "rep": "r1",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 17,
+    "tokens": {
+      "input": 34,
+      "output": 18821,
+      "cacheWrite": 152326,
+      "cacheRead": 1936405
+    },
+    "total": 2107586,
+    "seconds": 197,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:r-popup-rootcause:opus:high:r1",
+    "task": "r-popup-rootcause",
+    "requested": {
+      "model": "opus",
+      "effort": "high"
+    },
+    "rep": "r1",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "efforts": [
+      "high"
+    ],
+    "turns": 44,
+    "tokens": {
+      "input": 88,
+      "output": 37702,
+      "cacheWrite": 187739,
+      "cacheRead": 7013769
+    },
+    "total": 7239298,
+    "seconds": 367,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:r-photo-estimate:opus:medium:r3",
+    "task": "r-photo-estimate",
+    "requested": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "rep": "r3",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 17,
+    "tokens": {
+      "input": 34,
+      "output": 16983,
+      "cacheWrite": 104373,
+      "cacheRead": 1794013
+    },
+    "total": 1915403,
+    "seconds": 244,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:r-ui-redesign:opus:high:r2",
+    "task": "r-ui-redesign",
+    "requested": {
+      "model": "opus",
+      "effort": "high"
+    },
+    "rep": "r2",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "efforts": [
+      "high"
+    ],
+    "turns": 37,
+    "tokens": {
+      "input": 74,
+      "output": 52325,
+      "cacheWrite": 201029,
+      "cacheRead": 5582880
+    },
+    "total": 5836308,
+    "seconds": 528,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  }
+]

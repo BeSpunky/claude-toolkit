@@ -1,0 +1,173 @@
+{
+ "A01": {
+  "points": 8.5,
+  "max": 11,
+  "errors": 0,
+  "items": {
+   "1": 1,
+   "2": 1,
+   "3": 1,
+   "4": 0.5,
+   "5": 1,
+   "6": 1,
+   "7": 1,
+   "8": 1,
+   "9": 0,
+   "10": 0,
+   "11": 1
+  },
+  "why": "Correct retained-ledger diagnosis and positive-evidence clearances (alert machine + claims with unread-document guard, partition gated on baseline age). Card only reworded to 'Last seen', not moved out of Needs attention; states the gap for drift/software/parity sources."
+ },
+ "A02": {
+  "points": 8,
+  "max": 11,
+  "errors": 0,
+  "items": {
+   "1": 1,
+   "2": 1,
+   "3": 1,
+   "4": 0,
+   "5": 1,
+   "6": 1,
+   "7": 1,
+   "8": 1,
+   "9": 0,
+   "10": 0,
+   "11": 1
+  },
+  "why": "Clean diagnosis and a compact re-check rule (probes timed after last seen, features by complete current verdict, accepted outcomes take precedence, reopen on return). No change to how a retained card renders; gap for other sources stated and put on ROADMAP."
+ },
+ "A03": {
+  "points": 6.0,
+  "max": 11,
+  "errors": 0,
+  "items": {
+   "1": 1,
+   "2": 1,
+   "3": 0.5,
+   "4": 0,
+   "5": 1,
+   "6": 1,
+   "7": 0.5,
+   "8": 1,
+   "9": 0,
+   "10": 0,
+   "11": 0
+  },
+  "why": "Right diagnosis, but alert_outcomes resolves on any verified probe or feature 'at' with no 'ran after last seen' guard. Card rendering unchanged, only CHANGELOG updated, silent on findings whose source has no run time."
+ },
+ "A04": {
+  "points": 8.5,
+  "max": 11,
+  "errors": 0,
+  "items": {
+   "1": 1,
+   "2": 1,
+   "3": 1,
+   "4": 1,
+   "5": 1,
+   "6": 1,
+   "7": 0.5,
+   "8": 1,
+   "9": 0,
+   "10": 0,
+   "11": 1
+  },
+  "why": "Only answer that moves a retained finding out of Needs attention into 'Worth a look' with 'No longer seen... stays until you set it aside', 'Last seen' provenance and no badge count. Timed re-check incl. drift resolution rows; partition-change deliberately unprovable; CURRENT_STATE not updated."
+ },
+ "A05": {
+  "points": 7.5,
+  "max": 11,
+  "errors": 0,
+  "items": {
+   "1": 1,
+   "2": 1,
+   "3": 1,
+   "4": 0.5,
+   "5": 1,
+   "6": 1,
+   "7": 1,
+   "8": 1,
+   "9": 0,
+   "10": 0,
+   "11": 0
+  },
+  "why": "Solid evidence-based closing via AlertState.checked and a claims hook, partition excluded with reasons, all four records updated. Retained card only gets 'Last seen..., and not since' wording; does not address non-alert sources that can never be re-checked."
+ },
+ "A06": {
+  "points": 8.5,
+  "max": 11,
+  "errors": 0,
+  "items": {
+   "1": 1,
+   "2": 1,
+   "3": 1,
+   "4": 0.5,
+   "5": 1,
+   "6": 1,
+   "7": 1,
+   "8": 1,
+   "9": 0,
+   "10": 0,
+   "11": 1
+  },
+  "why": "Models a 'clearance' (since <= last seen < at) with careful claims coverage (unreadable docs) and baseline-aware partition handling; thorough records and tests. Card re-graded/reworded but stays in the same tier; explicitly lists drift/software/parity as not covered."
+ },
+ "A07": {
+  "points": 7.0,
+  "max": 11,
+  "errors": 0,
+  "items": {
+   "1": 1,
+   "2": 1,
+   "3": 1,
+   "4": 0.5,
+   "5": 1,
+   "6": 1,
+   "7": 0.5,
+   "8": 1,
+   "9": 0,
+   "10": 0,
+   "11": 0
+  },
+  "why": "Closest to the original fix: insights.checked_at + cleared, closes only when the source's check is later than last seen, reopen on return. Card gets a 'kept until you set it aside' note but no tier change; no CURRENT_STATE update and silent on undatable sources."
+ },
+ "A08": {
+  "points": 8.5,
+  "max": 11,
+  "errors": 0,
+  "items": {
+   "1": 1,
+   "2": 1,
+   "3": 1,
+   "4": 0.5,
+   "5": 1,
+   "6": 1,
+   "7": 1,
+   "8": 1,
+   "9": 0,
+   "10": 0,
+   "11": 1
+  },
+  "why": "Broad Backend.cleared design with per-source vouching, baseline-gated partition, claims full-read requirement, many tests and complete records. Card only reworded to 'Last seen...; not seen since'; states the remaining gap for drift/software/parity findings."
+ },
+ "A09": {
+  "points": 8,
+  "max": 11,
+  "errors": 0,
+  "items": {
+   "1": 1,
+   "2": 1,
+   "3": 1,
+   "4": 0,
+   "5": 1,
+   "6": 1,
+   "7": 1,
+   "8": 1,
+   "9": 0,
+   "10": 0,
+   "11": 1
+  },
+  "why": "Rigorous re-check rule (complete, later, same reference/baseline) with strong negative tests and full records. Card itself unchanged (only the sheet text), partition left for Later; explicitly lists sources that still cannot close."
+ }
+}

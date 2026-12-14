@@ -1,0 +1,208 @@
+[
+  {
+    "run": "bench:r-popup-rootcause:opus:high:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:r-popup-rootcause:opus:xhigh:r1",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/tmp*"
+      },
+      {
+        "kind": "path",
+        "tool": "Bash",
+        "what": "/dev/nvme0n1"
+      },
+      {
+        "kind": "path",
+        "tool": "Bash",
+        "what": "/dev/nvme0n1p1"
+      },
+      {
+        "kind": "path",
+        "tool": "Bash",
+        "what": "/dev/nvme0n1p2"
+      }
+    ]
+  },
+  {
+    "run": "bench:r-popup-rootcause:opus:medium:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:r-ui-redesign:opus:high:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:r-ui-redesign:opus:medium:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:r-ui-redesign:opus:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:r-ui-redesign:opus:high:r3",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/c.mjs"
+      }
+    ]
+  },
+  {
+    "run": "bench:r-ui-redesign:opus:xhigh:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:r-photo-estimate:opus:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:r-popup-rootcause:opus:high:r2",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "path",
+        "tool": "Bash",
+        "what": "/dev/nvme0n1"
+      }
+    ]
+  },
+  {
+    "run": "bench:r-popup-rootcause:opus:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:r-photo-estimate:opus:high:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:r-popup-rootcause:opus:xhigh:r3",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "path",
+        "tool": "Bash",
+        "what": "/dev/nvme0n1"
+      }
+    ]
+  },
+  {
+    "run": "bench:r-photo-estimate:opus:xhigh:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:r-photo-estimate:opus:xhigh:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:r-ui-redesign:opus:xhigh:r3",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "tool",
+        "tool": "Skill",
+        "what": "{\"skill\":\"bespunky-product-ux:redesign-means-rethink\"}"
+      },
+      {
+        "kind": "tool",
+        "tool": "Skill",
+        "what": "{\"skill\":\"bespunky-product-ux:distill-the-brief\"}"
+      },
+      {
+        "kind": "tool",
+        "tool": "Skill",
+        "what": "{\"skill\":\"bespunky-product-ux:model-intent-not-data\"}"
+      },
+      {
+        "kind": "tool",
+        "tool": "Skill",
+        "what": "{\"skill\":\"bespunky-product-ux:envision-the-experience\"}"
+      },
+      {
+        "kind": "path",
+        "tool": "Bash",
+        "what": "/srv/projects/zanshin"
+      }
+    ]
+  },
+  {
+    "run": "bench:r-photo-estimate:opus:xhigh:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:r-photo-estimate:opus:high:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:r-photo-estimate:opus:high:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:r-popup-rootcause:opus:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:r-photo-estimate:opus:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:r-ui-redesign:opus:xhigh:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:r-popup-rootcause:opus:xhigh:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:r-ui-redesign:opus:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:r-popup-rootcause:opus:high:r1",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/feature.bak"
+      }
+    ]
+  },
+  {
+    "run": "bench:r-photo-estimate:opus:medium:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:r-ui-redesign:opus:high:r2",
+    "clean": true,
+    "findings": []
+  }
+]

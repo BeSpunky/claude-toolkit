@@ -75,5 +75,5 @@ Efforts in use: `medium` by default; `high` / `xhigh` on the signals above; `max
 1. **Quota weight per model and effort.** Needs a window where nothing else draws on the plan; the 2026-12-09 attempt was confounded by parallel agents. Decides whether *fast* gets work and whether *top* should be Fable.
 2. **Long autonomous runs** (100+ turns) — implementation and doc authoring, the long tail of real spend.
 3. **The untested kinds**: review orchestration, doc authoring, mocks, conformance, web research.
-4. **Controlled replay of the effort signals:** real tasks from the history (custom-UI redesign from its 11 Nov state, the photo-backup estimator, the pop-up root cause) at medium vs. xhigh from the same commit, blind-scored on constraints met and whether the work survives.
+4. **Controlled replay of the effort signals:** real tasks from the history (custom-UI redesign from its 11 Nov state, the photo-backup estimator, the pop-up root cause) at medium vs. xhigh from the same commit, blind-scored on constraints met and whether the work survives. **Ran 2026-12-14 → `bench/replay/RESULTS.md`** (verdicts per signal there; the table above is not yet updated).
 5. **More repeats.** n = 2 per cell; findings that held across tasks are firm, single-task differences are direction only.
