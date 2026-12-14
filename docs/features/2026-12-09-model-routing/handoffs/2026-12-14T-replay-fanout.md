@@ -2,20 +2,20 @@
 
 Started 2026-12-14 17:20 UTC by the scheduled task `model-routing-effort-replay`. Gate: weekly all-models usage 0% (reset 2026-12-13 23:00 UTC) — open.
 Runs dir: /tmp/claude-1000/s/169094180541/scratchpad/bench/replay/runs (this session's scratchpad; the runbook's path belonged to the authoring session; re-creatable with tools/model-bench/matrix.mjs — safe to re-run, it wipes and re-exports).
-Parent session subagents dir: ~/.claude/projects/-home-shy-Projects-claude-toolkit/<this session id>/subagents
+Parent session subagents dir: ~/.claude/projects/-home-shy-Projects-claude-toolkit/3ef6cb78-7d72-4442-90e8-a68d6d2b7350/subagents
 Waves of 9 (max concurrency): wave 1 = r1, wave 2 = r2, wave 3 = r3. Every run is safe to re-run (fresh export).
 
 | run id | status |
 |---|---|
-| r-ui-redesign.opus-medium.r1 | queued |
-| r-ui-redesign.opus-high.r1 | queued |
-| r-ui-redesign.opus-xhigh.r1 | queued |
-| r-photo-estimate.opus-medium.r1 | queued |
-| r-photo-estimate.opus-high.r1 | queued |
-| r-photo-estimate.opus-xhigh.r1 | queued |
-| r-popup-rootcause.opus-medium.r1 | queued |
-| r-popup-rootcause.opus-high.r1 | queued |
-| r-popup-rootcause.opus-xhigh.r1 | queued |
+| r-ui-redesign.opus-medium.r1 | launched |
+| r-ui-redesign.opus-high.r1 | launched |
+| r-ui-redesign.opus-xhigh.r1 | launched |
+| r-photo-estimate.opus-medium.r1 | launched |
+| r-photo-estimate.opus-high.r1 | launched |
+| r-photo-estimate.opus-xhigh.r1 | launched |
+| r-popup-rootcause.opus-medium.r1 | launched |
+| r-popup-rootcause.opus-high.r1 | launched |
+| r-popup-rootcause.opus-xhigh.r1 | launched |
 | r-ui-redesign.opus-medium.r2 | queued |
 | r-ui-redesign.opus-high.r2 | queued |
 | r-ui-redesign.opus-xhigh.r2 | queued |
