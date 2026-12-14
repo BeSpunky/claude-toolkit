@@ -63,4 +63,4 @@ Re-bundled with fresh labels → …/replay/grade, key …/key/replay-key.json. 
 |---|---|
 | G2-r-ui-redesign | launched |
 | G2-r-photo-estimate | launched |
-| G2-r-popup-rootcause | launched |
+| G2-r-popup-rootcause | done (A01 8.5, A02 8, A03 6, A04 8.5, A05 7.5, A06 8.5, A07 7, A08 8.5, A09 8 /11; 0 errors; no leak seen) |
