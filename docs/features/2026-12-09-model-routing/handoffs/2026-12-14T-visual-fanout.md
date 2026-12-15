@@ -43,3 +43,6 @@ Verified: bundle (blind labels, duplicates), craft (0 errors, 60 fps at concurre
 
 ## 2026-12-15 — batch 5 published (version 1797340381-4ead)
 - +25 mocks, 217 in total (237 showings). Batch step scripted (scratch `batch.sh`: finished set, append, tell scan, page check, publish list).
+
+## 2026-12-15 — batch 6 published (version 1797345831-b33c)
+- +28 mocks, 245 in total (268 showings).
