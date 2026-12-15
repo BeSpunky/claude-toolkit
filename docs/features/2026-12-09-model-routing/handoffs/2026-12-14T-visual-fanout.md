@@ -40,3 +40,6 @@ Verified: bundle (blind labels, duplicates), craft (0 errors, 60 fps at concurre
 
 ## 2026-12-15 — batch 4 published (version 1797334931-e191)
 - +18 mocks, 192 in total (210 showings). All three dispatchers resumed; they appear to wake only once a whole batch of their children has finished, so a slow Fable max run holds back its siblings' records.
+
+## 2026-12-15 — batch 5 published (version 1797340381-4ead)
+- +25 mocks, 217 in total (237 showings). Batch step scripted (scratch `batch.sh`: finished set, append, tell scan, page check, publish list).
