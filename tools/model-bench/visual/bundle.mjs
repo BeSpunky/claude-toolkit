@@ -7,7 +7,14 @@
 // The label → run key is written OUTSIDE <out>, so nothing the page serves can unblind the judge.
 // A mock that still names a model, an effort, a run id or the bench's paths is refused and reported.
 //
-// Usage: node tools/model-bench/visual/bundle.mjs <runs-dir> <tasks-dir> <out-dir> <key-file> [--dup=0.1] [--seed=<n>]
+// --append adds the runs finished since the last bundle into the same <out-dir> and <key-file>: a mock already bundled
+// keeps its label and its place in its task's order, and the new ones (with their own duplicates) join at the end of it.
+// The judge page keys a score by mock and showing, never by position, so scores given to an earlier batch stay valid.
+//
+// --finished=<file> names the run ids (one per line) known to be finished; without it every run with an index.html counts,
+// which is only safe once nothing is still running (a run in progress may have a half-written page).
+//
+// Usage: node tools/model-bench/visual/bundle.mjs <runs-dir> <tasks-dir> <out-dir> <key-file> [--dup=0.1] [--append] [--finished=<file>]
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join } from 'node:path';
 import { randomInt } from 'node:crypto';
@@ -23,20 +30,27 @@ const dupShare = Number(flag('dup', '0.1'));
 
 // What would tell the judge who made a mock. Words that a design may legitimately use (e.g. "max-width") are
 // matched as whole words in their bench sense only.
-const TELLS = [/\b(fable|opus|sonnet|haiku|claude|anthropic|chatgpt|gpt-\d|gemini)\b/i, /\bxhigh\b/i, /\beffort\b/i,
+const TELLS = [/\b(fable|opus|sonnet|haiku|claude|anthropic|chatgpt|gpt-\d|gemini)\b/i, /\bxhigh\b/i,
+  // "effort" alone is an ordinary word in a design (a plane's climb effort); only its bench sense tells.
+  /\beffort\s*[:=]\s*["']?(low|medium|high|max)\b|\b(low|medium|high|max)[- ]effort\b/i,
   /scratchpad|\/runs\/|bench:/i];
 const TEXT = new Set(['.html', '.htm', '.js', '.mjs', '.css', '.svg', '.json', '.txt', '.md']);
 
+const finishedFile = flag('finished');
+const finished = finishedFile && new Set(readFileSync(finishedFile, 'utf8').split('\n').map((l) => l.trim()).filter(Boolean));
 const runs = JSON.parse(readFileSync(join(runsDir, 'matrix.json'), 'utf8'));
 const byTask = Object.groupBy(runs, (r) => r.task);
 const label = (used) => { let l; do l = Array.from({ length: 4 }, () => 'abcdefghjkmnpqrstuvwxyz23456789'[randomInt(31)]).join(''); while (used.has(l)); used.add(l); return l; };
 const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = randomInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const files = (d) => readdirSync(d, { recursive: true }).map((f) => join(d, f)).filter((f) => statSync(f).isFile());
 
-if (existsSync(join(outDir, 'm'))) rmSync(join(outDir, 'm'), { recursive: true });
+const append = process.argv.includes('--append');
+const key = append ? JSON.parse(readFileSync(keyFile, 'utf8')) : {};
+const before = append ? JSON.parse(readFileSync(join(outDir, 'manifest.json'), 'utf8')) : { tasks: [] };
+const labelOf = Object.fromEntries(Object.entries(key).map(([l, run]) => [run, l]));
+if (!append && existsSync(join(outDir, 'm'))) rmSync(join(outDir, 'm'), { recursive: true });
 mkdirSync(join(outDir, 'm'), { recursive: true });
-const used = new Set();
-const key = {};
+const used = new Set(Object.keys(key));
 const refused = [];
 const missing = [];
 const manifest = { built: new Date().toISOString(), tasks: [] };
@@ -45,6 +59,7 @@ for (const [taskId, taskRuns] of Object.entries(byTask)) {
   const task = JSON.parse(readFileSync(join(tasksDir, `${taskId}.json`), 'utf8'));
   const labels = [];
   for (const run of taskRuns) {
+    if (labelOf[run.id] || (finished && !finished.has(run.id))) continue; // bundled by an earlier batch: label, files and place unchanged
     const ws = join(run.runDir, 'workspace');
     if (!existsSync(join(ws, 'index.html')) || statSync(join(ws, 'index.html')).size === 0) { missing.push(run.id); continue; }
     const tells = [];
@@ -63,7 +78,8 @@ for (const [taskId, taskRuns] of Object.entries(byTask)) {
     labels.push(l);
   }
   // Order: every mock once, shuffled; then ~dupShare of them again, each at least 8 places after its first showing.
-  const order = shuffle([...labels]);
+  const kept = before.tasks.find((t) => t.id === taskId)?.order ?? [];
+  const order = [...kept, ...shuffle([...labels])];
   for (const l of shuffle([...labels]).slice(0, Math.round(labels.length * dupShare))) {
     const first = order.indexOf(l);
     const from = Math.min(order.length, first + 8);
@@ -78,7 +94,7 @@ mkdirSync(dirname(keyFile), { recursive: true });
 writeFileSync(keyFile, JSON.stringify(key, null, 1));
 
 const n = Object.keys(key).length;
-console.log(`bundled ${n} mocks into ${manifest.tasks.length} tasks; ${manifest.tasks.reduce((s, t) => s + t.order.length, 0)} showings incl. duplicates`);
+console.log(`${append ? 'appended ' + (n - Object.keys(labelOf).length) + '; ' : ''}bundled ${n} mocks into ${manifest.tasks.length} tasks; ${manifest.tasks.reduce((s, t) => s + t.order.length, 0)} showings incl. duplicates`);
 if (missing.length) console.log(`no index.html yet: ${missing.length} runs${process.argv.includes('--list-missing') ? '\n  ' + missing.join(' ') : ' (--list-missing names them)'}`);
 if (refused.length) {
   console.log(`REFUSED (${refused.length}) — would unblind the judge:`);

@@ -105,13 +105,15 @@ footer{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;gap:8px;p
 {
 const $ = (id) => document.getElementById(id);
 const VP = { desktop: [1440, 900], phone: [390, 844] };
-let man = null, db = null, scores = new Map(); // key: task~pos → {score,tags,...}
+let man = null, db = null, scores = new Map(); // key: a showing (task~label~occurrence) → {score,tags,...}
 let task = null, pos = 0, vp = 'desktop', tags = new Set(), shownAt = 0, frame = null, busy = false;
 
-const keyOf = (t, p) => `${t}~${p}`;
+// A showing is a mock and which time it is shown (0, or 1 for its hidden duplicate). Positions are not identity:
+// later batches append to a task's order, so a score must stay attached to the mock it was given to.
+const keyOf = (t, p) => { const l = t.order[p]; return `${t.id}~${l}~${t.order.slice(0, p).filter((x) => x === l).length}`; };
 const toast = (m) => { const e = $('toast'); e.textContent = m; e.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => e.classList.remove('on'), 1400); };
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const done = (t) => t.order.filter((_, i) => scores.has(keyOf(t.id, i))).length;
+const done = (t) => t.order.filter((_, i) => scores.has(keyOf(t, i))).length;
 
 function md(text) { // the task prompt: paragraphs and bullet lists, all escaped
   return text.trim().split(/\n{2,}/).map((b) => /^- /m.test(b)
@@ -136,7 +138,7 @@ function renderHome() {
 
 function openTask(i) {
   task = man.tasks[i]; vp = task.viewport;
-  pos = task.order.findIndex((_, p) => !scores.has(keyOf(task.id, p)));
+  pos = task.order.findIndex((_, p) => !scores.has(keyOf(task, p)));
   if (pos < 0) pos = 0;
   $('home').hidden = true; $('stage').hidden = $('foot').hidden = false;
   for (const id of ['promptBtn', 'vpBtn', 'replayBtn', 'backBtn', 'undoBtn']) $(id).hidden = false;
@@ -157,7 +159,7 @@ function show() {
     toast(`${task.title}: done`); renderHome(); return;
   }
   const label = task.order[pos];
-  const s = scores.get(keyOf(task.id, pos));
+  const s = scores.get(keyOf(task, pos));
   tags = new Set(s?.tags ?? []);
   for (const b of document.querySelectorAll('.tags button')) b.setAttribute('aria-pressed', tags.has(b.dataset.t));
   for (const b of document.querySelectorAll('.sc')) b.setAttribute('aria-pressed', s?.score === +b.dataset.s);
@@ -192,10 +194,10 @@ async function score(n) {
   busy = true;
   const label = task.order[pos];
   const firstShow = task.order.indexOf(label) === pos;
-  const row = { task: task.id, pos, label, score: n, tags: [...tags], ms: Math.round(performance.now() - shownAt), viewport: vp, repeat: !firstShow, at: Date.now() };
+  const row = { sid: keyOf(task, pos), task: task.id, pos, label, score: n, tags: [...tags], ms: Math.round(performance.now() - shownAt), viewport: vp, repeat: !firstShow, at: Date.now() };
   try {
-    await db.doc(`scores/${keyOf(task.id, pos)}`).set(row);
-    scores.set(keyOf(task.id, pos), row);
+    await db.doc(`scores/${keyOf(task, pos)}`).set(row);
+    scores.set(keyOf(task, pos), row);
     pos++; vp = task.viewport; show();
   } catch (e) { toast('Not saved: ' + (e?.message ?? 'try again')); }
   busy = false;
@@ -204,10 +206,10 @@ async function score(n) {
 async function undo() {
   if (!task || busy) return;
   // the last scored showing at or before here
-  let p = pos; while (p >= 0 && !scores.has(keyOf(task.id, p))) p--;
+  let p = pos; while (p >= 0 && !scores.has(keyOf(task, p))) p--;
   if (p < 0) { toast('Nothing to undo'); return; }
   busy = true;
-  try { await db.doc(`scores/${keyOf(task.id, p)}`).delete(); scores.delete(keyOf(task.id, p)); pos = p; show(); toast('Undone'); }
+  try { await db.doc(`scores/${keyOf(task, p)}`).delete(); scores.delete(keyOf(task, p)); pos = p; show(); toast('Undone'); }
   catch (e) { toast('Could not undo'); }
   busy = false;
 }
@@ -254,7 +256,7 @@ async function start() {
   if (!db) { $('warn').hidden = false; $('warn').textContent = 'Scores can’t be saved in this view. Open the page signed in on claude.ai to score.'; return; }
   try {
     const snap = await db.collection('scores').get();
-    for (const d of snap.docs) { const r = d.data(); scores.set(keyOf(r.task, r.pos), r); }
+    for (const d of snap.docs) { const r = d.data(); if (r.sid) scores.set(r.sid, r); }
     $('warn').hidden = true;
   } catch { $('warn').hidden = false; $('warn').textContent = 'Saved scores did not load. Reload before scoring, so nothing is overwritten.'; db = null; }
   renderHome();
