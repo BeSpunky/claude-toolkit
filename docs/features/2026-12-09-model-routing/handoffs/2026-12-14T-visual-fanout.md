@@ -15,3 +15,12 @@ Measure: node tools/model-bench/measure.mjs ~/.claude/projects/-home-shy-Project
 ## 2026-12-14 ~19:00 UTC — judge page published (test), loop verified
 Artifact "Mock judging": slug bc3461cb-fece-431c-9d58-9edfe6c53bbb, https://claude.ai/artifact/QEwQ5Ac9Kb4t2KgUCBRJSn — db declared (rules: scores read view, write owner). Published with 8 early mocks as a test; the full bundle replaces them.
 Verified: bundle (blind labels, duplicates), craft (0 errors, 60 fps at concurrency 1; favicon served), page locally against a db stand-in (score, tags, keys from inside a mock, phone frame, undo, resume), and the real db by db_write/db_query/delete. Not verified: the page's own db calls on claude.ai (the browser pane is not signed in) — first thing to confirm when the user opens it.
+
+## 2026-12-15 07:45Z — batch 1 published (user: "Publish what's done")
+
+- The user had opened the test page and found every empty task marked "Done" (the old page, fixed but unpublished). Their 9 scores on the light task saved on claude.ai; kept in `bench/visual/early-scores.json`.
+- Scores are now keyed by mock and showing (`task~label~occurrence`); `bundle.mjs --append --finished=<ids>` keeps earlier labels and order. The 9 db rows were moved to the new keys (old ones deleted).
+- Batch 1: 126 mocks (cloud-plane 46 showings, light-axis 36, rose-home 10, soft-light 46 incl. the test 8). Artifact version `1797320733-49b1`. Key: `bench/visual/key/visual-key.json` (never published).
+- Contamination on finished runs: no reads of outside material. Several runs probed for shader validators (`which glslangValidator`, `ls /usr/bin`, `~/.cache`, python GL modules) to compile-check GLSL; none rendered or screenshotted. Noted, not excluded.
+- Craft checks deferred to the end (the judge never sees them).
+- Next batch: re-run `finished.txt` from the status files, `bundle.mjs … --append --finished=…`, publish in patch mode (new files + manifest.json).
