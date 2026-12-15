@@ -28,13 +28,14 @@ footer{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;paddin
 .sc{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;padding:4px}
 .sc b{font-size:20px;line-height:1}.sc span{font-size:12px;color:var(--dim)}
 .sc:hover b{color:var(--acc)}
-.tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.tags{grid-column:1/-1;display:grid;gap:6px}
+.tags .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
+.tags .row>span{font-size:12px;color:var(--dim);width:44px;text-align:end}
+.tags .bad button[aria-pressed=true]{background:#e8a29a;border-color:#e8a29a;color:#1a0d0b}
+.tags .good button[aria-pressed=true]{background:var(--w);border-color:var(--w);color:#0b1a13}
 .tags button{min-height:36px;padding:0 10px;font-size:13px;font-weight:500}
 .tags button kbd{margin-inline-start:6px}
 .tags button[aria-pressed=true] kbd{color:inherit;border-color:currentColor}
-.tags [data-t=B][aria-pressed=true]{background:var(--b);border-color:var(--b)}
-.tags [data-t=G][aria-pressed=true]{background:var(--g);border-color:var(--g)}
-.tags [data-t=W][aria-pressed=true]{background:var(--w);border-color:var(--w)}
 @media(max-width:700px){kbd{display:none}}
 .home{overflow:auto;padding:28px 16px}
 .home .in{max-width:880px;margin:0 auto}
@@ -78,7 +79,7 @@ footer{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;paddin
     <div class="list" id="list"><p class="k">Loading…</p></div>
     <div class="keys">
       <span><kbd>1</kbd>–<kbd>5</kbd> score and go on</span>
-      <span>Letter keys toggle the reasons under the scores, any number, before you score</span>
+      <span>Letter keys toggle what’s wrong; Shift + the same letter toggles what’s right. Any number, before you score</span>
       <span><kbd>R</kbd> replay · <kbd>P</kbd> phone/desktop</span>
       <span><kbd>Z</kbd> undo · <kbd>←</kbd> <kbd>→</kbd> step</span>
     </div>
@@ -104,12 +105,20 @@ footer{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;paddin
 const $ = (id) => document.getElementById(id);
 const VP = { desktop: [1440, 900], phone: [390, 844] };
 // Reasons, saved as their code with each score. A code's meaning never changes once scores carry it: add, never rename.
+// Each good quality sits on the same key as its fault, with Shift.
 const REASONS = [
-  ['B', 'Doesn’t work', 'b'], ['O', 'Off-brief', 'o'], ['D', 'Flawed detail', 'd'], ['T', 'Hard to read', 't'],
-  ['M', 'Annoying motion', 'm'], ['J', 'Janky / slow', 'j'], ['U', 'Ugly', 'u'], ['G', 'Generic', 'g'],
-  ['I', 'Great idea', 'i'], ['W', 'Wow', 'w'],
+  { code: 'B', name: 'Doesn’t work', key: 'b', good: false },
+  { code: 'O', name: 'Off-brief', key: 'o', good: false }, { code: '+O', name: 'Nails the brief', key: 'O', good: true },
+  { code: 'D', name: 'Flawed detail', key: 'd', good: false }, { code: '+D', name: 'Crafted details', key: 'D', good: true },
+  { code: 'T', name: 'Hard to read', key: 't', good: false }, { code: '+T', name: 'Clear', key: 'T', good: true },
+  { code: 'M', name: 'Annoying motion', key: 'm', good: false }, { code: '+M', name: 'Lovely motion', key: 'M', good: true },
+  { code: 'J', name: 'Janky / slow', key: 'j', good: false }, { code: '+J', name: 'Smooth', key: 'J', good: true },
+  { code: 'U', name: 'Ugly', key: 'u', good: false }, { code: '+U', name: 'Beautiful', key: 'U', good: true },
+  { code: 'G', name: 'Generic', key: 'g', good: false }, { code: 'I', name: 'Original idea', key: 'G', good: true },
+  { code: 'W', name: 'Wow', key: 'W', good: true },
 ];
-const REASON_BY_KEY = new Map(REASONS.map(([code, , key]) => [key, code]));
+const REASON_BY_KEY = new Map(REASONS.map((r) => [r.key, r.code]));
+REASON_BY_KEY.set('i', 'I'); REASON_BY_KEY.set('w', 'W'); // the keys these two had before they moved to Shift
 let man = null, db = null, scores = new Map(); // key: a showing (task~label~occurrence) → {score,tags,...}
 let task = null, pos = 0, vp = 'desktop', tags = new Set(), shownAt = 0, frame = null, busy = false;
 
@@ -228,7 +237,7 @@ function onKey(e) {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (!$('sheet').hidden) { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); $('sheet').hidden = true; } return; }
   if (!task) return;
-  const k = e.key.toLowerCase();
+  const k = e.key.length === 1 && e.shiftKey ? e.key.toUpperCase() : e.key.toLowerCase();
   if ('12345'.includes(k) && k.length === 1) { e.preventDefault(); score(+k); }
   else if (REASON_BY_KEY.has(k)) { e.preventDefault(); toggle(REASON_BY_KEY.get(k)); }
   else if (k === 'r') replay();
@@ -249,7 +258,9 @@ $('replayBtn').addEventListener('click', replay);
 $('backBtn').addEventListener('click', () => step(-1));
 $('undoBtn').addEventListener('click', undo);
 for (const b of document.querySelectorAll('.sc')) b.addEventListener('click', () => score(+b.dataset.s));
-$('tags').innerHTML = REASONS.map(([code, name, key]) => `<button data-t="${code}" aria-pressed="false">${esc(name)}<kbd>${key.toUpperCase()}</kbd></button>`).join('');
+const tagRow = (good) => `<div class="row ${good ? 'good' : 'bad'}"><span>${good ? 'Right' : 'Wrong'}</span>` + REASONS.filter((r) => r.good === good)
+  .map((r) => `<button data-t="${r.code}" aria-pressed="false">${esc(r.name)}<kbd>${good ? '⇧' : ''}${r.key.toUpperCase()}</kbd></button>`).join('') + '</div>';
+$('tags').innerHTML = tagRow(false) + tagRow(true);
 for (const b of document.querySelectorAll('.tags button')) b.addEventListener('click', () => toggle(b.dataset.t));
 
 async function start() {
