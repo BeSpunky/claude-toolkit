@@ -1,8 +1,10 @@
 {
  "2429": "v-light-axis.opus-max.r2",
  "2648": "v-ship-rhythm.haiku-medium.r1",
+ "3829": "v-ship-rhythm.fable-high.r2",
  "4228": "v-light-axis.fable-xhigh.r2",
  "4537": "v-rose-home.sonnet-xhigh.r2",
+ "8268": "v-ship-rhythm.opus-high.r2",
  "vkj2": "v-soft-light.fable-medium.r1",
  "eds6": "v-soft-light.sonnet-medium.r1",
  "vrwr": "v-soft-light.opus-medium.r2",
@@ -243,5 +245,19 @@
  "u6z7": "v-crane-icon.haiku-high.r2",
  "vqvu": "v-crane-icon.haiku-xhigh.r2",
  "df8k": "v-crane-icon.sonnet-xhigh.r3",
- "ye8c": "v-crane-icon.haiku-xhigh.r3"
+ "ye8c": "v-crane-icon.haiku-xhigh.r3",
+ "99jr": "v-coupon-drag.fable-max.r1",
+ "dk68": "v-coupon-drag.fable-max.r2",
+ "mpxs": "v-ship-rhythm.fable-medium.r2",
+ "zymw": "v-ship-rhythm.opus-xhigh.r2",
+ "uukf": "v-ship-rhythm.fable-max.r3",
+ "xtbd": "v-crane-icon.sonnet-medium.r1",
+ "8dam": "v-crane-icon.sonnet-high.r1",
+ "ye99": "v-crane-icon.haiku-medium.r1",
+ "qguj": "v-crane-icon.haiku-high.r1",
+ "fk5m": "v-crane-icon.opus-medium.r2",
+ "j84y": "v-crane-icon.fable-medium.r3",
+ "pet7": "v-crane-icon.opus-medium.r3",
+ "kq4r": "v-crane-icon.opus-high.r3",
+ "emfx": "v-crane-icon.opus-xhigh.r3"
 }
