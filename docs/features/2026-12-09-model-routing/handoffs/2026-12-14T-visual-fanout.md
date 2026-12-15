@@ -77,3 +77,19 @@ Verified: bundle (blind labels, duplicates), craft (0 errors, 60 fps at concurre
 
 - 4 more mocks: 292 of 294 bundled, 320 showings. Live version `1797367555-4c6f`. Tell scan clean.
 - Outstanding: the last 2 runs, `v-crane-icon.fable-max.r1` and `v-crane-icon.opus-max.r1`, both launched.
+
+### 2026-12-15 20:58 UTC — batch 11 published: generation complete
+
+- All 294 mocks bundled, 322 showings. Live version `1797368305-cd22`. Tell scan clean.
+- All three dispatchers have finished (r1, r2, r3: 98 each). No generation agent is still running.
+- r1 retries: 3 runs hit the 128k output-token cap on their first attempt and succeeded on retry:
+  - `v-soft-light.fable-max.r1`
+  - `v-cloud-plane.haiku-xhigh.r1`
+  - `v-cloud-plane.opus-max.r1`
+  Treat each as a first-attempt failure when scoring reliability.
+- r1 rule notes: these runs wrote scratch files outside their workspace and then deleted them:
+  - `v-light-axis.opus-high.r1`
+  - `v-rose-home.opus-xhigh.r1`
+  - `v-cloud-plane.opus-high.r1` (two scripts; its own report calls this a rule slip)
+- Full list of rule-note runs for the analysis: the three above, the three from r2, and `v-coupon-drag.fable-max.r3`.
+- Next: the user scores. Then contamination, measure and craft, read the scores, report.mjs, RESULTS.md, and a proposal for the routing line.
