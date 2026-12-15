@@ -24,3 +24,8 @@ Verified: bundle (blind labels, duplicates), craft (0 errors, 60 fps at concurre
 - Contamination on finished runs: no reads of outside material. Several runs probed for shader validators (`which glslangValidator`, `ls /usr/bin`, `~/.cache`, python GL modules) to compile-check GLSL; none rendered or screenshotted. Noted, not excluded.
 - Craft checks deferred to the end (the judge never sees them).
 - Next batch: re-run `finished.txt` from the status files, `bundle.mjs … --append --finished=…`, publish in patch mode (new files + manifest.json).
+
+## 2026-12-15 09:16Z — batch 2 (+30 mocks, 156 total) published, version `1797326201-e67b`
+
+- Fable had hit its usage limit (49 runs skipped); the user said it reset, and all three dispatchers were told to requeue them.
+- Judging guidance given to the user: score the whole page against the whole prompt (the world counts); a fixable flaw on a strong page is a 4, a flaw that breaks the core of the brief a 3; B only for a page that does not work.
