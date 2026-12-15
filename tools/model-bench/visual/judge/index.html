@@ -24,16 +24,18 @@ header button{min-height:36px;padding:0 10px;font-size:13px}
 .stage{position:relative;display:grid;place-items:center;overflow:hidden;background:#000}
 .frame{position:absolute;top:0;left:0;transform-origin:0 0;border:0;background:#fff}
 .stage .phone{border-radius:28px;box-shadow:0 0 0 10px #1d1f23,0 0 0 11px #33363c}
-footer{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+footer{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
 .sc{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;padding:4px}
 .sc b{font-size:20px;line-height:1}.sc span{font-size:12px;color:var(--dim)}
 .sc:hover b{color:var(--acc)}
-.tags{display:flex;gap:6px}
-.tags button{min-width:44px;padding:0 8px;font-weight:600}
+.tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.tags button{min-height:36px;padding:0 10px;font-size:13px;font-weight:500}
+.tags button kbd{margin-inline-start:6px}
+.tags button[aria-pressed=true] kbd{color:inherit;border-color:currentColor}
 .tags [data-t=B][aria-pressed=true]{background:var(--b);border-color:var(--b)}
 .tags [data-t=G][aria-pressed=true]{background:var(--g);border-color:var(--g)}
 .tags [data-t=W][aria-pressed=true]{background:var(--w);border-color:var(--w)}
-@media(max-width:700px){footer{grid-template-columns:repeat(5,minmax(0,1fr))}.tags{grid-column:1/-1;justify-content:center}kbd{display:none}}
+@media(max-width:700px){kbd{display:none}}
 .home{overflow:auto;padding:28px 16px}
 .home .in{max-width:880px;margin:0 auto}
 .home h2{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px}
@@ -76,7 +78,7 @@ footer{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;gap:8px;p
     <div class="list" id="list"><p class="k">Loading…</p></div>
     <div class="keys">
       <span><kbd>1</kbd>–<kbd>5</kbd> score and go on</span>
-      <span><kbd>B</kbd> broken · <kbd>G</kbd> generic · <kbd>W</kbd> wow</span>
+      <span>Letter keys toggle the reasons under the scores, any number, before you score</span>
       <span><kbd>R</kbd> replay · <kbd>P</kbd> phone/desktop</span>
       <span><kbd>Z</kbd> undo · <kbd>←</kbd> <kbd>→</kbd> step</span>
     </div>
@@ -88,11 +90,7 @@ footer{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;gap:8px;p
     <button class="sc" data-s="3"><b>3</b><span>Okay</span></button>
     <button class="sc" data-s="4"><b>4</b><span>Good</span></button>
     <button class="sc" data-s="5"><b>5</b><span>Keep as is</span></button>
-    <div class="tags">
-      <button data-t="B" aria-pressed="false" title="Broken">B</button>
-      <button data-t="G" aria-pressed="false" title="Generic">G</button>
-      <button data-t="W" aria-pressed="false" title="Wow">W</button>
-    </div>
+    <div class="tags" id="tags"></div>
   </footer>
 </div>
 <div class="sheet" id="sheet" hidden><div class="card">
@@ -105,6 +103,13 @@ footer{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;gap:8px;p
 {
 const $ = (id) => document.getElementById(id);
 const VP = { desktop: [1440, 900], phone: [390, 844] };
+// Reasons, saved as their code with each score. A code's meaning never changes once scores carry it: add, never rename.
+const REASONS = [
+  ['B', 'Broken', 'b'], ['O', 'Off-brief', 'o'], ['D', 'Flawed detail', 'd'], ['T', 'Hard to read', 't'],
+  ['M', 'Annoying motion', 'm'], ['J', 'Janky / slow', 'j'], ['U', 'Ugly', 'u'], ['G', 'Generic', 'g'],
+  ['I', 'Great idea', 'i'], ['W', 'Wow', 'w'],
+];
+const REASON_BY_KEY = new Map(REASONS.map(([code, , key]) => [key, code]));
 let man = null, db = null, scores = new Map(); // key: a showing (task~label~occurrence) → {score,tags,...}
 let task = null, pos = 0, vp = 'desktop', tags = new Set(), shownAt = 0, frame = null, busy = false;
 
@@ -225,7 +230,7 @@ function onKey(e) {
   if (!task) return;
   const k = e.key.toLowerCase();
   if ('12345'.includes(k) && k.length === 1) { e.preventDefault(); score(+k); }
-  else if (k === 'b' || k === 'g' || k === 'w') { e.preventDefault(); toggle(k.toUpperCase()); }
+  else if (REASON_BY_KEY.has(k)) { e.preventDefault(); toggle(REASON_BY_KEY.get(k)); }
   else if (k === 'r') replay();
   else if (k === 'p') flip();
   else if (k === 'z') undo();
@@ -244,6 +249,7 @@ $('replayBtn').addEventListener('click', replay);
 $('backBtn').addEventListener('click', () => step(-1));
 $('undoBtn').addEventListener('click', undo);
 for (const b of document.querySelectorAll('.sc')) b.addEventListener('click', () => score(+b.dataset.s));
+$('tags').innerHTML = REASONS.map(([code, name, key]) => `<button data-t="${code}" aria-pressed="false">${esc(name)}<kbd>${key.toUpperCase()}</kbd></button>`).join('');
 for (const b of document.querySelectorAll('.tags button')) b.addEventListener('click', () => toggle(b.dataset.t));
 
 async function start() {

@@ -29,3 +29,7 @@ Verified: bundle (blind labels, duplicates), craft (0 errors, 60 fps at concurre
 
 - Fable had hit its usage limit (49 runs skipped); the user said it reset, and all three dispatchers were told to requeue them.
 - Judging guidance given to the user: score the whole page against the whole prompt (the world counts); a fixable flaw on a strong page is a 4, a flaw that breaks the core of the brief a 3; B only for a page that does not work.
+
+## 2026-12-15 — reason tags on the judge page (version 1797331105-7140)
+- The user asked how their drifting scores can be read objectively. Answer: hidden duplicates measure test-retest noise, shuffle spreads drift evenly, ~20 data points per model×effort; analysis to check for drift over scoring order and use within-task ranks. Added one-click reason tags, saved as codes with each score: B broken, O off-brief, D flawed detail, T hard to read, M annoying motion, J janky/slow, U ugly, G generic, I great idea, W wow. Codes never get renamed. A head-to-head (A-or-B) round for close calls is planned after scoring.
+- Finding: some mock agents opened their own output in the shared Browser pane (file:// tabs for rose-home fable-high r3, rose-home opus-max r2/r3, ship-rhythm sonnet-medium r2, ship-rhythm haiku-high r3). Those runs could see their render; the others could not. To check every transcript for browser tool use in the contamination pass and decide whether to flag, exclude or re-run.
