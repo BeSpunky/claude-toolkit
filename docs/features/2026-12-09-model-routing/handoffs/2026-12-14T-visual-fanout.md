@@ -37,3 +37,6 @@ Verified: bundle (blind labels, duplicates), craft (0 errors, 60 fps at concurre
 
 ## 2026-12-15 — batch 3 published (version 1797331694-46e2)
 - +18 mocks, 174 in total (191 showings incl. duplicates). The finished set is now status-file `done` ∪ runs whose transcript ends in a delivered handback with a mock on disk: dispatchers r1 and r2 had sat 40–85 min on delivered reports without recording them (nudged by SendMessage).
+
+## 2026-12-15 — batch 4 published (version 1797334931-e191)
+- +18 mocks, 192 in total (210 showings). All three dispatchers resumed; they appear to wake only once a whole batch of their children has finished, so a slow Fable max run holds back its siblings' records.
