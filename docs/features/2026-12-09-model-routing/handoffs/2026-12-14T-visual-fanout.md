@@ -72,3 +72,8 @@ Verified: bundle (blind labels, duplicates), craft (0 errors, 60 fps at concurre
   - `v-cloud-plane.opus-max.r2`
   Flag them in the analysis next to `v-coupon-drag.fable-max.r3`.
 - Outstanding: the last 6 runs, all r1 v-crane-icon: fable-high, opus-high and fable-xhigh launched; opus-xhigh, fable-max and opus-max queued.
+
+### 2026-12-15 20:45 UTC — batch 10 published
+
+- 4 more mocks: 292 of 294 bundled, 320 showings. Live version `1797367555-4c6f`. Tell scan clean.
+- Outstanding: the last 2 runs, `v-crane-icon.fable-max.r1` and `v-crane-icon.opus-max.r1`, both launched.
