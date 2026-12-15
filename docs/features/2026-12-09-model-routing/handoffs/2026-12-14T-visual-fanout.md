@@ -61,3 +61,14 @@ Verified: bundle (blind labels, duplicates), craft (0 errors, 60 fps at concurre
 - r3 dispatcher finished: 98/98 done. It reported one Fable usage-limit stop: 15 Fable runs were marked skipped:limit, then requeued after the reset, and all completed.
 - Rule note: r3 reported that `v-coupon-drag.fable-max.r3` wrote a temporary syntax-check file one level above its workspace and deleted it in the same command. Its output may be slightly outside the rules, so flag it in the analysis.
 - Outstanding: r1 has 3 launched and 9 queued (v-ship-rhythm, v-crane-icon). r2 has 3 launched (v-crane-icon fable high/xhigh/max).
+
+### 2026-12-15 19:15 UTC — batch 9 published
+
+- 9 more mocks: 288 of 294 bundled, 316 showings. Live version `1797362133-50f5`. Tell scan clean.
+- The r2 dispatcher finished: 98 of 98 done. It hit one Fable usage limit and requeued 17 runs after the reset; all of them completed.
+- Rule notes from r2: these runs reported briefly writing scratch files outside their workspace and then deleting them:
+  - `v-rose-home.opus-medium.r2`
+  - `v-light-axis.opus-xhigh.r2`
+  - `v-cloud-plane.opus-max.r2`
+  Flag them in the analysis next to `v-coupon-drag.fable-max.r3`.
+- Outstanding: the last 6 runs, all r1 v-crane-icon: fable-high, opus-high and fable-xhigh launched; opus-xhigh, fable-max and opus-max queued.
