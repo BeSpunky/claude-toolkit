@@ -49,3 +49,4 @@ Verified: bundle (blind labels, duplicates), craft (0 errors, 60 fps at concurre
 
 ## 2026-12-15 — good-quality tags (version 1797348488-937d)
 - The user: "the interface should also allow me to tag good qualities. Not just the faulty ones … wow and great idea … are too wide, maybe." Added a Right row, each the mirror of a fault on Shift+its key: +O nails the brief, +D crafted details, +T clear, +M lovely motion, +J smooth, +U beautiful; I (relabelled "Original idea") moves to Shift+G, W to Shift+W (old i / w keys still work). Codes unchanged.
+- UX pair added at the user's request (version 1797349744-dfb1): X "UX fault / missed" (x), +X "Incredible UX" (Shift+X).
