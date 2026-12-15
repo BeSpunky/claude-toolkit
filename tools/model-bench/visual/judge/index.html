@@ -121,6 +121,7 @@ const REASONS = [
 const REASON_BY_KEY = new Map(REASONS.map((r) => [r.key, r.code]));
 REASON_BY_KEY.set('i', 'I'); REASON_BY_KEY.set('w', 'W'); // the keys these two had before they moved to Shift
 let man = null, db = null, scores = new Map(); // key: a showing (task~label~occurrence) → {score,tags,...}
+const drafts = new Map(); // tags given to a showing not scored yet, so stepping away and back keeps them
 let task = null, pos = 0, vp = 'desktop', tags = new Set(), shownAt = 0, frame = null, busy = false;
 
 // A showing is a mock and which time it is shown (0, or 1 for its hidden duplicate). Positions are not identity:
@@ -175,7 +176,7 @@ function show() {
   }
   const label = task.order[pos];
   const s = scores.get(keyOf(task, pos));
-  tags = new Set(s?.tags ?? []);
+  tags = new Set(s?.tags ?? drafts.get(keyOf(task, pos)) ?? []);
   for (const b of document.querySelectorAll('.tags button')) b.setAttribute('aria-pressed', tags.has(b.dataset.t));
   for (const b of document.querySelectorAll('.sc')) b.setAttribute('aria-pressed', s?.score === +b.dataset.s);
   $('prog').textContent = `${Math.min(pos + 1, n)} / ${n}${s ? ' · scored ' + s.score : ''}`;
@@ -212,7 +213,7 @@ async function score(n) {
   const row = { sid: keyOf(task, pos), task: task.id, pos, label, score: n, tags: [...tags], ms: Math.round(performance.now() - shownAt), viewport: vp, repeat: !firstShow, at: Date.now() };
   try {
     await db.doc(`scores/${keyOf(task, pos)}`).set(row);
-    scores.set(keyOf(task, pos), row);
+    scores.set(keyOf(task, pos), row); drafts.delete(keyOf(task, pos));
     pos++; vp = task.viewport; show();
   } catch (e) { toast('Not saved: ' + (e?.message ?? 'try again')); }
   busy = false;
@@ -230,7 +231,17 @@ async function undo() {
 }
 
 function step(d) { if (!task) return; pos = Math.max(0, Math.min(task.order.length - 1, pos + d)); vp = task.viewport; show(); }
-function toggle(t) { if (!task) return; tags.has(t) ? tags.delete(t) : tags.add(t); for (const b of document.querySelectorAll('.tags button')) b.setAttribute('aria-pressed', tags.has(b.dataset.t)); }
+// A tag is saved the moment it changes: onto the score if this showing has one, else kept as a draft until it is scored.
+async function toggle(t) {
+  if (!task) return;
+  tags.has(t) ? tags.delete(t) : tags.add(t);
+  for (const b of document.querySelectorAll('.tags button')) b.setAttribute('aria-pressed', tags.has(b.dataset.t));
+  const key = keyOf(task, pos), row = scores.get(key);
+  if (!row) { drafts.set(key, [...tags]); return; }
+  const next = { ...row, tags: [...tags] };
+  try { await db.doc(`scores/${key}`).set(next); scores.set(key, next); toast('Tags saved'); }
+  catch (e) { toast('Tags not saved: ' + (e?.message ?? 'try again')); }
+}
 function replay() { if (frame) { frame.src = frame.src; } }
 function flip() { if (!task) return; vp = vp === 'phone' ? 'desktop' : 'phone'; show(); }
 
