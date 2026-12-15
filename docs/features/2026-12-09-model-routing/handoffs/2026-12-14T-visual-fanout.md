@@ -54,3 +54,10 @@ Verified: bundle (blind labels, duplicates), craft (0 errors, 60 fps at concurre
 
 ## 2026-12-15 — batch 7 published (version 1797351260-419c)
 - +16 mocks, 261 in total (286 showings).
+
+### 2026-12-15 17:45 UTC — batch 8 published
+
+- 18 more mocks: 279 of 294 bundled, 306 showings. Live version `1797356704-aa8d`. Tell scan clean.
+- r3 dispatcher finished: 98/98 done. It reported one Fable usage-limit stop: 15 Fable runs were marked skipped:limit, then requeued after the reset, and all completed.
+- Rule note: r3 reported that `v-coupon-drag.fable-max.r3` wrote a temporary syntax-check file one level above its workspace and deleted it in the same command. Its output may be slightly outside the rules, so flag it in the analysis.
+- Outstanding: r1 has 3 launched and 9 queued (v-ship-rhythm, v-crane-icon). r2 has 3 launched (v-crane-icon fable high/xhigh/max).
