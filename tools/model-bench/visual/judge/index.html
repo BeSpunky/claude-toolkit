@@ -186,7 +186,8 @@ function show() {
   f.src = `m/${label}/index.html`;
   f.title = 'Mock';
   f.setAttribute('allow', 'fullscreen');
-  f.addEventListener('load', () => { shownAt = performance.now(); hookFrame(f); });
+  f.addEventListener('load', () => { shownAt = performance.now(); hookFrame(f); reclaimFocus(); });
+  frameHooked = false; // until the mock's own document is hooked; the blank one before it does not count
   $('holder').replaceChildren(f); frame = f; fit(); hookFrame(f);
   const next = task.order[pos + 1];
   if (next) { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = `m/${next}/index.html`; document.head.append(l); }
@@ -254,15 +255,24 @@ function hookFrame(f) {
   if (!w) return;
   const d = w.document; // keyed by document: a navigation may keep the window object but not its listeners
   if (!hooked.has(d)) { d.addEventListener('keydown', onKey, true); hooked.add(d); }
+  if (w.location.href === 'about:blank' || d.readyState === 'loading') { requestAnimationFrame(() => frame === f && hookFrame(f)); return; }
   frameHooked = true;
-  if (w.document.readyState === 'loading' || w.location.href === 'about:blank') requestAnimationFrame(() => frame === f && hookFrame(f));
 }
-// If a mock cannot be hooked, focus inside it would keep keys from the page:
-// take focus back once it moves in. Clicks and drags in the mock still work.
+// If a mock is not hooked (another origin, or not loaded yet), focus inside it would
+// keep keys from the page: take focus back when it moves in, and again on load for a
+// mock that took focus while loading. Clicks and drags in the mock still work.
 function reclaimFocus() {
   setTimeout(() => { if (!frameHooked && frame && document.activeElement === frame) { frame.blur(); window.focus(); } }, 0);
 }
 window.addEventListener('blur', reclaimFocus);
+// A click on the page's own controls leaves keyboard focus with the page, the same way
+// reclaimFocus does for a click in a mock: some browsers and hosts otherwise leave it
+// elsewhere, and the arrows stop until a click in the mock.
+document.addEventListener('pointerup', (e) => {
+  const b = e.target.closest('button');
+  if (b) b.blur();
+  window.focus();
+});
 
 function onKey(e) {
   if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;

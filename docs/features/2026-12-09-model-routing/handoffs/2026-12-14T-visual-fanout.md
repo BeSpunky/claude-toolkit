@@ -101,3 +101,11 @@ Verified: bundle (blind labels, duplicates), craft (0 errors, 60 fps at concurre
 - Tested locally against a mock that stops key events:
   - With focus inside the mock, Shift+U, d, then 4 saved `{score 4, tags [+U, D]}` and moved to the next mock.
   - With focus left on a tag button, 3 scored the mock.
+
+### 2026-12-17 — arrows after a mouse score
+
+- User: "The arrow buttons stop working after I change a score with the mouse", then: "I have to click in the mock itself then it works".
+- Could not reproduce locally, even with three origins (host frame, page, mocks) and mocks that take focus on load. Clicking in a mock fixes it because `reclaimFocus` calls `window.focus()`. So the live host, or the user's browser, leaves keyboard focus off the page after a click on its buttons.
+- Fix 1: a click on the page's own controls now blurs the button and calls `window.focus()`, the same move that a click in a mock makes.
+- Fix 2: a mock counts as hooked only once its own document is hooked; its blank placeholder document no longer counts. Focus is also reclaimed on load, for a mock that took focus while loading. This closes a race in which focus could stay in a cross-origin mock.
+- Verified in the three-origin setup: score with the mouse, then Left steps back; change a score with the mouse, then Left still works. Not verified on the live host: the user should confirm.
