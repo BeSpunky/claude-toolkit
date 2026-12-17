@@ -186,11 +186,8 @@ function show() {
   f.src = `m/${label}/index.html`;
   f.title = 'Mock';
   f.setAttribute('allow', 'fullscreen');
-  f.addEventListener('load', () => {
-    shownAt = performance.now();
-    try { f.contentWindow.addEventListener('keydown', onKey); } catch {}
-  });
-  $('holder').replaceChildren(f); frame = f; fit();
+  f.addEventListener('load', () => { shownAt = performance.now(); hookFrame(f); });
+  $('holder').replaceChildren(f); frame = f; fit(); hookFrame(f);
   const next = task.order[pos + 1];
   if (next) { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = `m/${next}/index.html`; document.head.append(l); }
 }
@@ -245,8 +242,30 @@ async function toggle(t) {
 function replay() { if (frame) { frame.src = frame.src; } }
 function flip() { if (!task) return; vp = vp === 'phone' ? 'desktop' : 'phone'; show(); }
 
+// Shortcuts work wherever focus is. Keys pressed inside a mock never reach this
+// document, so every mock document gets the same handler, in the capture phase so a
+// mock that stops key events cannot swallow them. Hooked as soon as the mock's
+// document exists and again on load, since the first document is replaced while loading.
+const hooked = new WeakSet();
+let frameHooked = false;
+function hookFrame(f) {
+  let w;
+  try { w = f.contentWindow; void w.document; } catch { frameHooked = false; return; } // another origin: see reclaimFocus
+  if (!w) return;
+  const d = w.document; // keyed by document: a navigation may keep the window object but not its listeners
+  if (!hooked.has(d)) { d.addEventListener('keydown', onKey, true); hooked.add(d); }
+  frameHooked = true;
+  if (w.document.readyState === 'loading' || w.location.href === 'about:blank') requestAnimationFrame(() => frame === f && hookFrame(f));
+}
+// If a mock cannot be hooked, focus inside it would keep keys from the page:
+// take focus back once it moves in. Clicks and drags in the mock still work.
+function reclaimFocus() {
+  setTimeout(() => { if (!frameHooked && frame && document.activeElement === frame) { frame.blur(); window.focus(); } }, 0);
+}
+window.addEventListener('blur', reclaimFocus);
+
 function onKey(e) {
-  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
   if (!$('sheet').hidden) { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); $('sheet').hidden = true; } return; }
   if (!task) return;
   const k = e.key.length === 1 && e.shiftKey ? e.key.toUpperCase() : e.key.toLowerCase();
@@ -260,7 +279,7 @@ function onKey(e) {
   else if (e.key === 'ArrowRight') step(1);
 }
 
-document.addEventListener('keydown', onKey);
+window.addEventListener('keydown', onKey, true);
 $('list').addEventListener('click', (e) => { const b = e.target.closest('.task'); if (b) openTask(+b.dataset.i); });
 $('homeBtn').addEventListener('click', () => man && renderHome());
 $('promptBtn').addEventListener('click', showPrompt);

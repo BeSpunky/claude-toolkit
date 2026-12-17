@@ -93,3 +93,11 @@ Verified: bundle (blind labels, duplicates), craft (0 errors, 60 fps at concurre
   - `v-cloud-plane.opus-high.r1` (two scripts; its own report calls this a rule slip)
 - Full list of rule-note runs for the analysis: the three above, the three from r2, and `v-coupon-drag.fable-max.r3`.
 - Next: the user scores. Then contamination, measure and craft, read the scores, report.mjs, RESULTS.md, and a proposal for the routing line.
+
+### 2026-12-17 — shortcuts work from any focus
+
+- User: "Make keyboard shortcuts work regardless of where the focus is"
+- Change: the key handler now runs in the capture phase, on the page window and on each mock's document. Each mock document is hooked as soon as it exists and again on load. If a mock cannot be hooked (another origin), focus is taken back from it, so the shortcuts still work. Clicks and drags inside the mock are unaffected. Held keys no longer repeat a toggle.
+- Tested locally against a mock that stops key events:
+  - With focus inside the mock, Shift+U, d, then 4 saved `{score 4, tags [+U, D]}` and moved to the next mock.
+  - With focus left on a tag button, 3 scored the mock.
