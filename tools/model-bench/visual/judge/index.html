@@ -29,13 +29,12 @@ footer{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;paddin
 .sc{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;padding:4px}
 .sc b{font-size:20px;line-height:1}.sc span{font-size:12px;color:var(--dim)}
 .sc:hover b{color:var(--acc)}
-.tags{grid-column:1/-1;display:grid;gap:6px}
-.tags .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
-.tags .row>span{font-size:12px;color:var(--dim);width:44px;text-align:end}
-.tags .bad button[aria-pressed=true]{background:#e8a29a;border-color:#e8a29a;color:#1a0d0b}
-.tags .good button[aria-pressed=true]{background:var(--w);border-color:var(--w);color:#0b1a13}
-.tags button{min-height:36px;padding:0 10px;font-size:13px;font-weight:500}
-.tags button kbd{margin-inline-start:6px}
+.tags{grid-column:1/-1;display:grid;grid-template-columns:44px repeat(10,minmax(0,1fr));gap:6px;align-items:stretch}
+.tags>span{font-size:12px;color:var(--dim);align-self:center;text-align:end}
+.tags .bad[aria-pressed=true]{background:#e8a29a;border-color:#e8a29a;color:#1a0d0b}
+.tags .good[aria-pressed=true]{background:var(--w);border-color:var(--w);color:#0b1a13}
+.tags button{min-height:44px;padding:4px 6px;font-size:12px;font-weight:500;line-height:1.25;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.tags button kbd{margin:0}
 .tags button[aria-pressed=true] kbd{color:inherit;border-color:currentColor}
 @media(max-width:700px){kbd{display:none}}
 .home{overflow:auto;padding:28px 16px}
@@ -69,7 +68,7 @@ footer{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;paddin
     <span class="prog" id="prog"></span>
     <button id="promptBtn" hidden>Prompt<kbd>?</kbd></button>
     <button id="vpBtn" hidden>Phone<kbd>P</kbd></button>
-    <button id="replayBtn" hidden>Replay<kbd>R</kbd></button>
+    <button id="replayBtn" hidden>Replay<kbd>Space</kbd></button>
     <button id="backBtn" hidden title="Previous mock">←</button>
     <button id="undoBtn" hidden>Undo<kbd>Z</kbd></button>
   </header>
@@ -80,8 +79,8 @@ footer{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;paddin
     <div class="list" id="list"><p class="k">Loading…</p></div>
     <div class="keys">
       <span><kbd>1</kbd>–<kbd>5</kbd> score and go on</span>
-      <span>Letter keys toggle what’s wrong; Shift + the same letter toggles what’s right. Any number, before you score</span>
-      <span><kbd>R</kbd> replay · <kbd>P</kbd> phone/desktop</span>
+      <span>The tag rows sit on the keyboard’s letter rows: <kbd>Q</kbd>…<kbd>P</kbd> what’s wrong, <kbd>A</kbd>…<kbd>;</kbd> what’s right, in order. Any number, before you score</span>
+      <span><kbd>Space</kbd> replay · <kbd>P</kbd> phone/desktop</span>
       <span><kbd>Z</kbd> undo · <kbd>←</kbd> <kbd>→</kbd> step</span>
     </div>
   </div></main>
@@ -106,21 +105,27 @@ footer{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;paddin
 const $ = (id) => document.getElementById(id);
 const VP = { desktop: [1440, 900], phone: [390, 844] };
 // Reasons, saved as their code with each score. A code's meaning never changes once scores carry it: add, never rename.
-// Each good quality sits on the same key as its fault, with Shift.
-const REASONS = [
-  { code: 'B', name: 'Doesn’t work', key: 'b', good: false },
-  { code: 'O', name: 'Off-brief', key: 'o', good: false }, { code: '+O', name: 'Nails the brief', key: 'O', good: true },
-  { code: 'D', name: 'Flawed detail', key: 'd', good: false }, { code: '+D', name: 'Crafted details', key: 'D', good: true },
-  { code: 'T', name: 'Hard to read', key: 't', good: false }, { code: '+T', name: 'Clear', key: 'T', good: true },
-  { code: 'M', name: 'Annoying motion', key: 'm', good: false }, { code: '+M', name: 'Lovely motion', key: 'M', good: true },
-  { code: 'J', name: 'Janky / slow', key: 'j', good: false }, { code: '+J', name: 'Smooth', key: 'J', good: true },
-  { code: 'U', name: 'Ugly', key: 'u', good: false }, { code: '+U', name: 'Beautiful', key: 'U', good: true },
-  { code: 'X', name: 'UX fault / missed', key: 'x', good: false }, { code: '+X', name: 'Incredible UX', key: 'X', good: true },
-  { code: 'G', name: 'Generic', key: 'g', good: false }, { code: 'I', name: 'Original idea', key: 'G', good: true },
-  { code: 'W', name: 'Wow', key: 'W', good: true },
+// The tags are laid out as the keyboard: ten columns, the faults on the top letter row (Q…P) and the good qualities
+// on the home row (A…;), so a tag's key is simply where it sits. A column pairs a fault with its opposite.
+// Keys are physical positions (KeyboardEvent.code), so any keyboard layout or language works the same.
+const COLUMNS = [
+  [{ code: 'B', name: 'Doesn’t work' }, null],
+  [{ code: 'O', name: 'Off-brief' }, { code: '+O', name: 'Nails the brief' }],
+  [{ code: 'D', name: 'Flawed detail' }, { code: '+D', name: 'Crafted details' }],
+  [{ code: 'T', name: 'Hard to read' }, { code: '+T', name: 'Clear' }],
+  [{ code: 'M', name: 'Annoying motion' }, { code: '+M', name: 'Lovely motion' }],
+  [{ code: 'J', name: 'Janky / slow' }, { code: '+J', name: 'Smooth' }],
+  [{ code: 'U', name: 'Ugly' }, { code: '+U', name: 'Beautiful' }],
+  [{ code: 'X', name: 'UX fault / missed' }, { code: '+X', name: 'Incredible UX' }],
+  [{ code: 'G', name: 'Generic' }, { code: 'I', name: 'Original idea' }],
+  [null, { code: 'W', name: 'Wow' }],
 ];
-const REASON_BY_KEY = new Map(REASONS.map((r) => [r.key, r.code]));
-REASON_BY_KEY.set('i', 'I'); REASON_BY_KEY.set('w', 'W'); // the keys these two had before they moved to Shift
+const KEY_ROWS = [ // [code, the label printed on the key] per column, for the fault row and the good row
+  ['KeyQ', 'KeyW', 'KeyE', 'KeyR', 'KeyT', 'KeyY', 'KeyU', 'KeyI', 'KeyO', 'KeyP'].map((c) => [c, c.slice(3)]),
+  ['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyG', 'KeyH', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon'].map((c) => [c, c === 'Semicolon' ? ';' : c.slice(3)]),
+];
+const TAG_BY_KEY = new Map();
+COLUMNS.forEach((col, i) => col.forEach((r, row) => { if (r) TAG_BY_KEY.set(KEY_ROWS[row][i][0], r.code); }));
 let man = null, db = null, scores = new Map(); // key: a showing (task~label~occurrence) → {score,tags,...}
 const drafts = new Map(); // tags given to a showing not scored yet, so stepping away and back keeps them
 let task = null, pos = 0, vp = 'desktop', tags = new Set(), shownAt = 0, frame = null, busy = false;
@@ -262,13 +267,13 @@ function onKey(e) {
   if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
   if (!$('sheet').hidden) { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); $('sheet').hidden = true; } return; }
   if (!task) return;
-  const k = e.key.length === 1 && e.shiftKey ? e.key.toUpperCase() : e.key.toLowerCase();
-  if ('12345'.includes(k) && k.length === 1) { e.preventDefault(); score(+k); }
-  else if (REASON_BY_KEY.has(k)) { e.preventDefault(); toggle(REASON_BY_KEY.get(k)); }
-  else if (k === 'r') replay();
-  else if (k === 'p') flip();
-  else if (k === 'z') undo();
-  else if (k === '?') showPrompt();
+  const c = e.code ?? '';
+  if (/^(Digit|Numpad)[1-5]$/.test(c)) { e.preventDefault(); score(+c.slice(-1)); }
+  else if (e.key === '?') showPrompt();
+  else if (TAG_BY_KEY.has(c)) { e.preventDefault(); toggle(TAG_BY_KEY.get(c)); }
+  else if (c === 'Space') { e.preventDefault(); replay(); }
+  else if (c === 'KeyP') flip(); // the fault row's tenth key, left free by Wow
+  else if (c === 'KeyZ') undo();
   else if (e.key === 'ArrowLeft') step(-1);
   else if (e.key === 'ArrowRight') step(1);
 }
@@ -283,9 +288,10 @@ $('replayBtn').addEventListener('click', replay);
 $('backBtn').addEventListener('click', () => step(-1));
 $('undoBtn').addEventListener('click', undo);
 for (const b of document.querySelectorAll('.sc')) b.addEventListener('click', () => score(+b.dataset.s));
-const tagRow = (good) => `<div class="row ${good ? 'good' : 'bad'}"><span>${good ? 'Right' : 'Wrong'}</span>` + REASONS.filter((r) => r.good === good)
-  .map((r) => `<button data-t="${r.code}" aria-pressed="false">${esc(r.name)}<kbd>${good ? '⇧' : ''}${r.key.toUpperCase()}</kbd></button>`).join('') + '</div>';
-$('tags').innerHTML = tagRow(false) + tagRow(true);
+const tagCell = (r, row, i) => r
+  ? `<button class="${row ? 'good' : 'bad'}" data-t="${r.code}" aria-pressed="false"><kbd>${KEY_ROWS[row][i][1]}</kbd>${esc(r.name)}</button>`
+  : '<i></i>';
+$('tags').innerHTML = [0, 1].map((row) => `<span>${row ? 'Right' : 'Wrong'}</span>` + COLUMNS.map((col, i) => tagCell(col[row], row, i)).join('')).join('');
 for (const b of document.querySelectorAll('.tags button')) b.addEventListener('click', () => toggle(b.dataset.t));
 
 async function start() {

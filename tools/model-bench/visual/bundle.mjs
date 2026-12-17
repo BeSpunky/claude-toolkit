@@ -57,12 +57,15 @@ if (!append && existsSync(join(outDir, 'm'))) rmSync(join(outDir, 'm'), { recurs
 mkdirSync(join(outDir, 'm'), { recursive: true });
 const used = new Set(Object.keys(key));
 const refused = [];
-const KEY_BRIDGE = '<script data-key-bridge>addEventListener("keydown",function(e){if(parent!==window)parent.postMessage({keyBridge:{key:e.key,shiftKey:e.shiftKey,metaKey:e.metaKey,ctrlKey:e.ctrlKey,altKey:e.altKey,repeat:e.repeat}},"*")},true)</script>';
+const KEY_BRIDGE = '<script data-key-bridge="2">addEventListener("keydown",function(e){if(parent!==window)parent.postMessage({keyBridge:{key:e.key,code:e.code,shiftKey:e.shiftKey,metaKey:e.metaKey,ctrlKey:e.ctrlKey,altKey:e.altKey,repeat:e.repeat}},"*")},true)</script>';
+// Writes the current KEY_BRIDGE into a mock page, replacing any earlier version of it. True when the page changed.
 function bridgeKeys(page) {
   const html = readFileSync(page, 'utf8');
-  if (html.includes('data-key-bridge')) return false;
-  const at = html.search(/<head[^>]*>/i);
-  writeFileSync(page, at < 0 ? KEY_BRIDGE + html : html.replace(/<head[^>]*>/i, (h) => h + KEY_BRIDGE));
+  const bare = html.replace(/<script data-key-bridge[^>]*>[^<]*<\/script>/g, '');
+  const at = bare.search(/<head[^>]*>/i);
+  const next = at < 0 ? KEY_BRIDGE + bare : bare.replace(/<head[^>]*>/i, (h) => h + KEY_BRIDGE);
+  if (next === html) return false;
+  writeFileSync(page, next);
   return true;
 }
 const missing = [];
@@ -110,7 +113,7 @@ writeFileSync(keyFile, JSON.stringify(key, null, 1));
 
 const n = Object.keys(key).length;
 console.log(`${append ? 'appended ' + (n - Object.keys(labelOf).length) + '; ' : ''}bundled ${n} mocks into ${manifest.tasks.length} tasks; ${manifest.tasks.reduce((s, t) => s + t.order.length, 0)} showings incl. duplicates`);
-if (bridged) console.log(`key bridge added to ${bridged} mocks`);
+if (bridged) console.log(`key bridge written to ${bridged} mocks`);
 if (missing.length) console.log(`no index.html yet: ${missing.length} runs${process.argv.includes('--list-missing') ? '\n  ' + missing.join(' ') : ' (--list-missing names them)'}`);
 if (refused.length) {
   console.log(`REFUSED (${refused.length}) — would unblind the judge:`);

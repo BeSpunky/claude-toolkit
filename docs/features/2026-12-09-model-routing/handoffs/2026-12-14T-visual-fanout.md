@@ -133,3 +133,19 @@ Verified: bundle (blind labels, duplicates), craft (0 errors, 60 fps at concurre
   - Reproduced with three origins: Down scrolled the host page by 40px while focus stayed in the artifact frame.
 - Fix: `html{overscroll-behavior:none}` on the judge page. Scrolls stop at the page's edge, and the mocks' own scrolling is untouched.
 - Verified in the same setup: Down ×3 and Up ×1 left the host at scrollY 0, and Right ×3 stepped 1→4. Live version `1797502728-3874`. Not yet confirmed by the user.
+
+### 2026-12-17 — tags laid out as the keyboard
+
+- User: "I don't want to learn the letters for each tag. I want to visually match the first tag with the first key, the last tag with the last key."
+- Change: the tags form a 10-column grid shaped like the keyboard's letter rows.
+  - Wrong is the top row, `Q`…`P`; Right is the home row, `A`…`;`.
+  - Each column pairs a fault with its opposite, on vertically adjacent keys: Off-brief `W` over Nails the brief `S`.
+  - `Doesn't work` (`Q`) has no good twin. `Wow` (`;`) has no fault twin, which leaves `P` free for phone/desktop.
+  - Replay moved from `R`, which is now Hard to read, to `Space`.
+  - Keys are matched by `KeyboardEvent.code`, the physical position, so the shortcuts work in any keyboard layout. Scores match `Digit1`–`Digit5` and the numpad.
+  - Tag codes are unchanged, so earlier scores keep their meaning.
+- Bridge v2: `KEY_BRIDGE` now also carries `code`. `bridgeKeys` replaces any earlier bridge version, so each page has exactly one. A second run changes nothing. All 294 mocks were re-uploaded.
+- Verified cross-origin, focus inside a focus-grabbing mock:
+  - Q, S, L, R toggled the matching tags, and 4 saved `[B, +O, I, T, W]`. A dispatched Semicolon toggled Wow; the test tool's own `;` key sends a different code.
+  - With focus in the mock: E, J, P, Space, 3 saved `{3, [D, +U], phone}`.
+- Live version `1797503213-d8d8`.
