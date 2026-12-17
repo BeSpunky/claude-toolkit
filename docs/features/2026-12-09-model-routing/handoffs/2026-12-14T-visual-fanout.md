@@ -124,3 +124,4 @@ Verified: bundle (blind labels, duplicates), craft (0 errors, 60 fps at concurre
   - Tell scan of the bridge line: clean.
   - Verified cross-origin, with focus inside a focus-grabbing mock: Right ×3 stepped 1→4; Shift+U, d, 4 saved `{4, [+U, D]}`; Left ×2 stepped back.
 - Live version `1797500826-be9c`. All 294 mock pages were re-uploaded in two calls.
+- Confirmed on the live page by the user: "Yes, fixed".
