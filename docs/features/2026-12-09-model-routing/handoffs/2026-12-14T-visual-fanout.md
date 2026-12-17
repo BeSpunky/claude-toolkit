@@ -149,3 +149,4 @@ Verified: bundle (blind labels, duplicates), craft (0 errors, 60 fps at concurre
   - Q, S, L, R toggled the matching tags, and 4 saved `[B, +O, I, T, W]`. A dispatched Semicolon toggled Wow; the test tool's own `;` key sends a different code.
   - With focus in the mock: E, J, P, Space, 3 saved `{3, [D, +U], phone}`.
 - Live version `1797503213-d8d8`.
+- Confirmed on the live page by the user: "Yes, works".
