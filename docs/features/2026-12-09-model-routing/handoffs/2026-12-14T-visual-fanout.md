@@ -110,3 +110,17 @@ Verified: bundle (blind labels, duplicates), craft (0 errors, 60 fps at concurre
 - Fix 2: a mock counts as hooked only once its own document is hooked; its blank placeholder document no longer counts. Focus is also reclaimed on load, for a mock that took focus while loading. This closes a race in which focus could stay in a cross-origin mock.
 - Verified in the three-origin setup: score with the mouse, then Left steps back; change a score with the mouse, then Left still works. Not verified on the live host: the user should confirm.
 - Confirmed on the live page by the user: "Yes, fixed".
+
+### 2026-12-17 — key bridge: the root fix for shortcuts
+
+- User: "I can't arrow key twice in a row. I have to click the mock in between"
+- Cause: after a step, the newly loaded mock takes keyboard focus. On the live page mocks are another origin, so the page can neither listen inside them nor reliably take focus back out. Reproduced locally (page on localhost, mocks on 127.0.0.1, mocks that focus themselves on load): focus ended up on the mock's frame.
+- Fix: `bundle.mjs` now adds one line to every bundled mock's index.html, `KEY_BRIDGE`. It posts each key pressed inside the mock to the page. The page accepts messages only from the mock on show, and runs its normal key handler.
+  - The page's old focus workarounds are removed: the hook into the mock's document, and taking focus back. Its keys now have one path.
+  - Kept: a click on a page button blurs the button and focuses the page.
+  - The bridge is applied to every mock on each bundle run, idempotently.
+- Checks:
+  - Re-running the bundle left every task's order and the key unchanged.
+  - Tell scan of the bridge line: clean.
+  - Verified cross-origin, with focus inside a focus-grabbing mock: Right ×3 stepped 1→4; Shift+U, d, 4 saved `{4, [+U, D]}`; Left ×2 stepped back.
+- Live version `1797500826-be9c`. All 294 mock pages were re-uploaded in two calls.

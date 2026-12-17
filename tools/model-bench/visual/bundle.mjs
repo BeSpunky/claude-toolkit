@@ -11,6 +11,11 @@
 // keeps its label and its place in its task's order, and the new ones (with their own duplicates) join at the end of it.
 // The judge page keys a score by mock and showing, never by position, so scores given to an earlier batch stay valid.
 //
+// Every bundled mock's index.html carries one added line, KEY_BRIDGE: it hands the judge page each key pressed inside
+// the mock, so the page's shortcuts work wherever focus is. The page usually cannot listen inside a mock (another
+// origin) and cannot reliably take focus back out of one. It is applied to every mock in <out-dir> on each run,
+// idempotently, so mocks bundled before it existed get it too. It changes nothing a mock shows.
+//
 // --finished=<file> names the run ids (one per line) known to be finished; without it every run with an index.html counts,
 // which is only safe once nothing is still running (a run in progress may have a half-written page).
 //
@@ -52,6 +57,14 @@ if (!append && existsSync(join(outDir, 'm'))) rmSync(join(outDir, 'm'), { recurs
 mkdirSync(join(outDir, 'm'), { recursive: true });
 const used = new Set(Object.keys(key));
 const refused = [];
+const KEY_BRIDGE = '<script data-key-bridge>addEventListener("keydown",function(e){if(parent!==window)parent.postMessage({keyBridge:{key:e.key,shiftKey:e.shiftKey,metaKey:e.metaKey,ctrlKey:e.ctrlKey,altKey:e.altKey,repeat:e.repeat}},"*")},true)</script>';
+function bridgeKeys(page) {
+  const html = readFileSync(page, 'utf8');
+  if (html.includes('data-key-bridge')) return false;
+  const at = html.search(/<head[^>]*>/i);
+  writeFileSync(page, at < 0 ? KEY_BRIDGE + html : html.replace(/<head[^>]*>/i, (h) => h + KEY_BRIDGE));
+  return true;
+}
 const missing = [];
 const manifest = { built: new Date().toISOString(), tasks: [] };
 
@@ -89,12 +102,15 @@ for (const [taskId, taskRuns] of Object.entries(byTask)) {
   manifest.tasks.push({ id: taskId, title: task.title ?? taskId, kind: task.kind_label ?? '', viewport: task.viewport ?? 'desktop', prompt, order });
 }
 manifest.tasks.sort((a, b) => a.id.localeCompare(b.id));
+let bridged = 0;
+for (const l of readdirSync(join(outDir, 'm'))) if (bridgeKeys(join(outDir, 'm', l, 'index.html'))) bridged++;
 writeFileSync(join(outDir, 'manifest.json'), JSON.stringify(manifest));
 mkdirSync(dirname(keyFile), { recursive: true });
 writeFileSync(keyFile, JSON.stringify(key, null, 1));
 
 const n = Object.keys(key).length;
 console.log(`${append ? 'appended ' + (n - Object.keys(labelOf).length) + '; ' : ''}bundled ${n} mocks into ${manifest.tasks.length} tasks; ${manifest.tasks.reduce((s, t) => s + t.order.length, 0)} showings incl. duplicates`);
+if (bridged) console.log(`key bridge added to ${bridged} mocks`);
 if (missing.length) console.log(`no index.html yet: ${missing.length} runs${process.argv.includes('--list-missing') ? '\n  ' + missing.join(' ') : ' (--list-missing names them)'}`);
 if (refused.length) {
   console.log(`REFUSED (${refused.length}) — would unblind the judge:`);
