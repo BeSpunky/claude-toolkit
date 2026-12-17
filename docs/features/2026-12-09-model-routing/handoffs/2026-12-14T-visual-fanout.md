@@ -125,3 +125,11 @@ Verified: bundle (blind labels, duplicates), craft (0 errors, 60 fps at concurre
   - Verified cross-origin, with focus inside a focus-grabbing mock: Right ×3 stepped 1→4; Shift+U, d, 4 saved `{4, [+U, D]}`; Left ×2 stepped back.
 - Live version `1797500826-be9c`. All 294 mock pages were re-uploaded in two calls.
 - Confirmed on the live page by the user: "Yes, fixed".
+
+### 2026-12-17 — the chat scrolled from inside the panel
+
+- User: "the focus is shifted from the artifact panel to this chat window. I can see that because up and down arrow scroll the chat"
+- Cause: not lost focus, but scroll chaining. Up and Down are not shortcuts, and the page body is `overflow:hidden`. So a scroll key in a mock, or on the page, that has nothing to scroll is passed up frame by frame to the host, which here is the chat.
+  - Reproduced with three origins: Down scrolled the host page by 40px while focus stayed in the artifact frame.
+- Fix: `html{overscroll-behavior:none}` on the judge page. Scrolls stop at the page's edge, and the mocks' own scrolling is untouched.
+- Verified in the same setup: Down ×3 and Up ×1 left the host at scrollY 0, and Right ×3 stepped 1→4. Live version `1797502728-3874`. Not yet confirmed by the user.
