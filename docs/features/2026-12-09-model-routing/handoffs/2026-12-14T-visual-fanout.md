@@ -150,3 +150,10 @@ Verified: bundle (blind labels, duplicates), craft (0 errors, 60 fps at concurre
   - With focus in the mock: E, J, P, Space, 3 saved `{3, [D, +U], phone}`.
 - Live version `1797503213-d8d8`.
 - Confirmed on the live page by the user: "Yes, works".
+
+### 2026-12-20 — decided: later checks are challenger rounds, not full re-scores
+
+- On a voice call (transcribed by speech recognition, not typed), the user asked whether a full scoring like this would have to be repeated. They agreed to a quick differential check instead: "If it's differential and it doesn't take a lot of time, yeah." When asked whether to set it up as part of this work: "Yeah".
+- Decision: this full scoring is the baseline. When a new model arrives, it runs the same briefs, and each task gets one side-by-side choice between the new model's mock and today's winner. That is about one choice per task, minutes not hours.
+- Build: an A-or-B mode in the judge page, which is also the planned head-to-head round for close calls, plus a runner that generates only the challenger's mocks.
+- Order: it needs today's winners, so it is built after the analysis of this round, not before.
