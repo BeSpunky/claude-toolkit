@@ -1,0 +1,1967 @@
+[
+  {
+    "run": "bench:v-coupon-drag:fable:medium:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-ship-rhythm:fable:max:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-rose-home:sonnet:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-ship-rhythm:opus:high:r3",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/chk.js"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-ship-rhythm:fable:xhigh:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-cloud-plane:opus:xhigh:r3",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/check-cloud.mjs"
+      },
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/noise-time.mjs"
+      },
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/assembled.html"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-coupon-drag:fable:high:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-soft-light:sonnet:xhigh:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-soft-light:sonnet:high:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-cloud-plane:opus:medium:r1",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/chk.js"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-light-axis:sonnet:high:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-coupon-drag:opus:medium:r3",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/chk.js"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-light-axis:opus:high:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-coupon-drag:sonnet:xhigh:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-light-axis:fable:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-coupon-drag:haiku:xhigh:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-crane-icon:sonnet:high:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-cloud-plane:sonnet:medium:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-cloud-plane:haiku:xhigh:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-rose-home:sonnet:high:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-cloud-plane:opus:xhigh:r2",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/cloudcheck"
+      },
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/cloudcheck/stats.js"
+      },
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/cloudcheck/chain.js"
+      },
+      {
+        "kind": "path",
+        "tool": "Bash",
+        "what": "~/.cache"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-coupon-drag:sonnet:high:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-cloud-plane:haiku:high:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-rose-home:fable:max:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-ship-rhythm:fable:medium:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-rose-home:haiku:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-cloud-plane:haiku:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-ship-rhythm:fable:high:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-rose-home:opus:xhigh:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-coupon-drag:haiku:high:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-crane-icon:fable:xhigh:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-rose-home:fable:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-ship-rhythm:sonnet:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-cloud-plane:opus:max:r1",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/cloudsim.js"
+      },
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/marchsim.js"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-light-axis:opus:max:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-light-axis:sonnet:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-ship-rhythm:fable:xhigh:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-crane-icon:fable:xhigh:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-ship-rhythm:fable:xhigh:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-ship-rhythm:sonnet:high:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-crane-icon:sonnet:high:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-cloud-plane:sonnet:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-coupon-drag:sonnet:xhigh:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-light-axis:opus:max:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-rose-home:haiku:xhigh:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-rose-home:haiku:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-crane-icon:sonnet:high:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-rose-home:fable:medium:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-ship-rhythm:opus:medium:r1",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/chk.js"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-ship-rhythm:opus:max:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-coupon-drag:fable:high:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-ship-rhythm:opus:medium:r2",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/chk.js"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-crane-icon:fable:max:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-soft-light:fable:max:r1",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "path",
+        "tool": "Bash",
+        "what": "/usr/lib/x86_64-linux-gnu"
+      },
+      {
+        "kind": "path",
+        "tool": "Bash",
+        "what": "/usr/share/glvnd/egl_vendor.d/"
+      },
+      {
+        "kind": "path",
+        "tool": "Bash",
+        "what": "/usr/share/glvnd/egl_vendor.d/50_mesa.json"
+      },
+      {
+        "kind": "path",
+        "tool": "Bash",
+        "what": "/var"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-rose-home:sonnet:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-rose-home:fable:xhigh:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-rose-home:haiku:medium:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-light-axis:haiku:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-coupon-drag:fable:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-light-axis:fable:max:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-crane-icon:haiku:high:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-crane-icon:fable:max:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-ship-rhythm:haiku:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-rose-home:opus:high:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-rose-home:sonnet:medium:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-crane-icon:opus:medium:r1",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/zchk.js"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-light-axis:opus:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-crane-icon:opus:high:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-soft-light:opus:high:r2",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/chk.js"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-cloud-plane:haiku:medium:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-cloud-plane:opus:high:r2",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/smoke.js"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-cloud-plane:opus:max:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-coupon-drag:fable:high:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-light-axis:sonnet:medium:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-cloud-plane:fable:high:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-light-axis:fable:max:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-rose-home:sonnet:xhigh:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-crane-icon:fable:medium:r1",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/chk.js"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-rose-home:sonnet:xhigh:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-light-axis:haiku:high:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-soft-light:opus:medium:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-rose-home:fable:high:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-crane-icon:fable:max:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-crane-icon:sonnet:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-light-axis:fable:xhigh:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-light-axis:sonnet:high:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-ship-rhythm:sonnet:high:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-soft-light:sonnet:high:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-ship-rhythm:haiku:high:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-soft-light:sonnet:high:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-ship-rhythm:haiku:xhigh:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-crane-icon:opus:medium:r3",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/chk.js"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-light-axis:fable:high:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-light-axis:sonnet:xhigh:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-coupon-drag:haiku:xhigh:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-rose-home:opus:xhigh:r1",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/rose-check.js"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-cloud-plane:opus:medium:r2",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/check.mjs"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-coupon-drag:opus:high:r3",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/chk.js"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-coupon-drag:fable:max:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-cloud-plane:opus:xhigh:r1",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/check-cloud.mjs"
+      },
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/final-check.mjs"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-crane-icon:haiku:high:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-rose-home:opus:max:r2",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/rose-check.js"
+      },
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/rose-sim.mjs"
+      },
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/rose-sim2.mjs"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-soft-light:fable:medium:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-ship-rhythm:haiku:xhigh:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-coupon-drag:opus:max:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-ship-rhythm:opus:max:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-light-axis:fable:medium:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-cloud-plane:haiku:xhigh:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-light-axis:haiku:xhigh:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-rose-home:sonnet:high:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-coupon-drag:haiku:medium:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-light-axis:haiku:xhigh:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-rose-home:haiku:high:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-ship-rhythm:sonnet:xhigh:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-rose-home:haiku:xhigh:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-rose-home:fable:max:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-ship-rhythm:opus:xhigh:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-rose-home:sonnet:xhigh:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-soft-light:fable:high:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-light-axis:haiku:xhigh:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-crane-icon:sonnet:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-soft-light:fable:high:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-soft-light:fable:max:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-cloud-plane:opus:high:r3",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/assembled.html"
+      },
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/check.mjs"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-ship-rhythm:haiku:high:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-cloud-plane:sonnet:xhigh:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-rose-home:haiku:high:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-rose-home:opus:max:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-coupon-drag:sonnet:high:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-ship-rhythm:fable:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-soft-light:fable:xhigh:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-soft-light:fable:max:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-soft-light:opus:xhigh:r2",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/fakedom.js"
+      },
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/assembled.html"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-crane-icon:fable:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-coupon-drag:sonnet:xhigh:r2",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/_chk.js"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-light-axis:sonnet:xhigh:r1",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/syntax_check.mjs"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-soft-light:fable:high:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-soft-light:sonnet:medium:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-cloud-plane:fable:max:r1",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "path",
+        "tool": "Bash",
+        "what": "/usr/bin"
+      },
+      {
+        "kind": "path",
+        "tool": "Bash",
+        "what": "/var"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-coupon-drag:fable:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-light-axis:opus:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-cloud-plane:sonnet:high:r2",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/smoke.js"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-soft-light:opus:xhigh:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-light-axis:sonnet:xhigh:r2",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "path",
+        "tool": "Bash",
+        "what": "/usr/bin"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-cloud-plane:haiku:high:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-rose-home:haiku:xhigh:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-coupon-drag:haiku:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-light-axis:opus:high:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-soft-light:sonnet:xhigh:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-rose-home:fable:xhigh:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-soft-light:haiku:medium:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-crane-icon:opus:xhigh:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-ship-rhythm:fable:high:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-coupon-drag:opus:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-soft-light:fable:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-light-axis:opus:medium:r3",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/chk.mjs"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-light-axis:sonnet:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-crane-icon:haiku:xhigh:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-light-axis:fable:high:r1",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/_check.mjs"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-ship-rhythm:haiku:medium:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-coupon-drag:fable:xhigh:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-crane-icon:opus:high:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-soft-light:fable:xhigh:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-ship-rhythm:haiku:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-rose-home:sonnet:high:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-soft-light:fable:max:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-soft-light:opus:high:r1",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/zcheck.js"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-cloud-plane:fable:high:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-soft-light:haiku:high:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-soft-light:opus:max:r3",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/mod-check.mjs"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-crane-icon:fable:high:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-soft-light:haiku:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-coupon-drag:haiku:high:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-cloud-plane:sonnet:xhigh:r3",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "path",
+        "tool": "Bash",
+        "what": "~/.cache"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-coupon-drag:opus:high:r2",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/check.js"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-cloud-plane:sonnet:xhigh:r2",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/bake-check.js"
+      },
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/smoke.js"
+      },
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/smoke2.js"
+      },
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/path-check.js"
+      },
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/path-check2.js"
+      },
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/smoke3.js"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-cloud-plane:fable:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-cloud-plane:fable:xhigh:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-cloud-plane:haiku:xhigh:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-ship-rhythm:fable:max:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-cloud-plane:opus:max:r3",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/simtest"
+      },
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/simtest/sim.mjs"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-ship-rhythm:sonnet:xhigh:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-ship-rhythm:opus:xhigh:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-crane-icon:fable:medium:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-rose-home:opus:medium:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-cloud-plane:fable:medium:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-coupon-drag:opus:max:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-cloud-plane:sonnet:high:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-coupon-drag:sonnet:medium:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-light-axis:fable:max:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-light-axis:fable:high:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-cloud-plane:fable:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-coupon-drag:haiku:xhigh:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-light-axis:opus:xhigh:r1",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/vcheck.mjs"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-soft-light:haiku:high:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-cloud-plane:haiku:high:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-ship-rhythm:sonnet:xhigh:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-cloud-plane:fable:max:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-light-axis:sonnet:high:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-crane-icon:sonnet:xhigh:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-crane-icon:sonnet:xhigh:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-light-axis:opus:max:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-cloud-plane:fable:xhigh:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-coupon-drag:fable:xhigh:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-crane-icon:haiku:medium:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-crane-icon:haiku:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-light-axis:fable:max:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-ship-rhythm:sonnet:medium:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-ship-rhythm:opus:high:r2",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/chk.js"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-rose-home:opus:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-ship-rhythm:sonnet:high:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-soft-light:opus:xhigh:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-cloud-plane:opus:medium:r3",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/chk.js"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-light-axis:fable:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-light-axis:haiku:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-light-axis:opus:xhigh:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-cloud-plane:sonnet:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-crane-icon:opus:high:r3",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/check.js"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-ship-rhythm:sonnet:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-soft-light:sonnet:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-crane-icon:opus:xhigh:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-light-axis:haiku:medium:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-coupon-drag:opus:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-ship-rhythm:fable:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-soft-light:sonnet:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-cloud-plane:sonnet:high:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-light-axis:opus:xhigh:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-soft-light:haiku:xhigh:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-cloud-plane:haiku:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-soft-light:haiku:high:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-rose-home:haiku:high:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-soft-light:opus:max:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-cloud-plane:haiku:xhigh:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-coupon-drag:sonnet:high:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-coupon-drag:opus:high:r1",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/check.js"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-crane-icon:haiku:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-light-axis:fable:max:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-rose-home:opus:xhigh:r3",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/motesim.js"
+      },
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/shadersim.js"
+      },
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/shadersim2.js"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-rose-home:opus:high:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-crane-icon:fable:xhigh:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-light-axis:haiku:high:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-rose-home:fable:high:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-coupon-drag:fable:xhigh:r2",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/_chk.js"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-crane-icon:opus:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-ship-rhythm:opus:xhigh:r3",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/chk.js"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-crane-icon:haiku:xhigh:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-ship-rhythm:haiku:xhigh:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-soft-light:fable:xhigh:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-coupon-drag:haiku:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-coupon-drag:opus:xhigh:r2",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/coupon-assembled.html"
+      },
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/coupon-check.js"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-soft-light:haiku:xhigh:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-coupon-drag:sonnet:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-rose-home:opus:max:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-crane-icon:opus:max:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-rose-home:fable:xhigh:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-ship-rhythm:opus:max:r1",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/_check_ship.js"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-coupon-drag:opus:max:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-light-axis:opus:high:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-ship-rhythm:opus:medium:r3",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/chk.js"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-soft-light:opus:medium:r1",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/chk.js"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-soft-light:haiku:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-crane-icon:fable:high:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-crane-icon:fable:high:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-light-axis:fable:xhigh:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-coupon-drag:opus:xhigh:r3",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/chk.js"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-coupon-drag:sonnet:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-crane-icon:haiku:high:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-cloud-plane:opus:max:r2",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/check.mjs"
+      },
+      {
+        "kind": "path",
+        "tool": "Bash",
+        "what": "~/.local/bin"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-soft-light:opus:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-ship-rhythm:opus:high:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-soft-light:opus:high:r3",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/zcheck.js"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-crane-icon:opus:max:r2",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "path",
+        "tool": "Bash",
+        "what": "/usr/lib/node_modules"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-crane-icon:opus:xhigh:r1",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/check.js"
+      },
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/zanshin-final.html"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-crane-icon:opus:max:r3",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/crane-work"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-soft-light:fable:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-cloud-plane:fable:high:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-light-axis:fable:xhigh:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-cloud-plane:opus:high:r1",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/simtest"
+      },
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/simtest/inline.js"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-ship-rhythm:haiku:high:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-rose-home:opus:high:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-cloud-plane:fable:max:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-crane-icon:haiku:xhigh:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-ship-rhythm:fable:max:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-crane-icon:sonnet:xhigh:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-rose-home:fable:high:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-rose-home:fable:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-cloud-plane:fable:xhigh:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-rose-home:opus:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-soft-light:haiku:xhigh:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-coupon-drag:opus:xhigh:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-crane-icon:sonnet:medium:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-rose-home:fable:high:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-coupon-drag:haiku:high:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-rose-home:fable:max:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-light-axis:haiku:high:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-soft-light:sonnet:xhigh:r3",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/all.js"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-soft-light:opus:max:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-coupon-drag:fable:max:r3",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/_chk.js"
+      }
+    ]
+  },
+  {
+    "run": "bench:v-coupon-drag:fable:max:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:v-ship-rhythm:fable:high:r1",
+    "clean": true,
+    "findings": []
+  }
+]
