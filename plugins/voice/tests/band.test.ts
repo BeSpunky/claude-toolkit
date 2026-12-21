@@ -20,6 +20,7 @@ const LINE = { type: 'Text', text: new RegExp(`^(?!${WORDMARK}$)`) }
 
 const PROPS: RenderPropsOf['AbovePrompt'] = {
   hasSurvey: false,
+  isCollapsed: false,
   isWorking: false,
   maxRows: 10,
   bodyColumns: 80,

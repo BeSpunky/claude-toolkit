@@ -125,7 +125,11 @@ export function healthWarning(health: VoiceHealth): string | undefined {
 
 /** `voice-health.sh`'s three lines, or undefined when they aren't its output. */
 export function parseHealth(stdout: string): VoiceHealth | undefined {
-  const verdicts = new Map(stdout.split('\n').map(line => line.split('\t', 2) as [string, string?]))
+  const verdicts = new Map<string, string>()
+  for (const line of stdout.split('\n')) {
+    const [key, verdict] = line.split('\t', 2)
+    if (key !== undefined && verdict !== undefined) verdicts.set(key, verdict)
+  }
   const audio = verdicts.get('audio')
   const tts = verdicts.get('tts')
   const stt = verdicts.get('stt')

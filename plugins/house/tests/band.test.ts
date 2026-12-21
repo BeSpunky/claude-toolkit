@@ -16,6 +16,7 @@ const SURFACES = ['terminal', 'desktop'] as const
 
 const PROPS: RenderPropsOf['AbovePrompt'] = {
   hasSurvey: false,
+  isCollapsed: false,
   isWorking: false,
   maxRows: 10,
   bodyColumns: 100,
@@ -84,11 +85,12 @@ describe('house band', () => {
     const w = world(on, said())
     await start($)
     expect(w.runs).toHaveLength(1)
-    expect(w.runs[0].argv.slice(-2)[1]).toBe('--json')
-    expect(w.runs[0].argv[1]).toEndWith('/hooks/check-house-version.sh')
-    expect(w.runs[0].cwd).toBe(CWD)
-    expect(w.runs[0].env?.CLAUDE_PROJECT_DIR).toBe(CWD)
-    expect(w.runs[0].env?.CLAUDE_PLUGIN_ROOT).toBeDefined()
+    const [run] = w.runs
+    expect(run?.argv.slice(-2)[1]).toBe('--json')
+    expect(run?.argv[1]).toEndWith('/hooks/check-house-version.sh')
+    expect(run?.cwd).toBe(CWD)
+    expect(run?.env?.CLAUDE_PROJECT_DIR).toBe(CWD)
+    expect(run?.env?.CLAUDE_PLUGIN_ROOT).toBeDefined()
   })
 
   test('a failed or garbled run degrades to silence', async ($, on) => {
@@ -124,7 +126,7 @@ describe('house band', () => {
       const ui = await mount($, surface)
       await ui.press({ key: 'house-toolkit-moved' })
       expect(w.submitted).toEqual([{ text: promptFor(MOVED as never), asUser: true }])
-      expect(w.submitted[0].text).toContain('/bespunky-house:upgrade')
+      expect(w.submitted[0]?.text).toContain('/bespunky-house:upgrade')
       await ui.unmount()
     }
     expect(w.runs.every(run => run.argv.includes('--json'))).toBe(true)
@@ -136,7 +138,7 @@ describe('house band', () => {
     const ui = await mount($, 'terminal')
     expect(await ui.find({ key: 'house-machine-behind' })).toMatchObject({ props: { label: 'Update toolkit' } })
     await ui.press({ key: 'house-machine-behind' })
-    expect(w.submitted[0].text).toContain('Do not run an upgrade')
+    expect(w.submitted[0]?.text).toContain('Do not run an upgrade')
   })
 
   test('two notices draw two rows, one Dismiss', async ($, on) => {
@@ -183,7 +185,8 @@ describe('house band', () => {
     await start($)
     for (const surface of SURFACES) {
       const ui = await mount($, surface)
-      expect((await ui.find({ type: 'Box' }))?.props).toMatchObject({ marginTop: 1 })
+      // the band's own frame, wherever the engine seats it (the engine wraps a site's content in a box of its own)
+      expect((await ui.findAll({ type: 'Box' })).map(box => box.props)).toContainEqual(expect.objectContaining({ flexDirection: 'row', marginTop: 1 }))
       expect(await ui.find({ type: 'Text', text: WORDMARK })).toMatchObject({ props: { color: BRAND.accent, bold: true } })
       await ui.unmount()
     }

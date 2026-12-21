@@ -25,7 +25,7 @@
 //
 // Pure: no `$`, no state, no I/O — the mods pass in their surface's element table and render argument.
 
-import type { BoxProps, ElementConstructor, RenderChildren, RenderSurface, TextProps } from 'claude-code'
+import type { BoxProps, ElementConstructor, RenderChildren, RenderPropsOf, RenderSurface, TextProps } from 'claude-code'
 
 export const BRAND = {
   glyph: '✦',
@@ -56,7 +56,7 @@ export type BrandUi = { Box: ElementConstructor<BoxProps>; Text: ElementConstruc
 /** The parts of a `ui.render` argument the frame reads: where it draws, and how wide. */
 export type BrandSite =
   | { surface: RenderSurface; component: 'AbovePrompt'; props: { bodyColumns: number } }
-  | { surface: RenderSurface; component: 'Pane'; props: { bodyColumns: number; placement: 'dock' | 'inline' } }
+  | { surface: RenderSurface; component: 'Pane'; props: { bodyColumns: number; placement: RenderPropsOf['Pane']['placement'] } }
 
 export type BrandFrameProps = {
   /** `$.ui.resolve(e)`, the surface's own elements. */
