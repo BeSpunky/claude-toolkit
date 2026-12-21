@@ -35,6 +35,12 @@
           "mounts"
         ],
         "member": "source=${localWorkspaceFolderBasename}-cache,target=/home/node/.cache,type=volume"
+      },
+      {
+        "path": [
+          "mounts"
+        ],
+        "member": "source=${localWorkspaceFolder}/.devcontainer/.claude-home,target=/home/node/.claude,type=bind,consistency=cached"
       }
     ]
   }

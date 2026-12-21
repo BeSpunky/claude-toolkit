@@ -25,3 +25,6 @@ node_modules/
 
 # pnpm's store (machine-local; never committed)
 .pnpm-store
+
+# Claude Code's home in the dev container (machine-local, never shared)
+.devcontainer/.claude-home/
