@@ -22,3 +22,10 @@ Results are stored inline below as they return.
   - `.github/workflows/model-routing-check-tests.yml`
 
   It needs a SessionStart entry: `node "${CLAUDE_PLUGIN_ROOT}/hooks/check-model-routing.mjs"`, matcher startup|resume. SessionStart input carries `model`, per code.claude.com/docs/en/hooks; ids can end in `[1m]`, which is stripped. If `model` is absent, only staleness is checked. It flagged 4 bench scripts with a shebang but no exec bit; the orchestrator made them executable.
+- **A returned (done).** Files:
+  - `plugins/workflow/hooks/require-agent-routing.mjs`
+  - `tools/test-agent-routing/run.mjs` (12/12 pass)
+  - `.github/workflows/agent-routing-tests.yml`
+
+  The deny JSON was confirmed from code.claude.com/docs/en/hooks. The docs do not list `effort` in Agent's tool_input, so it was verified locally: this session's recorded Agent launches carry `effort`. Known limit: on a Claude Code without an effort parameter, the hook would refuse every non-fork launch.
+- **Orchestrator:** hooks.json registers both hooks; checked by hand (deny on a bare launch; silent SessionStart for a known `[1m]` model). README catalogue, tree and namespaced list updated; tips added.

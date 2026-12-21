@@ -1,0 +1,31 @@
+# Guard the model-routing session check's promises.
+#
+# `plugins/workflow/hooks/check-model-routing.mjs` runs at every session start. It only detects and relays;
+# its promises are "never" (edit, run, fail, repeat within 14 days), and a broken one fails silently.
+name: model-routing check tests
+
+on:
+  push:
+    branches: [main, development]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: model-routing-check-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    if: github.repository == 'BeSpunky/claude-toolkit'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # No install: the tests need only node, against throwaway config dirs under the OS temp dir.
+      - name: Run model-routing check tests
+        run: node tools/test-model-routing-check/run.mjs

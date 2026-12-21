@@ -1,0 +1,38 @@
+# Guard the agent-routing hook (plugins/workflow/hooks/require-agent-routing.mjs).
+#
+# It denies any agent launch that names no model or no effort, and must FAIL OPEN on its own errors:
+# a broken guard that blocks every launch is as silent and as costly as one that guards nothing.
+name: agent routing tests
+
+on:
+  push:
+    branches: [main, development]
+    paths:
+      - plugins/workflow/hooks/require-agent-routing.mjs
+      - tools/test-agent-routing/**
+      - .github/workflows/agent-routing-tests.yml
+  pull_request:
+    paths:
+      - plugins/workflow/hooks/require-agent-routing.mjs
+      - tools/test-agent-routing/**
+      - .github/workflows/agent-routing-tests.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agent-routing-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    if: github.repository == 'BeSpunky/claude-toolkit'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run agent routing tests
+        run: node tools/test-agent-routing/run.mjs

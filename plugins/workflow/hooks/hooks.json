@@ -12,6 +12,12 @@
             "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/detect-standing.sh\"",
             "timeout": 10,
             "statusMessage": "Checking for in-flight work..."
+          },
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/check-model-routing.mjs\"",
+            "timeout": 10,
+            "statusMessage": "Checking model routing..."
           }
         ]
       }
@@ -25,6 +31,18 @@
             "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/checkpoint-on-compact.sh\"",
             "timeout": 10,
             "statusMessage": "Checkpoint before compaction..."
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Agent|Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/require-agent-routing.mjs\"",
+            "timeout": 10
           }
         ]
       }
