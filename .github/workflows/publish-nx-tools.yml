@@ -110,12 +110,30 @@ jobs:
             console.log('migrations reachable: max <= '+pkg.version);
           "
 
-      # publish.sh re-asks upstream (tools/firebase-compat, tools/node-facts, tools/postgres-debs, tools/supabase-cli) before publishing, and those tools
-      # require the repo's own devDependencies (semver) — so the job installs them, exactly as the weekly
-      # upstream-tables job does. Without this, a clean runner crashed there and nothing was published (0.50.0).
-      - name: Install the repo's tooling dependencies
+      # publish.sh re-asks upstream (tools/firebase-compat, tools/node-facts, tools/postgres-debs, tools/supabase-cli) before publishing,
+      # and of the repo's dependencies those tools use exactly one: semver (firebase-compat; publish.sh installs its own typescript).
+      # Without it a clean runner crashed there and nothing was published (0.50.0).
+      #
+      # It is installed ALONE, never through `yarn install` of the whole repo: the repo depends on @bespunky/nx-tools itself (it
+      # upgrades itself with its own tooling), and once it has, that pin names the very version this job is about to publish.
+      # A whole-repo install then asks npm for a package only this job can create, and the release can never ship (0.57.3).
+      # Same version the lockfile resolves the repo's range to; reached through NODE_PATH, which createRequire honours.
+      - name: Install what the publish step itself uses
         if: ${{ steps.ver.outputs.publish == 'true' || github.event.inputs.dry_run == 'true' }}
-        run: yarn install --frozen-lockfile
+        run: |
+          set -euo pipefail
+          SEMVER="$(node -e "
+            const fs=require('fs');
+            const range=require('./package.json').devDependencies.semver;
+            const entry=fs.readFileSync('yarn.lock','utf8').split(/\n\n/).find(e=>e.split('\n')[0].split(/, ?/).some(k=>k.replace(/[\x22:]/g,'').trim()==='semver@'+range));
+            const v=entry && /\n  version \x22([^\x22]+)\x22/.exec(entry);
+            if(!v){console.error('::error::semver@'+range+' is not in yarn.lock');process.exit(1)}
+            console.log(v[1]);
+          ")"
+          DEPS="$RUNNER_TEMP/publish-deps"
+          npm install --prefix "$DEPS" --no-save --no-package-lock --no-audit --no-fund "semver@$SEMVER"
+          echo "NODE_PATH=$DEPS/node_modules" >> "$GITHUB_ENV"
+          echo "semver $SEMVER for the publish step (not the whole repo)"
 
       # Publish on a real bump, or validate-only when dispatched with dry_run.
       - name: Publish (or dry-run)
