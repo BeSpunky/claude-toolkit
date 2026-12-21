@@ -29,3 +29,19 @@ Results are stored inline below as they return.
 
   The deny JSON was confirmed from code.claude.com/docs/en/hooks. The docs do not list `effort` in Agent's tool_input, so it was verified locally: this session's recorded Agent launches carry `effort`. Known limit: on a Claude Code without an effort parameter, the hook would refuse every non-fork launch.
 - **Orchestrator:** hooks.json registers both hooks; checked by hand (deny on a bare launch; silent SessionStart for a known `[1m]` model). README catalogue, tree and namespaced list updated; tips added.
+
+## House-rules audit (the user: "Ensure you're working according to the Claude toolkit's House rules.")
+
+Fixed:
+- **Unasked backwards compatibility.** The hook also matched the legacy tool name `Task`, which no one asked for. It is now `Agent` only, in hooks.json and the tests.
+- **A sweep miss.** The README voice row still said the installer runs on "Haiku". It now says the installer is routed.
+- **The always-on half.** `delegate-and-parallelize`'s contract changed (route every launch), so the canonical directive text now carries the same rule, as CLAUDE.md requires. It changed in the README and in the house-doc `HOUSE.rules.md.tpl`.
+  - That is an **nx-tools payload change**. The migrations question is answered: nothing to migrate, because house-doc is an owned template re-asserted on every upgrade.
+  - Still owed before release: the payload bump, `house.sh upgrade --local .` in this worktree with the whole diff read, and `tools/dogfood-consumer/run.mjs`.
+
+Not verifiable from here:
+- A live Claude Code run of the hooks. The app's bundled CLI cannot sign in from a headless run inside the app. The hooks were checked against the recorded real launch inputs; the user confirms after a plugin reload.
+
+Process gaps owned:
+- `architecture-first` was not invoked before the build started; it has been run now.
+- `branch-and-release` is invoked before the release steps.

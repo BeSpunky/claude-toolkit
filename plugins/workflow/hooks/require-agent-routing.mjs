@@ -6,7 +6,7 @@
 // because a broken guard must never block the user's work.
 import fs from 'node:fs';
 
-const AGENT_TOOLS = new Set(['Agent', 'Task']);
+const AGENT_TOOL = 'Agent'; // the tool that launches agents (hooks.json matches the same name)
 
 const filled = (value) => typeof value === 'string' && value.trim() !== '';
 
@@ -22,7 +22,7 @@ function deny(missing) {
 try {
   const input = JSON.parse(fs.readFileSync(0, 'utf8'));
   const args = input?.tool_input;
-  if (AGENT_TOOLS.has(input?.tool_name) && args && typeof args === 'object' && args.subagent_type !== 'fork') {
+  if (input?.tool_name === AGENT_TOOL && args && typeof args === 'object' && args.subagent_type !== 'fork') {
     const missing = ['model', 'effort'].filter((key) => !filled(args[key]));
     if (missing.length) deny(missing);
   }
