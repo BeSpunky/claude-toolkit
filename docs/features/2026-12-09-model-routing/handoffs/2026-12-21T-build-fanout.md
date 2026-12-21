@@ -14,3 +14,11 @@ Builders are routed by the approved file, "implementation of a settled plan" →
 | D | pointers from agent-launching skills and agents | skill and agent markdown under `plugins/` (not A/B files) | yes | orchestrator, inline |
 
 Results are stored inline below as they return.
+
+- **B returned (done).** Files:
+  - `plugins/workflow/hooks/check-model-routing.mjs`
+  - `plugins/workflow/commands/model-steward.md`
+  - `tools/test-model-routing-check/run.mjs` (11/11 pass)
+  - `.github/workflows/model-routing-check-tests.yml`
+
+  It needs a SessionStart entry: `node "${CLAUDE_PLUGIN_ROOT}/hooks/check-model-routing.mjs"`, matcher startup|resume. SessionStart input carries `model`, per code.claude.com/docs/en/hooks; ids can end in `[1m]`, which is stripped. If `model` is absent, only staleness is checked. It flagged 4 bench scripts with a shebang but no exec bit; the orchestrator made them executable.
