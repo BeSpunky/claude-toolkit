@@ -25,6 +25,9 @@ const PROPS: RenderPropsOf['Pane'] = {
   view: {},
 }
 
+// `/standing` as the person types it: no arguments, from the composer, shown in a docked (not fullscreen) 100-column terminal, as PROPS draws it.
+const TYPED_STANDING = { command: 'standing', args: '', origin: { kind: 'composer' }, presentation: { isFullscreen: false, columns: 100 } } as const
+
 const RAN_OK = { exitCode: 0, stdout: '', stderr: '', isStdoutTruncated: false, isStderrTruncated: false }
 
 const pkg = (over: Partial<StandingPackage> & Pick<StandingPackage, 'dir' | 'state'>): StandingPackage => ({
@@ -130,7 +133,7 @@ describe('standing pane', () => {
   test('/standing runs the engine, opens the pane and says the counts', async ($, on) => {
     const w = world(on)
     await started($)
-    const out = await $.command.run({ command: 'standing' })
+    const out = await $.command.run(TYPED_STANDING)
     expect(out.text).toBe('Standing: 2 live, 1 dormant, 2 concluded.')
     expect(w.opened).toEqual(['standing'])
     expect(w.ran).toHaveLength(1)
@@ -142,7 +145,7 @@ describe('standing pane', () => {
   test('the pane groups packages, newest first, with batons and Resume buttons', async ($, on) => {
     world(on)
     await started($)
-    await $.command.run({ command: 'standing' })
+    await $.command.run(TYPED_STANDING)
     for (const surface of SURFACES) {
       const ui = await mount($, surface)
       const texts = (await ui.findAll({ type: 'Text' })).map(t => t.text)
@@ -166,7 +169,7 @@ describe('standing pane', () => {
   test('every row says what it is about, under its slug; a row with nothing to say shows nothing extra', async ($, on) => {
     const w = world(on)
     await started($)
-    await $.command.run({ command: 'standing' })
+    await $.command.run(TYPED_STANDING)
     for (const surface of SURFACES) {
       const ui = await mount($, surface)
       const texts = (await ui.findAll({ type: 'Text' })).map(t => t.text)
@@ -196,7 +199,7 @@ describe('standing pane', () => {
   test('Resume queues a prompt naming the newest baton, and does nothing else', async ($, on) => {
     const w = world(on)
     await started($)
-    await $.command.run({ command: 'standing' })
+    await $.command.run(TYPED_STANDING)
     const ui = await mount($, 'terminal')
     await ui.press({ key: 'standing-resume-2026-01-01-old-live' })
     expect(w.prompts).toEqual([
@@ -209,7 +212,7 @@ describe('standing pane', () => {
     const finished = STANDING.packages.filter(p => p.state === 'concluded')
     world(on, { ...STANDING, packages: finished })
     await started($)
-    await $.command.run({ command: 'standing' })
+    await $.command.run(TYPED_STANDING)
     for (const surface of SURFACES) {
       const ui = await mount($, surface)
       const texts = (await ui.findAll({ type: 'Text' })).map(t => t.text)
@@ -227,7 +230,7 @@ describe('standing pane', () => {
     )
     world(on, { ...STANDING, packages: [STANDING.packages[0]!, ...closed] })
     await started($)
-    await $.command.run({ command: 'standing' })
+    await $.command.run(TYPED_STANDING)
     const ui = await mount($, 'terminal')
     await ui.press({ key: 'standing-concluded-toggle' })
     const texts = (await ui.findAll({ type: 'Text' })).map(t => t.text)
@@ -244,7 +247,7 @@ describe('standing pane', () => {
   test('the expanded flag survives a refresh', async ($, on) => {
     world(on)
     await started($)
-    await $.command.run({ command: 'standing' })
+    await $.command.run(TYPED_STANDING)
     const ui = await mount($, 'terminal')
     await ui.press({ key: 'standing-concluded-toggle' })
     await ui.press({ key: 'standing-refresh' })
@@ -261,7 +264,7 @@ describe('standing pane', () => {
     })
     const w = world(on, { ...STANDING, packages: [elsewhere] })
     await started($)
-    await $.command.run({ command: 'standing' })
+    await $.command.run(TYPED_STANDING)
     const ui = await mount($, 'terminal')
     await ui.press({ key: 'standing-resume-2026-03-01-mods' })
     expect(w.prompts).toEqual([
@@ -282,7 +285,7 @@ describe('standing pane', () => {
     const onBranch = pkg({ dir: '2026-03-01-db', state: 'live', branch: 'feat/db', baton: 'INBOUND-HANDOFF.md' })
     const w = world(on, { ...STANDING, packages: [onBranch] })
     await started($)
-    await $.command.run({ command: 'standing' })
+    await $.command.run(TYPED_STANDING)
     const ui = await mount($, 'terminal')
     await ui.press({ key: 'standing-resume-2026-03-01-db' })
     expect(w.prompts).toEqual([
@@ -316,7 +319,7 @@ describe('standing pane', () => {
   test('Refresh re-runs the engine', async ($, on) => {
     const w = world(on)
     await started($)
-    await $.command.run({ command: 'standing' })
+    await $.command.run(TYPED_STANDING)
     const ui = await mount($, 'terminal')
     await ui.press({ key: 'standing-refresh' })
     expect(w.ran).toHaveLength(2)
@@ -325,7 +328,7 @@ describe('standing pane', () => {
   test('no docs/features: a line of text, no pane', async ($, on) => {
     const w = world(on, { ...STANDING, repo: { ...STANDING.repo!, hasFeatures: false }, packages: [] })
     await started($)
-    const out = await $.command.run({ command: 'standing' })
+    const out = await $.command.run(TYPED_STANDING)
     expect(out.text).toBe('No project standing to show: this project has no docs/features/.')
     expect(w.opened).toEqual([])
   })
@@ -333,7 +336,7 @@ describe('standing pane', () => {
   test('an engine that fails opens no pane', async ($, on) => {
     const w = world(on, 'crash')
     await started($)
-    const out = await $.command.run({ command: 'standing' })
+    const out = await $.command.run(TYPED_STANDING)
     expect(out.text).toBe('No project standing to show: the project-standing engine did not answer.')
     expect(w.opened).toEqual([])
   })
@@ -343,7 +346,7 @@ describe('standing pane, as the toolkit draws it', () => {
   test('the pane is titled with the toolkit mark, in the brand accent', async ($, on) => {
     world(on)
     await started($)
-    await $.command.run({ command: 'standing' })
+    await $.command.run(TYPED_STANDING)
     for (const surface of SURFACES) {
       const ui = await mount($, surface)
       const title = await ui.find({ type: 'Text', text: brandTitle('standing') })
@@ -355,7 +358,7 @@ describe('standing pane, as the toolkit draws it', () => {
   test('packages are separated by a thin rule; a slug and its about line stay together', async ($, on) => {
     world(on)
     await started($)
-    await $.command.run({ command: 'standing' })
+    await $.command.run(TYPED_STANDING)
     const ui = await mount($, 'terminal')
     const texts = (await ui.findAll({ type: 'Text' })).map(t => t.text)
     const isRule = (t: string | undefined) => /^─+$/.test(t ?? '')
@@ -381,7 +384,7 @@ describe('standing pane, as the toolkit draws it', () => {
   test('an inline pane starts a row below the transcript; a docked one does not', async ($, on) => {
     world(on)
     await started($)
-    await $.command.run({ command: 'standing' })
+    await $.command.run(TYPED_STANDING)
     const inline = await $.ui.mount({ plugin: PLUGIN, surface: 'terminal', component: 'Pane', requestId: 'standing', props: { ...PROPS, placement: 'inline' } })
     expect((await inline.find({ type: 'Box' }))?.props).toMatchObject({ marginTop: 1 })
     await inline.unmount()
@@ -406,7 +409,7 @@ describe('standing pane, as the toolkit draws it', () => {
   test('the control row says how a closed pane comes back, and closing toasts it', async ($, on) => {
     const w = world(on)
     await started($)
-    await $.command.run({ command: 'standing' })
+    await $.command.run(TYPED_STANDING)
     const ui = await mount($, 'terminal')
     expect((await ui.findAll({ type: 'Text' })).map(t => t.text)).toContain(REOPEN_HINT)
     expect(REOPEN_HINT).toBe('/standing reopens it')
@@ -466,6 +469,7 @@ describe('standing policy', () => {
 const SKILL = 'bespunky-workflow:project-standing'
 const BAND: RenderPropsOf['AbovePrompt'] = {
   hasSurvey: false,
+  isCollapsed: false,
   isWorking: false,
   maxRows: 12,
   bodyColumns: 100,
@@ -558,7 +562,7 @@ describe('the skill and the pane are one feature', () => {
     await started($)
     await $.skill.prompt({ skill: SKILL, text: 'body' })
     await expectOffered($)
-    await $.prompt.submit({ text: 'something else', origin: { kind: 'composer' } })
+    await $.prompt.submit({ text: 'something else', origin: { kind: 'composer' }, wait: false })
     const ui = await band($)
     expect(await ui.find(OPEN)).toBeUndefined()
     await ui.unmount()
@@ -569,7 +573,7 @@ describe('the skill and the pane are one feature', () => {
     await started($)
     await $.skill.prompt({ skill: SKILL, text: 'body' })
     await expectOffered($)
-    await $.prompt.submit({ text: 'Land it', origin: { kind: 'plugin', name: 'bespunky-workflow', asUser: true } })
+    await $.prompt.submit({ text: 'Land it', origin: { kind: 'plugin', name: 'bespunky-workflow', asUser: true }, wait: false })
     const ui = await band($)
     expect(await ui.find(OPEN)).toBeUndefined()
     await ui.unmount()
@@ -580,7 +584,7 @@ describe('the skill and the pane are one feature', () => {
     await started($)
     await $.skill.prompt({ skill: SKILL, text: 'body' })
     await expectOffered($)
-    await $.command.run({ command: 'standing' })
+    await $.command.run(TYPED_STANDING)
     expect(w.opened).toEqual(['standing'])
     const ui = await band($)
     expect(await ui.find(OPEN)).toBeUndefined()
@@ -590,7 +594,7 @@ describe('the skill and the pane are one feature', () => {
   test('once the pane is closed the skill offers it again', async ($, on) => {
     skillWorld(on)
     await started($)
-    await $.command.run({ command: 'standing' })
+    await $.command.run(TYPED_STANDING)
     const pane = await mount($, 'terminal')
     await pane.press({ key: 'standing-close' })
     await pane.unmount()
@@ -602,7 +606,7 @@ describe('the skill and the pane are one feature', () => {
   test('with the pane already up there is no offer, it is refreshed, and Claude is told', async ($, on) => {
     const w = skillWorld(on)
     await started($)
-    await $.command.run({ command: 'standing' })
+    await $.command.run(TYPED_STANDING)
     const out = await $.skill.prompt({ skill: SKILL, text: 'body' })
     expect(out.text).toBe(`body\n\n${PANE_UP_LINE}`)
     expect(w.ran).toHaveLength(2)
@@ -642,7 +646,7 @@ describe('the skill and the pane are one feature', () => {
   test("Catch me up sends the skill as the person's prompt, in fixed words", async ($, on) => {
     const w = skillWorld(on)
     await started($)
-    await $.command.run({ command: 'standing' })
+    await $.command.run(TYPED_STANDING)
     const ui = await mount($, 'terminal')
     await ui.press({ key: 'standing-catch-up' })
     expect(w.prompts).toEqual([CATCH_UP_PROMPT])
