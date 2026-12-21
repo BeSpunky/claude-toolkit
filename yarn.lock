@@ -2,9 +2,9 @@
 # yarn lockfile v1
 
 
-"@bespunky/nx-tools@file:../../../../../../../tmp/tmp.addb6crleU/bespunky-nx-tools-0.57.2.tgz":
-  version "0.57.2"
-  resolved "file:../../../../../../../tmp/tmp.addb6crleU/bespunky-nx-tools-0.57.2.tgz#6e12466e23011853f2793fc24ad673e95236e2e2"
+"@bespunky/nx-tools@file:../../../../../../../tmp/tmp.0Q3rArqAM1/bespunky-nx-tools-0.57.3.tgz":
+  version "0.57.3"
+  resolved "file:../../../../../../../tmp/tmp.0Q3rArqAM1/bespunky-nx-tools-0.57.3.tgz#38cd6fc3cb834e94183a791fd50aabfc867140e2"
   dependencies:
     enquirer "^2.3.6"
     jsonc-parser "^3.3.1"
