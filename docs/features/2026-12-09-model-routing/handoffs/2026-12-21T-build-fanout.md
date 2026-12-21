@@ -63,3 +63,20 @@ The review ledger is `reviews/2026-12-21T1957Z-sanity-review.md`. Its fixes are 
 6. Who the steward notice is for: the command asks for the toolkit checkout when there is no local marketplace source. Kept.
 8. Releases: workflow, voice and product-ux bumps, plus the payload (nothing to migrate). Being done now.
 - **E returned (done).** `challenge.mjs <runs-dir> <tasks-dir> <out-dir> <key-file> [--incumbent=opus-medium]` takes one runs dir with exactly two cells from one plan. Each incumbent run is used once per task; it no longer reads round-1 scores. 15/15 tests pass. The runbook covers the both-cells plan, the cost note and the one-vs-one limit.
+
+## Release state (2026-12-21)
+
+- Bumps:
+  - bespunky-workflow 0.16.0
+  - bespunky-voice 0.11.1
+  - bespunky-product-ux 0.12.1
+  - bespunky-house 0.56.2
+  - @bespunky/nx-tools 0.57.3, with nothing to migrate (owned template)
+
+  Release invariants hold.
+- Dogfood:
+  - The consumer run passed: 183 passed, 0 failed, 6 skipped.
+  - The self-upgrade `--local` rendered the routing bullet in HOUSE.rules.md. Its other changes were this repo's own pending 0.57.0 upgrade (the Claude home mount move, which needs a container rebuild), reverted here as unrelated. That upgrade should be its own effort.
+- All checks are green: the routing guard, the session check, the visual tests, descriptions, script modes and tips.
+- Not verified here: the two hooks in a live Claude Code session. Headless runs can't sign in from inside the app. The user confirms after updating the plugins.
+- Waiting on the user: the signal to land on development.
