@@ -1,5 +1,7 @@
 # Agent model & effort routing — v2, APPROVED 2026-12-21
 
+> **Snapshot, never edited again.** The live copy is the `bespunky-workflow:model-routing` skill (`plugins/workflow/skills/model-routing/SKILL.md`); every later change happens there.
+
 > The single source of truth for which model and effort an agent gets. Skills and agents point here and never name a model themselves. When models change, only **Part 2** changes; Part 1 changes only when new evidence says the logic is wrong.
 >
 > Status: approved by the user on 2026-12-21 ("approved"), including the visual-bench line. Next it becomes the body of the routing skill. Evidence lives in this package: `research/models-and-effort.md` (public, fact-checked), `research/taxonomy.md` (1,036 real runs), `bench/pilot/` and `bench/phase-b/` (138 local runs, blind-graded), `bench/replay/` (27 replays of three real past tasks at medium / high / xhigh, blind-graded; v2 applies its findings), `bench/visual/` (294 mocks blind-scored by the user, plus three blinded independent analyses).
