@@ -52,3 +52,13 @@ Process gaps owned:
   - Tests: 10/10 pass. Checked in a browser on a random port, then torn down.
 - **Orchestrator:** the refactored bundle.mjs reproduces the live bundle exactly (`--append` into a copy: no diff, key unchanged). Closed the builder's leftover browser tab.
 - **All units are accounted for; the fan-out is closed.** Remaining are the release steps: plugin and payload bumps, the dogfood, and the sanity review.
+
+## The sanity review's open points, settled by the orchestrator (2026-12-21)
+
+The review ledger is `reviews/2026-12-21T1957Z-sanity-review.md`. Its fixes are committed (0688d628). The open points:
+1. Where the incumbent mocks live, 2. the judge recognising round-1 mocks, and 7. a second judging batch: **each challenger round generates fresh incumbent runs** (the routed cell, today Opus·medium) alongside the challenger's. That gives no recognition, no stored baseline to keep alive, and no append mode. **Unit E**, dispatched: rework `challenge.mjs`, the tests and the runbook for this.
+3. One run against one, while the policy is the better of two: **stated as the limit, not changed.** One-vs-one compares the cells; the better-of-two policy lifts both alike.
+4. Effort required even where a remote launch ignores it: accepted. Naming it is harmless.
+5. A required model overrides an agent definition's own model: accepted. That is the rule, with routing as the one place models live.
+6. Who the steward notice is for: the command asks for the toolkit checkout when there is no local marketplace source. Kept.
+8. Releases: workflow, voice and product-ux bumps, plus the payload (nothing to migrate). Being done now.
