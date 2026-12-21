@@ -2,8 +2,8 @@
 // The challenger round: a new model or effort is judged by PAIRS, not by re-scoring the whole matrix.
 //
 // The challenger made mocks for the same briefs (matrix.mjs, a plan holding only its cell). For each task, every
-// challenger run is paired with one run of the incumbent cell from the first round (rotating through the incumbent's
-// runs), both are blinded under fresh random labels, and which one sits on the left is a coin toss. The judge page
+// challenger run is paired with one run of the incumbent cell from the first round, never the same incumbent run twice
+// (a repeat would give its side away), both are blinded under fresh random labels, and which one sits on the left is a coin toss. The judge page
 // (judge/index.html, pair mode, active when manifest.json has `pairs`) shows the two and takes a pick: A, B, or about
 // the same. The incumbent's mocks already have first-round scores; they ride in the key as context, never on the page.
 //
@@ -16,15 +16,14 @@
 // Usage: node tools/model-bench/visual/challenge.mjs <challenger-runs-dir> <tasks-dir> <out-dir> <key-file>
 //          --round1-runs=<dir> --round1-key=<visual-key.json> --round1-scores=<scores.jsonl>
 //          [--incumbent=opus-medium] [--finished=<file>]
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { randomInt } from 'node:crypto';
 import { bridgeKeys } from './lib/key-bridge.mjs';
-import { scanTells } from './lib/blind.mjs';
+import { hasPage, newLabel, scanTells, shuffle } from './lib/blind.mjs';
+import { flag, positionals, readFinished } from './lib/cli.mjs';
 
-const pos = process.argv.slice(2).filter((a) => !a.startsWith('--'));
-const flag = (n, d) => process.argv.find((a) => a.startsWith(`--${n}=`))?.slice(n.length + 3) ?? d;
-const [chRunsDir, tasksDir, outDir, keyFile] = pos;
+const [chRunsDir, tasksDir, outDir, keyFile] = positionals();
 const [r1Runs, r1KeyFile, r1ScoresFile] = ['round1-runs', 'round1-key', 'round1-scores'].map((n) => flag(n));
 const incumbentCell = flag('incumbent', 'opus-medium');
 if (!keyFile || !r1Runs || !r1KeyFile || !r1ScoresFile) {
@@ -35,12 +34,7 @@ if (!relative(resolve(outDir), resolve(keyFile)).startsWith('..')) { console.err
 
 const readJson = (f) => JSON.parse(readFileSync(f, 'utf8'));
 const cellOf = (r) => `${r.model}-${r.effort}`;
-const finishedFile = flag('finished');
-const finished = finishedFile && new Set(readFileSync(finishedFile, 'utf8').split('\n').map((l) => l.trim()).filter(Boolean));
-const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = randomInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const rand = (alphabet, n, used) => { let s; do s = Array.from({ length: n }, () => alphabet[randomInt(alphabet.length)]).join(''); while (used.has(s)); used.add(s); return s; };
-const LABEL = 'abcdefghjkmnpqrstuvwxyz23456789';
-const hasPage = (run) => { const p = join(run.runDir, 'workspace', 'index.html'); return existsSync(p) && statSync(p).size > 0; };
+const finished = readFinished();
 
 // --- the challenger's runs: one cell only, or "challenger wins" would not mean one thing ---
 const chRuns = readJson(join(chRunsDir, 'matrix.json')).filter((r) => !finished || finished.has(r.id));
@@ -63,17 +57,9 @@ const mkdir = (d) => mkdirSync(d, { recursive: true });
 if (existsSync(join(outDir, 'm'))) rmSync(join(outDir, 'm'), { recursive: true });
 mkdir(join(outDir, 'm'));
 const refused = [], missing = [], notes = [];
-const labelOfRun = new Map(); // a run is blinded once, whichever pairs it sits in
-function blind(run) {
-  if (labelOfRun.has(run.id)) return labelOfRun.get(run.id);
-  const ws = join(run.runDir, 'workspace');
-  const tells = scanTells(ws, run.id);
-  if (tells.length) { refused.push({ run: run.id, tells }); return null; }
-  const l = rand(LABEL, 4, used);
-  cpSync(ws, join(outDir, 'm', l), { recursive: true });
-  labelOfRun.set(run.id, l);
-  return l;
-}
+// A run is scanned BEFORE it is paired, so a refused run never costs its partner a pair, and only paired runs are copied.
+const clean = (run) => { const tells = scanTells(join(run.runDir, 'workspace'), run); if (tells.length) refused.push({ run: run.id, tells }); return !tells.length; };
+const publish = (run) => { const l = newLabel(used); cpSync(join(run.runDir, 'workspace'), join(outDir, 'm', l), { recursive: true }); return l; };
 
 const manifest = { built: new Date().toISOString(), tasks: [], pairs: [] };
 const key = {};
@@ -86,13 +72,16 @@ for (const [taskId, taskRuns] of Object.entries(Object.groupBy(chRuns, (r) => r.
   }).sort((a, b) => a.id.localeCompare(b.id));
   if (!theirs.length) { notes.push(`${taskId}: no scored ${incumbentCell} run, task skipped`); continue; }
   manifest.tasks.push({ id: taskId, title: task.title ?? taskId, kind: task.kind_label ?? '', viewport: task.viewport ?? 'desktop', prompt: readFileSync(join(tasksDir, `${taskId}.prompt.md`), 'utf8') });
-  mine.forEach((ch, i) => {
-    const inc = theirs[i % theirs.length]; // rotate through the incumbent's runs
-    const [lc, li] = [blind(ch), blind(inc)];
-    if (!lc || !li) return;
+  // Each incumbent run sits in at most ONE pair: a mock shown twice in a task would tell the judge which side it is.
+  // Pairing is random (the incumbent's runs are shuffled); challenger runs beyond the incumbent's are left unpaired.
+  const pool = shuffle(theirs.filter(clean));
+  mine.filter(clean).forEach((ch, i) => {
+    const inc = pool[i];
+    if (!inc) { notes.push(`${ch.id}: no unused ${incumbentCell} run left in ${taskId}, left unpaired`); return; }
+    const [lc, li] = [publish(ch), publish(inc)];
     const challengerSide = randomInt(2) ? 'a' : 'b';
     const [a, b] = challengerSide === 'a' ? [lc, li] : [li, lc];
-    const id = rand(LABEL, 6, usedPairs);
+    const id = newLabel(usedPairs, 6);
     manifest.pairs.push({ task: taskId, id, a, b });
     key[id] = { task: taskId, challengerSide, a: challengerSide === 'a' ? ch.id : inc.id, b: challengerSide === 'a' ? inc.id : ch.id,
       challenger: ch.id, incumbent: inc.id, incumbentScore: Math.round(mean(showings[inc.id]) * 100) / 100 };
@@ -105,7 +94,7 @@ writeFileSync(join(outDir, 'manifest.json'), JSON.stringify(manifest));
 mkdir(dirname(keyFile));
 writeFileSync(keyFile, JSON.stringify(key, null, 1));
 
-console.log(`${cells[0]} against ${incumbentCell}: ${manifest.pairs.length} pairs in ${manifest.tasks.length} tasks, ${labelOfRun.size} mocks blinded`);
+console.log(`${cells[0]} against ${incumbentCell}: ${manifest.pairs.length} pairs in ${manifest.tasks.length} tasks, ${used.size} mocks blinded`);
 for (const n of notes) console.log(`note: ${n}`);
 if (missing.length) console.log(`no index.html yet: ${missing.length} challenger runs\n  ${missing.join(' ')}`);
 if (refused.length) {

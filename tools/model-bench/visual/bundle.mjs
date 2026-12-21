@@ -20,14 +20,14 @@
 // which is only safe once nothing is still running (a run in progress may have a half-written page).
 //
 // Usage: node tools/model-bench/visual/bundle.mjs <runs-dir> <tasks-dir> <out-dir> <key-file> [--dup=0.1] [--append] [--finished=<file>]
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { randomInt } from 'node:crypto';
 import { bridgeKeys } from './lib/key-bridge.mjs';
-import { scanTells } from './lib/blind.mjs';
+import { hasPage, newLabel, scanTells, shuffle } from './lib/blind.mjs';
+import { flag, positionals, readFinished } from './lib/cli.mjs';
 
-const pos = process.argv.slice(2).filter((a) => !a.startsWith('--'));
-const flag = (n, d) => process.argv.find((a) => a.startsWith(`--${n}=`))?.split('=')[1] ?? d;
+const pos = positionals();
 const [runsDir, tasksDir, outDir, keyFile] = pos;
 if (!keyFile) {
   console.error('usage: bundle.mjs <runs-dir> <tasks-dir> <out-dir> <key-file> [--dup=0.1]');
@@ -35,12 +35,9 @@ if (!keyFile) {
 }
 const dupShare = Number(flag('dup', '0.1'));
 
-const finishedFile = flag('finished');
-const finished = finishedFile && new Set(readFileSync(finishedFile, 'utf8').split('\n').map((l) => l.trim()).filter(Boolean));
+const finished = readFinished();
 const runs = JSON.parse(readFileSync(join(runsDir, 'matrix.json'), 'utf8'));
 const byTask = Object.groupBy(runs, (r) => r.task);
-const label = (used) => { let l; do l = Array.from({ length: 4 }, () => 'abcdefghjkmnpqrstuvwxyz23456789'[randomInt(31)]).join(''); while (used.has(l)); used.add(l); return l; };
-const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = randomInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 const append = process.argv.includes('--append');
 const key = append ? JSON.parse(readFileSync(keyFile, 'utf8')) : {};
@@ -59,10 +56,10 @@ for (const [taskId, taskRuns] of Object.entries(byTask)) {
   for (const run of taskRuns) {
     if (labelOf[run.id] || (finished && !finished.has(run.id))) continue; // bundled by an earlier batch: label, files and place unchanged
     const ws = join(run.runDir, 'workspace');
-    if (!existsSync(join(ws, 'index.html')) || statSync(join(ws, 'index.html')).size === 0) { missing.push(run.id); continue; }
-    const tells = scanTells(ws, run.id);
+    if (!hasPage(run)) { missing.push(run.id); continue; }
+    const tells = scanTells(ws, run);
     if (tells.length) { refused.push({ run: run.id, tells }); continue; }
-    const l = label(used);
+    const l = newLabel(used);
     cpSync(ws, join(outDir, 'm', l), { recursive: true });
     key[l] = run.id;
     labels.push(l);

@@ -2,6 +2,7 @@
 description: Refresh the toolkit's model routing — research what changed in models and efforts, measure only with your approved budget, propose the edit to the model-routing skill, and hand it back for approval.
 argument-hint: "[path to the claude-toolkit checkout]"
 allowed-tools: Bash, Read, Edit, Write, Agent, WebSearch, WebFetch
+disable-model-invocation: true
 ---
 
 The user ran `/bespunky-workflow:model-steward $ARGUMENTS`, which authorises this **review** and nothing past it:
@@ -24,4 +25,7 @@ you launch is routed by `bespunky-workflow:model-routing` — read it first (Par
    Models known …` line (keep its shape — the session check parses it); Part 1 only with new evidence.
 6. **Prepare the release, don't perform it:** `nx release version --projects=bespunky-workflow --specifier=<patch|minor>`
    once the user approves the edit.
-7. **Hand back for approval** with the diff, the evidence and the cost. Land and publish only when told.
+7. **Verify before you hand back:** `node tools/test-model-routing-check/run.mjs` (it parses the real
+   `Last reviewed … · Models known …` line, which the session check depends on), `node tools/check-descriptions/check.mjs`
+   and `node tools/check-release-invariants/check.mjs`.
+8. **Hand back for approval** with the diff, the evidence and the cost. Land and publish only when told.

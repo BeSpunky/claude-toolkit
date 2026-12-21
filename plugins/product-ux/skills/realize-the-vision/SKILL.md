@@ -139,6 +139,8 @@ The Vision is the shared contract (the feeling + five beats). Every parallel wor
 
 Keep this principle-level: orchestrate it with whatever fan-out/parallel tooling the environment offers, but the discipline is the same everywhere — *one contract out, many workers, one feeling back.*
 
+**Route each worker.** Every agent you launch for this names a model and an effort from `bespunky-workflow:model-routing` by the kind of task it gets (a research lane, a region built against the settled Vision, a verification lens), when that plugin is installed. Never name a model here.
+
 ---
 
 ## How to use this skill — the reference library

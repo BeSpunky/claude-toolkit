@@ -146,6 +146,7 @@ const drafts = new Map(); // tags given to a showing not scored yet, so stepping
 const PAIR_KEYS = { Digit1: 'a', Numpad1: 'a', Digit2: 'same', Numpad2: 'same', Digit3: 'b', Numpad3: 'b' };
 const SIDE_MIN = 0.6; // both mocks sit side by side only while each shows at no less than this scale
 let picks = new Map(), pairs = [], panes = [], view = 'a', side = false, loaded = 0; // picks: pairId → row
+let seen = new Set(); // the sides the judge has looked at in this pair: one at a time, a pick waits for both
 const pairMode = () => !!man?.pairs;
 const pairsOf = (t) => man.pairs.filter((p) => p.task === t.id);
 let task = null, pos = 0, vp = 'desktop', tags = new Set(), shownAt = 0, frame = null, busy = false;
@@ -297,7 +298,7 @@ function openPairs() {
 function showPair() {
   if (pos >= pairs.length) { toast(`${task.title}: done`); renderHome(); return; }
   const p = pairs[pos], row = picks.get(p.id);
-  view = 'a'; loaded = 0;
+  view = 'a'; loaded = 0; seen = new Set(['a']);
   for (const b of document.querySelectorAll('#pfoot .sc')) b.setAttribute('aria-pressed', row?.pick === b.dataset.p);
   $('prog').textContent = `${pos + 1} / ${pairs.length}${row ? ' · picked ' + (row.pick === 'same' ? 'same' : row.pick.toUpperCase()) : ''}`;
   $('vpBtn').firstChild.textContent = vp === 'phone' ? 'Desktop' : 'Phone';
@@ -324,6 +325,7 @@ function fitPair() {
   const cap = vp === 'phone' ? 1 : Infinity;
   const kSide = Math.min(((st.clientWidth - gap) / 2 - pad) / w, (st.clientHeight - top - pad) / h, cap);
   side = kSide >= SIDE_MIN;
+  if (side) { seen.add('a'); seen.add('b'); }
   const k = side ? kSide : Math.min((st.clientWidth - pad) / w, (st.clientHeight - top - pad) / h, cap);
   const x0 = side ? (st.clientWidth - (2 * w * k + gap)) / 2 : (st.clientWidth - w * k) / 2, y0 = top + (st.clientHeight - top - h * k) / 2;
   Object.assign($('holder').style, { position: 'absolute', inset: '0' });
@@ -339,10 +341,17 @@ function fitPair() {
   for (const q of panes) q.el.firstChild.textContent = side ? q.k.toUpperCase() : `${q.k.toUpperCase()} · Space for ${q.k === 'a' ? 'B' : 'A'}`;
 }
 
-function switchView() { if (side) { toast('Both are showing'); return; } view = view === 'a' ? 'b' : 'a'; fitPair(); window.focus(); }
+function switchView() {
+  if (side) { toast('Both are showing'); return; }
+  view = view === 'a' ? 'b' : 'a';
+  // A side seen for the first time starts from its beginning: its entry motion played while it was hidden.
+  if (!seen.has(view)) { const q = panes.find((x) => x.k === view); q.f.src = q.f.src; seen.add(view); }
+  fitPair(); window.focus();
+}
 
 async function pick(v) {
   if (!task || busy || !db || !$('sheet').hidden || pos >= pairs.length) return;
+  if (seen.size < 2) { toast(`Look at ${view === 'a' ? 'B' : 'A'} first: Space`); return; }
   busy = true;
   const p = pairs[pos], row = { pairId: p.id, task: task.id, a: p.a, b: p.b, pick: v, ms: Math.round(performance.now() - shownAt), at: Date.now() };
   try { await db.doc(`picks/${p.id}`).set(row); picks.set(p.id, row); pos++; vp = task.viewport; showPair(); }

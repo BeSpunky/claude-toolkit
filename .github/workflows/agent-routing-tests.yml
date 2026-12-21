@@ -9,11 +9,15 @@ on:
     branches: [main, development]
     paths:
       - plugins/workflow/hooks/require-agent-routing.mjs
+      - plugins/workflow/hooks/check-model-routing.mjs
+      - plugins/workflow/hooks/hooks.json
       - tools/test-agent-routing/**
       - .github/workflows/agent-routing-tests.yml
   pull_request:
     paths:
       - plugins/workflow/hooks/require-agent-routing.mjs
+      - plugins/workflow/hooks/check-model-routing.mjs
+      - plugins/workflow/hooks/hooks.json
       - tools/test-agent-routing/**
       - .github/workflows/agent-routing-tests.yml
   workflow_dispatch:

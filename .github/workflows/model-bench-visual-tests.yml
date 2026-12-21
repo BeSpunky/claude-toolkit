@@ -1,0 +1,36 @@
+# Guard the visual bench's challenger round (tools/model-bench/visual/): pairing, blinding, the report.
+#
+# A blinding regression is silent: the judge sees which side is which and nothing fails.
+name: model-bench visual tests
+
+on:
+  push:
+    branches: [main, development]
+    paths:
+      - tools/model-bench/visual/**
+      - .github/workflows/model-bench-visual-tests.yml
+  pull_request:
+    paths:
+      - tools/model-bench/visual/**
+      - .github/workflows/model-bench-visual-tests.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: model-bench-visual-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    if: github.repository == 'BeSpunky/claude-toolkit'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Object.groupBy needs Node 21+; no install, the tests need only node.
+      - name: Run the visual bench tests
+        run: node tools/model-bench/visual/test/run.mjs

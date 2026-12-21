@@ -37,7 +37,7 @@ test('only one KEY_BRIDGE copy exists in the tools', () => {
 
 // ---- fixture: a first round and a challenger ----
 const TASKS = Array.from({ length: 12 }, (_, i) => `v-task${i}`);
-function fixture({ leak } = {}) {
+function fixture({ leak, incLeak, chModel = 'fable' } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'chal-'));
   const tasks = join(root, 'tasks'), r1 = join(root, 'r1'), ch = join(root, 'ch'), site = join(root, 'site'), keyFile = join(root, 'keys', 'ck.json');
   mkdirSync(tasks); mkdirSync(r1); mkdirSync(ch);
@@ -50,7 +50,7 @@ function fixture({ leak } = {}) {
       for (const r of [1, 2, 3]) {
         const id = `${t}.${cell}.r${r}`, runDir = join(r1, id);
         mkdirSync(join(runDir, 'workspace'), { recursive: true });
-        writeFileSync(join(runDir, 'workspace', 'index.html'), page(`${cell === 'opus-medium' ? 'INC' : 'OTHER'} ${t} ${r}`));
+        writeFileSync(join(runDir, 'workspace', 'index.html'), page(incLeak && cell === 'opus-medium' && t === 'v-task0' && r === 1 ? 'INC by Opus' : `${cell === 'opus-medium' ? 'INC' : 'OTHER'} ${t} ${r}`));
         r1Runs.push({ id, task: t, model, effort, rep: `r${r}`, runDir });
         const label = `l${r1Runs.length}`.padEnd(4, 'x'); r1Key[label] = id;
         if (cell === 'opus-medium' && !(t === 'v-task2' && r === 3)) { // one run left unscored on purpose
@@ -60,11 +60,11 @@ function fixture({ leak } = {}) {
       }
     }
     for (const r of [1, 2, 3]) {
-      const id = `${t}.fable-high.r${r}`, runDir = join(ch, id);
+      const id = `${t}.${chModel}-high.r${r}`, runDir = join(ch, id);
       mkdirSync(join(runDir, 'workspace'), { recursive: true });
-      writeFileSync(join(runDir, 'workspace', 'index.html'), page(leak && t === 'v-task0' && r === 1 ? 'made by Opus' : `CHAL ${t} ${r}`));
+      writeFileSync(join(runDir, 'workspace', 'index.html'), page(leak && t === 'v-task0' && r === 1 ? (leak === true ? 'made by Opus' : leak) : `CHAL ${t} ${r}`));
       writeFileSync(join(runDir, 'workspace', 'app.js'), 'const x = 1;');
-      chRuns.push({ id, task: t, model: 'fable', effort: 'high', rep: `r${r}`, runDir });
+      chRuns.push({ id, task: t, model: chModel, effort: 'high', rep: `r${r}`, runDir });
     }
   }
   writeFileSync(join(r1, 'matrix.json'), JSON.stringify(r1Runs));
@@ -81,7 +81,8 @@ test('challenge.mjs: pairs every challenger run with an incumbent run, blind, si
   const r = node('challenge.mjs', f.args);
   assert.equal(r.status, 0, r.stdout + r.stderr);
   const man = JSON.parse(readFileSync(join(f.site, 'manifest.json'), 'utf8')), key = JSON.parse(readFileSync(f.keyFile, 'utf8'));
-  assert.equal(man.pairs.length, TASKS.length * 3);
+  assert.equal(man.pairs.length, TASKS.length * 3 - 1); // v-task2 has only two scored incumbent runs: its third challenger run is unpaired
+  assert.match(r.stdout, /v-task2\.fable-high\.r\d: no unused opus-medium run left in v-task2, left unpaired/);
   assert.equal(man.tasks.length, TASKS.length);
   assert.ok(man.tasks.every((t) => t.prompt.startsWith('Make ') && t.viewport));
   assert.equal(man.tasks.find((t) => t.id === 'v-task1').viewport, 'phone');
@@ -89,7 +90,9 @@ test('challenge.mjs: pairs every challenger run with an incumbent run, blind, si
   assert.equal(new Set(man.pairs.map((p) => p.id)).size, man.pairs.length);
 
   const dirs = readdirSync(join(f.site, 'm'));
-  assert.equal(dirs.length, TASKS.length * 3 + (TASKS.length * 3 - 1)); // every run once, whichever pairs it sits in (one incumbent run is unscored)
+  assert.equal(dirs.length, 2 * man.pairs.length); // only paired runs are served, each once
+  assert.equal(new Set(man.pairs.flatMap((p) => [p.a, p.b])).size, 2 * man.pairs.length, 'no label repeats: a mock shown twice would tell its side');
+  assert.deepEqual(new Set(dirs), new Set(man.pairs.flatMap((p) => [p.a, p.b])), 'the served mocks are exactly the paired ones');
   let chOnA = 0;
   for (const p of man.pairs) {
     const k = key[p.id];
@@ -104,10 +107,11 @@ test('challenge.mjs: pairs every challenger run with an incumbent run, blind, si
     assert.ok(typeof k.incumbentScore === 'number');
   }
   assert.ok(chOnA > 6 && chOnA < 30, `sides should be random (challenger on A in ${chOnA} of ${man.pairs.length})`);
-  // rotation: a task's three challenger runs meet distinct incumbent runs; the unscored run (task2 r3) is never used
+  // a task's challenger runs meet distinct incumbent runs, never one twice; the unscored run (task2 r3) is never used
   for (const t of TASKS) {
     const inc = Object.values(key).filter((k) => k.task === t).map((k) => k.incumbent);
-    assert.equal(new Set(inc).size, t === 'v-task2' ? 2 : 3);
+    assert.equal(inc.length, t === 'v-task2' ? 2 : 3);
+    assert.equal(new Set(inc).size, inc.length);
     assert.ok(!inc.includes('v-task2.opus-medium.r3'));
   }
   // the incumbent's score is the mean of its showings (r1 has a duplicate scored 5: (4+5)/2)
@@ -132,8 +136,26 @@ test('challenge.mjs: a mock naming its maker is refused, loudly, and left out', 
   assert.equal(r.status, 1);
   assert.match(r.stdout, /REFUSED \(1\)[\s\S]*v-task0\.fable-high\.r1/);
   const man = JSON.parse(readFileSync(join(f.site, 'manifest.json'), 'utf8'));
-  assert.equal(man.pairs.length, TASKS.length * 3 - 1);
+  assert.equal(man.pairs.length, TASKS.length * 3 - 2); // the refused run, and v-task2's unpaired third
   assert.ok(!readdirSync(join(f.site, 'm'), { recursive: true }).some((n) => n.endsWith('.html') && /Opus/.test(readFileSync(join(f.site, 'm', n), 'utf8'))));
+});
+
+test('challenge.mjs: a mock naming the challenger model itself is refused, even a name the fixed list lacks', () => {
+  const f = fixture({ chModel: 'zephyr', leak: 'drawn by Zephyr' });
+  const r = node('challenge.mjs', f.args);
+  assert.equal(r.status, 1);
+  assert.match(r.stdout, /REFUSED \(1\)[\s\S]*v-task0\.zephyr-high\.r1/);
+});
+
+test('challenge.mjs: a refused incumbent costs no pair while another clean one is free, and is never served', () => {
+  const f = fixture({ incLeak: true });
+  const r = node('challenge.mjs', f.args);
+  assert.equal(r.status, 1);
+  assert.match(r.stdout, /REFUSED \(1\)[\s\S]*v-task0\.opus-medium\.r1/);
+  const key = JSON.parse(readFileSync(f.keyFile, 'utf8'));
+  assert.ok(!Object.values(key).some((k) => k.incumbent === 'v-task0.opus-medium.r1'));
+  assert.equal(Object.values(key).filter((k) => k.task === 'v-task0').length, 2); // two clean incumbents left, two pairs
+  assert.equal(readdirSync(join(f.site, 'm')).length, 2 * Object.keys(key).length);
 });
 
 test('challenge.mjs: refuses a challenger that is the incumbent, or a mixed challenger dir', () => {
@@ -178,6 +200,19 @@ test('challenge-report: wins, ties, losses, unjudged, latest pick wins, incumben
   assert.equal(r.tasks.T1.incumbentMeanScore, 4);              // (4+3+5)/3: only judged pairs count
   assert.equal(r.tasks.T2.incumbentMeanScore, 2.5);            // p4, p5; p6 unjudged
   assert.equal(r.tasks.T1.winRate, 1);
+  assert.equal(r.overall.verdict, 'inconclusive');            // 3 of 4: the interval straddles 50%
+});
+
+test('challenge-report: the verdict uses unrounded bounds, and invalid picks are counted', () => {
+  const key = (n, side) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`p${i}`, { task: 'T', challengerSide: side, incumbentScore: 3 }]));
+  const picks = (wins, losses) => Array.from({ length: wins + losses }, (_, i) => ({ pairId: `p${i}`, pick: i < wins ? 'a' : 'b', at: 1 }));
+  assert.equal(report(picks(12, 4), key(16, 'a')).overall.verdict, 'ahead');        // Wilson lower ≈ 0.505
+  assert.equal(report(picks(13, 5), key(18, 'a')).overall.verdict, 'inconclusive'); // lower ≈ 0.491: a higher rate, a wider interval
+  assert.equal(report(picks(16, 5), key(21, 'a')).overall.verdict, 'ahead');
+  assert.equal(report(picks(2, 14), key(16, 'a')).overall.verdict, 'behind');
+  const r = report([{ pairId: 'p0', pick: 'A', at: 1 }, { pairId: 'p1', pick: 'b', at: 1 }], key(2, 'a'));
+  assert.equal(r.invalidPicks, 1);
+  assert.equal(r.overall.unjudged, 1);
 });
 
 test('challenge-report: CLI reads jsonl and a JSON array', () => {
@@ -196,4 +231,13 @@ test('bundle.mjs: blinds, bridges, and refuses a leak, as before', () => {
   assert.equal(r.status, 1);
   assert.match(r.stdout, /REFUSED \(1\)/);
   for (const l of readdirSync(join(out, 'm'))) assert.ok(readFileSync(join(out, 'm', l, 'index.html'), 'utf8').includes('data-key-bridge="2"'));
+  // the key maps exactly the served labels, each to the run whose page it serves; every label appears in its task's order
+  const k = JSON.parse(readFileSync(key, 'utf8')), man = JSON.parse(readFileSync(join(out, 'manifest.json'), 'utf8'));
+  assert.deepEqual(new Set(Object.keys(k)), new Set(readdirSync(join(out, 'm'))));
+  assert.equal(Object.keys(k).length, TASKS.length * 3 - 1); // every challenger run but the refused one
+  for (const [l, run] of Object.entries(k)) {
+    const [t, , rep] = run.split('.');
+    assert.ok(readFileSync(join(out, 'm', l, 'index.html'), 'utf8').includes(`CHAL ${t} ${rep.slice(1)}`), `${l} → ${run}`);
+    assert.ok(man.tasks.find((x) => x.id === t).order.includes(l));
+  }
 });

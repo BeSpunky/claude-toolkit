@@ -5,11 +5,14 @@
 // "about the same". Win rate is wins / (wins + losses): ties say nothing about which is better, so they are counted
 // and shown but left out of the rate, with a Wilson 95% interval (it stays inside 0..1 and honest at small n).
 // Each task's line carries the incumbent's known first-round score on the mocks it was paired with.
+// The interval's verdict is computed from unrounded bounds (a lower end of 0.4999 is not "above 50%"): `ahead` when the
+// whole interval sits above 50%, `behind` when it sits below, else `inconclusive`. It informs; the decision is the user's.
 // Where a pair has two picks (an undo and redo, a re-judging) the latest wins. A pair with no pick is unjudged.
 //
 // Usage: node tools/model-bench/visual/challenge-report.mjs <picks.jsonl|picks.json> <challenge-key.json> [--json=<out.json>]
 //   picks: one {pairId, pick: 'a'|'b'|'same', at, …} per line, or a JSON array of them.
 import { readFileSync, writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 
 export const wilson = (wins, n, z = 1.96) => {
   if (!n) return [NaN, NaN];
@@ -21,10 +24,10 @@ const pct = (x) => Number.isNaN(x) ? '–' : `${Math.round(x * 100)}%`;
 
 export function report(picks, key) {
   const latest = new Map();
-  let unknown = 0;
+  let unknown = 0, invalid = 0;
   for (const p of picks) {
     if (!key[p.pairId]) { unknown++; continue; }
-    if (!['a', 'b', 'same'].includes(p.pick)) continue;
+    if (!['a', 'b', 'same'].includes(p.pick)) { invalid++; continue; }
     if (!latest.has(p.pairId) || (p.at ?? 0) >= (latest.get(p.pairId).at ?? 0)) latest.set(p.pairId, p);
   }
   const tally = () => ({ pairs: 0, win: 0, tie: 0, loss: 0, unjudged: 0, incumbentScores: [] });
@@ -42,9 +45,10 @@ export function report(picks, key) {
     const decisive = x.win + x.loss, [lo, hi] = wilson(x.win, decisive);
     return { pairs: x.pairs, judged: x.pairs - x.unjudged, win: x.win, tie: x.tie, loss: x.loss, unjudged: x.unjudged,
       winRate: decisive ? r2(x.win / decisive) : null, ci95: [r2(lo), r2(hi)],
+      verdict: !decisive ? 'inconclusive' : lo > 0.5 ? 'ahead' : hi < 0.5 ? 'behind' : 'inconclusive',
       incumbentMeanScore: x.incumbentScores.length ? r2(x.incumbentScores.reduce((s, v) => s + v, 0) / x.incumbentScores.length) : null };
   };
-  return { unknownPicks: unknown, overall: finish(overall), tasks: Object.fromEntries(Object.entries(tasks).sort().map(([t, x]) => [t, finish(x)])) };
+  return { unknownPicks: unknown, invalidPicks: invalid, overall: finish(overall), tasks: Object.fromEntries(Object.entries(tasks).sort().map(([t, x]) => [t, finish(x)])) };
 }
 
 export function render(r) {
@@ -54,11 +58,12 @@ export function render(r) {
     '|---|---|---|---|---|---|---|---|',
     ...Object.entries(r.tasks).map(([t, x]) => row(t, x)),
     row('**all tasks**', r.overall),
-    '', `Win rate = wins ÷ (wins + losses). A pair is judged once; the latest pick stands.${r.unknownPicks ? ` ${r.unknownPicks} picks named a pair not in the key and were ignored.` : ''}`,
+    '', `Overall, the challenger is **${r.overall.verdict}** (${{ ahead: 'the whole 95% interval is above 50%', behind: 'the whole 95% interval is below 50%', inconclusive: 'the 95% interval straddles 50%, or nothing was judged' }[r.overall.verdict]}), over ${r.overall.win + r.overall.loss} decisive pairs.`,
+    `Win rate = wins ÷ (wins + losses). A pair is judged once; the latest pick stands.${r.unknownPicks ? ` ${r.unknownPicks} picks named a pair not in the key and were ignored.` : ''}${r.invalidPicks ? ` ${r.invalidPicks} picks had no valid value (a, b or same) and were ignored.` : ''}`,
   ].join('\n');
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const pos = process.argv.slice(2).filter((a) => !a.startsWith('--'));
   const jsonOut = process.argv.find((a) => a.startsWith('--json='))?.slice(7);
   if (pos.length < 2) { console.error('usage: challenge-report.mjs <picks.jsonl|picks.json> <challenge-key.json> [--json=<out.json>]'); process.exit(2); }

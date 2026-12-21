@@ -8,7 +8,7 @@ description: >-
 
 Every agent launch names **both** a model and an effort, taken from this file. Skills, commands and agent definitions never name a model themselves: they point here, so that when models change only this file changes.
 
-**How to apply it:** find the task's kind in *Part 1*, read its tier and effort, then map the tier to today's model in *Part 2*. Pass them as the Agent tool's `model` and `effort` (or a Workflow `agent()`'s options). A `fork` runs on your own model by design and needs neither. A launch that names neither is refused by the plugin's hook, with a pointer back here.
+**How to apply it:** find the task's kind in *Part 1*, read its tier and effort, then map the tier to today's model in *Part 2*. Pass them as the Agent tool's `model` and `effort` (or a Workflow `agent()`'s options). A `fork` runs on your own model by design and needs neither. A launch missing either is refused by the plugin's hook, with a pointer back here.
 
 Evidence citations are relative to `docs/features/2026-12-09-model-routing/` in the claude-toolkit repository, where every line was measured. Approved by the user on 2026-12-21.
 
