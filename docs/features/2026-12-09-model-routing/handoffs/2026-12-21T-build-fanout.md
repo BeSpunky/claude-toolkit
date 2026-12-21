@@ -62,3 +62,4 @@ The review ledger is `reviews/2026-12-21T1957Z-sanity-review.md`. Its fixes are 
 5. A required model overrides an agent definition's own model: accepted. That is the rule, with routing as the one place models live.
 6. Who the steward notice is for: the command asks for the toolkit checkout when there is no local marketplace source. Kept.
 8. Releases: workflow, voice and product-ux bumps, plus the payload (nothing to migrate). Being done now.
+- **E returned (done).** `challenge.mjs <runs-dir> <tasks-dir> <out-dir> <key-file> [--incumbent=opus-medium]` takes one runs dir with exactly two cells from one plan. Each incumbent run is used once per task; it no longer reads round-1 scores. 15/15 tests pass. The runbook covers the both-cells plan, the cost note and the one-vs-one limit.
