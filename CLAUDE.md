@@ -115,6 +115,8 @@ So `tools/check-release-invariants/check.mjs` asks, after the fact, the question
 3. **When the change reaches the container** (devcontainer fragments, `post-create`, PATH, features), ask the user to rebuild from that worktree's branch and observe the outcome yourself (`which -a <tool>`, the env, the file) **before** the release — not after it.
 4. Then release once.
 
+**This repo's own pin on the payload names a version npm HAS — so its self-upgrade lands only AFTER that version is published.** The repo depends on `@bespunky/nx-tools` like any consumer, and every CI job that installs it (the publish job aside, which installs only what it uses) resolves that pin from the registry. Land the self-upgrade before the publish and the pin names a version that does not exist yet: every one of those jobs fails at install, including the tripwires that must verify the release — a deadlock (0.57.3). Dogfood the upgrade in a worktree and read its diff before the release, as above, but land it after.
+
 ## Common commands
 
 **The product is still markdown — there is no build, lint or test for the skills.** But this repo now *dogfoods its own engine*: the `agent` layer has been added to it (then `scaffold.sh --sync --ensure=agent .`, today `house.sh add-layer agent .`), so it carries the `agent` layer (`HOUSE.md`, the devcontainer, `.claude/settings.json`, the window identity) and, underneath it, a minimal Nx workspace — `nx.json`, a root `package.json` and a lockfile. Nx is the *mechanism floor*: every house generator is an Nx-devkit generator invoked through `nx g`, so the DX layer cannot be applied without it. Those files exist to host the tooling, **not** to build the skills; there is still nothing to compile here.
