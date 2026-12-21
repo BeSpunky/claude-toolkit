@@ -52,9 +52,16 @@ Proposed, for the user's decision:
 
 This also needs one decision about the draft's rule "never `max`": the bench is the first local evidence of max helping. Either the visual line becomes a named exception, or the rule stands and mocks stay at medium.
 
+## Craft facts (headless, never shown to the judge)
+
+Every mock was rendered headless at desktop and phone width (`craft.json`; table in `report.md`). They sit beside the scores, never in place of them.
+
+- **Almost everything works technically.** One mock of 294 threw errors (Sonnet medium), and the user scored it about two points below its task. None was blank or loaded anything off-limits. One overflowed at phone width (Haiku medium).
+- **So the score differences are taste and craft, not broken pages.** That matches the tags: "Doesn't work" was given twice in all.
+- **Frame rate:** Opus xhigh and max mocks ran at a median of 38–39 fps in software rendering, against 55–60 for most cells; they draw heavier scenes. The user tagged none of them "Janky", so this is a headless figure, not one a person saw.
+
 ## Not yet in
 
-- **Craft facts** (errors, blank renders, frame rate per mock) are still running headless. They are reported beside the scores, never in place of them, and are added here when done.
 - **Quota weight** is unmeasured, as in the rest of the draft. Tokens are not plan cost; Fable draws on a separate cap.
 
 ## Decision (2026-12-21)

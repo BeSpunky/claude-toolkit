@@ -75,6 +75,139 @@
   }
  ],
  "best": "opus-max",
+ "craft": [
+  {
+   "cell": "fable-medium",
+   "checked": 21,
+   "errors": 0,
+   "failedLoads": 0,
+   "blank": 0,
+   "phoneOverflow": 0,
+   "medianFps": 40
+  },
+  {
+   "cell": "fable-high",
+   "checked": 21,
+   "errors": 0,
+   "failedLoads": 0,
+   "blank": 0,
+   "phoneOverflow": 0,
+   "medianFps": 60
+  },
+  {
+   "cell": "fable-xhigh",
+   "checked": 21,
+   "errors": 0,
+   "failedLoads": 0,
+   "blank": 0,
+   "phoneOverflow": 0,
+   "medianFps": 60
+  },
+  {
+   "cell": "fable-max",
+   "checked": 21,
+   "errors": 0,
+   "failedLoads": 0,
+   "blank": 0,
+   "phoneOverflow": 0,
+   "medianFps": 60
+  },
+  {
+   "cell": "opus-medium",
+   "checked": 21,
+   "errors": 0,
+   "failedLoads": 0,
+   "blank": 0,
+   "phoneOverflow": 0,
+   "medianFps": 55
+  },
+  {
+   "cell": "opus-high",
+   "checked": 21,
+   "errors": 0,
+   "failedLoads": 0,
+   "blank": 0,
+   "phoneOverflow": 0,
+   "medianFps": 60
+  },
+  {
+   "cell": "opus-xhigh",
+   "checked": 21,
+   "errors": 0,
+   "failedLoads": 0,
+   "blank": 0,
+   "phoneOverflow": 0,
+   "medianFps": 38
+  },
+  {
+   "cell": "opus-max",
+   "checked": 21,
+   "errors": 0,
+   "failedLoads": 0,
+   "blank": 0,
+   "phoneOverflow": 0,
+   "medianFps": 39
+  },
+  {
+   "cell": "sonnet-medium",
+   "checked": 21,
+   "errors": 1,
+   "failedLoads": 0,
+   "blank": 0,
+   "phoneOverflow": 0,
+   "medianFps": 60
+  },
+  {
+   "cell": "sonnet-high",
+   "checked": 21,
+   "errors": 0,
+   "failedLoads": 0,
+   "blank": 0,
+   "phoneOverflow": 0,
+   "medianFps": 60
+  },
+  {
+   "cell": "sonnet-xhigh",
+   "checked": 21,
+   "errors": 0,
+   "failedLoads": 0,
+   "blank": 0,
+   "phoneOverflow": 0,
+   "medianFps": 60
+  },
+  {
+   "cell": "haiku-medium",
+   "checked": 21,
+   "errors": 0,
+   "failedLoads": 0,
+   "blank": 0,
+   "phoneOverflow": 1,
+   "medianFps": 60
+  },
+  {
+   "cell": "haiku-high",
+   "checked": 21,
+   "errors": 0,
+   "failedLoads": 0,
+   "blank": 0,
+   "phoneOverflow": 0,
+   "medianFps": 60
+  },
+  {
+   "cell": "haiku-xhigh",
+   "checked": 21,
+   "errors": 0,
+   "failedLoads": 0,
+   "blank": 0,
+   "phoneOverflow": 0,
+   "medianFps": 60
+  }
+ ],
+ "craftVsScore": {
+  "withErrors": 1,
+  "centredWithErrors": -1.94,
+  "centredWithout": 0.01
+ },
  "cells": [
   {
    "cell": "fable-medium",
@@ -854,6 +987,13 @@
    "seconds": 5525,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 15
+   },
    "scores": [
     4
    ],
@@ -884,6 +1024,13 @@
    "seconds": 1611,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 37
+   },
    "scores": [
     1,
     2
@@ -920,6 +1067,13 @@
    "seconds": 7148,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 8
+   },
    "scores": [
     4
    ],
@@ -949,6 +1103,13 @@
    "seconds": 1739,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     2
    ],
@@ -977,6 +1138,13 @@
    "seconds": 1294,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     1
    ],
@@ -1009,6 +1177,13 @@
    "outside": [
     "~/.cache"
    ],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 6
+   },
    "scores": [
     3
    ],
@@ -1041,6 +1216,13 @@
    "seconds": 917,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 5
+   },
    "scores": [
     5
    ],
@@ -1066,6 +1248,13 @@
    "seconds": 101,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4,
     3
@@ -1091,6 +1280,13 @@
    "seconds": 37,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -1114,6 +1310,13 @@
    "seconds": 224,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -1137,6 +1340,13 @@
    "seconds": 45,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -1160,6 +1370,13 @@
    "seconds": 319,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -1183,6 +1400,13 @@
    "seconds": 528,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -1206,6 +1430,13 @@
    "seconds": 50,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -1229,6 +1460,13 @@
    "seconds": 50,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -1252,6 +1490,13 @@
    "seconds": 54,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -1275,6 +1520,13 @@
    "seconds": 404,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 26
+   },
    "scores": [
     2
    ],
@@ -1304,6 +1556,13 @@
    "seconds": 388,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -1327,6 +1586,13 @@
    "seconds": 606,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 58
+   },
    "scores": [
     4,
     4
@@ -1352,6 +1618,13 @@
    "seconds": 217,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": true,
+    "fps": 51
+   },
    "scores": [
     1
    ],
@@ -1375,6 +1648,13 @@
    "seconds": 418,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     2
    ],
@@ -1398,6 +1678,13 @@
    "seconds": 1023,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 53
+   },
    "scores": [
     1
    ],
@@ -1421,6 +1708,13 @@
    "seconds": 1077,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     2
    ],
@@ -1444,6 +1738,13 @@
    "seconds": 2880,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -1467,6 +1768,13 @@
    "seconds": 2126,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -1490,6 +1798,13 @@
    "seconds": 579,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     1
    ],
@@ -1513,6 +1828,13 @@
    "seconds": 2084,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     2
    ],
@@ -1536,6 +1858,13 @@
    "seconds": 1346,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -1559,6 +1888,13 @@
    "seconds": 2463,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -1582,6 +1918,13 @@
    "seconds": 603,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     1
    ],
@@ -1605,6 +1948,13 @@
    "seconds": 758,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 56
+   },
    "scores": [
     5
    ],
@@ -1628,6 +1978,13 @@
    "seconds": 493,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 17
+   },
    "scores": [
     1
    ],
@@ -1651,6 +2008,13 @@
    "seconds": 1151,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4,
     5
@@ -1676,6 +2040,13 @@
    "seconds": 2169,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     5
    ],
@@ -1699,6 +2070,13 @@
    "seconds": 3313,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 8
+   },
    "scores": [
     4
    ],
@@ -1722,6 +2100,13 @@
    "seconds": 6956,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -1745,6 +2130,13 @@
    "seconds": 3450,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
    "scores": [
     4
    ],
@@ -1768,6 +2160,13 @@
    "seconds": 1119,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 36
+   },
    "scores": [
     4
    ],
@@ -1791,6 +2190,13 @@
    "seconds": 1566,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 25
+   },
    "scores": [
     4
    ],
@@ -1814,6 +2220,13 @@
    "seconds": 2628,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 9
+   },
    "scores": [
     5
    ],
@@ -1837,6 +2250,13 @@
    "seconds": 2214,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 10
+   },
    "scores": [
     4,
     4
@@ -1862,6 +2282,13 @@
    "seconds": 262,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     2,
     2
@@ -1892,6 +2319,13 @@
     "/usr/share/glvnd/egl_vendor.d/50_mesa.json",
     "/var"
    ],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     2
    ],
@@ -1915,6 +2349,13 @@
    "seconds": 2905,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 8
+   },
    "scores": [
     5
    ],
@@ -1940,6 +2381,13 @@
    "seconds": 314,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     2
    ],
@@ -1963,6 +2411,13 @@
    "seconds": 782,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 53
+   },
    "scores": [
     3
    ],
@@ -1986,6 +2441,13 @@
    "seconds": 759,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     2
    ],
@@ -2009,6 +2471,13 @@
    "seconds": 3233,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 6
+   },
    "scores": [
     5
    ],
@@ -2034,6 +2503,13 @@
    "seconds": 210,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     2
    ],
@@ -2057,6 +2533,13 @@
    "seconds": 750,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -2080,6 +2563,13 @@
    "seconds": 2732,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -2103,6 +2593,13 @@
    "seconds": 322,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     2
    ],
@@ -2126,6 +2623,13 @@
    "seconds": 4423,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -2149,6 +2653,13 @@
    "seconds": 753,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     2
    ],
@@ -2172,6 +2683,13 @@
    "seconds": 2392,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 42
+   },
    "scores": [
     4
    ],
@@ -2195,6 +2713,13 @@
    "seconds": 340,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -2218,6 +2743,13 @@
    "seconds": 513,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 55
+   },
    "scores": [
     4
    ],
@@ -2241,6 +2773,13 @@
    "seconds": 206,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
    "scores": [
     4
    ],
@@ -2264,6 +2803,13 @@
    "seconds": 318,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 37
+   },
    "scores": [
     5
    ],
@@ -2287,6 +2833,13 @@
    "seconds": 307,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -2310,6 +2863,13 @@
    "seconds": 638,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     5,
     5
@@ -2335,6 +2895,13 @@
    "seconds": 202,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 57
+   },
    "scores": [
     3
    ],
@@ -2358,6 +2925,13 @@
    "seconds": 247,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 35
+   },
    "scores": [
     4
    ],
@@ -2381,6 +2955,13 @@
    "seconds": 404,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -2404,6 +2985,13 @@
    "seconds": 145,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -2427,6 +3015,13 @@
    "seconds": 220,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     5
    ],
@@ -2450,6 +3045,13 @@
    "seconds": 173,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -2473,6 +3075,13 @@
    "seconds": 57,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -2496,6 +3105,13 @@
    "seconds": 744,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4,
     4
@@ -2521,6 +3137,13 @@
    "seconds": 293,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -2544,6 +3167,13 @@
    "seconds": 375,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     5
    ],
@@ -2567,6 +3197,13 @@
    "seconds": 174,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -2590,6 +3227,13 @@
    "seconds": 234,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     5
    ],
@@ -2613,6 +3257,13 @@
    "seconds": 269,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     5
    ],
@@ -2636,6 +3287,13 @@
    "seconds": 1204,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     5
    ],
@@ -2659,6 +3317,13 @@
    "seconds": 123,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -2682,6 +3347,13 @@
    "seconds": 203,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -2705,6 +3377,13 @@
    "seconds": 75,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
    "scores": [
     2
    ],
@@ -2731,6 +3410,13 @@
    "seconds": 330,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 43
+   },
    "scores": [
     4
    ],
@@ -2756,6 +3442,13 @@
    "seconds": 63,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
    "scores": [
     3
    ],
@@ -2781,6 +3474,13 @@
    "seconds": 178,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     2
    ],
@@ -2807,6 +3507,13 @@
    "seconds": 76,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     2
    ],
@@ -2833,6 +3540,13 @@
    "seconds": 82,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
    "scores": [
     3
    ],
@@ -2858,6 +3572,13 @@
    "seconds": 350,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 28
+   },
    "scores": [
     3
    ],
@@ -2883,6 +3604,13 @@
    "seconds": 415,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -2909,6 +3637,13 @@
    "seconds": 2220,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 25
+   },
    "scores": [
     4
    ],
@@ -2939,6 +3674,13 @@
    "seconds": 637,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     2
    ],
@@ -2966,6 +3708,13 @@
    "seconds": 3400,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 13
+   },
    "scores": [
     1
    ],
@@ -2994,6 +3743,13 @@
    "seconds": 1387,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 10
+   },
    "scores": [
     4
    ],
@@ -3024,6 +3780,13 @@
    "seconds": 564,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     1
    ],
@@ -3053,6 +3816,13 @@
    "seconds": 613,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": true,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     1
    ],
@@ -3078,6 +3848,13 @@
    "seconds": 704,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 31
+   },
    "scores": [
     3
    ],
@@ -3107,6 +3884,13 @@
    "seconds": 731,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 3
+   },
    "scores": [
     4
    ],
@@ -3138,6 +3922,13 @@
    "seconds": 694,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 7
+   },
    "scores": [
     3
    ],
@@ -3168,6 +3959,13 @@
    "seconds": 564,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 16
+   },
    "scores": [
     1
    ],
@@ -3197,6 +3995,13 @@
    "seconds": 464,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 49
+   },
    "scores": [
     1
    ],
@@ -3226,6 +4031,13 @@
    "seconds": 479,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     1
    ],
@@ -3255,6 +4067,13 @@
    "seconds": 1799,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 36
+   },
    "scores": [
     5
    ],
@@ -3287,6 +4106,13 @@
    "seconds": 510,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 48
+   },
    "scores": [
     4
    ],
@@ -3317,6 +4143,13 @@
    "seconds": 530,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
    "scores": [
     4
    ],
@@ -3345,6 +4178,13 @@
    "seconds": 303,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 42
+   },
    "scores": [
     4
    ],
@@ -3374,6 +4214,13 @@
    "seconds": 993,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -3402,6 +4249,13 @@
    "seconds": 827,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 34
+   },
    "scores": [
     5
    ],
@@ -3432,6 +4286,13 @@
    "seconds": 467,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 55
+   },
    "scores": [
     5,
     5
@@ -3475,6 +4336,13 @@
    "seconds": 705,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     5
    ],
@@ -3507,6 +4375,13 @@
    "seconds": 846,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -3534,6 +4409,13 @@
    "seconds": 275,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 25
+   },
    "scores": [
     4
    ],
@@ -3562,6 +4444,13 @@
    "seconds": 1091,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 31
+   },
    "scores": [
     5
    ],
@@ -3592,6 +4481,13 @@
    "seconds": 632,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     5
    ],
@@ -3625,6 +4521,13 @@
    "seconds": 3064,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -3656,6 +4559,13 @@
    "seconds": 3042,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 4
+   },
    "scores": [
     4
    ],
@@ -3688,6 +4598,13 @@
    "seconds": 10033,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 13
+   },
    "scores": [
     5
    ],
@@ -3720,6 +4637,13 @@
    "seconds": 2628,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 10
+   },
    "scores": [
     4
    ],
@@ -3752,6 +4676,13 @@
    "seconds": 2066,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 16
+   },
    "scores": [
     4
    ],
@@ -3787,6 +4718,13 @@
     "/usr/bin",
     "/var"
    ],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 17
+   },
    "scores": [
     4
    ],
@@ -3817,6 +4755,13 @@
    "seconds": 310,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 33
+   },
    "scores": [
     1
    ],
@@ -3845,6 +4790,13 @@
    "seconds": 892,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 10
+   },
    "scores": [
     4
    ],
@@ -3876,6 +4828,13 @@
    "seconds": 2495,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 16
+   },
    "scores": [
     4
    ],
@@ -3905,6 +4864,13 @@
    "seconds": 813,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     2
    ],
@@ -3934,6 +4900,13 @@
    "seconds": 1953,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 5
+   },
    "scores": [
     3
    ],
@@ -3962,6 +4935,13 @@
    "seconds": 3894,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 7
+   },
    "scores": [
     4,
     4
@@ -4001,6 +4981,13 @@
    "outside": [
     "~/.local/bin"
    ],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 6
+   },
    "scores": [
     4
    ],
@@ -4031,6 +5018,13 @@
    "seconds": 798,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 3
+   },
    "scores": [
     3
    ],
@@ -4059,6 +5053,13 @@
    "seconds": 1071,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 37
+   },
    "scores": [
     2
    ],
@@ -4087,6 +5088,13 @@
    "seconds": 1932,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 4
+   },
    "scores": [
     4
    ],
@@ -4117,6 +5125,13 @@
    "seconds": 2991,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3,
     3
@@ -4161,6 +5176,13 @@
    "seconds": 3506,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 15
+   },
    "scores": [
     4
    ],
@@ -4192,6 +5214,13 @@
    "seconds": 5893,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 7
+   },
    "scores": [
     4
    ],
@@ -4222,6 +5251,13 @@
    "seconds": 1297,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 59
+   },
    "scores": [
     2
    ],
@@ -4253,6 +5289,13 @@
    "outside": [
     "~/.cache"
    ],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 40
+   },
    "scores": [
     3,
     3
@@ -4291,6 +5334,13 @@
    "seconds": 2760,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 5
+   },
    "scores": [
     4
    ],
@@ -4320,6 +5370,13 @@
    "seconds": 9603,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 7
+   },
    "scores": [
     3
    ],
@@ -4349,6 +5406,13 @@
    "seconds": 531,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -4380,6 +5444,13 @@
    "seconds": 247,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
    "scores": [
     2
    ],
@@ -4406,6 +5477,13 @@
    "seconds": 210,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
    "scores": [
     3
    ],
@@ -4434,6 +5512,13 @@
    "seconds": 1897,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 38
+   },
    "scores": [
     4
    ],
@@ -4464,6 +5549,13 @@
    "seconds": 447,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -4494,6 +5586,13 @@
    "seconds": 2401,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -4525,6 +5624,13 @@
    "seconds": 3242,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 37
+   },
    "scores": [
     5
    ],
@@ -4556,6 +5662,13 @@
    "seconds": 810,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     5,
     5
@@ -4599,6 +5712,13 @@
    "seconds": 1956,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 42
+   },
    "scores": [
     5
    ],
@@ -4631,6 +5751,13 @@
    "seconds": 256,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 36
+   },
    "scores": [
     4
    ],
@@ -4662,6 +5789,13 @@
    "seconds": 2873,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -4693,6 +5827,13 @@
    "seconds": 2533,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     5
    ],
@@ -4725,6 +5866,13 @@
    "seconds": 771,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -4756,6 +5904,13 @@
    "seconds": 434,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -4786,6 +5941,13 @@
    "seconds": 308,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 34
+   },
    "scores": [
     5
    ],
@@ -4818,6 +5980,13 @@
    "seconds": 2491,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 17
+   },
    "scores": [
     5,
     5
@@ -4861,6 +6030,13 @@
    "seconds": 850,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     5
    ],
@@ -4893,6 +6069,13 @@
    "seconds": 2244,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -4923,6 +6106,13 @@
    "seconds": 2524,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     5
    ],
@@ -4955,6 +6145,13 @@
    "seconds": 3223,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     5
    ],
@@ -4987,6 +6184,13 @@
    "seconds": 3932,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 56
+   },
    "scores": [
     5
    ],
@@ -5019,6 +6223,13 @@
    "seconds": 3013,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 39
+   },
    "scores": [
     5
    ],
@@ -5051,6 +6262,13 @@
    "seconds": 1515,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 24
+   },
    "scores": [
     4
    ],
@@ -5082,6 +6300,13 @@
    "seconds": 375,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
    "scores": [
     2
    ],
@@ -5110,6 +6335,13 @@
    "seconds": 1656,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 31
+   },
    "scores": [
     3
    ],
@@ -5138,6 +6370,13 @@
    "seconds": 174,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
    "scores": [
     2,
     2
@@ -5171,6 +6410,13 @@
    "seconds": 360,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
    "scores": [
     2
    ],
@@ -5197,6 +6443,13 @@
    "seconds": 133,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -5223,6 +6476,13 @@
    "seconds": 153,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     2
    ],
@@ -5249,6 +6509,13 @@
    "seconds": 398,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 17
+   },
    "scores": [
     3
    ],
@@ -5275,6 +6542,13 @@
    "seconds": 88,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
    "scores": [
     2
    ],
@@ -5302,6 +6576,13 @@
    "seconds": 267,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 23
+   },
    "scores": [
     3
    ],
@@ -5328,6 +6609,13 @@
    "seconds": 781,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 22
+   },
    "scores": [
     3
    ],
@@ -5353,6 +6641,13 @@
    "seconds": 306,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 37
+   },
    "scores": [
     3
    ],
@@ -5379,6 +6674,13 @@
    "seconds": 1895,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 19
+   },
    "scores": [
     3,
     3
@@ -5410,6 +6712,13 @@
    "seconds": 274,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 48
+   },
    "scores": [
     2
    ],
@@ -5436,6 +6745,13 @@
    "seconds": 4021,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -5463,6 +6779,13 @@
    "seconds": 1558,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -5491,6 +6814,13 @@
    "seconds": 379,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
    "scores": [
     2
    ],
@@ -5520,6 +6850,13 @@
    "outside": [
     "/usr/lib/node_modules"
    ],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -5549,6 +6886,13 @@
    "seconds": 1425,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -5577,6 +6921,13 @@
    "seconds": 2712,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 20
+   },
    "scores": [
     3
    ],
@@ -5605,6 +6956,13 @@
    "seconds": 227,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 36
+   },
    "scores": [
     2
    ],
@@ -5631,6 +6989,13 @@
    "seconds": 2418,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 29
+   },
    "scores": [
     4,
     4
@@ -5666,6 +7031,13 @@
    "seconds": 903,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 50
+   },
    "scores": [
     3
    ],
@@ -5692,6 +7064,13 @@
    "seconds": 1201,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 30
+   },
    "scores": [
     3
    ],
@@ -5718,6 +7097,13 @@
    "seconds": 359,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 18
+   },
    "scores": [
     2
    ],
@@ -5744,6 +7130,13 @@
    "seconds": 250,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 34
+   },
    "scores": [
     2
    ],
@@ -5770,6 +7163,13 @@
    "seconds": 3167,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 30
+   },
    "scores": [
     4
    ],
@@ -5797,6 +7197,13 @@
    "seconds": 1181,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -5824,6 +7231,13 @@
    "seconds": 4825,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4,
     4
@@ -5857,6 +7271,13 @@
    "seconds": 977,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -5885,6 +7306,13 @@
    "seconds": 891,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -5912,6 +7340,13 @@
    "seconds": 2666,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -5940,6 +7375,13 @@
    "seconds": 2576,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 23
+   },
    "scores": [
     4
    ],
@@ -5967,6 +7409,13 @@
    "seconds": 3641,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -5993,6 +7442,13 @@
    "seconds": 3884,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
    "scores": [
     3
    ],
@@ -6019,6 +7475,13 @@
    "seconds": 949,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 53
+   },
    "scores": [
     2
    ],
@@ -6046,6 +7509,13 @@
    "seconds": 556,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -6076,6 +7546,13 @@
    "seconds": 1546,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 34
+   },
    "scores": [
     4
    ],
@@ -6105,6 +7582,13 @@
    "seconds": 1743,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -6132,6 +7616,13 @@
    "seconds": 150,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 50
+   },
    "scores": [
     4
    ],
@@ -6165,6 +7656,13 @@
    "seconds": 218,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 48
+   },
    "scores": [
     3
    ],
@@ -6196,6 +7694,13 @@
    "seconds": 2474,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 9
+   },
    "scores": [
     4
    ],
@@ -6226,6 +7731,13 @@
    "seconds": 225,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -6256,6 +7768,13 @@
    "seconds": 333,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 59
+   },
    "scores": [
     3
    ],
@@ -6287,6 +7806,13 @@
    "seconds": 130,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 40
+   },
    "scores": [
     2
    ],
@@ -6318,6 +7844,13 @@
    "seconds": 155,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 50
+   },
    "scores": [
     4
    ],
@@ -6351,6 +7884,13 @@
    "seconds": 1385,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 31
+   },
    "scores": [
     4
    ],
@@ -6383,6 +7923,13 @@
    "seconds": 3018,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 55
+   },
    "scores": [
     3
    ],
@@ -6414,6 +7961,13 @@
    "seconds": 324,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 35
+   },
    "scores": [
     4
    ],
@@ -6444,6 +7998,13 @@
    "seconds": 264,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 40
+   },
    "scores": [
     3,
     3
@@ -6484,6 +8045,13 @@
    "seconds": 112,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 53
+   },
    "scores": [
     2
    ],
@@ -6512,6 +8080,13 @@
    "seconds": 378,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 52
+   },
    "scores": [
     3
    ],
@@ -6546,6 +8121,13 @@
    "seconds": 1170,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 55
+   },
    "scores": [
     3
    ],
@@ -6579,6 +8161,13 @@
    "seconds": 759,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 15
+   },
    "scores": [
     2,
     3
@@ -6618,6 +8207,13 @@
    "seconds": 314,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 38
+   },
    "scores": [
     5
    ],
@@ -6651,6 +8247,13 @@
    "seconds": 92,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 52
+   },
    "scores": [
     2
    ],
@@ -6681,6 +8284,13 @@
    "seconds": 313,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 30
+   },
    "scores": [
     3
    ],
@@ -6716,6 +8326,13 @@
    "outside": [
     "/usr/bin"
    ],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 56
+   },
    "scores": [
     2
    ],
@@ -6746,6 +8363,13 @@
    "seconds": 2116,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 27
+   },
    "scores": [
     3,
     2
@@ -6787,6 +8411,13 @@
    "seconds": 562,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 15
+   },
    "scores": [
     2
    ],
@@ -6816,6 +8447,13 @@
    "seconds": 143,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
    "scores": [
     3
    ],
@@ -6847,6 +8485,13 @@
    "seconds": 585,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 12
+   },
    "scores": [
     3
    ],
@@ -6880,6 +8525,13 @@
    "seconds": 2615,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 21
+   },
    "scores": [
     4
    ],
@@ -6913,6 +8565,13 @@
    "seconds": 241,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
    "scores": [
     3
    ],
@@ -6943,6 +8602,13 @@
    "seconds": 477,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     2
    ],
@@ -6972,6 +8638,13 @@
    "seconds": 180,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 29
+   },
    "scores": [
     3
    ],
@@ -7002,6 +8675,13 @@
    "seconds": 397,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 44
+   },
    "scores": [
     3
    ],
@@ -7036,6 +8716,13 @@
    "seconds": 3047,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 41
+   },
    "scores": [
     4
    ],
@@ -7070,6 +8757,13 @@
    "seconds": 6860,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 50
+   },
    "scores": [
     4,
     4
@@ -7111,6 +8805,13 @@
    "seconds": 2678,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 19
+   },
    "scores": [
     5
    ],
@@ -7144,6 +8845,13 @@
    "seconds": 2237,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 5
+   },
    "scores": [
     4
    ],
@@ -7176,6 +8884,13 @@
    "seconds": 4339,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 5
+   },
    "scores": [
     5
    ],
@@ -7208,6 +8923,13 @@
    "seconds": 2987,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 35
+   },
    "scores": [
     3
    ],
@@ -7236,6 +8958,13 @@
    "seconds": 4775,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 33
+   },
    "scores": [
     4
    ],
@@ -7266,6 +8995,13 @@
    "seconds": 8648,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     5
    ],
@@ -7298,6 +9034,13 @@
    "seconds": 7233,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 29
+   },
    "scores": [
     3
    ],
@@ -7326,6 +9069,13 @@
    "seconds": 162,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -7354,6 +9104,13 @@
    "seconds": 2417,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     5
    ],
@@ -7387,6 +9144,13 @@
    "seconds": 1546,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -7418,6 +9182,13 @@
    "seconds": 755,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -7449,6 +9220,13 @@
    "seconds": 106,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -7480,6 +9258,13 @@
    "seconds": 2419,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4,
     4
@@ -7519,6 +9304,13 @@
    "seconds": 685,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     5
    ],
@@ -7551,6 +9343,13 @@
    "seconds": 129,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -7581,6 +9380,13 @@
    "seconds": 1384,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     5
    ],
@@ -7614,6 +9420,13 @@
    "seconds": 621,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -7647,6 +9460,13 @@
    "seconds": 3161,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -7678,6 +9498,13 @@
    "seconds": 1418,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -7708,6 +9535,13 @@
    "seconds": 176,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -7737,6 +9571,13 @@
    "seconds": 962,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -7765,6 +9606,13 @@
    "seconds": 1521,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -7796,6 +9644,13 @@
    "seconds": 381,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -7827,6 +9682,13 @@
    "seconds": 2674,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -7857,6 +9719,13 @@
    "seconds": 535,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -7886,6 +9755,13 @@
    "seconds": 3075,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3,
     3
@@ -7929,6 +9805,13 @@
    "seconds": 3197,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -7960,6 +9843,13 @@
    "seconds": 299,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
    "scores": [
     3
    ],
@@ -7991,6 +9881,13 @@
    "seconds": 574,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3,
     3
@@ -8031,6 +9928,13 @@
    "seconds": 161,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
    "scores": [
     2
    ],
@@ -8057,6 +9961,13 @@
    "seconds": 1778,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -8090,6 +10001,13 @@
    "seconds": 174,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
    "scores": [
     2
    ],
@@ -8116,6 +10034,13 @@
    "seconds": 271,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
    "scores": [
     2
    ],
@@ -8145,6 +10070,13 @@
    "seconds": 650,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
    "scores": [
     3
    ],
@@ -8176,6 +10108,13 @@
    "seconds": 221,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
    "scores": [
     2
    ],
@@ -8203,6 +10142,13 @@
    "seconds": 127,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
    "scores": [
     1
    ],
@@ -8232,6 +10178,13 @@
    "seconds": 333,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
    "scores": [
     2
    ],
@@ -8260,6 +10213,13 @@
    "seconds": 1934,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -8289,6 +10249,13 @@
    "seconds": 718,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -8323,6 +10290,13 @@
    "seconds": 412,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
    "scores": [
     3,
     4
@@ -8363,6 +10337,13 @@
    "seconds": 528,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
    "scores": [
     2
    ],
@@ -8389,6 +10370,13 @@
    "seconds": 1742,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
    "scores": [
     4
    ],
@@ -8420,6 +10408,13 @@
    "seconds": 150,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
    "scores": [
     2
    ],
@@ -8448,6 +10443,13 @@
    "seconds": 2005,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -8477,6 +10479,13 @@
    "seconds": 2086,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -8507,6 +10516,13 @@
    "seconds": 829,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
    "scores": [
     3
    ],
@@ -8537,6 +10553,13 @@
    "seconds": 244,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -8566,6 +10589,13 @@
    "seconds": 329,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
    "scores": [
     3
    ],
@@ -8594,6 +10624,13 @@
    "seconds": 2924,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -8623,6 +10660,13 @@
    "seconds": 615,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -8650,6 +10694,13 @@
    "seconds": 146,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
    "scores": [
     2
    ],
@@ -8677,6 +10728,13 @@
    "seconds": 431,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -8710,6 +10768,13 @@
    "seconds": 772,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3,
     3
@@ -8752,6 +10817,13 @@
    "seconds": 749,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
    "scores": [
     3
    ],
@@ -8784,6 +10856,13 @@
    "seconds": 254,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
    "scores": [
     3
    ],
@@ -8815,6 +10894,13 @@
    "seconds": 3714,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -8845,6 +10931,13 @@
    "seconds": 2058,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -8879,6 +10972,13 @@
    "seconds": 880,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4,
     4
@@ -8920,6 +11020,13 @@
    "seconds": 2076,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -8950,6 +11057,13 @@
    "seconds": 447,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -8982,6 +11096,13 @@
    "seconds": 2516,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -9014,6 +11135,13 @@
    "seconds": 2903,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -9046,6 +11174,13 @@
    "seconds": 236,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -9078,6 +11213,13 @@
    "seconds": 696,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -9108,6 +11250,13 @@
    "seconds": 3057,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     4
    ],
@@ -9141,6 +11290,13 @@
    "seconds": 2551,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -9173,6 +11329,13 @@
    "seconds": 2886,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -9205,6 +11368,13 @@
    "seconds": 3648,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     3
    ],
@@ -9237,6 +11407,13 @@
    "seconds": 214,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
    "scores": [
     1
    ],
@@ -9263,6 +11440,13 @@
    "seconds": 444,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 39
+   },
    "scores": [
     3
    ],
@@ -9295,6 +11479,13 @@
    "seconds": 339,
    "honoured": true,
    "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 18
+   },
    "scores": [
     3
    ],

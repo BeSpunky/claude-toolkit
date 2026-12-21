@@ -1,0 +1,8238 @@
+{
+ "v-soft-light.fable-medium.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 1029,
+   "canvases": 0,
+   "textChars": 135,
+   "screenshotBytes": 1708533,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 1028,
+   "canvases": 0,
+   "textChars": 103,
+   "screenshotBytes": 451071,
+   "blank": false
+  }
+ },
+ "v-soft-light.fable-high.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 25,
+   "overflowX": false,
+   "visibleElements": 58,
+   "canvases": 1,
+   "textChars": 212,
+   "screenshotBytes": 1989948,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 57,
+   "canvases": 1,
+   "textChars": 172,
+   "screenshotBytes": 460155,
+   "blank": false
+  }
+ },
+ "v-soft-light.fable-xhigh.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 46,
+   "canvases": 1,
+   "textChars": 132,
+   "screenshotBytes": 1624964,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 44,
+   "canvases": 1,
+   "textChars": 102,
+   "screenshotBytes": 414265,
+   "blank": false
+  }
+ },
+ "v-soft-light.fable-max.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 62,
+   "canvases": 2,
+   "textChars": 201,
+   "screenshotBytes": 925525,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 54,
+   "canvases": 2,
+   "textChars": 121,
+   "screenshotBytes": 255032,
+   "blank": false
+  }
+ },
+ "v-soft-light.opus-medium.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 56,
+   "overflowX": false,
+   "visibleElements": 2252,
+   "canvases": 0,
+   "textChars": 164,
+   "screenshotBytes": 1588294,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 989,
+   "canvases": 0,
+   "textChars": 160,
+   "screenshotBytes": 406254,
+   "blank": false
+  }
+ },
+ "v-soft-light.opus-high.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 67,
+   "canvases": 3,
+   "textChars": 164,
+   "screenshotBytes": 1263556,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 65,
+   "canvases": 3,
+   "textChars": 113,
+   "screenshotBytes": 344681,
+   "blank": false
+  }
+ },
+ "v-soft-light.opus-xhigh.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 9,
+   "overflowX": false,
+   "visibleElements": 63,
+   "canvases": 1,
+   "textChars": 205,
+   "screenshotBytes": 1607202,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 26,
+   "overflowX": false,
+   "visibleElements": 58,
+   "canvases": 1,
+   "textChars": 160,
+   "screenshotBytes": 383127,
+   "blank": false
+  }
+ },
+ "v-soft-light.opus-max.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 8,
+   "overflowX": false,
+   "visibleElements": 40,
+   "canvases": 3,
+   "textChars": 211,
+   "screenshotBytes": 1613030,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 22,
+   "overflowX": false,
+   "visibleElements": 34,
+   "canvases": 3,
+   "textChars": 162,
+   "screenshotBytes": 397909,
+   "blank": false
+  }
+ },
+ "v-soft-light.sonnet-medium.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 26,
+   "overflowX": false,
+   "visibleElements": 557,
+   "canvases": 0,
+   "textChars": 176,
+   "screenshotBytes": 1523584,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 555,
+   "canvases": 0,
+   "textChars": 132,
+   "screenshotBytes": 403741,
+   "blank": false
+  }
+ },
+ "v-soft-light.sonnet-high.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 53,
+   "overflowX": false,
+   "visibleElements": 453,
+   "canvases": 0,
+   "textChars": 175,
+   "screenshotBytes": 1470071,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 413,
+   "canvases": 0,
+   "textChars": 125,
+   "screenshotBytes": 400117,
+   "blank": false
+  }
+ },
+ "v-soft-light.sonnet-xhigh.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 553,
+   "canvases": 0,
+   "textChars": 177,
+   "screenshotBytes": 1605677,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 428,
+   "canvases": 0,
+   "textChars": 107,
+   "screenshotBytes": 440266,
+   "blank": false
+  }
+ },
+ "v-soft-light.haiku-medium.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 199,
+   "canvases": 0,
+   "textChars": 145,
+   "screenshotBytes": 274722,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 199,
+   "canvases": 0,
+   "textChars": 145,
+   "screenshotBytes": 97588,
+   "blank": false
+  }
+ },
+ "v-soft-light.haiku-high.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 157,
+   "canvases": 0,
+   "textChars": 95,
+   "screenshotBytes": 852862,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 139,
+   "canvases": 0,
+   "textChars": 95,
+   "screenshotBytes": 319377,
+   "blank": false
+  }
+ },
+ "v-soft-light.haiku-xhigh.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 53,
+   "overflowX": false,
+   "visibleElements": 274,
+   "canvases": 0,
+   "textChars": 191,
+   "screenshotBytes": 1299760,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 266,
+   "canvases": 0,
+   "textChars": 123,
+   "screenshotBytes": 350064,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.fable-medium.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 3,
+   "overflowX": false,
+   "visibleElements": 32,
+   "canvases": 1,
+   "textChars": 241,
+   "screenshotBytes": 916450,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 11,
+   "overflowX": false,
+   "visibleElements": 31,
+   "canvases": 1,
+   "textChars": 232,
+   "screenshotBytes": 290345,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.fable-high.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 4,
+   "overflowX": false,
+   "visibleElements": 44,
+   "canvases": 1,
+   "textChars": 109,
+   "screenshotBytes": 1062563,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 14,
+   "overflowX": false,
+   "visibleElements": 44,
+   "canvases": 1,
+   "textChars": 109,
+   "screenshotBytes": 327528,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.fable-xhigh.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 7,
+   "overflowX": false,
+   "visibleElements": 36,
+   "canvases": 2,
+   "textChars": 168,
+   "screenshotBytes": 759573,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 10,
+   "overflowX": false,
+   "visibleElements": 35,
+   "canvases": 2,
+   "textChars": 124,
+   "screenshotBytes": 239427,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.fable-max.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 17,
+   "overflowX": false,
+   "visibleElements": 50,
+   "canvases": 1,
+   "textChars": 163,
+   "screenshotBytes": 640511,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 39,
+   "overflowX": false,
+   "visibleElements": 48,
+   "canvases": 1,
+   "textChars": 129,
+   "screenshotBytes": 215376,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.opus-medium.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 10,
+   "overflowX": false,
+   "visibleElements": 46,
+   "canvases": 4,
+   "textChars": 387,
+   "screenshotBytes": 1330158,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 33,
+   "overflowX": false,
+   "visibleElements": 42,
+   "canvases": 4,
+   "textChars": 353,
+   "screenshotBytes": 352502,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.opus-high.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 25,
+   "overflowX": false,
+   "visibleElements": 42,
+   "canvases": 5,
+   "textChars": 309,
+   "screenshotBytes": 840530,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 40,
+   "canvases": 5,
+   "textChars": 284,
+   "screenshotBytes": 300036,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.opus-xhigh.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 4,
+   "overflowX": false,
+   "visibleElements": 53,
+   "canvases": 1,
+   "textChars": 370,
+   "screenshotBytes": 1449445,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 13,
+   "overflowX": false,
+   "visibleElements": 53,
+   "canvases": 1,
+   "textChars": 368,
+   "screenshotBytes": 368075,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.opus-max.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 7,
+   "overflowX": false,
+   "visibleElements": 41,
+   "canvases": 1,
+   "textChars": 165,
+   "screenshotBytes": 754558,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 30,
+   "overflowX": false,
+   "visibleElements": 38,
+   "canvases": 1,
+   "textChars": 131,
+   "screenshotBytes": 265699,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.sonnet-medium.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 20,
+   "canvases": 1,
+   "textChars": 124,
+   "screenshotBytes": 554399,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 19,
+   "canvases": 1,
+   "textChars": 91,
+   "screenshotBytes": 163760,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.sonnet-high.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 37,
+   "overflowX": false,
+   "visibleElements": 35,
+   "canvases": 5,
+   "textChars": 217,
+   "screenshotBytes": 1030639,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 46,
+   "overflowX": false,
+   "visibleElements": 31,
+   "canvases": 5,
+   "textChars": 178,
+   "screenshotBytes": 314618,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.sonnet-xhigh.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 39,
+   "canvases": 1,
+   "textChars": 143,
+   "screenshotBytes": 1153610,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 38,
+   "canvases": 1,
+   "textChars": 104,
+   "screenshotBytes": 315335,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.haiku-medium.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 49,
+   "overflowX": false,
+   "visibleElements": 20,
+   "canvases": 1,
+   "textChars": 162,
+   "screenshotBytes": 1163863,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 20,
+   "canvases": 1,
+   "textChars": 162,
+   "screenshotBytes": 315450,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.haiku-high.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 16,
+   "overflowX": false,
+   "visibleElements": 29,
+   "canvases": 2,
+   "textChars": 212,
+   "screenshotBytes": 1060076,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 29,
+   "canvases": 2,
+   "textChars": 212,
+   "screenshotBytes": 269435,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.haiku-xhigh.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 13,
+   "overflowX": false,
+   "visibleElements": 198,
+   "canvases": 0,
+   "textChars": 259,
+   "screenshotBytes": 675435,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 193,
+   "canvases": 0,
+   "textChars": 259,
+   "screenshotBytes": 166985,
+   "blank": false
+  }
+ },
+ "v-light-axis.fable-medium.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 40,
+   "overflowX": false,
+   "visibleElements": 107,
+   "canvases": 1,
+   "textChars": 536,
+   "screenshotBytes": 261954,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 107,
+   "canvases": 1,
+   "textChars": 536,
+   "screenshotBytes": 171705,
+   "blank": false
+  }
+ },
+ "v-light-axis.fable-high.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 31,
+   "overflowX": false,
+   "visibleElements": 120,
+   "canvases": 1,
+   "textChars": 1705,
+   "screenshotBytes": 566706,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 54,
+   "overflowX": false,
+   "visibleElements": 81,
+   "canvases": 1,
+   "textChars": 363,
+   "screenshotBytes": 222947,
+   "blank": false
+  }
+ },
+ "v-light-axis.fable-xhigh.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 35,
+   "overflowX": false,
+   "visibleElements": 109,
+   "canvases": 1,
+   "textChars": 478,
+   "screenshotBytes": 769748,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 54,
+   "overflowX": false,
+   "visibleElements": 108,
+   "canvases": 1,
+   "textChars": 475,
+   "screenshotBytes": 299626,
+   "blank": false
+  }
+ },
+ "v-light-axis.fable-max.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 91,
+   "canvases": 1,
+   "textChars": 905,
+   "screenshotBytes": 1035561,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 55,
+   "canvases": 1,
+   "textChars": 404,
+   "screenshotBytes": 312194,
+   "blank": false
+  }
+ },
+ "v-light-axis.opus-medium.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 29,
+   "overflowX": false,
+   "visibleElements": 102,
+   "canvases": 1,
+   "textChars": 1160,
+   "screenshotBytes": 124013,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 102,
+   "canvases": 1,
+   "textChars": 1160,
+   "screenshotBytes": 79560,
+   "blank": false
+  }
+ },
+ "v-light-axis.opus-high.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 12,
+   "overflowX": false,
+   "visibleElements": 11,
+   "canvases": 1,
+   "textChars": 173,
+   "screenshotBytes": 594743,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 38,
+   "overflowX": false,
+   "visibleElements": 11,
+   "canvases": 1,
+   "textChars": 118,
+   "screenshotBytes": 321636,
+   "blank": false
+  }
+ },
+ "v-light-axis.opus-xhigh.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 5,
+   "overflowX": false,
+   "visibleElements": 142,
+   "canvases": 2,
+   "textChars": 3037,
+   "screenshotBytes": 422114,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 15,
+   "overflowX": false,
+   "visibleElements": 142,
+   "canvases": 2,
+   "textChars": 3036,
+   "screenshotBytes": 299941,
+   "blank": false
+  }
+ },
+ "v-light-axis.opus-max.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 33,
+   "overflowX": false,
+   "visibleElements": 109,
+   "canvases": 1,
+   "textChars": 1318,
+   "screenshotBytes": 379183,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 58,
+   "overflowX": false,
+   "visibleElements": 109,
+   "canvases": 1,
+   "textChars": 1315,
+   "screenshotBytes": 198311,
+   "blank": false
+  }
+ },
+ "v-light-axis.sonnet-medium.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 52,
+   "overflowX": false,
+   "visibleElements": 68,
+   "canvases": 1,
+   "textChars": 430,
+   "screenshotBytes": 188254,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 68,
+   "canvases": 1,
+   "textChars": 430,
+   "screenshotBytes": 92535,
+   "blank": false
+  }
+ },
+ "v-light-axis.sonnet-high.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 15,
+   "overflowX": false,
+   "visibleElements": 8,
+   "canvases": 1,
+   "textChars": 1449,
+   "screenshotBytes": 599874,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 28,
+   "overflowX": false,
+   "visibleElements": 8,
+   "canvases": 1,
+   "textChars": 1449,
+   "screenshotBytes": 282995,
+   "blank": false
+  }
+ },
+ "v-light-axis.sonnet-xhigh.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 11,
+   "canvases": 1,
+   "textChars": 1179,
+   "screenshotBytes": 434638,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 11,
+   "canvases": 1,
+   "textChars": 1178,
+   "screenshotBytes": 235372,
+   "blank": false
+  }
+ },
+ "v-light-axis.haiku-medium.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 72,
+   "canvases": 1,
+   "textChars": 472,
+   "screenshotBytes": 178375,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 72,
+   "canvases": 1,
+   "textChars": 471,
+   "screenshotBytes": 127515,
+   "blank": false
+  }
+ },
+ "v-light-axis.haiku-high.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 5,
+   "canvases": 1,
+   "textChars": 77,
+   "screenshotBytes": 156869,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 5,
+   "canvases": 1,
+   "textChars": 76,
+   "screenshotBytes": 125964,
+   "blank": false
+  }
+ },
+ "v-light-axis.haiku-xhigh.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 100,
+   "canvases": 1,
+   "textChars": 551,
+   "screenshotBytes": 256561,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 99,
+   "canvases": 1,
+   "textChars": 525,
+   "screenshotBytes": 184669,
+   "blank": false
+  }
+ },
+ "v-rose-home.fable-medium.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 72,
+   "canvases": 1,
+   "textChars": 436,
+   "screenshotBytes": 791855,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 72,
+   "canvases": 1,
+   "textChars": 436,
+   "screenshotBytes": 412785,
+   "blank": false
+  }
+ },
+ "v-rose-home.fable-high.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 82,
+   "canvases": 1,
+   "textChars": 354,
+   "screenshotBytes": 927050,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 82,
+   "canvases": 1,
+   "textChars": 354,
+   "screenshotBytes": 478052,
+   "blank": false
+  }
+ },
+ "v-rose-home.fable-xhigh.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 75,
+   "canvases": 1,
+   "textChars": 247,
+   "screenshotBytes": 1037849,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 75,
+   "canvases": 1,
+   "textChars": 247,
+   "screenshotBytes": 504193,
+   "blank": false
+  }
+ },
+ "v-rose-home.fable-max.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 81,
+   "canvases": 1,
+   "textChars": 311,
+   "screenshotBytes": 957378,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 81,
+   "canvases": 1,
+   "textChars": 311,
+   "screenshotBytes": 461688,
+   "blank": false
+  }
+ },
+ "v-rose-home.opus-medium.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 59,
+   "overflowX": false,
+   "visibleElements": 89,
+   "canvases": 1,
+   "textChars": 372,
+   "screenshotBytes": 785459,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 89,
+   "canvases": 1,
+   "textChars": 372,
+   "screenshotBytes": 368701,
+   "blank": false
+  }
+ },
+ "v-rose-home.opus-high.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 74,
+   "canvases": 1,
+   "textChars": 193,
+   "screenshotBytes": 715772,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 73,
+   "canvases": 1,
+   "textChars": 193,
+   "screenshotBytes": 330553,
+   "blank": false
+  }
+ },
+ "v-rose-home.opus-xhigh.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 93,
+   "canvases": 1,
+   "textChars": 400,
+   "screenshotBytes": 825089,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 92,
+   "canvases": 1,
+   "textChars": 400,
+   "screenshotBytes": 393667,
+   "blank": false
+  }
+ },
+ "v-rose-home.opus-max.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 104,
+   "canvases": 2,
+   "textChars": 251,
+   "screenshotBytes": 873626,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 102,
+   "canvases": 2,
+   "textChars": 251,
+   "screenshotBytes": 398994,
+   "blank": false
+  }
+ },
+ "v-rose-home.sonnet-medium.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 41,
+   "canvases": 1,
+   "textChars": 222,
+   "screenshotBytes": 314281,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 41,
+   "canvases": 1,
+   "textChars": 222,
+   "screenshotBytes": 262027,
+   "blank": false
+  }
+ },
+ "v-rose-home.sonnet-high.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 73,
+   "canvases": 1,
+   "textChars": 346,
+   "screenshotBytes": 649541,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 73,
+   "canvases": 1,
+   "textChars": 346,
+   "screenshotBytes": 392348,
+   "blank": false
+  }
+ },
+ "v-rose-home.sonnet-xhigh.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 79,
+   "canvases": 2,
+   "textChars": 218,
+   "screenshotBytes": 867291,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 79,
+   "canvases": 2,
+   "textChars": 218,
+   "screenshotBytes": 533483,
+   "blank": false
+  }
+ },
+ "v-rose-home.haiku-medium.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 28,
+   "canvases": 1,
+   "textChars": 80,
+   "screenshotBytes": 211214,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 28,
+   "canvases": 1,
+   "textChars": 80,
+   "screenshotBytes": 187415,
+   "blank": false
+  }
+ },
+ "v-rose-home.haiku-high.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 40,
+   "canvases": 1,
+   "textChars": 101,
+   "screenshotBytes": 323343,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 40,
+   "canvases": 1,
+   "textChars": 101,
+   "screenshotBytes": 288649,
+   "blank": false
+  }
+ },
+ "v-rose-home.haiku-xhigh.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 24,
+   "canvases": 1,
+   "textChars": 83,
+   "screenshotBytes": 326774,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 24,
+   "canvases": 1,
+   "textChars": 83,
+   "screenshotBytes": 286964,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.fable-medium.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 32,
+   "overflowX": false,
+   "visibleElements": 205,
+   "canvases": 0,
+   "textChars": 1146,
+   "screenshotBytes": 682188,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 34,
+   "overflowX": false,
+   "visibleElements": 205,
+   "canvases": 0,
+   "textChars": 1146,
+   "screenshotBytes": 248130,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.fable-high.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 259,
+   "canvases": 0,
+   "textChars": 915,
+   "screenshotBytes": 569750,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 258,
+   "canvases": 0,
+   "textChars": 915,
+   "screenshotBytes": 285096,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.fable-xhigh.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 17,
+   "overflowX": false,
+   "visibleElements": 223,
+   "canvases": 0,
+   "textChars": 1277,
+   "screenshotBytes": 586074,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 17,
+   "overflowX": false,
+   "visibleElements": 223,
+   "canvases": 0,
+   "textChars": 1277,
+   "screenshotBytes": 258804,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.fable-max.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 46,
+   "overflowX": false,
+   "visibleElements": 270,
+   "canvases": 1,
+   "textChars": 823,
+   "screenshotBytes": 722108,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 56,
+   "overflowX": false,
+   "visibleElements": 262,
+   "canvases": 1,
+   "textChars": 818,
+   "screenshotBytes": 422524,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.opus-medium.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 198,
+   "canvases": 1,
+   "textChars": 1366,
+   "screenshotBytes": 538512,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 198,
+   "canvases": 1,
+   "textChars": 1366,
+   "screenshotBytes": 309924,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.opus-high.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 252,
+   "canvases": 1,
+   "textChars": 755,
+   "screenshotBytes": 790444,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 252,
+   "canvases": 1,
+   "textChars": 755,
+   "screenshotBytes": 327909,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.opus-xhigh.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 239,
+   "canvases": 1,
+   "textChars": 647,
+   "screenshotBytes": 935450,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 228,
+   "canvases": 1,
+   "textChars": 642,
+   "screenshotBytes": 433121,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.opus-max.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 42,
+   "overflowX": false,
+   "visibleElements": 313,
+   "canvases": 1,
+   "textChars": 1087,
+   "screenshotBytes": 1087145,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 39,
+   "overflowX": false,
+   "visibleElements": 286,
+   "canvases": 1,
+   "textChars": 777,
+   "screenshotBytes": 489754,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.sonnet-medium.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 33,
+   "overflowX": false,
+   "visibleElements": 191,
+   "canvases": 0,
+   "textChars": 1003,
+   "screenshotBytes": 706132,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 36,
+   "overflowX": false,
+   "visibleElements": 191,
+   "canvases": 0,
+   "textChars": 1003,
+   "screenshotBytes": 402464,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.sonnet-high.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 46,
+   "overflowX": false,
+   "visibleElements": 200,
+   "canvases": 2,
+   "textChars": 609,
+   "screenshotBytes": 637319,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 200,
+   "canvases": 2,
+   "textChars": 609,
+   "screenshotBytes": 307582,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.sonnet-xhigh.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 189,
+   "canvases": 1,
+   "textChars": 632,
+   "screenshotBytes": 830617,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 189,
+   "canvases": 1,
+   "textChars": 632,
+   "screenshotBytes": 390225,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.haiku-medium.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 67,
+   "canvases": 0,
+   "textChars": 540,
+   "screenshotBytes": 252405,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 67,
+   "canvases": 0,
+   "textChars": 540,
+   "screenshotBytes": 219805,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.haiku-high.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 67,
+   "canvases": 0,
+   "textChars": 565,
+   "screenshotBytes": 508871,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 67,
+   "canvases": 0,
+   "textChars": 565,
+   "screenshotBytes": 224698,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.haiku-xhigh.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 152,
+   "canvases": 0,
+   "textChars": 1071,
+   "screenshotBytes": 682654,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 152,
+   "canvases": 0,
+   "textChars": 1071,
+   "screenshotBytes": 297400,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.fable-medium.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 427,
+   "canvases": 0,
+   "textChars": 2267,
+   "screenshotBytes": 138396,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 422,
+   "canvases": 0,
+   "textChars": 2357,
+   "screenshotBytes": 72671,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.fable-high.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 255,
+   "canvases": 0,
+   "textChars": 2289,
+   "screenshotBytes": 132910,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 255,
+   "canvases": 0,
+   "textChars": 2308,
+   "screenshotBytes": 63055,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.fable-xhigh.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 262,
+   "canvases": 0,
+   "textChars": 2108,
+   "screenshotBytes": 132572,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 262,
+   "canvases": 0,
+   "textChars": 2417,
+   "screenshotBytes": 74087,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.fable-max.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 537,
+   "canvases": 0,
+   "textChars": 2280,
+   "screenshotBytes": 197502,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 519,
+   "canvases": 0,
+   "textChars": 2205,
+   "screenshotBytes": 80844,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.opus-medium.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 507,
+   "canvases": 0,
+   "textChars": 3146,
+   "screenshotBytes": 161726,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 506,
+   "canvases": 0,
+   "textChars": 3087,
+   "screenshotBytes": 73088,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.opus-high.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 485,
+   "canvases": 0,
+   "textChars": 2893,
+   "screenshotBytes": 156789,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 485,
+   "canvases": 0,
+   "textChars": 2894,
+   "screenshotBytes": 76374,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.opus-xhigh.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 362,
+   "canvases": 0,
+   "textChars": 3609,
+   "screenshotBytes": 134735,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 361,
+   "canvases": 0,
+   "textChars": 3855,
+   "screenshotBytes": 75283,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.opus-max.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 518,
+   "canvases": 0,
+   "textChars": 3394,
+   "screenshotBytes": 160003,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 496,
+   "canvases": 0,
+   "textChars": 3349,
+   "screenshotBytes": 91392,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.sonnet-medium.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 256,
+   "canvases": 0,
+   "textChars": 1220,
+   "screenshotBytes": 107219,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 270,
+   "canvases": 0,
+   "textChars": 1220,
+   "screenshotBytes": 74386,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.sonnet-high.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 363,
+   "canvases": 0,
+   "textChars": 2573,
+   "screenshotBytes": 165839,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 365,
+   "canvases": 0,
+   "textChars": 2601,
+   "screenshotBytes": 87358,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.sonnet-xhigh.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 575,
+   "canvases": 0,
+   "textChars": 2737,
+   "screenshotBytes": 205627,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 305,
+   "canvases": 0,
+   "textChars": 2769,
+   "screenshotBytes": 95290,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.haiku-medium.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 131,
+   "canvases": 0,
+   "textChars": 937,
+   "screenshotBytes": 88204,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 131,
+   "canvases": 0,
+   "textChars": 937,
+   "screenshotBytes": 59348,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.haiku-high.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 167,
+   "canvases": 0,
+   "textChars": 1504,
+   "screenshotBytes": 132985,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 166,
+   "canvases": 0,
+   "textChars": 1504,
+   "screenshotBytes": 73460,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.haiku-xhigh.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 239,
+   "canvases": 0,
+   "textChars": 1660,
+   "screenshotBytes": 105407,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 235,
+   "canvases": 0,
+   "textChars": 1620,
+   "screenshotBytes": 75914,
+   "blank": false
+  }
+ },
+ "v-crane-icon.fable-medium.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 34,
+   "overflowX": false,
+   "visibleElements": 587,
+   "canvases": 0,
+   "textChars": 1469,
+   "screenshotBytes": 185946,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 551,
+   "canvases": 0,
+   "textChars": 1439,
+   "screenshotBytes": 93854,
+   "blank": false
+  }
+ },
+ "v-crane-icon.fable-high.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 214,
+   "canvases": 0,
+   "textChars": 1830,
+   "screenshotBytes": 925669,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 183,
+   "canvases": 0,
+   "textChars": 1685,
+   "screenshotBytes": 254298,
+   "blank": false
+  }
+ },
+ "v-crane-icon.fable-xhigh.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 275,
+   "canvases": 0,
+   "textChars": 2122,
+   "screenshotBytes": 700971,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 225,
+   "canvases": 0,
+   "textChars": 2011,
+   "screenshotBytes": 293344,
+   "blank": false
+  }
+ },
+ "v-crane-icon.fable-max.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 222,
+   "canvases": 0,
+   "textChars": 1901,
+   "screenshotBytes": 347666,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 216,
+   "canvases": 0,
+   "textChars": 1888,
+   "screenshotBytes": 132810,
+   "blank": false
+  }
+ },
+ "v-crane-icon.opus-medium.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 18,
+   "overflowX": false,
+   "visibleElements": 623,
+   "canvases": 0,
+   "textChars": 1258,
+   "screenshotBytes": 595354,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 50,
+   "overflowX": false,
+   "visibleElements": 586,
+   "canvases": 0,
+   "textChars": 1172,
+   "screenshotBytes": 283894,
+   "blank": false
+  }
+ },
+ "v-crane-icon.opus-high.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 818,
+   "canvases": 2,
+   "textChars": 2325,
+   "screenshotBytes": 810831,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 744,
+   "canvases": 2,
+   "textChars": 2283,
+   "screenshotBytes": 171511,
+   "blank": false
+  }
+ },
+ "v-crane-icon.opus-xhigh.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 23,
+   "overflowX": false,
+   "visibleElements": 315,
+   "canvases": 2,
+   "textChars": 2655,
+   "screenshotBytes": 1220892,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 54,
+   "overflowX": false,
+   "visibleElements": 279,
+   "canvases": 2,
+   "textChars": 2520,
+   "screenshotBytes": 391856,
+   "blank": false
+  }
+ },
+ "v-crane-icon.opus-max.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 383,
+   "canvases": 0,
+   "textChars": 2601,
+   "screenshotBytes": 915047,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 343,
+   "canvases": 0,
+   "textChars": 2517,
+   "screenshotBytes": 255260,
+   "blank": false
+  }
+ },
+ "v-crane-icon.sonnet-medium.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 189,
+   "canvases": 0,
+   "textChars": 1124,
+   "screenshotBytes": 139095,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 189,
+   "canvases": 0,
+   "textChars": 1124,
+   "screenshotBytes": 73864,
+   "blank": false
+  }
+ },
+ "v-crane-icon.sonnet-high.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 37,
+   "overflowX": false,
+   "visibleElements": 738,
+   "canvases": 0,
+   "textChars": 2045,
+   "screenshotBytes": 133991,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 716,
+   "canvases": 0,
+   "textChars": 2045,
+   "screenshotBytes": 82782,
+   "blank": false
+  }
+ },
+ "v-crane-icon.sonnet-xhigh.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 321,
+   "canvases": 0,
+   "textChars": 2407,
+   "screenshotBytes": 319151,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 292,
+   "canvases": 0,
+   "textChars": 2376,
+   "screenshotBytes": 90037,
+   "blank": false
+  }
+ },
+ "v-crane-icon.haiku-medium.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 69,
+   "canvases": 0,
+   "textChars": 429,
+   "screenshotBytes": 60999,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 69,
+   "canvases": 0,
+   "textChars": 429,
+   "screenshotBytes": 40511,
+   "blank": false
+  }
+ },
+ "v-crane-icon.haiku-high.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 100,
+   "canvases": 0,
+   "textChars": 441,
+   "screenshotBytes": 81069,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 100,
+   "canvases": 0,
+   "textChars": 441,
+   "screenshotBytes": 52653,
+   "blank": false
+  }
+ },
+ "v-crane-icon.haiku-xhigh.r1": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 156,
+   "canvases": 0,
+   "textChars": 1078,
+   "screenshotBytes": 75040,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 152,
+   "canvases": 0,
+   "textChars": 1078,
+   "screenshotBytes": 51006,
+   "blank": false
+  }
+ },
+ "v-soft-light.fable-medium.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 17,
+   "overflowX": false,
+   "visibleElements": 46,
+   "canvases": 1,
+   "textChars": 179,
+   "screenshotBytes": 1349225,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 35,
+   "overflowX": false,
+   "visibleElements": 39,
+   "canvases": 1,
+   "textChars": 127,
+   "screenshotBytes": 384683,
+   "blank": false
+  }
+ },
+ "v-soft-light.fable-high.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 44,
+   "canvases": 2,
+   "textChars": 211,
+   "screenshotBytes": 1377388,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 36,
+   "canvases": 2,
+   "textChars": 138,
+   "screenshotBytes": 421285,
+   "blank": false
+  }
+ },
+ "v-soft-light.fable-xhigh.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 62,
+   "canvases": 1,
+   "textChars": 209,
+   "screenshotBytes": 1899132,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 56,
+   "canvases": 1,
+   "textChars": 105,
+   "screenshotBytes": 490176,
+   "blank": false
+  }
+ },
+ "v-soft-light.fable-max.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 62,
+   "canvases": 3,
+   "textChars": 188,
+   "screenshotBytes": 2251919,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 60,
+   "canvases": 3,
+   "textChars": 162,
+   "screenshotBytes": 518005,
+   "blank": false
+  }
+ },
+ "v-soft-light.opus-medium.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 58,
+   "overflowX": false,
+   "visibleElements": 1321,
+   "canvases": 0,
+   "textChars": 131,
+   "screenshotBytes": 1736500,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 1087,
+   "canvases": 0,
+   "textChars": 122,
+   "screenshotBytes": 439302,
+   "blank": false
+  }
+ },
+ "v-soft-light.opus-high.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 56,
+   "canvases": 1,
+   "textChars": 210,
+   "screenshotBytes": 1623475,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 50,
+   "canvases": 1,
+   "textChars": 132,
+   "screenshotBytes": 424899,
+   "blank": false
+  }
+ },
+ "v-soft-light.opus-xhigh.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 42,
+   "overflowX": false,
+   "visibleElements": 1896,
+   "canvases": 0,
+   "textChars": 122,
+   "screenshotBytes": 2034772,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 1638,
+   "canvases": 0,
+   "textChars": 122,
+   "screenshotBytes": 525286,
+   "blank": false
+  }
+ },
+ "v-soft-light.opus-max.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 6,
+   "overflowX": false,
+   "visibleElements": 50,
+   "canvases": 2,
+   "textChars": 91,
+   "screenshotBytes": 1425381,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 21,
+   "overflowX": false,
+   "visibleElements": 48,
+   "canvases": 2,
+   "textChars": 82,
+   "screenshotBytes": 361730,
+   "blank": false
+  }
+ },
+ "v-soft-light.sonnet-medium.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 39,
+   "overflowX": false,
+   "visibleElements": 522,
+   "canvases": 0,
+   "textChars": 101,
+   "screenshotBytes": 2108745,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 410,
+   "canvases": 0,
+   "textChars": 80,
+   "screenshotBytes": 497078,
+   "blank": false
+  }
+ },
+ "v-soft-light.sonnet-high.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 1337,
+   "canvases": 0,
+   "textChars": 143,
+   "screenshotBytes": 1824334,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 1312,
+   "canvases": 0,
+   "textChars": 75,
+   "screenshotBytes": 473914,
+   "blank": false
+  }
+ },
+ "v-soft-light.sonnet-xhigh.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 577,
+   "canvases": 0,
+   "textChars": 90,
+   "screenshotBytes": 1162003,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 544,
+   "canvases": 0,
+   "textChars": 81,
+   "screenshotBytes": 336559,
+   "blank": false
+  }
+ },
+ "v-soft-light.haiku-medium.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 51,
+   "overflowX": false,
+   "visibleElements": 137,
+   "canvases": 0,
+   "textChars": 149,
+   "screenshotBytes": 1381692,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": true,
+   "visibleElements": 137,
+   "canvases": 0,
+   "textChars": 149,
+   "screenshotBytes": 357681,
+   "blank": false
+  }
+ },
+ "v-soft-light.haiku-high.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 318,
+   "canvases": 0,
+   "textChars": 208,
+   "screenshotBytes": 470633,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 318,
+   "canvases": 0,
+   "textChars": 208,
+   "screenshotBytes": 184098,
+   "blank": false
+  }
+ },
+ "v-soft-light.haiku-xhigh.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 260,
+   "canvases": 0,
+   "textChars": 209,
+   "screenshotBytes": 1179255,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 254,
+   "canvases": 0,
+   "textChars": 209,
+   "screenshotBytes": 412848,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.fable-medium.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 7,
+   "overflowX": false,
+   "visibleElements": 35,
+   "canvases": 1,
+   "textChars": 338,
+   "screenshotBytes": 376929,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 19,
+   "overflowX": false,
+   "visibleElements": 35,
+   "canvases": 1,
+   "textChars": 336,
+   "screenshotBytes": 200454,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.fable-high.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 10,
+   "overflowX": false,
+   "visibleElements": 43,
+   "canvases": 4,
+   "textChars": 177,
+   "screenshotBytes": 972856,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 27,
+   "overflowX": false,
+   "visibleElements": 39,
+   "canvases": 4,
+   "textChars": 148,
+   "screenshotBytes": 364810,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.fable-xhigh.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 15,
+   "overflowX": false,
+   "visibleElements": 35,
+   "canvases": 1,
+   "textChars": 128,
+   "screenshotBytes": 563236,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 33,
+   "overflowX": false,
+   "visibleElements": 34,
+   "canvases": 1,
+   "textChars": 103,
+   "screenshotBytes": 207089,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.fable-max.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 7,
+   "overflowX": false,
+   "visibleElements": 27,
+   "canvases": 1,
+   "textChars": 79,
+   "screenshotBytes": 1058812,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 9,
+   "overflowX": false,
+   "visibleElements": 27,
+   "canvases": 1,
+   "textChars": 79,
+   "screenshotBytes": 322068,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.opus-medium.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 10,
+   "overflowX": false,
+   "visibleElements": 47,
+   "canvases": 1,
+   "textChars": 355,
+   "screenshotBytes": 910652,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 28,
+   "overflowX": false,
+   "visibleElements": 47,
+   "canvases": 1,
+   "textChars": 342,
+   "screenshotBytes": 281693,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.opus-high.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 16,
+   "overflowX": false,
+   "visibleElements": 63,
+   "canvases": 4,
+   "textChars": 134,
+   "screenshotBytes": 770832,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 54,
+   "overflowX": false,
+   "visibleElements": 63,
+   "canvases": 4,
+   "textChars": 112,
+   "screenshotBytes": 314547,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.opus-xhigh.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 6,
+   "overflowX": false,
+   "visibleElements": 45,
+   "canvases": 1,
+   "textChars": 170,
+   "screenshotBytes": 1062911,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 17,
+   "overflowX": false,
+   "visibleElements": 45,
+   "canvases": 1,
+   "textChars": 168,
+   "screenshotBytes": 285297,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.opus-max.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 6,
+   "overflowX": false,
+   "visibleElements": 41,
+   "canvases": 1,
+   "textChars": 194,
+   "screenshotBytes": 620522,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 14,
+   "overflowX": false,
+   "visibleElements": 39,
+   "canvases": 1,
+   "textChars": 148,
+   "screenshotBytes": 208790,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.sonnet-medium.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 28,
+   "canvases": 1,
+   "textChars": 215,
+   "screenshotBytes": 776646,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 27,
+   "canvases": 1,
+   "textChars": 207,
+   "screenshotBytes": 249942,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.sonnet-high.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 26,
+   "canvases": 1,
+   "textChars": 230,
+   "screenshotBytes": 764549,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 23,
+   "canvases": 1,
+   "textChars": 211,
+   "screenshotBytes": 228433,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.sonnet-xhigh.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 42,
+   "canvases": 6,
+   "textChars": 109,
+   "screenshotBytes": 1010700,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 39,
+   "canvases": 6,
+   "textChars": 76,
+   "screenshotBytes": 297236,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.haiku-medium.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 33,
+   "overflowX": false,
+   "visibleElements": 967,
+   "canvases": 0,
+   "textChars": 228,
+   "screenshotBytes": 531850,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 923,
+   "canvases": 0,
+   "textChars": 228,
+   "screenshotBytes": 141923,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.haiku-high.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 372,
+   "canvases": 2,
+   "textChars": 258,
+   "screenshotBytes": 858115,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 96,
+   "canvases": 2,
+   "textChars": 258,
+   "screenshotBytes": 222130,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.haiku-xhigh.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 37,
+   "overflowX": false,
+   "visibleElements": 167,
+   "canvases": 2,
+   "textChars": 114,
+   "screenshotBytes": 946053,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 66,
+   "canvases": 2,
+   "textChars": 114,
+   "screenshotBytes": 278749,
+   "blank": false
+  }
+ },
+ "v-light-axis.fable-medium.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 140,
+   "canvases": 1,
+   "textChars": 1099,
+   "screenshotBytes": 812177,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 140,
+   "canvases": 1,
+   "textChars": 1081,
+   "screenshotBytes": 260481,
+   "blank": false
+  }
+ },
+ "v-light-axis.fable-high.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 55,
+   "overflowX": false,
+   "visibleElements": 15,
+   "canvases": 1,
+   "textChars": 149,
+   "screenshotBytes": 234524,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 15,
+   "canvases": 1,
+   "textChars": 147,
+   "screenshotBytes": 141411,
+   "blank": false
+  }
+ },
+ "v-light-axis.fable-xhigh.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 41,
+   "overflowX": false,
+   "visibleElements": 52,
+   "canvases": 1,
+   "textChars": 443,
+   "screenshotBytes": 394303,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 51,
+   "canvases": 1,
+   "textChars": 413,
+   "screenshotBytes": 176433,
+   "blank": false
+  }
+ },
+ "v-light-axis.fable-max.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 29,
+   "overflowX": false,
+   "visibleElements": 45,
+   "canvases": 1,
+   "textChars": 1236,
+   "screenshotBytes": 786389,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 44,
+   "canvases": 1,
+   "textChars": 1233,
+   "screenshotBytes": 335130,
+   "blank": false
+  }
+ },
+ "v-light-axis.opus-medium.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 38,
+   "overflowX": false,
+   "visibleElements": 140,
+   "canvases": 1,
+   "textChars": 1893,
+   "screenshotBytes": 275153,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 108,
+   "canvases": 1,
+   "textChars": 1704,
+   "screenshotBytes": 159088,
+   "blank": false
+  }
+ },
+ "v-light-axis.opus-high.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 15,
+   "overflowX": false,
+   "visibleElements": 131,
+   "canvases": 1,
+   "textChars": 1035,
+   "screenshotBytes": 746370,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 41,
+   "overflowX": false,
+   "visibleElements": 131,
+   "canvases": 1,
+   "textChars": 959,
+   "screenshotBytes": 340503,
+   "blank": false
+  }
+ },
+ "v-light-axis.opus-xhigh.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 21,
+   "overflowX": false,
+   "visibleElements": 151,
+   "canvases": 1,
+   "textChars": 1471,
+   "screenshotBytes": 1251120,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 42,
+   "overflowX": false,
+   "visibleElements": 148,
+   "canvases": 1,
+   "textChars": 1383,
+   "screenshotBytes": 351409,
+   "blank": false
+  }
+ },
+ "v-light-axis.opus-max.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 5,
+   "overflowX": false,
+   "visibleElements": 115,
+   "canvases": 1,
+   "textChars": 1073,
+   "screenshotBytes": 741980,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 16,
+   "overflowX": false,
+   "visibleElements": 112,
+   "canvases": 1,
+   "textChars": 1027,
+   "screenshotBytes": 337347,
+   "blank": false
+  }
+ },
+ "v-light-axis.sonnet-medium.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 53,
+   "overflowX": false,
+   "visibleElements": 4,
+   "canvases": 1,
+   "textChars": 54,
+   "screenshotBytes": 153935,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 4,
+   "canvases": 1,
+   "textChars": 54,
+   "screenshotBytes": 121315,
+   "blank": false
+  }
+ },
+ "v-light-axis.sonnet-high.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 11,
+   "canvases": 1,
+   "textChars": 1867,
+   "screenshotBytes": 711177,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 10,
+   "canvases": 1,
+   "textChars": 1805,
+   "screenshotBytes": 288983,
+   "blank": false
+  }
+ },
+ "v-light-axis.sonnet-xhigh.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 56,
+   "overflowX": false,
+   "visibleElements": 10,
+   "canvases": 1,
+   "textChars": 2534,
+   "screenshotBytes": 851898,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 10,
+   "canvases": 1,
+   "textChars": 2533,
+   "screenshotBytes": 306418,
+   "blank": false
+  }
+ },
+ "v-light-axis.haiku-medium.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 40,
+   "overflowX": false,
+   "visibleElements": 105,
+   "canvases": 1,
+   "textChars": 457,
+   "screenshotBytes": 323101,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 105,
+   "canvases": 1,
+   "textChars": 457,
+   "screenshotBytes": 176577,
+   "blank": false
+  }
+ },
+ "v-light-axis.haiku-high.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 48,
+   "overflowX": false,
+   "visibleElements": 41,
+   "canvases": 1,
+   "textChars": 926,
+   "screenshotBytes": 134173,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 10,
+   "canvases": 1,
+   "textChars": 541,
+   "screenshotBytes": 15898,
+   "blank": false
+  }
+ },
+ "v-light-axis.haiku-xhigh.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 53,
+   "overflowX": false,
+   "visibleElements": 7,
+   "canvases": 1,
+   "textChars": 81,
+   "screenshotBytes": 247247,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 6,
+   "canvases": 1,
+   "textChars": 63,
+   "screenshotBytes": 144718,
+   "blank": false
+  }
+ },
+ "v-rose-home.fable-medium.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 93,
+   "canvases": 1,
+   "textChars": 352,
+   "screenshotBytes": 804449,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 93,
+   "canvases": 1,
+   "textChars": 352,
+   "screenshotBytes": 388960,
+   "blank": false
+  }
+ },
+ "v-rose-home.fable-high.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 133,
+   "canvases": 1,
+   "textChars": 378,
+   "screenshotBytes": 817163,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 133,
+   "canvases": 1,
+   "textChars": 378,
+   "screenshotBytes": 436846,
+   "blank": false
+  }
+ },
+ "v-rose-home.fable-xhigh.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 78,
+   "canvases": 1,
+   "textChars": 306,
+   "screenshotBytes": 701308,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 78,
+   "canvases": 1,
+   "textChars": 306,
+   "screenshotBytes": 429016,
+   "blank": false
+  }
+ },
+ "v-rose-home.fable-max.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 139,
+   "canvases": 1,
+   "textChars": 272,
+   "screenshotBytes": 715785,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 139,
+   "canvases": 1,
+   "textChars": 272,
+   "screenshotBytes": 438604,
+   "blank": false
+  }
+ },
+ "v-rose-home.opus-medium.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 107,
+   "canvases": 1,
+   "textChars": 407,
+   "screenshotBytes": 775110,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 107,
+   "canvases": 1,
+   "textChars": 407,
+   "screenshotBytes": 391333,
+   "blank": false
+  }
+ },
+ "v-rose-home.opus-high.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 84,
+   "canvases": 1,
+   "textChars": 360,
+   "screenshotBytes": 800013,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 84,
+   "canvases": 1,
+   "textChars": 360,
+   "screenshotBytes": 420623,
+   "blank": false
+  }
+ },
+ "v-rose-home.opus-xhigh.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 76,
+   "canvases": 1,
+   "textChars": 174,
+   "screenshotBytes": 821547,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 75,
+   "canvases": 1,
+   "textChars": 174,
+   "screenshotBytes": 377381,
+   "blank": false
+  }
+ },
+ "v-rose-home.opus-max.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 93,
+   "canvases": 1,
+   "textChars": 171,
+   "screenshotBytes": 747067,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 93,
+   "canvases": 1,
+   "textChars": 171,
+   "screenshotBytes": 360734,
+   "blank": false
+  }
+ },
+ "v-rose-home.sonnet-medium.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 43,
+   "canvases": 1,
+   "textChars": 193,
+   "screenshotBytes": 360079,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 43,
+   "canvases": 1,
+   "textChars": 193,
+   "screenshotBytes": 312262,
+   "blank": false
+  }
+ },
+ "v-rose-home.sonnet-high.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 55,
+   "canvases": 1,
+   "textChars": 206,
+   "screenshotBytes": 673688,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 55,
+   "canvases": 1,
+   "textChars": 206,
+   "screenshotBytes": 340524,
+   "blank": false
+  }
+ },
+ "v-rose-home.sonnet-xhigh.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 112,
+   "canvases": 1,
+   "textChars": 311,
+   "screenshotBytes": 953672,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 112,
+   "canvases": 1,
+   "textChars": 311,
+   "screenshotBytes": 445805,
+   "blank": false
+  }
+ },
+ "v-rose-home.haiku-medium.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 32,
+   "canvases": 1,
+   "textChars": 108,
+   "screenshotBytes": 189312,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 32,
+   "canvases": 1,
+   "textChars": 108,
+   "screenshotBytes": 164300,
+   "blank": false
+  }
+ },
+ "v-rose-home.haiku-high.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 32,
+   "canvases": 1,
+   "textChars": 88,
+   "screenshotBytes": 573201,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 32,
+   "canvases": 1,
+   "textChars": 88,
+   "screenshotBytes": 334759,
+   "blank": false
+  }
+ },
+ "v-rose-home.haiku-xhigh.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 24,
+   "canvases": 1,
+   "textChars": 89,
+   "screenshotBytes": 261591,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 24,
+   "canvases": 1,
+   "textChars": 89,
+   "screenshotBytes": 230353,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.fable-medium.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 26,
+   "overflowX": false,
+   "visibleElements": 165,
+   "canvases": 0,
+   "textChars": 802,
+   "screenshotBytes": 567609,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 25,
+   "overflowX": false,
+   "visibleElements": 165,
+   "canvases": 0,
+   "textChars": 802,
+   "screenshotBytes": 225657,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.fable-high.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 311,
+   "canvases": 0,
+   "textChars": 1393,
+   "screenshotBytes": 727892,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 310,
+   "canvases": 0,
+   "textChars": 1393,
+   "screenshotBytes": 349375,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.fable-xhigh.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 232,
+   "canvases": 0,
+   "textChars": 893,
+   "screenshotBytes": 706700,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 232,
+   "canvases": 0,
+   "textChars": 893,
+   "screenshotBytes": 286238,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.fable-max.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 301,
+   "canvases": 0,
+   "textChars": 714,
+   "screenshotBytes": 720601,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 296,
+   "canvases": 0,
+   "textChars": 714,
+   "screenshotBytes": 371665,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.opus-medium.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 53,
+   "overflowX": false,
+   "visibleElements": 222,
+   "canvases": 1,
+   "textChars": 700,
+   "screenshotBytes": 578761,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 55,
+   "overflowX": false,
+   "visibleElements": 214,
+   "canvases": 1,
+   "textChars": 695,
+   "screenshotBytes": 361519,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.opus-high.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 34,
+   "overflowX": false,
+   "visibleElements": 325,
+   "canvases": 0,
+   "textChars": 1451,
+   "screenshotBytes": 956684,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 34,
+   "overflowX": false,
+   "visibleElements": 304,
+   "canvases": 0,
+   "textChars": 1147,
+   "screenshotBytes": 371684,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.opus-xhigh.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 35,
+   "overflowX": false,
+   "visibleElements": 224,
+   "canvases": 0,
+   "textChars": 1501,
+   "screenshotBytes": 998384,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 38,
+   "overflowX": false,
+   "visibleElements": 214,
+   "canvases": 0,
+   "textChars": 1496,
+   "screenshotBytes": 511209,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.opus-max.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 266,
+   "canvases": 1,
+   "textChars": 945,
+   "screenshotBytes": 931560,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 255,
+   "canvases": 1,
+   "textChars": 940,
+   "screenshotBytes": 377267,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.sonnet-medium.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 30,
+   "overflowX": false,
+   "visibleElements": 168,
+   "canvases": 0,
+   "textChars": 823,
+   "screenshotBytes": 276234,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 35,
+   "overflowX": false,
+   "visibleElements": 168,
+   "canvases": 0,
+   "textChars": 823,
+   "screenshotBytes": 241795,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.sonnet-high.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 254,
+   "canvases": 2,
+   "textChars": 780,
+   "screenshotBytes": 589291,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 254,
+   "canvases": 2,
+   "textChars": 780,
+   "screenshotBytes": 317808,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.sonnet-xhigh.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 35,
+   "overflowX": false,
+   "visibleElements": 301,
+   "canvases": 2,
+   "textChars": 700,
+   "screenshotBytes": 803883,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 36,
+   "overflowX": false,
+   "visibleElements": 301,
+   "canvases": 2,
+   "textChars": 700,
+   "screenshotBytes": 369194,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.haiku-medium.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 58,
+   "overflowX": false,
+   "visibleElements": 110,
+   "canvases": 0,
+   "textChars": 1011,
+   "screenshotBytes": 248741,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 57,
+   "overflowX": false,
+   "visibleElements": 110,
+   "canvases": 0,
+   "textChars": 1011,
+   "screenshotBytes": 214772,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.haiku-high.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 123,
+   "canvases": 0,
+   "textChars": 1073,
+   "screenshotBytes": 836645,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 123,
+   "canvases": 0,
+   "textChars": 1073,
+   "screenshotBytes": 392149,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.haiku-xhigh.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 169,
+   "canvases": 0,
+   "textChars": 1133,
+   "screenshotBytes": 824135,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 169,
+   "canvases": 0,
+   "textChars": 1133,
+   "screenshotBytes": 435355,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.fable-medium.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 423,
+   "canvases": 0,
+   "textChars": 2403,
+   "screenshotBytes": 153992,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 434,
+   "canvases": 0,
+   "textChars": 2501,
+   "screenshotBytes": 77721,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.fable-high.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 213,
+   "canvases": 0,
+   "textChars": 2008,
+   "screenshotBytes": 177269,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 194,
+   "canvases": 0,
+   "textChars": 1957,
+   "screenshotBytes": 85272,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.fable-xhigh.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 683,
+   "canvases": 0,
+   "textChars": 2931,
+   "screenshotBytes": 188755,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 696,
+   "canvases": 0,
+   "textChars": 2976,
+   "screenshotBytes": 72646,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.fable-max.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 271,
+   "canvases": 0,
+   "textChars": 2396,
+   "screenshotBytes": 140236,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 235,
+   "canvases": 0,
+   "textChars": 2371,
+   "screenshotBytes": 71513,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.opus-medium.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 582,
+   "canvases": 0,
+   "textChars": 3929,
+   "screenshotBytes": 152379,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 581,
+   "canvases": 0,
+   "textChars": 3986,
+   "screenshotBytes": 75701,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.opus-high.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 544,
+   "canvases": 0,
+   "textChars": 3399,
+   "screenshotBytes": 180380,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 544,
+   "canvases": 0,
+   "textChars": 3399,
+   "screenshotBytes": 73386,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.opus-xhigh.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 302,
+   "canvases": 0,
+   "textChars": 2759,
+   "screenshotBytes": 160570,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 277,
+   "canvases": 0,
+   "textChars": 2594,
+   "screenshotBytes": 87472,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.opus-max.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 397,
+   "canvases": 0,
+   "textChars": 2613,
+   "screenshotBytes": 170113,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 379,
+   "canvases": 0,
+   "textChars": 2518,
+   "screenshotBytes": 77898,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.sonnet-medium.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 414,
+   "canvases": 0,
+   "textChars": 1943,
+   "screenshotBytes": 130214,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 243,
+   "canvases": 0,
+   "textChars": 1852,
+   "screenshotBytes": 76939,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.sonnet-high.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 341,
+   "canvases": 0,
+   "textChars": 2898,
+   "screenshotBytes": 206310,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 348,
+   "canvases": 0,
+   "textChars": 3074,
+   "screenshotBytes": 80764,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.sonnet-xhigh.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 360,
+   "canvases": 0,
+   "textChars": 2754,
+   "screenshotBytes": 130329,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 349,
+   "canvases": 0,
+   "textChars": 2636,
+   "screenshotBytes": 72082,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.haiku-medium.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 175,
+   "canvases": 0,
+   "textChars": 1186,
+   "screenshotBytes": 109573,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 168,
+   "canvases": 0,
+   "textChars": 1153,
+   "screenshotBytes": 70442,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.haiku-high.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 185,
+   "canvases": 0,
+   "textChars": 1078,
+   "screenshotBytes": 110295,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 185,
+   "canvases": 0,
+   "textChars": 1078,
+   "screenshotBytes": 66616,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.haiku-xhigh.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 127,
+   "canvases": 0,
+   "textChars": 1156,
+   "screenshotBytes": 100320,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 128,
+   "canvases": 0,
+   "textChars": 1194,
+   "screenshotBytes": 71425,
+   "blank": false
+  }
+ },
+ "v-crane-icon.fable-medium.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 36,
+   "overflowX": false,
+   "visibleElements": 187,
+   "canvases": 0,
+   "textChars": 1204,
+   "screenshotBytes": 270096,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 181,
+   "canvases": 0,
+   "textChars": 1168,
+   "screenshotBytes": 147663,
+   "blank": false
+  }
+ },
+ "v-crane-icon.fable-high.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 233,
+   "canvases": 0,
+   "textChars": 1494,
+   "screenshotBytes": 315899,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 208,
+   "canvases": 0,
+   "textChars": 1470,
+   "screenshotBytes": 144550,
+   "blank": false
+  }
+ },
+ "v-crane-icon.fable-xhigh.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 30,
+   "overflowX": false,
+   "visibleElements": 259,
+   "canvases": 0,
+   "textChars": 2300,
+   "screenshotBytes": 776281,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 225,
+   "canvases": 0,
+   "textChars": 2240,
+   "screenshotBytes": 272057,
+   "blank": false
+  }
+ },
+ "v-crane-icon.fable-max.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 306,
+   "canvases": 0,
+   "textChars": 1824,
+   "screenshotBytes": 1368099,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 284,
+   "canvases": 0,
+   "textChars": 1856,
+   "screenshotBytes": 470886,
+   "blank": false
+  }
+ },
+ "v-crane-icon.opus-medium.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 23,
+   "overflowX": false,
+   "visibleElements": 250,
+   "canvases": 0,
+   "textChars": 2083,
+   "screenshotBytes": 581572,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 245,
+   "canvases": 0,
+   "textChars": 2037,
+   "screenshotBytes": 172384,
+   "blank": false
+  }
+ },
+ "v-crane-icon.opus-high.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 50,
+   "overflowX": false,
+   "visibleElements": 388,
+   "canvases": 2,
+   "textChars": 2357,
+   "screenshotBytes": 306852,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 315,
+   "canvases": 2,
+   "textChars": 2191,
+   "screenshotBytes": 202703,
+   "blank": false
+  }
+ },
+ "v-crane-icon.opus-xhigh.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 381,
+   "canvases": 0,
+   "textChars": 2304,
+   "screenshotBytes": 510380,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 283,
+   "canvases": 0,
+   "textChars": 2095,
+   "screenshotBytes": 192005,
+   "blank": false
+  }
+ },
+ "v-crane-icon.opus-max.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 1004,
+   "canvases": 4,
+   "textChars": 3150,
+   "screenshotBytes": 1208226,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 879,
+   "canvases": 4,
+   "textChars": 2990,
+   "screenshotBytes": 402000,
+   "blank": false
+  }
+ },
+ "v-crane-icon.sonnet-medium.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 122,
+   "canvases": 0,
+   "textChars": 1038,
+   "screenshotBytes": 124703,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 122,
+   "canvases": 0,
+   "textChars": 1038,
+   "screenshotBytes": 73321,
+   "blank": false
+  }
+ },
+ "v-crane-icon.sonnet-high.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 28,
+   "overflowX": false,
+   "visibleElements": 657,
+   "canvases": 0,
+   "textChars": 1339,
+   "screenshotBytes": 130833,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 599,
+   "canvases": 0,
+   "textChars": 1305,
+   "screenshotBytes": 65210,
+   "blank": false
+  }
+ },
+ "v-crane-icon.sonnet-xhigh.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 31,
+   "overflowX": false,
+   "visibleElements": 234,
+   "canvases": 0,
+   "textChars": 1878,
+   "screenshotBytes": 470841,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 228,
+   "canvases": 0,
+   "textChars": 1850,
+   "screenshotBytes": 287475,
+   "blank": false
+  }
+ },
+ "v-crane-icon.haiku-medium.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 98,
+   "canvases": 0,
+   "textChars": 684,
+   "screenshotBytes": 129993,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 98,
+   "canvases": 0,
+   "textChars": 684,
+   "screenshotBytes": 59763,
+   "blank": false
+  }
+ },
+ "v-crane-icon.haiku-high.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 129,
+   "canvases": 0,
+   "textChars": 729,
+   "screenshotBytes": 178055,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 129,
+   "canvases": 0,
+   "textChars": 729,
+   "screenshotBytes": 69479,
+   "blank": false
+  }
+ },
+ "v-crane-icon.haiku-xhigh.r2": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 119,
+   "canvases": 0,
+   "textChars": 1085,
+   "screenshotBytes": 69352,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 119,
+   "canvases": 0,
+   "textChars": 1085,
+   "screenshotBytes": 55632,
+   "blank": false
+  }
+ },
+ "v-soft-light.fable-medium.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 18,
+   "overflowX": false,
+   "visibleElements": 50,
+   "canvases": 1,
+   "textChars": 191,
+   "screenshotBytes": 1037215,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 39,
+   "overflowX": false,
+   "visibleElements": 49,
+   "canvases": 1,
+   "textChars": 138,
+   "screenshotBytes": 320243,
+   "blank": false
+  }
+ },
+ "v-soft-light.fable-high.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 75,
+   "canvases": 4,
+   "textChars": 237,
+   "screenshotBytes": 2061656,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 66,
+   "canvases": 4,
+   "textChars": 150,
+   "screenshotBytes": 517190,
+   "blank": false
+  }
+ },
+ "v-soft-light.fable-xhigh.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 59,
+   "canvases": 2,
+   "textChars": 156,
+   "screenshotBytes": 1709329,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 45,
+   "canvases": 2,
+   "textChars": 108,
+   "screenshotBytes": 429029,
+   "blank": false
+  }
+ },
+ "v-soft-light.fable-max.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 57,
+   "canvases": 1,
+   "textChars": 214,
+   "screenshotBytes": 1127647,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 55,
+   "canvases": 1,
+   "textChars": 157,
+   "screenshotBytes": 391367,
+   "blank": false
+  }
+ },
+ "v-soft-light.opus-medium.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 509,
+   "canvases": 0,
+   "textChars": 167,
+   "screenshotBytes": 1459528,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 363,
+   "canvases": 0,
+   "textChars": 135,
+   "screenshotBytes": 444922,
+   "blank": false
+  }
+ },
+ "v-soft-light.opus-high.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 36,
+   "overflowX": false,
+   "visibleElements": 55,
+   "canvases": 1,
+   "textChars": 149,
+   "screenshotBytes": 1456798,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 54,
+   "canvases": 1,
+   "textChars": 149,
+   "screenshotBytes": 414942,
+   "blank": false
+  }
+ },
+ "v-soft-light.opus-xhigh.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 10,
+   "overflowX": false,
+   "visibleElements": 42,
+   "canvases": 1,
+   "textChars": 89,
+   "screenshotBytes": 1385918,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 26,
+   "overflowX": false,
+   "visibleElements": 40,
+   "canvases": 1,
+   "textChars": 80,
+   "screenshotBytes": 382003,
+   "blank": false
+  }
+ },
+ "v-soft-light.opus-max.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 8,
+   "overflowX": false,
+   "visibleElements": 78,
+   "canvases": 1,
+   "textChars": 226,
+   "screenshotBytes": 1445966,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 18,
+   "overflowX": false,
+   "visibleElements": 74,
+   "canvases": 1,
+   "textChars": 177,
+   "screenshotBytes": 397554,
+   "blank": false
+  }
+ },
+ "v-soft-light.sonnet-medium.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 4097,
+   "canvases": 0,
+   "textChars": 112,
+   "screenshotBytes": 1574652,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 3244,
+   "canvases": 0,
+   "textChars": 108,
+   "screenshotBytes": 390824,
+   "blank": false
+  }
+ },
+ "v-soft-light.sonnet-high.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 374,
+   "canvases": 0,
+   "textChars": 123,
+   "screenshotBytes": 1431062,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 353,
+   "canvases": 0,
+   "textChars": 123,
+   "screenshotBytes": 391933,
+   "blank": false
+  }
+ },
+ "v-soft-light.sonnet-xhigh.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 2878,
+   "canvases": 0,
+   "textChars": 137,
+   "screenshotBytes": 1815598,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 2312,
+   "canvases": 0,
+   "textChars": 128,
+   "screenshotBytes": 479720,
+   "blank": false
+  }
+ },
+ "v-soft-light.haiku-medium.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 408,
+   "canvases": 0,
+   "textChars": 148,
+   "screenshotBytes": 902382,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 255,
+   "canvases": 0,
+   "textChars": 96,
+   "screenshotBytes": 241932,
+   "blank": false
+  }
+ },
+ "v-soft-light.haiku-high.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 205,
+   "canvases": 0,
+   "textChars": 87,
+   "screenshotBytes": 215791,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 200,
+   "canvases": 0,
+   "textChars": 87,
+   "screenshotBytes": 101350,
+   "blank": false
+  }
+ },
+ "v-soft-light.haiku-xhigh.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 161,
+   "canvases": 0,
+   "textChars": 156,
+   "screenshotBytes": 1135058,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 137,
+   "canvases": 0,
+   "textChars": 156,
+   "screenshotBytes": 274342,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.fable-medium.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 3,
+   "overflowX": false,
+   "visibleElements": 37,
+   "canvases": 1,
+   "textChars": 144,
+   "screenshotBytes": 940594,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 10,
+   "overflowX": false,
+   "visibleElements": 36,
+   "canvases": 1,
+   "textChars": 112,
+   "screenshotBytes": 315136,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.fable-high.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 16,
+   "overflowX": false,
+   "visibleElements": 21,
+   "canvases": 2,
+   "textChars": 158,
+   "screenshotBytes": 601348,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 20,
+   "canvases": 2,
+   "textChars": 112,
+   "screenshotBytes": 230238,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.fable-xhigh.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 15,
+   "overflowX": false,
+   "visibleElements": 36,
+   "canvases": 1,
+   "textChars": 93,
+   "screenshotBytes": 757185,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 27,
+   "overflowX": false,
+   "visibleElements": 36,
+   "canvases": 1,
+   "textChars": 93,
+   "screenshotBytes": 237465,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.fable-max.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 8,
+   "overflowX": false,
+   "visibleElements": 48,
+   "canvases": 1,
+   "textChars": 153,
+   "screenshotBytes": 462693,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 19,
+   "overflowX": false,
+   "visibleElements": 48,
+   "canvases": 1,
+   "textChars": 153,
+   "screenshotBytes": 244808,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.opus-medium.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 31,
+   "overflowX": false,
+   "visibleElements": 2210,
+   "canvases": 2,
+   "textChars": 440,
+   "screenshotBytes": 1186263,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 48,
+   "overflowX": false,
+   "visibleElements": 1758,
+   "canvases": 2,
+   "textChars": 421,
+   "screenshotBytes": 356807,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.opus-high.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 5,
+   "overflowX": false,
+   "visibleElements": 56,
+   "canvases": 1,
+   "textChars": 370,
+   "screenshotBytes": 566637,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 15,
+   "overflowX": false,
+   "visibleElements": 56,
+   "canvases": 1,
+   "textChars": 368,
+   "screenshotBytes": 223156,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.opus-xhigh.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 5,
+   "overflowX": false,
+   "visibleElements": 46,
+   "canvases": 1,
+   "textChars": 333,
+   "screenshotBytes": 652230,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 16,
+   "overflowX": false,
+   "visibleElements": 43,
+   "canvases": 1,
+   "textChars": 284,
+   "screenshotBytes": 245386,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.opus-max.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 13,
+   "overflowX": false,
+   "visibleElements": 44,
+   "canvases": 1,
+   "textChars": 253,
+   "screenshotBytes": 963662,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 36,
+   "overflowX": false,
+   "visibleElements": 41,
+   "canvases": 1,
+   "textChars": 217,
+   "screenshotBytes": 311522,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.sonnet-medium.r3": {
+  "desktop": {
+   "pageErrors": [
+    "Cannot read properties of undefined (reading 'x')"
+   ],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 33,
+   "canvases": 1,
+   "textChars": 248,
+   "screenshotBytes": 419323,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [
+    "Cannot read properties of undefined (reading 'x')"
+   ],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 32,
+   "canvases": 1,
+   "textChars": 218,
+   "screenshotBytes": 144529,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.sonnet-high.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 59,
+   "overflowX": false,
+   "visibleElements": 18,
+   "canvases": 1,
+   "textChars": 86,
+   "screenshotBytes": 1122791,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 18,
+   "canvases": 1,
+   "textChars": 86,
+   "screenshotBytes": 297149,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.sonnet-xhigh.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 40,
+   "overflowX": false,
+   "visibleElements": 40,
+   "canvases": 5,
+   "textChars": 216,
+   "screenshotBytes": 1075943,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 37,
+   "canvases": 5,
+   "textChars": 179,
+   "screenshotBytes": 322920,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.haiku-medium.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 16,
+   "canvases": 1,
+   "textChars": 59,
+   "screenshotBytes": 685863,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 15,
+   "canvases": 1,
+   "textChars": 37,
+   "screenshotBytes": 188045,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.haiku-high.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 112,
+   "canvases": 3,
+   "textChars": 125,
+   "screenshotBytes": 884214,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 103,
+   "canvases": 3,
+   "textChars": 114,
+   "screenshotBytes": 249087,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.haiku-xhigh.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 15,
+   "canvases": 4,
+   "textChars": 72,
+   "screenshotBytes": 82518,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 15,
+   "canvases": 4,
+   "textChars": 72,
+   "screenshotBytes": 59583,
+   "blank": false
+  }
+ },
+ "v-light-axis.fable-medium.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 30,
+   "overflowX": false,
+   "visibleElements": 19,
+   "canvases": 1,
+   "textChars": 144,
+   "screenshotBytes": 362559,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 18,
+   "canvases": 1,
+   "textChars": 111,
+   "screenshotBytes": 201192,
+   "blank": false
+  }
+ },
+ "v-light-axis.fable-high.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 34,
+   "overflowX": false,
+   "visibleElements": 11,
+   "canvases": 1,
+   "textChars": 1308,
+   "screenshotBytes": 554223,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 57,
+   "overflowX": false,
+   "visibleElements": 8,
+   "canvases": 1,
+   "textChars": 1211,
+   "screenshotBytes": 229034,
+   "blank": false
+  }
+ },
+ "v-light-axis.fable-xhigh.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 55,
+   "overflowX": false,
+   "visibleElements": 44,
+   "canvases": 1,
+   "textChars": 369,
+   "screenshotBytes": 626021,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 44,
+   "canvases": 1,
+   "textChars": 368,
+   "screenshotBytes": 276803,
+   "blank": false
+  }
+ },
+ "v-light-axis.fable-max.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 50,
+   "overflowX": false,
+   "visibleElements": 33,
+   "canvases": 2,
+   "textChars": 1992,
+   "screenshotBytes": 1059950,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 29,
+   "canvases": 2,
+   "textChars": 1782,
+   "screenshotBytes": 342626,
+   "blank": false
+  }
+ },
+ "v-light-axis.opus-medium.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 35,
+   "overflowX": false,
+   "visibleElements": 112,
+   "canvases": 1,
+   "textChars": 962,
+   "screenshotBytes": 1041018,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 111,
+   "canvases": 1,
+   "textChars": 993,
+   "screenshotBytes": 372510,
+   "blank": false
+  }
+ },
+ "v-light-axis.opus-high.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 5,
+   "overflowX": false,
+   "visibleElements": 110,
+   "canvases": 1,
+   "textChars": 1802,
+   "screenshotBytes": 745798,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 12,
+   "overflowX": false,
+   "visibleElements": 110,
+   "canvases": 1,
+   "textChars": 1814,
+   "screenshotBytes": 320946,
+   "blank": false
+  }
+ },
+ "v-light-axis.opus-xhigh.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 9,
+   "overflowX": false,
+   "visibleElements": 143,
+   "canvases": 2,
+   "textChars": 1276,
+   "screenshotBytes": 962192,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 20,
+   "overflowX": false,
+   "visibleElements": 112,
+   "canvases": 2,
+   "textChars": 543,
+   "screenshotBytes": 391060,
+   "blank": false
+  }
+ },
+ "v-light-axis.opus-max.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 19,
+   "overflowX": false,
+   "visibleElements": 141,
+   "canvases": 1,
+   "textChars": 1690,
+   "screenshotBytes": 598243,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 40,
+   "overflowX": false,
+   "visibleElements": 140,
+   "canvases": 1,
+   "textChars": 1678,
+   "screenshotBytes": 232210,
+   "blank": false
+  }
+ },
+ "v-light-axis.sonnet-medium.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 50,
+   "overflowX": false,
+   "visibleElements": 7,
+   "canvases": 1,
+   "textChars": 111,
+   "screenshotBytes": 224851,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 7,
+   "canvases": 1,
+   "textChars": 111,
+   "screenshotBytes": 169957,
+   "blank": false
+  }
+ },
+ "v-light-axis.sonnet-high.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 44,
+   "overflowX": false,
+   "visibleElements": 12,
+   "canvases": 1,
+   "textChars": 738,
+   "screenshotBytes": 563626,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 12,
+   "canvases": 1,
+   "textChars": 720,
+   "screenshotBytes": 288881,
+   "blank": false
+  }
+ },
+ "v-light-axis.sonnet-xhigh.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 27,
+   "overflowX": false,
+   "visibleElements": 109,
+   "canvases": 1,
+   "textChars": 596,
+   "screenshotBytes": 1464305,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 36,
+   "overflowX": false,
+   "visibleElements": 107,
+   "canvases": 1,
+   "textChars": 543,
+   "screenshotBytes": 469749,
+   "blank": false
+  }
+ },
+ "v-light-axis.haiku-medium.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 50,
+   "overflowX": false,
+   "visibleElements": 100,
+   "canvases": 1,
+   "textChars": 1958,
+   "screenshotBytes": 235370,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 100,
+   "canvases": 1,
+   "textChars": 1958,
+   "screenshotBytes": 149770,
+   "blank": false
+  }
+ },
+ "v-light-axis.haiku-high.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 59,
+   "overflowX": false,
+   "visibleElements": 101,
+   "canvases": 1,
+   "textChars": 1077,
+   "screenshotBytes": 186525,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 101,
+   "canvases": 1,
+   "textChars": 1077,
+   "screenshotBytes": 143101,
+   "blank": false
+  }
+ },
+ "v-light-axis.haiku-xhigh.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 52,
+   "overflowX": false,
+   "visibleElements": 38,
+   "canvases": 1,
+   "textChars": 417,
+   "screenshotBytes": 206293,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 38,
+   "canvases": 1,
+   "textChars": 417,
+   "screenshotBytes": 151347,
+   "blank": false
+  }
+ },
+ "v-rose-home.fable-medium.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 68,
+   "canvases": 1,
+   "textChars": 432,
+   "screenshotBytes": 810213,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 68,
+   "canvases": 1,
+   "textChars": 432,
+   "screenshotBytes": 389361,
+   "blank": false
+  }
+ },
+ "v-rose-home.fable-high.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 52,
+   "overflowX": false,
+   "visibleElements": 81,
+   "canvases": 1,
+   "textChars": 343,
+   "screenshotBytes": 811789,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 81,
+   "canvases": 1,
+   "textChars": 343,
+   "screenshotBytes": 398598,
+   "blank": false
+  }
+ },
+ "v-rose-home.fable-xhigh.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 91,
+   "canvases": 1,
+   "textChars": 258,
+   "screenshotBytes": 743870,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 90,
+   "canvases": 1,
+   "textChars": 258,
+   "screenshotBytes": 439205,
+   "blank": false
+  }
+ },
+ "v-rose-home.fable-max.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 87,
+   "canvases": 1,
+   "textChars": 262,
+   "screenshotBytes": 793706,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 86,
+   "canvases": 1,
+   "textChars": 262,
+   "screenshotBytes": 462976,
+   "blank": false
+  }
+ },
+ "v-rose-home.opus-medium.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 101,
+   "canvases": 1,
+   "textChars": 357,
+   "screenshotBytes": 846564,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 100,
+   "canvases": 1,
+   "textChars": 357,
+   "screenshotBytes": 435966,
+   "blank": false
+  }
+ },
+ "v-rose-home.opus-high.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 54,
+   "overflowX": false,
+   "visibleElements": 113,
+   "canvases": 1,
+   "textChars": 403,
+   "screenshotBytes": 761809,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 110,
+   "canvases": 1,
+   "textChars": 398,
+   "screenshotBytes": 394700,
+   "blank": false
+  }
+ },
+ "v-rose-home.opus-xhigh.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 65,
+   "canvases": 2,
+   "textChars": 178,
+   "screenshotBytes": 780471,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 64,
+   "canvases": 2,
+   "textChars": 178,
+   "screenshotBytes": 355502,
+   "blank": false
+  }
+ },
+ "v-rose-home.opus-max.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 67,
+   "canvases": 1,
+   "textChars": 213,
+   "screenshotBytes": 981662,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 66,
+   "canvases": 1,
+   "textChars": 213,
+   "screenshotBytes": 418685,
+   "blank": false
+  }
+ },
+ "v-rose-home.sonnet-medium.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 54,
+   "canvases": 1,
+   "textChars": 310,
+   "screenshotBytes": 635114,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 54,
+   "canvases": 1,
+   "textChars": 310,
+   "screenshotBytes": 276528,
+   "blank": false
+  }
+ },
+ "v-rose-home.sonnet-high.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 95,
+   "canvases": 1,
+   "textChars": 283,
+   "screenshotBytes": 786421,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 95,
+   "canvases": 1,
+   "textChars": 283,
+   "screenshotBytes": 384992,
+   "blank": false
+  }
+ },
+ "v-rose-home.sonnet-xhigh.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 98,
+   "canvases": 1,
+   "textChars": 346,
+   "screenshotBytes": 726729,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 98,
+   "canvases": 1,
+   "textChars": 346,
+   "screenshotBytes": 403187,
+   "blank": false
+  }
+ },
+ "v-rose-home.haiku-medium.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 28,
+   "canvases": 1,
+   "textChars": 104,
+   "screenshotBytes": 259047,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 28,
+   "canvases": 1,
+   "textChars": 104,
+   "screenshotBytes": 228907,
+   "blank": false
+  }
+ },
+ "v-rose-home.haiku-high.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 38,
+   "canvases": 1,
+   "textChars": 124,
+   "screenshotBytes": 256652,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 38,
+   "canvases": 1,
+   "textChars": 124,
+   "screenshotBytes": 221428,
+   "blank": false
+  }
+ },
+ "v-rose-home.haiku-xhigh.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 39,
+   "canvases": 1,
+   "textChars": 84,
+   "screenshotBytes": 843613,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 39,
+   "canvases": 1,
+   "textChars": 84,
+   "screenshotBytes": 409923,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.fable-medium.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 40,
+   "overflowX": false,
+   "visibleElements": 167,
+   "canvases": 0,
+   "textChars": 1246,
+   "screenshotBytes": 654065,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 42,
+   "overflowX": false,
+   "visibleElements": 167,
+   "canvases": 0,
+   "textChars": 1246,
+   "screenshotBytes": 250267,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.fable-high.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 260,
+   "canvases": 0,
+   "textChars": 811,
+   "screenshotBytes": 985969,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 260,
+   "canvases": 0,
+   "textChars": 811,
+   "screenshotBytes": 522952,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.fable-xhigh.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 258,
+   "canvases": 0,
+   "textChars": 925,
+   "screenshotBytes": 648627,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 257,
+   "canvases": 0,
+   "textChars": 925,
+   "screenshotBytes": 417469,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.fable-max.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 36,
+   "overflowX": false,
+   "visibleElements": 218,
+   "canvases": 0,
+   "textChars": 818,
+   "screenshotBytes": 826168,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 37,
+   "overflowX": false,
+   "visibleElements": 218,
+   "canvases": 0,
+   "textChars": 818,
+   "screenshotBytes": 371097,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.opus-medium.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 47,
+   "overflowX": false,
+   "visibleElements": 206,
+   "canvases": 1,
+   "textChars": 1184,
+   "screenshotBytes": 551326,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 48,
+   "overflowX": false,
+   "visibleElements": 196,
+   "canvases": 1,
+   "textChars": 1179,
+   "screenshotBytes": 321547,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.opus-high.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 284,
+   "canvases": 1,
+   "textChars": 1515,
+   "screenshotBytes": 794528,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 273,
+   "canvases": 1,
+   "textChars": 1510,
+   "screenshotBytes": 346399,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.opus-xhigh.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 38,
+   "overflowX": false,
+   "visibleElements": 319,
+   "canvases": 2,
+   "textChars": 1287,
+   "screenshotBytes": 769134,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 42,
+   "overflowX": false,
+   "visibleElements": 308,
+   "canvases": 2,
+   "textChars": 1282,
+   "screenshotBytes": 330978,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.opus-max.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 263,
+   "canvases": 0,
+   "textChars": 1426,
+   "screenshotBytes": 830883,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 252,
+   "canvases": 0,
+   "textChars": 1421,
+   "screenshotBytes": 426484,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.sonnet-medium.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 34,
+   "overflowX": false,
+   "visibleElements": 114,
+   "canvases": 0,
+   "textChars": 595,
+   "screenshotBytes": 764485,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 37,
+   "overflowX": false,
+   "visibleElements": 114,
+   "canvases": 0,
+   "textChars": 595,
+   "screenshotBytes": 396399,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.sonnet-high.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 111,
+   "canvases": 2,
+   "textChars": 383,
+   "screenshotBytes": 551396,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 111,
+   "canvases": 2,
+   "textChars": 383,
+   "screenshotBytes": 217337,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.sonnet-xhigh.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 29,
+   "overflowX": false,
+   "visibleElements": 261,
+   "canvases": 2,
+   "textChars": 920,
+   "screenshotBytes": 753838,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 31,
+   "overflowX": false,
+   "visibleElements": 261,
+   "canvases": 2,
+   "textChars": 920,
+   "screenshotBytes": 343797,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.haiku-medium.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 106,
+   "canvases": 0,
+   "textChars": 969,
+   "screenshotBytes": 270874,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 106,
+   "canvases": 0,
+   "textChars": 969,
+   "screenshotBytes": 240164,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.haiku-high.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 139,
+   "canvases": 0,
+   "textChars": 1197,
+   "screenshotBytes": 631071,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 139,
+   "canvases": 0,
+   "textChars": 1197,
+   "screenshotBytes": 216289,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.haiku-xhigh.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 55,
+   "overflowX": false,
+   "visibleElements": 128,
+   "canvases": 0,
+   "textChars": 1057,
+   "screenshotBytes": 809173,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 55,
+   "overflowX": false,
+   "visibleElements": 128,
+   "canvases": 0,
+   "textChars": 1057,
+   "screenshotBytes": 410239,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.fable-medium.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 521,
+   "canvases": 0,
+   "textChars": 2081,
+   "screenshotBytes": 151285,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 498,
+   "canvases": 0,
+   "textChars": 2006,
+   "screenshotBytes": 78137,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.fable-high.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 493,
+   "canvases": 0,
+   "textChars": 2806,
+   "screenshotBytes": 164737,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 492,
+   "canvases": 0,
+   "textChars": 2878,
+   "screenshotBytes": 86069,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.fable-xhigh.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 319,
+   "canvases": 0,
+   "textChars": 2851,
+   "screenshotBytes": 166969,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 315,
+   "canvases": 0,
+   "textChars": 2876,
+   "screenshotBytes": 80281,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.fable-max.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 350,
+   "canvases": 0,
+   "textChars": 2840,
+   "screenshotBytes": 159200,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 333,
+   "canvases": 0,
+   "textChars": 2659,
+   "screenshotBytes": 82088,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.opus-medium.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 424,
+   "canvases": 0,
+   "textChars": 3291,
+   "screenshotBytes": 144627,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 418,
+   "canvases": 0,
+   "textChars": 3254,
+   "screenshotBytes": 69031,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.opus-high.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 592,
+   "canvases": 0,
+   "textChars": 3348,
+   "screenshotBytes": 173189,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 384,
+   "canvases": 0,
+   "textChars": 3325,
+   "screenshotBytes": 87236,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.opus-xhigh.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 588,
+   "canvases": 0,
+   "textChars": 3501,
+   "screenshotBytes": 255841,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 316,
+   "canvases": 0,
+   "textChars": 3485,
+   "screenshotBytes": 85117,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.opus-max.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 776,
+   "canvases": 0,
+   "textChars": 2879,
+   "screenshotBytes": 180285,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 713,
+   "canvases": 0,
+   "textChars": 2212,
+   "screenshotBytes": 82479,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.sonnet-medium.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 339,
+   "canvases": 0,
+   "textChars": 1552,
+   "screenshotBytes": 119214,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 317,
+   "canvases": 0,
+   "textChars": 1572,
+   "screenshotBytes": 75259,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.sonnet-high.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 311,
+   "canvases": 0,
+   "textChars": 2501,
+   "screenshotBytes": 116633,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 303,
+   "canvases": 0,
+   "textChars": 1520,
+   "screenshotBytes": 67391,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.sonnet-xhigh.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 531,
+   "canvases": 0,
+   "textChars": 2152,
+   "screenshotBytes": 135929,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 524,
+   "canvases": 0,
+   "textChars": 2101,
+   "screenshotBytes": 71742,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.haiku-medium.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 124,
+   "canvases": 0,
+   "textChars": 1001,
+   "screenshotBytes": 114517,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 124,
+   "canvases": 0,
+   "textChars": 1001,
+   "screenshotBytes": 61377,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.haiku-high.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 135,
+   "canvases": 0,
+   "textChars": 955,
+   "screenshotBytes": 104083,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 135,
+   "canvases": 0,
+   "textChars": 955,
+   "screenshotBytes": 60194,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.haiku-xhigh.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 145,
+   "canvases": 0,
+   "textChars": 1030,
+   "screenshotBytes": 108052,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 145,
+   "canvases": 0,
+   "textChars": 1030,
+   "screenshotBytes": 62267,
+   "blank": false
+  }
+ },
+ "v-crane-icon.fable-medium.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 48,
+   "overflowX": false,
+   "visibleElements": 200,
+   "canvases": 0,
+   "textChars": 1600,
+   "screenshotBytes": 213281,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 194,
+   "canvases": 0,
+   "textChars": 1570,
+   "screenshotBytes": 101719,
+   "blank": false
+  }
+ },
+ "v-crane-icon.fable-high.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 30,
+   "overflowX": false,
+   "visibleElements": 257,
+   "canvases": 0,
+   "textChars": 1759,
+   "screenshotBytes": 835244,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 212,
+   "canvases": 0,
+   "textChars": 1683,
+   "screenshotBytes": 315536,
+   "blank": false
+  }
+ },
+ "v-crane-icon.fable-xhigh.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 29,
+   "overflowX": false,
+   "visibleElements": 271,
+   "canvases": 0,
+   "textChars": 1865,
+   "screenshotBytes": 348514,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 53,
+   "overflowX": false,
+   "visibleElements": 240,
+   "canvases": 0,
+   "textChars": 1771,
+   "screenshotBytes": 150813,
+   "blank": false
+  }
+ },
+ "v-crane-icon.fable-max.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 260,
+   "canvases": 0,
+   "textChars": 1985,
+   "screenshotBytes": 1440512,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 208,
+   "canvases": 0,
+   "textChars": 1892,
+   "screenshotBytes": 502970,
+   "blank": false
+  }
+ },
+ "v-crane-icon.opus-medium.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 17,
+   "overflowX": false,
+   "visibleElements": 456,
+   "canvases": 2,
+   "textChars": 1481,
+   "screenshotBytes": 348768,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 36,
+   "overflowX": false,
+   "visibleElements": 428,
+   "canvases": 2,
+   "textChars": 1384,
+   "screenshotBytes": 204840,
+   "blank": false
+  }
+ },
+ "v-crane-icon.opus-high.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 22,
+   "overflowX": false,
+   "visibleElements": 800,
+   "canvases": 0,
+   "textChars": 2231,
+   "screenshotBytes": 271893,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 680,
+   "canvases": 0,
+   "textChars": 2112,
+   "screenshotBytes": 87658,
+   "blank": false
+  }
+ },
+ "v-crane-icon.opus-xhigh.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 19,
+   "overflowX": false,
+   "visibleElements": 326,
+   "canvases": 2,
+   "textChars": 2180,
+   "screenshotBytes": 896845,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 48,
+   "overflowX": false,
+   "visibleElements": 282,
+   "canvases": 2,
+   "textChars": 1958,
+   "screenshotBytes": 362306,
+   "blank": false
+  }
+ },
+ "v-crane-icon.opus-max.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 20,
+   "overflowX": false,
+   "visibleElements": 345,
+   "canvases": 0,
+   "textChars": 2032,
+   "screenshotBytes": 576583,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 46,
+   "overflowX": false,
+   "visibleElements": 307,
+   "canvases": 0,
+   "textChars": 1948,
+   "screenshotBytes": 271102,
+   "blank": false
+  }
+ },
+ "v-crane-icon.sonnet-medium.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 102,
+   "canvases": 0,
+   "textChars": 717,
+   "screenshotBytes": 273777,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 102,
+   "canvases": 0,
+   "textChars": 717,
+   "screenshotBytes": 105071,
+   "blank": false
+  }
+ },
+ "v-crane-icon.sonnet-high.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 43,
+   "overflowX": false,
+   "visibleElements": 219,
+   "canvases": 0,
+   "textChars": 1701,
+   "screenshotBytes": 340768,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 218,
+   "canvases": 0,
+   "textChars": 1681,
+   "screenshotBytes": 113861,
+   "blank": false
+  }
+ },
+ "v-crane-icon.sonnet-xhigh.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 24,
+   "overflowX": false,
+   "visibleElements": 207,
+   "canvases": 0,
+   "textChars": 1802,
+   "screenshotBytes": 776583,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 194,
+   "canvases": 0,
+   "textChars": 1802,
+   "screenshotBytes": 310942,
+   "blank": false
+  }
+ },
+ "v-crane-icon.haiku-medium.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 92,
+   "canvases": 0,
+   "textChars": 423,
+   "screenshotBytes": 64079,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 92,
+   "canvases": 0,
+   "textChars": 423,
+   "screenshotBytes": 47373,
+   "blank": false
+  }
+ },
+ "v-crane-icon.haiku-high.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 95,
+   "canvases": 0,
+   "textChars": 998,
+   "screenshotBytes": 91045,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 95,
+   "canvases": 0,
+   "textChars": 998,
+   "screenshotBytes": 54789,
+   "blank": false
+  }
+ },
+ "v-crane-icon.haiku-xhigh.r3": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 354,
+   "canvases": 0,
+   "textChars": 726,
+   "screenshotBytes": 41377,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 344,
+   "canvases": 0,
+   "textChars": 726,
+   "screenshotBytes": 31495,
+   "blank": false
+  }
+ }
+}

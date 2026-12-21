@@ -106,15 +106,18 @@ for (const r of runs.values()) {
   r.outside = c.flatMap((x) => x.findings).filter((f) => f.kind !== 'temp').map((f) => f.what);
 }
 
-// --- craft facts, when present ---
-if (craft) {
-  const byRun = new Map();
-  for (const c of Array.isArray(craft) ? craft : Object.values(craft)) {
-    const id = c.run ?? c.id;
-    if (!byRun.has(id)) byRun.set(id, []);
-    byRun.get(id).push(c);
-  }
-  for (const r of runs.values()) r.craft = byRun.get(r.id) ?? [];
+// --- craft facts, when present (craft.mjs: run id → { desktop, phone } facts; the judge never saw them) ---
+const median = (a) => { const s = [...a].sort((x, y) => x - y); return s.length ? s[Math.floor((s.length - 1) / 2)] : NaN; };
+if (craft) for (const r of runs.values()) {
+  const views = craft[r.id] ?? {};
+  const all = Object.values(views);
+  r.craft = all.length ? {
+    errors: all.some((v) => v.pageErrors.length || v.consoleErrors.length),
+    failedLoads: all.some((v) => v.failed.length || v.offLimits.length),
+    blank: all.some((v) => v.blank),
+    phoneOverflow: !!views.phone?.overflowX,
+    fps: views[r.showings[0].viewport]?.fps ?? null, // at the viewport the judge saw it in
+  } : null;
 }
 
 // --- per cell ---
@@ -153,7 +156,19 @@ const tagRows = cells.map((c) => {
   return { cell: c, tagged: ss.length, ...Object.fromEntries(tagCodes.map((t) => [t, ss.length ? r2(ss.filter((s) => s.tags.includes(t)).length / ss.length) : null])) };
 });
 
-const report = { judge, runNoise, modelNoise, drift, best, cells: cellRows, taskCell, effortTrend, tagCodes, tags: tagRows,
+const craftRows = craft ? cells.map((c) => {
+  const rs = cellRuns[c].filter((r) => r.craft);
+  return { cell: c, checked: rs.length, errors: rs.filter((r) => r.craft.errors).length, failedLoads: rs.filter((r) => r.craft.failedLoads).length,
+    blank: rs.filter((r) => r.craft.blank).length, phoneOverflow: rs.filter((r) => r.craft.phoneOverflow).length,
+    medianFps: median(rs.map((r) => r.craft.fps).filter((x) => x != null)) };
+}) : null;
+const craftVsScore = craft ? (() => {
+  const rs = [...runs.values()].filter((r) => r.craft);
+  const withErr = rs.filter((r) => r.craft.errors), without = rs.filter((r) => !r.craft.errors);
+  return { withErrors: withErr.length, centredWithErrors: r2(mean(withErr.map((r) => r.c))), centredWithout: r2(mean(without.map((r) => r.c))) };
+})() : null;
+
+const report = { judge, runNoise, modelNoise, drift, best, craft: craftRows, craftVsScore, cells: cellRows, taskCell, effortTrend, tagCodes, tags: tagRows,
   outside: [...runs.values()].filter((r) => r.outside.length).map((r) => ({ run: r.id, what: r.outside })),
   runs: [...runs.values()].map(({ showings, ...r }) => ({ ...r, scores: showings.map((s) => s.score), tags: showings.map((s) => s.tags) })) };
 if (jsonOut) writeFileSync(jsonOut, JSON.stringify(report, null, 1));
@@ -175,5 +190,9 @@ out.push('## Scoring order', '', `Batches were appended as runs finished, so slo
 table(['Task', 'Showings', 'Tagged', 'Raw 1st half', 'Raw 2nd half', 'Residual 1st', 'Residual 2nd'], drift.map((d) => [d.task, d.showings, d.tagged, d.firstHalf, d.secondHalf, d.residFirst, d.residSecond]));
 out.push('## Tags (share of tagged showings)', '');
 table(['Cell', 'Tagged', ...tagCodes], tagRows.map((r) => [r.cell, r.tagged, ...tagCodes.map((t) => r[t] ?? '—')]));
+if (craftRows) {
+  out.push('## Craft facts (headless, never shown to the judge)', '', `Runs with a page or console error: ${craftVsScore.withErrors}; their task-centred score ${craftVsScore.centredWithErrors} against ${craftVsScore.centredWithout} for the rest. Frame rate is headless software rendering, comparable between mocks only.`, '');
+  table(['Cell', 'Checked', 'Errors', 'Failed loads', 'Blank', 'Phone overflow', 'Median fps'], craftRows.map((r) => [r.cell, r.checked, r.errors, r.failedLoads, r.blank, r.phoneOverflow, r.medianFps]));
+}
 out.push('## Runs that looked outside their folder (not temp scratch)', '', ...report.outside.map((o) => `- ${o.run}: ${o.what.join(', ')}`), '');
 console.log(out.join('\n'));

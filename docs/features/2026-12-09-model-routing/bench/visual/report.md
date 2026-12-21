@@ -83,6 +83,27 @@ Batches were appended as runs finished, so slow cells sit late and raw halves mi
 | haiku-high | 14 | 0.14 | 0.14 | 0.14 | 0 | 0.14 | 0.14 | 0 | 0 | 0.71 | 0.21 | 0 | 0.21 | 0.36 | 0.21 | 0.43 | 0.86 | 0 | 0.21 |
 | haiku-xhigh | 16 | 0.19 | 0.25 | 0.19 | 0 | 0.31 | 0.25 | 0.06 | 0.06 | 0.75 | 0.19 | 0.06 | 0.06 | 0.44 | 0.13 | 0.44 | 0.75 | 0 | 0.38 |
 
+## Craft facts (headless, never shown to the judge)
+
+Runs with a page or console error: 1; their task-centred score -1.94 against 0.01 for the rest. Frame rate is headless software rendering, comparable between mocks only.
+
+| Cell | Checked | Errors | Failed loads | Blank | Phone overflow | Median fps |
+| --- | --- | --- | --- | --- | --- | --- |
+| fable-medium | 21 | 0 | 0 | 0 | 0 | 40 |
+| fable-high | 21 | 0 | 0 | 0 | 0 | 60 |
+| fable-xhigh | 21 | 0 | 0 | 0 | 0 | 60 |
+| fable-max | 21 | 0 | 0 | 0 | 0 | 60 |
+| opus-medium | 21 | 0 | 0 | 0 | 0 | 55 |
+| opus-high | 21 | 0 | 0 | 0 | 0 | 60 |
+| opus-xhigh | 21 | 0 | 0 | 0 | 0 | 38 |
+| opus-max | 21 | 0 | 0 | 0 | 0 | 39 |
+| sonnet-medium | 21 | 1 | 0 | 0 | 0 | 60 |
+| sonnet-high | 21 | 0 | 0 | 0 | 0 | 60 |
+| sonnet-xhigh | 21 | 0 | 0 | 0 | 0 | 60 |
+| haiku-medium | 21 | 0 | 0 | 0 | 1 | 60 |
+| haiku-high | 21 | 0 | 0 | 0 | 0 | 60 |
+| haiku-xhigh | 21 | 0 | 0 | 0 | 0 | 60 |
+
 ## Runs that looked outside their folder (not temp scratch)
 
 - v-cloud-plane.opus-xhigh.r2: ~/.cache
