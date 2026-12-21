@@ -45,3 +45,10 @@ Not verifiable from here:
 Process gaps owned:
 - `architecture-first` was not invoked before the build started; it has been run now.
 - `branch-and-release` is invoked before the release steps.
+- **C returned (done).** The challenger round:
+  - New: `challenge.mjs` and `challenge-report.mjs`, plus `lib/key-bridge.mjs` and `lib/blind.mjs`, shared with `bundle.mjs`.
+  - Pair mode in the judge page. Keys: 1 A better, 2 same, 3 B better; Space switches A/B. Picks save to `picks/<id>`.
+  - `CHALLENGER.md` runbook. Its replace bar, a default for the user to decide, is a win rate ≥60% with the Wilson lower bound >50%.
+  - Tests: 10/10 pass. Checked in a browser on a random port, then torn down.
+- **Orchestrator:** the refactored bundle.mjs reproduces the live bundle exactly (`--append` into a copy: no diff, key unchanged). Closed the builder's leftover browser tab.
+- **All units are accounted for; the fan-out is closed.** Remaining are the release steps: plugin and payload bumps, the dogfood, and the sanity review.

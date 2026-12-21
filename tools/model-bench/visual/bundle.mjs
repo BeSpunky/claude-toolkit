@@ -21,8 +21,10 @@
 //
 // Usage: node tools/model-bench/visual/bundle.mjs <runs-dir> <tasks-dir> <out-dir> <key-file> [--dup=0.1] [--append] [--finished=<file>]
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, extname, join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { randomInt } from 'node:crypto';
+import { bridgeKeys } from './lib/key-bridge.mjs';
+import { scanTells } from './lib/blind.mjs';
 
 const pos = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const flag = (n, d) => process.argv.find((a) => a.startsWith(`--${n}=`))?.split('=')[1] ?? d;
@@ -33,21 +35,12 @@ if (!keyFile) {
 }
 const dupShare = Number(flag('dup', '0.1'));
 
-// What would tell the judge who made a mock. Words that a design may legitimately use (e.g. "max-width") are
-// matched as whole words in their bench sense only.
-const TELLS = [/\b(fable|opus|sonnet|haiku|claude|anthropic|chatgpt|gpt-\d|gemini)\b/i, /\bxhigh\b/i,
-  // "effort" alone is an ordinary word in a design (a plane's climb effort); only its bench sense tells.
-  /\beffort\s*[:=]\s*["']?(low|medium|high|max)\b|\b(low|medium|high|max)[- ]effort\b/i,
-  /scratchpad|\/runs\/|bench:/i];
-const TEXT = new Set(['.html', '.htm', '.js', '.mjs', '.css', '.svg', '.json', '.txt', '.md']);
-
 const finishedFile = flag('finished');
 const finished = finishedFile && new Set(readFileSync(finishedFile, 'utf8').split('\n').map((l) => l.trim()).filter(Boolean));
 const runs = JSON.parse(readFileSync(join(runsDir, 'matrix.json'), 'utf8'));
 const byTask = Object.groupBy(runs, (r) => r.task);
 const label = (used) => { let l; do l = Array.from({ length: 4 }, () => 'abcdefghjkmnpqrstuvwxyz23456789'[randomInt(31)]).join(''); while (used.has(l)); used.add(l); return l; };
 const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = randomInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const files = (d) => readdirSync(d, { recursive: true }).map((f) => join(d, f)).filter((f) => statSync(f).isFile());
 
 const append = process.argv.includes('--append');
 const key = append ? JSON.parse(readFileSync(keyFile, 'utf8')) : {};
@@ -57,17 +50,6 @@ if (!append && existsSync(join(outDir, 'm'))) rmSync(join(outDir, 'm'), { recurs
 mkdirSync(join(outDir, 'm'), { recursive: true });
 const used = new Set(Object.keys(key));
 const refused = [];
-const KEY_BRIDGE = '<script data-key-bridge="2">addEventListener("keydown",function(e){if(parent!==window)parent.postMessage({keyBridge:{key:e.key,code:e.code,shiftKey:e.shiftKey,metaKey:e.metaKey,ctrlKey:e.ctrlKey,altKey:e.altKey,repeat:e.repeat}},"*")},true)</script>';
-// Writes the current KEY_BRIDGE into a mock page, replacing any earlier version of it. True when the page changed.
-function bridgeKeys(page) {
-  const html = readFileSync(page, 'utf8');
-  const bare = html.replace(/<script data-key-bridge[^>]*>[^<]*<\/script>/g, '');
-  const at = bare.search(/<head[^>]*>/i);
-  const next = at < 0 ? KEY_BRIDGE + bare : bare.replace(/<head[^>]*>/i, (h) => h + KEY_BRIDGE);
-  if (next === html) return false;
-  writeFileSync(page, next);
-  return true;
-}
 const missing = [];
 const manifest = { built: new Date().toISOString(), tasks: [] };
 
@@ -78,15 +60,7 @@ for (const [taskId, taskRuns] of Object.entries(byTask)) {
     if (labelOf[run.id] || (finished && !finished.has(run.id))) continue; // bundled by an earlier batch: label, files and place unchanged
     const ws = join(run.runDir, 'workspace');
     if (!existsSync(join(ws, 'index.html')) || statSync(join(ws, 'index.html')).size === 0) { missing.push(run.id); continue; }
-    const tells = [];
-    for (const f of files(ws)) {
-      if (!TEXT.has(extname(f).toLowerCase())) continue;
-      const text = readFileSync(f, 'utf8');
-      for (const re of [...TELLS, new RegExp(run.id.replace(/\./g, '\\.'))]) {
-        const m = text.match(re);
-        if (m) tells.push(`${f.slice(ws.length + 1)}: "${text.slice(Math.max(0, m.index - 40), m.index + 40).replace(/\s+/g, ' ')}"`);
-      }
-    }
+    const tells = scanTells(ws, run.id);
     if (tells.length) { refused.push({ run: run.id, tells }); continue; }
     const l = label(used);
     cpSync(ws, join(outDir, 'm', l), { recursive: true });
