@@ -32,7 +32,7 @@ Kinds come from what 1,036 real agent runs were asked to do (taxonomy.md). "Evid
 | **Adversarial verification** (9%) | "verify / refute these findings" | **top · medium** | Local: top·medium 0.86 and 1.00 on the two ledgers; strong·medium 0.79–0.93; strong needed xhigh (6× tokens) to reach 0.93. It is the quality gate, so top. |
 | **Review orchestration** (8%) | an agent that fans out reviewers and decides | **top · medium** | Public only: Anthropic measured a top-tier medium lead with strong workers at about ⅓ less cost for the same score. Untested locally. |
 | **Spec / doc authoring** (8%) | "write / update the spec, doc, README" | **strong · medium** | Untested locally; default rule. |
-| **Visual / UX mocks** (5%) | "mock / design this screen" | **top · medium** | Untested locally; taste is judgment work. Revisit with evidence. |
+| **Visual / UX mocks** (5%) | "mock / design this screen" | **top · medium**; when the mock matters, **two top · medium in parallel, the user picks one** | Visual bench: 294 mocks blind-scored by the user, confirmed by three blinded independent analyses *(bench/visual/RESULTS.md, independent-review/SYNTHESIS.md)*. top·medium sits in the top group at the lowest cost; max's lead (+0.2) is not established at ~8× the time. Runs vary more than efforts do, so the better of two mediums (4.21, 38% keep-as-is) matches or beats one max (4.05, 38%) at ~¼ the tokens. Thresholds per model: top good from medium, Fable from high, strong only at xhigh, fast never. Lead, one task: icons may suit Fable at high+. |
 | **Conformance / triage check** (3%) | "check X follows rule Y / triage these" | **top · medium** | Untested locally; same shape as verification. |
 | **Locate / explore** (3%) | "find where X lives / map the code" | **strong · medium** | Local: strong·medium scored 1.00 on 0.46M tokens; fast·low 0.88 on 0.54M. Fast only pays if its quota weight is lower — unmeasured. |
 | **Web / docs research** (0.2%) | "find out from the web / docs" | **strong · medium** | Untested locally; default rule. |
@@ -74,6 +74,6 @@ Efforts in use: `medium` by default; `high` after a failed fix; `xhigh` for open
 
 1. **Quota weight per model and effort.** Needs a window where nothing else draws on the plan; the 2026-12-09 attempt was confounded by parallel agents. Decides whether *fast* gets work and whether *top* should be Fable.
 2. **Long autonomous runs** (100+ turns) — implementation and doc authoring, the long tail of real spend.
-3. **The untested kinds**: review orchestration, doc authoring, mocks, conformance, web research.
+3. **The untested kinds**: review orchestration, doc authoring, conformance, web research. (Mocks: tested 2026-12-21, `bench/visual/`.)
 4. **Controlled replay of the effort signals:** real tasks from the history (custom-UI redesign from its 11 Nov state, the photo-backup estimator, the pop-up root cause) at medium vs. xhigh from the same commit, blind-scored on constraints met and whether the work survives. **Done 2026-12-14 (`bench/replay/RESULTS.md`), applied in v2.** Still open from it: whether a forced "check against every stated constraint" step (no effort raise) closes the redesign miss; grader noise on the same answer (one grader per task).
 5. **More repeats.** n = 2 per cell; findings that held across tasks are firm, single-task differences are direction only.

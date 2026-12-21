@@ -56,3 +56,7 @@ This also needs one decision about the draft's rule "never `max`": the bench is 
 
 - **Craft facts** (errors, blank renders, frame rate per mock) are still running headless. They are reported beside the scores, never in place of them, and are added here when done.
 - **Quota weight** is unmeasured, as in the rest of the draft. Tokens are not plan cost; Fable draws on a separate cap.
+
+## Decision (2026-12-21)
+
+Three blinded independent analyses (`independent-review/SYNTHESIS.md`) agreed with this one on the default and split only on how to buy extra quality. The user chose: "Two mediums, pick one". The routing draft's visual line now reads **top · medium; when the mock matters, two top · medium in parallel, the user picks one**. The rule "never `max`" stands.

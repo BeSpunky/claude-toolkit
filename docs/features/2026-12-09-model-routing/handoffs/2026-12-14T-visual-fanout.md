@@ -205,3 +205,9 @@ Verified: bundle (blind labels, duplicates), craft (0 errors, 60 fps at concurre
 - **All three accounted for; the fan-out is closed.** Reports are kept in `bench/visual/independent-review/`, with the comparison in `SYNTHESIS.md`. Unblinding: M1 sonnet, M2 opus, M3 haiku, M4 fable.
   - Uniform: Opus·medium as default; max's lead unproven; per-model effort thresholds (Opus medium, Fable high, Sonnet xhigh, Haiku never); Fable·high as fallback; an icon lead for Fable; the judge consistent.
   - Split: how to buy extra quality. R1 says best of 2–3 medium, R2 says re-roll medium and keep max for one-shot work, R3 says escalate to max.
+
+### 2026-12-21 — decided: two mediums, pick one
+
+- Asked which rule to use when a mock matters. The user: "Two mediums, pick one".
+- `ROUTING.draft.md`'s visual line is updated, the mocks entry is removed from "untested kinds", and a decision note is added to RESULTS.md. "Never max" stands.
+- Still open: the craft facts (headless, running); the challenger-round tool, which needs today's winners and is now unblocked; the draft's overall approval; and landing on development, which waits on the user.
