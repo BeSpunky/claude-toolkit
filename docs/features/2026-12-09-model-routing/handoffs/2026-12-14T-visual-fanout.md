@@ -178,3 +178,10 @@ Verified: bundle (blind labels, duplicates), craft (0 errors, 60 fps at concurre
   - Models are blinded as M1–M4. The mapping is kept outside the bundle at `bench/visual/key/review-unblind.json`.
   - Left out: RESULTS.md, report.*, the routing draft, this ledger, and any conclusion of mine.
 - Units, all safe to re-run: R1 on opus, R2 on fable, R3 on sonnet. Each writes `out/R<n>.md` and returns at most 300 words.
+- **R3 (sonnet), done.** Recommendation:
+  - Default: M2·medium.
+  - Escalate to M2·max for a weak first mock or a high-stakes one; the gain is unproven (+0.23, CI −0.19 to +0.62).
+  - Second choice: M4·high. M4·medium is weak, M3 always weak, and M1 only reaches the top at xhigh.
+  - Possible exception: icon tasks favour M4 xhigh/max. That rests on 3 runs, so it is a lead, not a finding.
+
+  Insights: effort buys little once a model is capable; model matters more than effort; the judge is reliable (r=0.89 on repeats). Full report: `out/R3.md`.
