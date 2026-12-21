@@ -185,3 +185,12 @@ Verified: bundle (blind labels, duplicates), craft (0 errors, 60 fps at concurre
   - Possible exception: icon tasks favour M4 xhigh/max. That rests on 3 runs, so it is a lead, not a finding.
 
   Insights: effort buys little once a model is capable; model matters more than effort; the judge is reliable (r=0.89 on repeats). Full report: `out/R3.md`.
+- **R1 (opus), done.** Recommendation:
+  - Default: M2·medium, the cheapest of an indistinguishable top group.
+  - When quality matters: best of 2–3 M2·medium mocks. Best of 3 is 4.43, against 4.05 for one M2·max, at lower cost.
+  - Icons: M4 at high or above (+0.67, p≈0.015, one task).
+  - If M2 is unavailable: M4·high, never M4·medium. M1 needs xhigh; never use M3.
+
+  Insights: the model matters more than effort, and each model has its own saturation point; "max is best" when pooled is an artefact of which models ran max; runs vary a lot, so the best of a few beats more effort; the strong models win on craft and beauty, not on working pages.
+
+  Limits: one task per kind; ~24 s median look; soft-light is fatigue-affected (6.6 s median), and dropping it shrinks M2's lead but flips nothing. Full report: `out/R1.md`.
