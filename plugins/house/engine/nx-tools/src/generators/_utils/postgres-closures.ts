@@ -4,13 +4,13 @@
 //
 // Import-free on purpose, like the other projected tables. See DebClosureTool (layers/descriptor.ts) for what each field means.
 
-export const POSTGRES_CLOSURES_AS_OF = '2026-11-20';
+export const POSTGRES_CLOSURES_AS_OF = '2026-12-21';
 
 /** Per Postgres major, per Debian codename: the closure an `archives` entry of format `deb` installs. */
 export const POSTGRES_CLOSURES = {
   '18': {
     trixie: {
-      version: '18.7-c5781f20',
+      version: '18.7-072a195a',
       systemDepends:
         'libc6 (>= 2.38), libgssapi-krb5-2 (>= 1.17), libicu76 (>= 76.1-1~), libldap2 (>= 2.6.2), liblz4-1 (>= 0.0~r130), libnuma1 (>= 2.0.11), libpam0g (>= 0.99.7.1), libreadline8t64 (>= 6.0), libselinux1 (>= 3.1~), libssl3t64 (>= 3.4.0), libsystemd0, liburing2 (>= 2.5), libuuid1 (>= 2.16), libxml2 (>= 2.7.4), libxslt1.1 (>= 1.1.25), libzstd1 (>= 1.5.5), tzdata, zlib1g (>= 1:1.1.4)',
       packages: {
@@ -18,18 +18,18 @@ export const POSTGRES_CLOSURES = {
           { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/main/p/postgresql-18/postgresql-18_18.7-1.pgdg13+5_amd64.deb', sha256: 'c3c67b3eff04872768ba8f001dfd1c71486ec0f0c77d67afc0fe7943930ce3c7' },
           { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/main/p/postgresql-18/postgresql-client-18_18.7-1.pgdg13+5_amd64.deb', sha256: '7fe43472fc8eb12f7d3f376fcb2c809f659c3d5722e4d13dd8834066cd6a289b' },
           { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/18/p/postgresql-18/libpq5_18.7-1.pgdg13+5_amd64.deb', sha256: '16a6fd5edc7b2365a291cd527514025eae5b39cc2360bd2042616d9448eb1170' },
-          { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/main/p/pgvector/postgresql-18-pgvector_0.8.7-1.pgdg13+2_amd64.deb', sha256: 'fac325c06ae05a05679dee990a4cfa8926191778963cafba8af1e9283a044ce2' },
+          { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/main/p/pgvector/postgresql-18-pgvector_1.0.0-1.pgdg13+1_amd64.deb', sha256: '0f8dc6093b31aeb481f38561e7ee4079e8d2e441269a98de0af1aab6e6c34071' },
         ],
         arm64: [
           { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/main/p/postgresql-18/postgresql-18_18.7-1.pgdg13+5_arm64.deb', sha256: '79d0ac26c6fdf39e1bb16d746109e8a94e78e09f4b8039beec596e27ab41652b' },
           { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/main/p/postgresql-18/postgresql-client-18_18.7-1.pgdg13+5_arm64.deb', sha256: '8f563ae7befe5075bab5599d46b6528b816c8f9aba3cae08dea29385348ee38a' },
           { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/18/p/postgresql-18/libpq5_18.7-1.pgdg13+5_arm64.deb', sha256: 'd8b30c6e7c2ef879798029e7f6208df4207ca14887e33aaebd502adb5b69817c' },
-          { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/main/p/pgvector/postgresql-18-pgvector_0.8.7-1.pgdg13+2_arm64.deb', sha256: 'ef8b83b5f81606c36f035fc5f93f43c3cf41c218b571f52b8410c2070d641e6c' },
+          { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/main/p/pgvector/postgresql-18-pgvector_1.0.0-1.pgdg13+1_arm64.deb', sha256: 'a9efe3bf1cd53b485151b8c2f88513a0aa5c6238dddccd9aa83ddb2cfd92c904' },
         ],
       },
     },
     bookworm: {
-      version: '18.7-e30b35e6',
+      version: '18.7-d75d4d59',
       systemDepends:
         'libc6 (>= 2.34), libgssapi-krb5-2 (>= 1.17), libicu72 (>= 72.1~rc-1~), libldap-2.5-0 (>= 2.5.4), liblz4-1 (>= 0.0~r130), libnuma1 (>= 2.0.11), libpam0g (>= 0.99.7.1), libreadline8 (>= 6.0), libselinux1 (>= 3.1~), libssl3 (>= 3.0.0), libsystemd0, liburing2 (>= 2.3), libuuid1 (>= 2.16), libxml2 (>= 2.7.4), libxslt1.1 (>= 1.1.25), libzstd1 (>= 1.5.2), tzdata, zlib1g (>= 1:1.1.4)',
       packages: {
@@ -37,20 +37,20 @@ export const POSTGRES_CLOSURES = {
           { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/main/p/postgresql-18/postgresql-18_18.7-1.pgdg12+5_amd64.deb', sha256: 'd95ffa509ffa677e20adb5c3adc23b3ee8e72e611e8ee158457c4f6155d8b397' },
           { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/main/p/postgresql-18/postgresql-client-18_18.7-1.pgdg12+5_amd64.deb', sha256: '196d499b4e965fe379bf7a51c7515c39e3553e839258b335d0ee6859e90742bb' },
           { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/18/p/postgresql-18/libpq5_18.7-1.pgdg12+5_amd64.deb', sha256: '50186473bcfa5c63d30a817191d4f3d04b961536ab261bcbe4b64adecda25413' },
-          { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/main/p/pgvector/postgresql-18-pgvector_0.8.7-1.pgdg12+2_amd64.deb', sha256: '808e3bee2ca60b1919695133a6c8f887c209497b24c486212d46429f2b7dc555' },
+          { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/main/p/pgvector/postgresql-18-pgvector_1.0.0-1.pgdg12+1_amd64.deb', sha256: '363272cf445ed509dd979b3bf8ad41f4782a3947d42a90f78be5e830d4d069f8' },
         ],
         arm64: [
           { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/main/p/postgresql-18/postgresql-18_18.7-1.pgdg12+5_arm64.deb', sha256: '919903095df4a27684fbf3ee9a7d3e437082e87a67b1105b64d60ae3b1f7a3e1' },
           { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/main/p/postgresql-18/postgresql-client-18_18.7-1.pgdg12+5_arm64.deb', sha256: '46ad57c2a86f8c7a66589b82f92c2f14bc6830df989edc62b9e1495a82bed4a9' },
           { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/18/p/postgresql-18/libpq5_18.7-1.pgdg12+5_arm64.deb', sha256: 'e4f268e63774b858a0a61337dcb1b44d07fa6091d2a7e751b28259e5cd8c2c11' },
-          { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/main/p/pgvector/postgresql-18-pgvector_0.8.7-1.pgdg12+2_arm64.deb', sha256: '05d13d4a4efe7b76b9ba62af6bca8882e52339591f489cc969784a49fd0b782a' },
+          { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/main/p/pgvector/postgresql-18-pgvector_1.0.0-1.pgdg12+1_arm64.deb', sha256: '11a460d6c9e334feab4b19c72156317a8b50516147667284a11b4c130c67ec11' },
         ],
       },
     },
   },
   '17': {
     trixie: {
-      version: '17.12-3fa2d4f7',
+      version: '17.12-d53397b0',
       systemDepends:
         'libc6 (>= 2.38), libgcc-s1 (>= 3.0), libgssapi-krb5-2 (>= 1.17), libicu76 (>= 76.1-1~), libldap2 (>= 2.6.2), libllvm19 (>= 1:19.1.0), liblz4-1 (>= 0.0~r130), libpam0g (>= 0.99.7.1), libreadline8t64 (>= 6.0), libselinux1 (>= 3.1~), libssl3t64 (>= 3.4.0), libstdc++6 (>= 5.2), libsystemd0, libuuid1 (>= 2.16), libxml2 (>= 2.7.4), libxslt1.1 (>= 1.1.25), libzstd1 (>= 1.5.5), tzdata, zlib1g (>= 1:1.1.4)',
       packages: {
@@ -58,18 +58,18 @@ export const POSTGRES_CLOSURES = {
           { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/main/p/postgresql-17/postgresql-17_17.12-1.pgdg13+1_amd64.deb', sha256: '659c0e1215850be6b2f02862acadbd0f0acb738ef26d16915d07a6de536bb020' },
           { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/main/p/postgresql-17/postgresql-client-17_17.12-1.pgdg13+1_amd64.deb', sha256: '4a8a530be4a549753bd82bec2a5032e91233c6a60ebeb1ca5311717866de4059' },
           { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/17/p/postgresql-17/libpq5_17.12-1.pgdg13+1_amd64.deb', sha256: 'd531be31fd03fc6c1b879fd5ab3e4e402d8190bd1f3074ad9f7d58d5b7612293' },
-          { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/main/p/pgvector/postgresql-17-pgvector_0.8.7-1.pgdg13+2_amd64.deb', sha256: '3c7e54c87092c87a1070380553d39e23138ecc90cadcec744c1ec72e42552597' },
+          { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/main/p/pgvector/postgresql-17-pgvector_1.0.0-1.pgdg13+1_amd64.deb', sha256: '22ea186e98e654a8c5472c4210ac0854335af49e77bb7dc11bd5d980e495d0f5' },
         ],
         arm64: [
           { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/main/p/postgresql-17/postgresql-17_17.12-1.pgdg13+1_arm64.deb', sha256: '3381d13ec22ec2e7fdf13dc6cc6b6608e6314d3aa865b3d0374bb3dbb2f04f94' },
           { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/main/p/postgresql-17/postgresql-client-17_17.12-1.pgdg13+1_arm64.deb', sha256: 'b048ca8930a7e386ced747f2635ad950edcfc2e70b5584de66e1dc9e31e53636' },
           { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/17/p/postgresql-17/libpq5_17.12-1.pgdg13+1_arm64.deb', sha256: '046f6f711dae16f83a6c1440dcc724684cc549f5ea2c025510373be1b13ed4e1' },
-          { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/main/p/pgvector/postgresql-17-pgvector_0.8.7-1.pgdg13+2_arm64.deb', sha256: 'a1000b8c12c6d2ae045a5365c4ad44a037fede05ba967675b0a247bfd91f7688' },
+          { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/main/p/pgvector/postgresql-17-pgvector_1.0.0-1.pgdg13+1_arm64.deb', sha256: '57688c398da8fa3bd0e31dbb78862d3854d2bb2b051114fe5719f3ca99af6a7b' },
         ],
       },
     },
     bookworm: {
-      version: '17.12-fc62b90c',
+      version: '17.12-f634c0f3',
       systemDepends:
         'libc6 (>= 2.34), libgcc-s1 (>= 3.0), libgssapi-krb5-2 (>= 1.17), libicu72 (>= 72.1~rc-1~), libldap-2.5-0 (>= 2.5.4), libllvm19, liblz4-1 (>= 0.0~r130), libpam0g (>= 0.99.7.1), libreadline8 (>= 6.0), libselinux1 (>= 3.1~), libssl3 (>= 3.0.0), libstdc++6 (>= 5.2), libsystemd0, libuuid1 (>= 2.16), libxml2 (>= 2.7.4), libxslt1.1 (>= 1.1.25), libzstd1 (>= 1.5.2), tzdata, zlib1g (>= 1:1.1.4)',
       packages: {
@@ -77,13 +77,13 @@ export const POSTGRES_CLOSURES = {
           { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/main/p/postgresql-17/postgresql-17_17.12-1.pgdg12+1_amd64.deb', sha256: '40b74e0b676bab321b3d41acf7d5bed9a34ade59ac640b3e24c2fa87905e2ffd' },
           { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/main/p/postgresql-17/postgresql-client-17_17.12-1.pgdg12+1_amd64.deb', sha256: '6c572106b1caedd8e8357ac932f52860f8f6dcec186579a56431ea964437ae32' },
           { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/17/p/postgresql-17/libpq5_17.12-1.pgdg12+1_amd64.deb', sha256: 'b2ad4b9e6f830af89726d1870af7acb0982a114697a1e23a8e818e172d8077f8' },
-          { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/main/p/pgvector/postgresql-17-pgvector_0.8.7-1.pgdg12+2_amd64.deb', sha256: 'c512035ba6fd02357092ef3204d85abe486c9aaff21686660de8645812b6d2fb' },
+          { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/main/p/pgvector/postgresql-17-pgvector_1.0.0-1.pgdg12+1_amd64.deb', sha256: '51ecfc6dd7234418605f8d06fad35741f938899e1f9a136843034e9a5169715e' },
         ],
         arm64: [
           { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/main/p/postgresql-17/postgresql-17_17.12-1.pgdg12+1_arm64.deb', sha256: '08b1c0d5b300ad78ff82be6041f28bf26765da50a42b9152d82c394b2d8bf998' },
           { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/main/p/postgresql-17/postgresql-client-17_17.12-1.pgdg12+1_arm64.deb', sha256: 'db0da560b6720669e0f82282d53a90c2e5faf7585aa63a95d9fb9224c105e0e2' },
           { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/17/p/postgresql-17/libpq5_17.12-1.pgdg12+1_arm64.deb', sha256: '87733248d29419283ef0e4db5280978d94e44fc363b77fd63a4e94302be4fa89' },
-          { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/main/p/pgvector/postgresql-17-pgvector_0.8.7-1.pgdg12+2_arm64.deb', sha256: '3ee39449ed2b141317c4855aabe43b7739bf348998a19e2b8281e458ab725ffd' },
+          { url: 'https://apt-archive.postgresql.org/pub/repos/apt/pool/main/p/pgvector/postgresql-17-pgvector_1.0.0-1.pgdg12+1_arm64.deb', sha256: '6135f491ea915a6fcd9031938a6d11b8fd1b1c75e2608ecbb27403d28cf527f4' },
         ],
       },
     },
