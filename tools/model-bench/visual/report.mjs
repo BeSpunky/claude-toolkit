@@ -8,6 +8,9 @@
 //   run noise   — the same cell on the same task three times: how far one model and effort moves between attempts.
 // A cell's interval is a stratified bootstrap (its runs resampled within each task), and "P(≥ best)" is how often a
 // resample puts it at or above the best cell's resample: a cell that is often level with the best is not beaten.
+// With three runs per task, a plain bootstrap (three draws from three) understates the spread by a third of the
+// variance; drawing n−1 per task (the Rao–Wu rescaled bootstrap) makes the resampled mean's variance unbiased.
+// The best cell is picked after the fact, so its lead is flattered and P(≥ best) leans low for the others.
 // Cost is what the run's own transcript recorded, summed over every attempt the cell needed (a retry is spend too).
 // Tags are counted over tagged showings only, per task, because some tasks were scored without them.
 //
@@ -63,7 +66,11 @@ const judge = {
 };
 
 // --- run noise: the same cell on the same task ---
-const runNoise = r2(mean(tasks.flatMap((t) => cells.map((c) => sd([...runs.values()].filter((r) => r.task === t && r.cell === c).map((r) => r.q)))).filter((x) => !Number.isNaN(x))));
+// Pooled (the root of the mean variance), not the mean of the sds: with three runs a group's sd is biased low.
+// It includes the judge's own noise; what is left once that is taken out is the model's own attempt-to-attempt spread.
+const groupVars = tasks.flatMap((t) => cells.map((c) => sd([...runs.values()].filter((r) => r.task === t && r.cell === c).map((r) => r.q)) ** 2));
+const runNoise = r2(Math.sqrt(mean(groupVars)));
+const modelNoise = r2(Math.sqrt(Math.max(0, mean(groupVars) - judge.scoreSd ** 2)));
 
 // --- order drift ---
 // The showing order was NOT one uniform shuffle: batches were appended as runs finished, so slow (high-effort) cells
@@ -116,7 +123,7 @@ const B = 4000;
 const cellRuns = Object.fromEntries(cells.map((c) => [c, [...runs.values()].filter((r) => r.cell === c)]));
 const boots = Object.fromEntries(cells.map((c) => {
   const byTask = tasks.map((t) => cellRuns[c].filter((r) => r.task === t));
-  return [c, Array.from({ length: B }, () => mean(byTask.flatMap((rs) => rs.map(() => rs[Math.floor(rng() * rs.length)].c))))];
+  return [c, Array.from({ length: B }, () => mean(byTask.flatMap((rs) => Array.from({ length: Math.max(1, rs.length - 1) }, () => rs[Math.floor(rng() * rs.length)].c))))];
 }));
 const pct = (a, p) => { const s = [...a].sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.floor(p * s.length))]; };
 const cellRows = cells.map((c) => {
@@ -146,7 +153,7 @@ const tagRows = cells.map((c) => {
   return { cell: c, tagged: ss.length, ...Object.fromEntries(tagCodes.map((t) => [t, ss.length ? r2(ss.filter((s) => s.tags.includes(t)).length / ss.length) : null])) };
 });
 
-const report = { judge, runNoise, drift, best, cells: cellRows, taskCell, effortTrend, tagCodes, tags: tagRows,
+const report = { judge, runNoise, modelNoise, drift, best, cells: cellRows, taskCell, effortTrend, tagCodes, tags: tagRows,
   outside: [...runs.values()].filter((r) => r.outside.length).map((r) => ({ run: r.id, what: r.outside })),
   runs: [...runs.values()].map(({ showings, ...r }) => ({ ...r, scores: showings.map((s) => s.score), tags: showings.map((s) => s.tags) })) };
 if (jsonOut) writeFileSync(jsonOut, JSON.stringify(report, null, 1));
@@ -156,7 +163,7 @@ const out = [];
 const table = (head, rows) => { out.push(`| ${head.join(' | ')} |`, `|${head.map(() => ' --- ').join('|')}|`, ...rows.map((r) => `| ${r.join(' | ')} |`), ''); };
 out.push('## Noise floors', '',
   `- **Judge:** ${judge.pairs} mocks were shown twice. The two scores were identical ${judge.exact} times and within one point ${judge.withinOne} times; mean |difference| ${judge.meanAbsDiff}, mean drift ${judge.meanShift}. One score's own spread: ±${judge.scoreSd}.`,
-  `- **Run:** the same cell on the same task, three attempts, has a spread of ±${runNoise} on average.`, '');
+  `- **Run:** the same cell on the same task, three attempts, has a pooled spread of ±${runNoise}. That includes the judge's own noise; the model's attempt-to-attempt spread alone is about ±${modelNoise}.`, '');
 out.push('## Cells (task-centred score; 90% interval by bootstrap)', '');
 table(['Cell', 'Mean', 'Centred', '90%', 'P(≥ best)', '≥4', '5', '≤2', 'Output tok', 'Fresh tok', 'Min', 'Retries'],
   cellRows.map((r) => [r.cell === best ? `**${r.cell}**` : r.cell, r.mean, r.centred, `${r.lo} … ${r.hi}`, r.pAtLeastBest, `${r.good}/${r.runs}`, r.keep, r.poor, r.output.toLocaleString('en'), r.fresh.toLocaleString('en'), r.minutes, r.retries]));

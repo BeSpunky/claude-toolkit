@@ -4,21 +4,23 @@
 
 Numbers come from `tools/model-bench/visual/report.mjs` over `scores.jsonl`, `key/visual-key.json` and each run's own transcript (`measure.mjs`). The full tables are `report.md` beside this file.
 
+How to read the numbers: a mock's score is the user's 1–5 (the mean of both showings for a duplicate). Tasks differ in difficulty, so cells are compared on the **task-centred** score: each mock's score minus the mean of every mock on its task, averaged over the cell's 21 mocks; 0 is an average mock. Uncertainty comes from a bootstrap that resamples each cell's runs within each task. Token and time costs are means per mock and include every attempt the run needed, retries too.
+
 ## The answer
 
-1. **Opus at medium is the value pick, and the routing draft's current line (top · medium) holds.** Its task-centred score is +0.51 against the best cell's +0.72. That is within the run-to-run noise. It costs about 53k output tokens and 8 minutes a mock.
-2. **Opus at max made the most mocks the user would keep as they are: 8 of 21 scored 5, against 4 for Opus medium.** It was the best cell overall, at about 7× the output tokens and 8× the time of Opus medium (382k tokens, 65 minutes). The bootstrap puts Opus medium at or above it in 12% of resamples. So max is ahead, but not decisively.
-3. **Fable needs at least high effort.** At medium it was poor (−0.23); at high and above it sits in the top group (+0.44 to +0.49) and stops improving. From high up it costs more than Opus at the same effort, and it needed 3 retries at max (its output hit the 128k-token cap).
+1. **Opus at medium is the value pick, and the routing draft's current line (top · medium) holds.** Its task-centred score is +0.51 against the best cell's +0.72; the bootstrap puts it at or above the best cell in 17% of resamples, so with 21 mocks a cell the two are not cleanly separated. It costs about 53k output tokens and 8 minutes a mock.
+2. **Opus at max made the most mocks the user would keep as they are: 8 of 21 scored 5, against 4 for Opus medium.** It was the best cell overall, at about 7× the output tokens and 8× the time of Opus medium (382k tokens, 65 minutes). So max is ahead, but not decisively: 8 against 4 could on its own be chance (Fisher's exact test, p ≈ 0.3), and the bootstrap still has Opus medium level or ahead in 17% of resamples.
+3. **Fable needs at least high effort.** At medium it was poor (−0.23); at high and above it sits in the top group (+0.44 to +0.49) and stops improving. From high up it costs more than Opus at the same effort, and its max runs needed 3 retries, all counted in its cost (the generation ledger records one as hitting the 128k output-token cap; it does not record why the other two were rerun).
 4. **Sonnet only reaches the top group at xhigh (+0.37), at the same cost as Opus xhigh, which scores higher.** At medium and high it is below average. It is never the better buy for mocks.
 5. **Haiku should not make mocks.** About −1 point at every effort; 39 of its 63 mocks scored 2 or lower.
 
 ## How sure
 
-- **The judge is very consistent.** 22 of the 28 repeated mocks got the same score both times, and all 28 were within one point. One score's own spread is about ±0.33.
-- **The models are less consistent than the judge.** The same cell on the same task varies by about ±0.48 between attempts, so any single mock is a noisy sample. Cell results rest on 21 runs each.
-- **Scoring drift is negligible.** The same mock scored again later moved by +0.07 on average. Raw early-vs-late means looked like drift, but that came from the order: batches were appended as runs finished, so slow, high-effort cells sat late. Measured against the same cell's other runs, the halves differ by ±0.05 overall.
+- **The judge is very consistent.** 22 of the 28 repeated mocks got the same score both times, and all 28 were within one point. One score's own spread is about ±0.33. That is a floor, not an exact figure: a mock shown again may be recognised.
+- **The models are less consistent than the judge.** The same cell on the same task varies by about ±0.61 between attempts (pooled), of which about ±0.51 is the model itself once the judge's own noise is taken out. So any single mock is a noisy sample; a cell's mean over its 21 runs is good to roughly ±0.13.
+- **Scoring drift is negligible.** The same mock scored again later moved by +0.07 on average. Raw early-vs-late means looked like drift, but that came from the order: batches were appended as runs finished, so slow, high-effort cells sat late. Measured against the same cell's other runs, the first half sits at +0.05 and the second at −0.05: a tenth of a point.
 - **Tags are partial.** Two tasks were scored mostly without tags, because the user was tired by then: soft-light (6 of 46 tagged) and rose-home (22 of 46). Tag rates below come from tagged showings only.
-- **Cleanliness.** No run used a browser or read outside material. Seven runs looked outside their folder for shader or tool binaries and found none. 48 wrote scratch check scripts to the system temp folder. Seven runs reported briefly writing scratch files outside their workspace, deleted in the same step.
+- **Cleanliness.** No run used a browser or read outside material. Seven runs looked outside their folder for shader or tool binaries (paths listed at the end of `report.md`). 50 wrote scratch check scripts to the session's shared scratch folder, outside their own workspace. Seven runs reported briefly writing scratch files outside their workspace, deleted in the same step.
 
 ## By task: where the cells differ
 
@@ -30,7 +32,7 @@ Numbers come from `tools/model-bench/visual/report.mjs` over `scores.jsonl`, `ke
 | coupon-drag | drag a love coupon to a partner | Fable max (5.0). Everyone but Haiku: 4.3+ — the easiest task |
 | crane-icon | a paper-crane app icon | Fable xhigh / max (4.0). Opus 2.7–3.3 — Fable's clearest win |
 | cloud-plane | a living cloud and plane over a city | Fable high+ and Opus max (4.0). Sonnet medium/high and Haiku: 1–2 |
-| ship-rhythm | a "how this product ships" data view | Nobody: 3.0–3.7 everywhere above Haiku. The brief, not the model, is the limit |
+| ship-rhythm | a "how this product ships" data view | Nobody: 3.0–3.7 everywhere above Haiku. No model or effort broke out, which points at the brief rather than the model |
 
 ## What the tags say (share of tagged showings)
 
@@ -46,7 +48,7 @@ Today's line: `Visual / UX mocks (5%) | "mock / design this screen" | top · med
 
 Proposed, for the user's decision:
 
-> `Visual / UX mocks (5%) | "mock / design this screen" | top · medium | Visual bench, 294 mocks blind-scored by the user: top·medium (+0.51) is within run noise of the best cell at ~⅐ of its tokens. For a one-shot "make it right first time" mock, top · max made the most keep-as-is mocks (8/21 vs 4/21) at ~7× the tokens. Strong tier needs xhigh to compete and never beat top; fast tier must not make mocks.`
+> `Visual / UX mocks (5%) | "mock / design this screen" | top · medium | Visual bench, 294 mocks blind-scored by the user: top·medium (+0.51) is not cleanly separable from the best cell (top·max, +0.72; level or ahead in 17% of bootstrap resamples) at ~⅐ of its tokens. For a one-shot "make it right first time" mock, top · max made the most keep-as-is mocks (8/21 vs 4/21) at ~7× the tokens. Strong tier needs xhigh to compete and never beat top; fast tier must not make mocks.`
 
 This also needs one decision about the draft's rule "never `max`": the bench is the first local evidence of max helping. Either the visual line becomes a named exception, or the rule stands and mocks stay at medium.
 

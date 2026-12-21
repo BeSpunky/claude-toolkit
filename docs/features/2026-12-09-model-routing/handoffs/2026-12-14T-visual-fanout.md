@@ -157,3 +157,16 @@ Verified: bundle (blind labels, duplicates), craft (0 errors, 60 fps at concurre
 - Decision: this full scoring is the baseline. When a new model arrives, it runs the same briefs, and each task gets one side-by-side choice between the new model's mock and today's winner. That is about one choice per task, minutes not hours.
 - Build: an A-or-B mode in the judge page, which is also the planned head-to-head round for close calls, plus a runner that generates only the challenger's mocks.
 - Order: it needs today's winners, so it is built after the analysis of this round, not before.
+
+### 2026-12-21 — scoring done, analysis written and reviewed
+
+- User: "So I'm done scoring the mocks. I got tired through the last ones … So those have 1 to 5 score without tags." The untagged tasks are soft-light (6 of 46 tagged) and rose-home (22 of 46).
+- 322 showings saved to `bench/visual/scores.jsonl`. Wrote `tools/model-bench/visual/report.mjs`, which produces `report.md` and `report.json`, and `bench/visual/RESULTS.md`.
+- Contamination: no browser or outside reads. Seven runs probed for shader or tool binaries; 50 runs wrote scratch scripts to the session scratch folder.
+- Drift: the raw early-vs-late rise came from cell mix, since batches were appended in completion order. Against same-cell runs it is ±0.05, and duplicates shifted +0.07.
+- Sanity review, fix mode. The two statistical fixes were verified in the diff:
+  - Run noise is now pooled: ±0.61, or about ±0.51 for the model alone.
+  - The bootstrap uses Rao–Wu n−1 draws. Opus medium's P(≥ best) went from 0.12 to 0.17.
+  - The RESULTS claims were corrected: Fisher p≈0.3 on keep-as-is 8 vs 4, the 128k cap recorded for one retry only, and scratch-write counts and location.
+- Result: top·medium (Opus medium) holds as the value pick. Opus max is best overall and made the most keep-as-is mocks, at about 7× the tokens.
+- Open for the user: whether "never max" gets a named exception for one-shot mocks. Craft facts are still running headless (`craft.json`, about 3 h at concurrency 1).
