@@ -170,3 +170,11 @@ Verified: bundle (blind labels, duplicates), craft (0 errors, 60 fps at concurre
   - The RESULTS claims were corrected: Fisher p≈0.3 on keep-as-is 8 vs 4, the 128k cap recorded for one retry only, and scratch-write counts and location.
 - Result: top·medium (Opus medium) holds as the value pick. Opus max is best overall and made the most keep-as-is mocks, at about 7× the tokens.
 - Open for the user: whether "never max" gets a named exception for one-shot mocks. Craft facts are still running headless (`craft.json`, about 3 h at concurrency 1).
+
+### 2026-12-21 — independent review of the scoring (fan-out)
+
+- User: "send agents to review the results of my scoring, have them review separately. And independently. Have them draw their own conclusions … Do not bias them in any way. I want to verify that the recommendations that come through are uniform."
+- Bundle: `<scratch>/review-bundle/`, containing README (facts only), briefs, scores, key, cost attempts and outside-access.
+  - Models are blinded as M1–M4. The mapping is kept outside the bundle at `bench/visual/key/review-unblind.json`.
+  - Left out: RESULTS.md, report.*, the routing draft, this ledger, and any conclusion of mine.
+- Units, all safe to re-run: R1 on opus, R2 on fable, R3 on sonnet. Each writes `out/R<n>.md` and returns at most 300 words.
