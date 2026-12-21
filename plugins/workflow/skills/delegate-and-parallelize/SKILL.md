@@ -144,6 +144,8 @@ Depth on the shapes — map, pipeline, barrier, fan-out-then-verify, judge panel
 
 ## The delegated-task contract — this is what decides whether any of it works
 
+**Route every launch.** Each agent names a model AND an effort, taken from **`bespunky-workflow:model-routing`** by the kind of task you hand it (a review, an analysis, an implementation of a settled plan, a verification…). Never let it inherit yours, and never name a model in a skill or prompt of your own: the routing file is the one place models live. A launch that names neither is refused by the plugin's hook. A `fork` is the exception: it runs on your model by design.
+
 **A subagent shares none of your context.** Not the conversation, not the file you just read, not the constraint the user stated four turns ago, not the thing you already ruled out. It knows what its prompt says and nothing else. Two failures follow, and both are fatal in the quiet way:
 
 - **An underspecified prompt** produces confident work on the wrong problem, and you will not notice, because what comes back reads exactly like work on the right one.
@@ -348,6 +350,7 @@ Delegation is a way of working, not a licence, and the two tiers differ:
 
 ## Related
 
+- **`bespunky-workflow:model-routing`** — which model and effort each agent you launch gets, by the kind of task.
 - **`bespunky-workflow:feature-package`** — where the ledger lives, and why the fan-out does not get a home of its own.
 - **`bespunky-workflow:session-handoff`** — the baton format the ledger is an instance of; a crash is just an involuntary context boundary.
 - **`bespunky-workflow:branch-and-release`** — worktrees, the single-threaded git rule, and the promotion gates a fan-out must never cross.

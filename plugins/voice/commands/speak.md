@@ -19,7 +19,8 @@ reports one — no speech engine, a broken or robotic voice, speech recognition
 or the speech detector missing, no `parecord`/`sox`/audio player — dispatch the
 `bespunky-voice:voice-installer` agent without asking (prompt: `Install speak.`,
 `Install listen.`, or `Install both halves.`), so the install output stays out of
-this session. Tell the user in one line, wait for its one-line result, and on
+this session. When `bespunky-workflow` is installed, launch it with the model and
+effort its `model-routing` skill gives the default kind ("anything else"). Tell the user in one line, wait for its one-line result, and on
 `ready: …` retry the action; on `failed: …` / `not ready: …` relay it. (Only if you
 cannot dispatch an agent, run `bash ~/.claude/bespunky-voice/install.sh` yourself,
 10-minute timeout.) **`bespunky-voice: no audio connection`** is the one problem no

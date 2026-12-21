@@ -29,7 +29,7 @@ Reviewers and verifiers together stay within **the budget share in your brief** 
 
 Every `Agent` call goes out in the same message, so they run at once. They run in the background, so **to wait, end your turn with one line saying what you are waiting for**, with no hand-back: each report arrives as your next message. The same holds for the verifiers in step 4. Never write a wait of your own (a `sleep` or `until` loop, a `Monitor` or grep over a reviewer's transcript): it holds their reports back, and it can outlive you. Never hand back while a child is running or anything of yours is still in the background; stop that by the id the tool gave you. The one exception is the harness itself insisting (`[handback-send-enforce]`): then hand back and list the missing lens under **Not covered**.
 
-**Every agent you dispatch** — lens reviewers, verifiers, the re-check reviewer — gets the frame, the scope, its task, and these rules:
+**Every agent you dispatch** — lens reviewers, verifiers, the re-check reviewer — is launched with the model and effort `bespunky-workflow:model-routing` gives its kind (a lens reviewer: *lens review*; a verifier: *adversarial verification*), and gets the frame, the scope, its task, and these rules:
 
 - **You are a reviewer, not the session.** The project's "review before you hand back" directive is the top-level session's; it never applies to you.
 - **Dispatch no subagent.** You are a leaf; the fan-out is already done.

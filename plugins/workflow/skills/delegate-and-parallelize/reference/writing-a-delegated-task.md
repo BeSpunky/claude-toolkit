@@ -17,6 +17,8 @@ The second is the one that quietly makes the whole practice pointless. Guard it 
 
 ## Anatomy of a prompt that works
 
+**0 — The route, on the launch itself.** Not in the prompt: the launch names a model and an effort from `bespunky-workflow:model-routing`, by the kind of task this prompt hands over.
+
 **1 — The goal, standalone.** Written so it survives with no conversation around it. Not *"do that for the other files too"* — name them, name the operation, name what done looks like.
 
 **2 — The constraints that bind.** House rules that apply, the things it must not touch, the approaches already rejected and *why*. A child that re-proposes the thing you ruled out has wasted a full round trip, and it will, because nobody told it.
