@@ -194,3 +194,14 @@ Verified: bundle (blind labels, duplicates), craft (0 errors, 60 fps at concurre
   Insights: the model matters more than effort, and each model has its own saturation point; "max is best" when pooled is an artefact of which models ran max; runs vary a lot, so the best of a few beats more effort; the strong models win on craft and beauty, not on working pages.
 
   Limits: one task per kind; ~24 s median look; soft-light is fatigue-affected (6.6 s median), and dropping it shrinks M2's lead but flips nothing. Full report: `out/R1.md`.
+- **R2 (fable), done.** Recommendation:
+  - Default: M2·medium.
+  - One-shot work with no time limit: M2·max.
+  - A weak medium mock: re-roll medium first.
+  - Icons: M4·xhigh.
+  - No M2: M4·high. Never M3, M4·medium or M1·medium.
+
+  Insights: model over effort; per-model thresholds; a weak mock is mostly a hard brief. Full report: `out/R2.md`.
+- **All three accounted for; the fan-out is closed.** Reports are kept in `bench/visual/independent-review/`, with the comparison in `SYNTHESIS.md`. Unblinding: M1 sonnet, M2 opus, M3 haiku, M4 fable.
+  - Uniform: Opus·medium as default; max's lead unproven; per-model effort thresholds (Opus medium, Fable high, Sonnet xhigh, Haiku never); Fable·high as fallback; an icon lead for Fable; the judge consistent.
+  - Split: how to buy extra quality. R1 says best of 2–3 medium, R2 says re-roll medium and keep max for one-shot work, R3 says escalate to max.
