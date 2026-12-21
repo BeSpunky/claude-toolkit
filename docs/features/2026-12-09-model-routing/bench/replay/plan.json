@@ -1,0 +1,7 @@
+{
+  "repeats": 3,
+  "groups": [
+    { "tasks": ["r-ui-redesign", "r-photo-estimate", "r-popup-rootcause"],
+      "cells": ["opus:medium", "opus:high", "opus:xhigh"] }
+  ]
+}

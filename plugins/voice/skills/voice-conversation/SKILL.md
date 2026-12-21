@@ -53,7 +53,7 @@ send the installer at a problem it cannot fix.
 - **A speech or listening engine is missing or broken** (`ask_by_voice` returns an
   `error` about text-to-speech, speech recognition, the speech detector, `parecord`
   or `sox`) → **delegate the install, right away, without asking**: dispatch the
-  **`bespunky-voice:voice-installer`** agent (prompt: `Install both halves.`).
+  **`bespunky-voice:voice-installer`** agent (prompt: `Install both halves.`), with the model and effort `bespunky-workflow:model-routing` gives its default kind ("anything else"), when that plugin is installed.
   It runs the installer in its own context — the downloads and the build log never
   reach this session, which matters when voice is switched on mid-conversation.
   Tell the user in one line that you're setting voice up, then wait for its

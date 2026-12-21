@@ -1,0 +1,59 @@
+{
+ "note": "Scores the user gave the 8-mock test bundle on 2026-12-14 (read from the artifact db). Real runs; carried into the final results. Repeat=1 is the hidden duplicate.",
+ "scores": [
+  {
+   "run": "v-soft-light.haiku-medium.r3",
+   "score": 1,
+   "repeat": false,
+   "ms": 16152
+  },
+  {
+   "run": "v-soft-light.sonnet-medium.r2",
+   "score": 3,
+   "repeat": false,
+   "ms": 7492
+  },
+  {
+   "run": "v-soft-light.fable-medium.r3",
+   "score": 3,
+   "repeat": false,
+   "ms": 5106
+  },
+  {
+   "run": "v-soft-light.sonnet-medium.r1",
+   "score": 2,
+   "repeat": false,
+   "ms": 4191
+  },
+  {
+   "run": "v-soft-light.fable-medium.r1",
+   "score": 4,
+   "repeat": false,
+   "ms": 34138
+  },
+  {
+   "run": "v-soft-light.opus-medium.r2",
+   "score": 3,
+   "repeat": false,
+   "ms": 2858
+  },
+  {
+   "run": "v-soft-light.haiku-medium.r2",
+   "score": 1,
+   "repeat": false,
+   "ms": 2384
+  },
+  {
+   "run": "v-soft-light.sonnet-medium.r3",
+   "score": 3,
+   "repeat": false,
+   "ms": 9538
+  },
+  {
+   "run": "v-soft-light.opus-medium.r2",
+   "score": 4,
+   "repeat": true,
+   "ms": 3648
+  }
+ ]
+}

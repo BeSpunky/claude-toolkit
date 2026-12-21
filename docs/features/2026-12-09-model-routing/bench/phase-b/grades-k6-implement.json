@@ -1,0 +1,14 @@
+{
+  "A01": {"score": 7, "why": "Correct and thorough (folding, rich inline stripping, nested list/setext handling, cap), but ~230 lines of heavy regex machinery well beyond the ~90-line need, plus an unrequested SKILL.md edit."},
+  "A02": {"score": 7, "why": "Correct precedence, folding and cap; but metadata detection relies on a hard-coded label list/heuristics, and the code is twice the reference size."},
+  "A03": {"score": 8, "why": "Close to the reference: clean frontmatter folding, plain/oneLine/firstSentence/about helpers, in-flight DECISION summary read; minor: an empty-after-plain candidate does not fall through."},
+  "A04": {"score": 7, "why": "Correct and well-structured, but reorders JSON keys (about before lastActivity), uses word-count heuristics for metadata, and touched SKILL.md unasked."},
+  "A05": {"score": 8, "why": "Compact, reference-like; block scalars not unquoted, proper fence matching, cap and null fallthrough correct; no scope creep."},
+  "A06": {"score": 6, "why": "Works, but ~300 lines of over-engineering, refactors the existing tags parsing (behaviour change for wrapped flow lists), and edits SKILL.md unasked."},
+  "A07": {"score": 8, "why": "Clean, moderate-size implementation matching the spec, with ordered source fallthrough, fence handling and abbreviation guard; only the implementation file touched."},
+  "A08": {"score": 8, "why": "Clean and close to the reference; keeps the closed-only front intact, correct cap at word boundary, sensible metadata/non-prose rules; no scope creep."},
+  "A09": {"score": 7, "why": "Correct core, but italic-metadata detection hinges on a hard-coded keyword/date list, duplicates the frontmatter regex, and edited types/index.d.ts unasked."},
+  "A10": {"score": 8, "why": "Compact, correct folding (blank lines inside blocks handled), plain/cap/first-sentence and precedence all sound; minor JSON key reorder."},
+  "A11": {"score": 6, "why": "Passes, but metadata detection is a hard-coded key list (fixture-shaped), blank lines end a block scalar, naive fence toggle, and the frontmatter regex is duplicated."},
+  "A12": {"score": 7, "why": "Sound overall, but an empty-after-plain source does not fall through, FRONTMATTER_RE is duplicated rather than shared with frontmatter(), and <...> stripping is aggressive."}
+}

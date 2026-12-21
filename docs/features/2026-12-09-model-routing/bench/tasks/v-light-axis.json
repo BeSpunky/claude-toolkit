@@ -1,0 +1,15 @@
+{
+ "id": "v-light-axis",
+ "kind": "V",
+ "workspace": "empty",
+ "include": [
+  "v-RULES.md"
+ ],
+ "deliverable": "index.html",
+ "score_type": "user-visual",
+ "feasible": true,
+ "source": "see bench/visual/research/candidates.md",
+ "title": "31 projects on one beam of light",
+ "kind_label": "3D \u00b7 orbit",
+ "viewport": "desktop"
+}

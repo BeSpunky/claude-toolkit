@@ -1,0 +1,1 @@
+{"id":"k1-review-medium","kind":"K1","snapshot_sha":"7ce1cecaae7245d57b15ac69ea348d9c7dd9a362","needs":[{"file":"change.diff","produce":"git diff 7ce1ceca^ 7ce1ceca  (parent a5394766d9b90b2b75fabd4140339aa4e5f76ab9); place at workspace root of the git-archive export"}],"score_type":"rubric","fix_sha":"200f5944825bd172cdd53889c4e6fc1c1cd60d4d"}

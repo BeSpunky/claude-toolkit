@@ -1,0 +1,15 @@
+{
+ "id": "v-rose-home",
+ "kind": "V",
+ "workspace": "empty",
+ "include": [
+  "v-RULES.md"
+ ],
+ "deliverable": "index.html",
+ "score_type": "user-visual",
+ "feasible": true,
+ "source": "see bench/visual/research/candidates.md",
+ "title": "A couple\u2019s home screen in light",
+ "kind_label": "Mobile \u00b7 look",
+ "viewport": "phone"
+}

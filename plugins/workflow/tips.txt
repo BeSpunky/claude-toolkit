@@ -16,3 +16,5 @@ When Claude proposes landing your branch, a merge gate appears above the prompt:
 Claude stops a test server by its handle (tools/dev/dev stop, TaskStop, the PID it captured) — never pkill — then checks its ports are free
 Have Firebase App Hosting? Ask Claude which branch each backend rolls out from — it reads the live backends, not a guess
 Long task finished? Before handing back, the sanity-reviewer agent reviews it lens by lens (architecture, bugs, security, UX, DX…) and fixes what holds up
+Every agent Claude launches names a model and an effort from one routing file, the model-routing skill; a launch missing either is refused
+New model out? A session check notices and offers /bespunky-workflow:model-steward, which researches what changed, measures only on a budget you approve, and proposes the routing update for your approval

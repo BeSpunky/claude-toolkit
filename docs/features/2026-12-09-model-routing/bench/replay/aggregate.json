@@ -1,0 +1,110 @@
+[
+ {
+  "task": "r-ui-redesign",
+  "cell": "opus:medium",
+  "n": 3,
+  "quality": 0.6875,
+  "spread": 0.0625,
+  "coldM": 0.158345,
+  "totalM": 2.7488226666666664,
+  "turns": 22,
+  "secs": 223.33333333333334,
+  "notes": ""
+ },
+ {
+  "task": "r-ui-redesign",
+  "cell": "opus:high",
+  "n": 3,
+  "quality": 0.7395833333333334,
+  "spread": 0.03125,
+  "coldM": 0.23546966666666666,
+  "totalM": 5.537842666666667,
+  "turns": 35.333333333333336,
+  "secs": 473.6666666666667,
+  "notes": ""
+ },
+ {
+  "task": "r-ui-redesign",
+  "cell": "opus:xhigh",
+  "n": 3,
+  "quality": 0.75,
+  "spread": 0,
+  "coldM": 0.4351953333333333,
+  "totalM": 15.037997333333333,
+  "turns": 64,
+  "secs": 1165.3333333333333,
+  "notes": ""
+ },
+ {
+  "task": "r-photo-estimate",
+  "cell": "opus:medium",
+  "n": 3,
+  "quality": 0.5416666666666666,
+  "spread": 0,
+  "coldM": 0.11867033333333332,
+  "totalM": 1.7682353333333332,
+  "turns": 15.666666666666666,
+  "secs": 239.33333333333334,
+  "notes": ""
+ },
+ {
+  "task": "r-photo-estimate",
+  "cell": "opus:high",
+  "n": 3,
+  "quality": 0.5416666666666666,
+  "spread": 0.08333333333333337,
+  "coldM": 0.14338133333333333,
+  "totalM": 2.4720166666666663,
+  "turns": 20.333333333333332,
+  "secs": 326.6666666666667,
+  "notes": ""
+ },
+ {
+  "task": "r-photo-estimate",
+  "cell": "opus:xhigh",
+  "n": 3,
+  "quality": 0.6944444444444443,
+  "spread": 0.25,
+  "coldM": 0.330495,
+  "totalM": 5.896385666666667,
+  "turns": 35,
+  "secs": 957.3333333333334,
+  "notes": ""
+ },
+ {
+  "task": "r-popup-rootcause",
+  "cell": "opus:medium",
+  "n": 3,
+  "quality": 0.6515151515151515,
+  "spread": 0.2272727272727273,
+  "coldM": 0.188461,
+  "totalM": 6.072772333333333,
+  "turns": 40.666666666666664,
+  "secs": 257.6666666666667,
+  "notes": ""
+ },
+ {
+  "task": "r-popup-rootcause",
+  "cell": "opus:high",
+  "n": 3,
+  "quality": 0.7272727272727272,
+  "spread": 0.09090909090909094,
+  "coldM": 0.275079,
+  "totalM": 12.600607666666667,
+  "turns": 68,
+  "secs": 576.3333333333334,
+  "notes": ""
+ },
+ {
+  "task": "r-popup-rootcause",
+  "cell": "opus:xhigh",
+  "n": 3,
+  "quality": 0.7575757575757575,
+  "spread": 0.045454545454545414,
+  "coldM": 0.5545626666666666,
+  "totalM": 36.016065,
+  "turns": 127.33333333333333,
+  "secs": 1508.3333333333333,
+  "notes": ""
+ }
+]

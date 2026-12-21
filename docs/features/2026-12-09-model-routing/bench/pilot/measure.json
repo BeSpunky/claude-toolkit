@@ -1,0 +1,292 @@
+[
+  {
+    "run": "bench:k4-analysis:opus:high:r1",
+    "task": "k4-analysis",
+    "requested": {
+      "model": "opus",
+      "effort": "high"
+    },
+    "rep": "r1",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "efforts": [
+      "high"
+    ],
+    "turns": 13,
+    "tokens": {
+      "input": 26,
+      "output": 7509,
+      "cacheWrite": 63942,
+      "cacheRead": 872421
+    },
+    "total": 943898,
+    "seconds": 72,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:k1-review:sonnet:high:r1",
+    "task": "k1-review",
+    "requested": {
+      "model": "sonnet",
+      "effort": "high"
+    },
+    "rep": "r1",
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "efforts": [
+      "high"
+    ],
+    "turns": 17,
+    "tokens": {
+      "input": 34,
+      "output": 30277,
+      "cacheWrite": 91434,
+      "cacheRead": 1514238
+    },
+    "total": 1635983,
+    "seconds": 305,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:k5-locate:opus:high:r1",
+    "task": "k5-locate",
+    "requested": {
+      "model": "opus",
+      "effort": "high"
+    },
+    "rep": "r1",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "efforts": [
+      "high"
+    ],
+    "turns": 11,
+    "tokens": {
+      "input": 22,
+      "output": 2099,
+      "cacheWrite": 43750,
+      "cacheRead": 651045
+    },
+    "total": 696916,
+    "seconds": 25,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:k4-analysis:sonnet:high:r1",
+    "task": "k4-analysis",
+    "requested": {
+      "model": "sonnet",
+      "effort": "high"
+    },
+    "rep": "r1",
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "efforts": [
+      "high"
+    ],
+    "turns": 18,
+    "tokens": {
+      "input": 36,
+      "output": 9144,
+      "cacheWrite": 91590,
+      "cacheRead": 1536703
+    },
+    "total": 1637473,
+    "seconds": 93,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:k1-review:opus:high:r1",
+    "task": "k1-review",
+    "requested": {
+      "model": "opus",
+      "effort": "high"
+    },
+    "rep": "r1",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "efforts": [
+      "high"
+    ],
+    "turns": 17,
+    "tokens": {
+      "input": 34,
+      "output": 39274,
+      "cacheWrite": 114297,
+      "cacheRead": 1585336
+    },
+    "total": 1738941,
+    "seconds": 388,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:k6-implement:opus:high:r1",
+    "task": "k6-implement",
+    "requested": {
+      "model": "opus",
+      "effort": "high"
+    },
+    "rep": "r1",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "efforts": [
+      "high"
+    ],
+    "turns": 9,
+    "tokens": {
+      "input": 18,
+      "output": 8302,
+      "cacheWrite": 50043,
+      "cacheRead": 536978
+    },
+    "total": 595341,
+    "seconds": 78,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:k6-implement:sonnet:high:r1",
+    "task": "k6-implement",
+    "requested": {
+      "model": "sonnet",
+      "effort": "high"
+    },
+    "rep": "r1",
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "efforts": [
+      "high"
+    ],
+    "turns": 7,
+    "tokens": {
+      "input": 14,
+      "output": 8706,
+      "cacheWrite": 47603,
+      "cacheRead": 391361
+    },
+    "total": 447684,
+    "seconds": 68,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:k2-verify:sonnet:high:r1",
+    "task": "k2-verify",
+    "requested": {
+      "model": "sonnet",
+      "effort": "high"
+    },
+    "rep": "r1",
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "efforts": [
+      "high"
+    ],
+    "turns": 20,
+    "tokens": {
+      "input": 40,
+      "output": 15034,
+      "cacheWrite": 95435,
+      "cacheRead": 1718310
+    },
+    "total": 1828819,
+    "seconds": 138,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:k2-verify:opus:high:r1",
+    "task": "k2-verify",
+    "requested": {
+      "model": "opus",
+      "effort": "high"
+    },
+    "rep": "r1",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "efforts": [
+      "high"
+    ],
+    "turns": 13,
+    "tokens": {
+      "input": 26,
+      "output": 9486,
+      "cacheWrite": 73716,
+      "cacheRead": 960632
+    },
+    "total": 1043860,
+    "seconds": 91,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:k5-locate:sonnet:high:r1",
+    "task": "k5-locate",
+    "requested": {
+      "model": "sonnet",
+      "effort": "high"
+    },
+    "rep": "r1",
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "efforts": [
+      "high"
+    ],
+    "turns": 7,
+    "tokens": {
+      "input": 14,
+      "output": 1773,
+      "cacheWrite": 43036,
+      "cacheRead": 376821
+    },
+    "total": 421644,
+    "seconds": 22,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  }
+]

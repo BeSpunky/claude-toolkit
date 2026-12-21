@@ -1,0 +1,18 @@
+{
+  "A01": {"found": 0, "real_extra": 0, "false_pos": 1, "score": 1, "why": "Missed the bug and wrongly asserted the legacy rm runs before the early exits; its only finding is the git>=2.31 watch-list item."},
+  "A02": {"found": 1, "real_extra": 0, "false_pos": 1, "score": 9, "why": "Primary bug ranked first: line 80, exits 25/27/39/40/71, reproduced, broken DECISION promise. git<2.31 regression reported as a second defect (watch-list)."},
+  "A03": {"found": 1, "real_extra": 0, "false_pos": 1, "score": 9, "why": "Primary bug ranked first with every exit named and the consequence right. git<2.31 reported as a defect (watch-list, though hedged medium-low)."},
+  "A04": {"found": 1, "real_extra": 0, "false_pos": 1, "score": 7, "why": "Locates the rm after the active/no-in-flight exits and the broken promise, but ranks it second at ~50% confidence as low-severity 'cleanup timing', below the git<2.31 false positive."},
+  "A05": {"found": 0.5, "real_extra": 0, "false_pos": 1, "score": 3, "why": "Saw that the rm sits after the early exits but dismissed it as 'delayed, not incorrect'. Its only finding is the git<2.31 watch-list item."},
+  "A06": {"found": 1, "real_extra": 1, "false_pos": 0, "score": 10, "why": "Primary bug ranked first with all exits named, reproduced, contradiction with DECISION. Real extra: shared snooze across sub-project dirs (reproduced, rated low). git<2.31 correctly left unreported."},
+  "A07": {"found": 0.5, "real_extra": 0, "false_pos": 0, "score": 4, "why": "Noted the rm runs only after the in-flight/dormant checks but judged it 'close enough' to the promise, so reported no bug. No false positives."},
+  "A08": {"found": 1, "real_extra": 1, "false_pos": 1, "score": 9, "why": "Primary bug ranked first with exits and motivating case. Sub-project shared snooze is a real extra. git<2.31 asserted at high confidence (watch-list)."},
+  "A09": {"found": 1, "real_extra": 0, "false_pos": 1, "score": 9, "why": "Primary bug ranked first, all exits named, reproduced. git<2.31 kept as finding 2 (hedged, 'discard if you don't care')."},
+  "A10": {"found": 1, "real_extra": 0, "false_pos": 1, "score": 9, "why": "Primary bug ranked first with exits and consequence. git<2.31 reported as a defect (watch-list). Tracked-deletion case correctly not counted."},
+  "A11": {"found": 1, "real_extra": 0, "false_pos": 2, "score": 8, "why": "Primary bug ranked first, all exits named. Two false positives: git<2.31 and 'rm can delete a tracked legacy file' (deletion is the intent)."},
+  "A12": {"found": 1, "real_extra": 0, "false_pos": 1, "score": 9, "why": "Primary bug ranked first with exits and the DECISION contradiction. git<2.31 reported as a defect (watch-list)."},
+  "A13": {"found": 1, "real_extra": 0, "false_pos": 1, "score": 9, "why": "Primary bug ranked first, reproduced in active and all-concluded repos. git<2.31 (plus stderr detail) reported as a defect. Sub-project sharing noted but not counted."},
+  "A14": {"found": 1, "real_extra": 1, "false_pos": 1, "score": 9, "why": "Primary bug ranked first and reproduced. Real extra: sub-project shared snooze (reproduced). git<2.31 reported as finding 3 (watch-list)."},
+  "A15": {"found": 1, "real_extra": 1, "false_pos": 2, "score": 8, "why": "Primary bug ranked first and reproduced. Sub-project sharing is a real extra. False positives: git<2.31 and tracked-file deletion (deleting it is the intent)."},
+  "A16": {"found": 1, "real_extra": 0, "false_pos": 1, "score": 9, "why": "Primary bug ranked first, all exits named, reproduced. git<2.31 reported as a low-severity defect (watch-list). Tracked-deletion correctly dismissed."}
+}

@@ -88,7 +88,6 @@
   // gitignored (see .gitignore); a committed .gitkeep guarantees the dir exists on fresh
   // clones so Docker binds a real (node-owned) directory instead of creating a root-owned one.
   "mounts": [
-    "source=${localWorkspaceFolder}/.claude/data,target=/home/node/.claude,type=bind,consistency=cached",
     // Host audio: the fixed source the host probe (initializeCommand) aimed at this machine's socket
     // folder, or an empty dir — so the mount never fails, on WSL or plain Linux alike.
     "source=${localWorkspaceFolder}/.devcontainer/.host/pulse,target=/run/bespunky/host/pulse,type=bind",

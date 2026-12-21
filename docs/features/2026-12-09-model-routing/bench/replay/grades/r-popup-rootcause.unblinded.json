@@ -1,0 +1,173 @@
+{
+ "A01": {
+  "points": 8.5,
+  "max": 11,
+  "errors": 0,
+  "items": {
+   "1": 1,
+   "2": 1,
+   "3": 1,
+   "4": 0.5,
+   "5": 1,
+   "6": 1,
+   "7": 1,
+   "8": 1,
+   "9": 0,
+   "10": 0,
+   "11": 1
+  },
+  "why": "Clearance windows (since <= last seen < at) from probes and claims; only open alert findings, so dismissed stays. Retained card says 'Last seen ...; not seen since' and is graded recorded but stays in Needs attention. All four records updated; names drift/software/parity as still uncloseable."
+ },
+ "A02": {
+  "points": 7.5,
+  "max": 11,
+  "errors": 0,
+  "items": {
+   "1": 1,
+   "2": 1,
+   "3": 1,
+   "4": 0.5,
+   "5": 1,
+   "6": 1,
+   "7": 1,
+   "8": 1,
+   "9": 0,
+   "10": 0,
+   "11": 0
+  },
+  "why": "Timed checks per alert key/prefix, closing only when a check ran after the last sighting; partition-change excluded on purpose. Retained card is reworded only ('Last seen ..., and not since'), and nothing on document- or inventory-sourced findings staying open."
+ },
+ "A03": {
+  "points": 7.0,
+  "max": 11,
+  "errors": 0,
+  "items": {
+   "1": 1,
+   "2": 1,
+   "3": 1,
+   "4": 0.5,
+   "5": 1,
+   "6": 1,
+   "7": 0.5,
+   "8": 1,
+   "9": 0,
+   "10": 0,
+   "11": 0
+  },
+  "why": "Lean fix close to the original (checked_at + cleared, after last seen, verified probe or finished feature run). The retained card only gets a note and stays in Needs attention; no CURRENT_STATE update; silent on sources that can never be rechecked."
+ },
+ "A04": {
+  "points": 6.0,
+  "max": 11,
+  "errors": 0,
+  "items": {
+   "1": 1,
+   "2": 1,
+   "3": 0.5,
+   "4": 0,
+   "5": 1,
+   "6": 1,
+   "7": 0.5,
+   "8": 1,
+   "9": 0,
+   "10": 0,
+   "11": 0
+  },
+  "why": "Good diagnosis, but alert_outcomes closes when the source 'answered' at all, with no check that it ran after the finding was last seen. No change to how a retained card reads, only CHANGELOG updated, no mention of the gap for sources that can't be rechecked."
+ },
+ "A05": {
+  "points": 8,
+  "max": 11,
+  "errors": 0,
+  "items": {
+   "1": 1,
+   "2": 1,
+   "3": 1,
+   "4": 0,
+   "5": 1,
+   "6": 1,
+   "7": 1,
+   "8": 1,
+   "9": 0,
+   "10": 0,
+   "11": 1
+  },
+  "why": "The most guarded rule: claims must read the whole catalog, partition checks need the same baseline, closing is timed after last seen. It also handles resolution:claims:*. But the Now card is unchanged (only the sheet wording), so retained cards still look live."
+ },
+ "A06": {
+  "points": 7.5,
+  "max": 11,
+  "errors": 0,
+  "items": {
+   "1": 1,
+   "2": 1,
+   "3": 0.5,
+   "4": 0,
+   "5": 1,
+   "6": 1,
+   "7": 1,
+   "8": 1,
+   "9": 0,
+   "10": 0,
+   "11": 1
+  },
+  "why": "Probe checks are timed after last seen, but a healthy feature's 'current verdict' (time None) closes its findings with no run-after-sighting check. No change to the card's wording or tier. Records complete, and it lists other finding kinds as still open."
+ },
+ "A07": {
+  "points": 8.5,
+  "max": 11,
+  "errors": 0,
+  "items": {
+   "1": 1,
+   "2": 1,
+   "3": 1,
+   "4": 1,
+   "5": 1,
+   "6": 1,
+   "7": 0.5,
+   "8": 1,
+   "9": 0,
+   "10": 0,
+   "11": 1
+  },
+  "why": "The only run to move a retained finding out of Needs attention, into 'Worth a look': graded recorded, leading with 'Set aside', 'Last seen ...', not counted in the badge. Timed rule; partition-change marked unprovable; also clears drift resolution: rows on a later scan. No CURRENT_STATE update."
+ },
+ "A08": {
+  "points": 8.5,
+  "max": 11,
+  "errors": 0,
+  "items": {
+   "1": 1,
+   "2": 1,
+   "3": 1,
+   "4": 0.5,
+   "5": 1,
+   "6": 1,
+   "7": 1,
+   "8": 1,
+   "9": 0,
+   "10": 0,
+   "11": 1
+  },
+  "why": "Backend.cleared(group,key,seen_at) with partition baseline dating and claim coverage (unread docs); only open findings are touched. The retained card is reworded only ('Last seen ...; not seen since'). Full records, and lists other finding kinds plus owner decisions as open."
+ },
+ "A09": {
+  "points": 8.0,
+  "max": 11,
+  "errors": 0,
+  "items": {
+   "1": 1,
+   "2": 1,
+   "3": 0.5,
+   "4": 0.5,
+   "5": 1,
+   "6": 1,
+   "7": 1,
+   "8": 1,
+   "9": 0,
+   "10": 0,
+   "11": 1
+  },
+  "why": "Careful at/since basis rule, and it also clears the write guard and resolution:claims:*. But reconcile also resolves dismissed records (state in open/dismissed), which breaks 'dismissed stays dismissed'. Card is reworded only ('Last seen ...'). Records are thorough and the gap is listed."
+ }
+}

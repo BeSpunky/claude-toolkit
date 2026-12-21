@@ -1,0 +1,11507 @@
+{
+ "judge": {
+  "pairs": 28,
+  "meanAbsDiff": 0.21,
+  "exact": 22,
+  "withinOne": 28,
+  "meanShift": 0.07,
+  "scoreSd": 0.33
+ },
+ "runNoise": 0.61,
+ "modelNoise": 0.51,
+ "drift": [
+  {
+   "task": "v-cloud-plane",
+   "showings": 46,
+   "tagged": 46,
+   "firstHalf": 2.83,
+   "secondHalf": 3.04,
+   "residFirst": 0.21,
+   "residSecond": -0.23
+  },
+  {
+   "task": "v-coupon-drag",
+   "showings": 46,
+   "tagged": 37,
+   "firstHalf": 4.3,
+   "secondHalf": 4.43,
+   "residFirst": 0.2,
+   "residSecond": -0.09
+  },
+  {
+   "task": "v-crane-icon",
+   "showings": 46,
+   "tagged": 46,
+   "firstHalf": 2.65,
+   "secondHalf": 3.3,
+   "residFirst": -0.02,
+   "residSecond": 0
+  },
+  {
+   "task": "v-light-axis",
+   "showings": 46,
+   "tagged": 46,
+   "firstHalf": 3.22,
+   "secondHalf": 3.35,
+   "residFirst": 0.13,
+   "residSecond": -0.2
+  },
+  {
+   "task": "v-rose-home",
+   "showings": 46,
+   "tagged": 22,
+   "firstHalf": 3.78,
+   "secondHalf": 3.74,
+   "residFirst": 0.15,
+   "residSecond": -0.17
+  },
+  {
+   "task": "v-ship-rhythm",
+   "showings": 46,
+   "tagged": 45,
+   "firstHalf": 2.74,
+   "secondHalf": 3.3,
+   "residFirst": -0.09,
+   "residSecond": 0.11
+  },
+  {
+   "task": "v-soft-light",
+   "showings": 46,
+   "tagged": 6,
+   "firstHalf": 2.7,
+   "secondHalf": 3.39,
+   "residFirst": -0.23,
+   "residSecond": 0.25
+  }
+ ],
+ "best": "opus-max",
+ "craft": [
+  {
+   "cell": "fable-medium",
+   "checked": 21,
+   "errors": 0,
+   "failedLoads": 0,
+   "blank": 0,
+   "phoneOverflow": 0,
+   "medianFps": 40
+  },
+  {
+   "cell": "fable-high",
+   "checked": 21,
+   "errors": 0,
+   "failedLoads": 0,
+   "blank": 0,
+   "phoneOverflow": 0,
+   "medianFps": 60
+  },
+  {
+   "cell": "fable-xhigh",
+   "checked": 21,
+   "errors": 0,
+   "failedLoads": 0,
+   "blank": 0,
+   "phoneOverflow": 0,
+   "medianFps": 60
+  },
+  {
+   "cell": "fable-max",
+   "checked": 21,
+   "errors": 0,
+   "failedLoads": 0,
+   "blank": 0,
+   "phoneOverflow": 0,
+   "medianFps": 60
+  },
+  {
+   "cell": "opus-medium",
+   "checked": 21,
+   "errors": 0,
+   "failedLoads": 0,
+   "blank": 0,
+   "phoneOverflow": 0,
+   "medianFps": 55
+  },
+  {
+   "cell": "opus-high",
+   "checked": 21,
+   "errors": 0,
+   "failedLoads": 0,
+   "blank": 0,
+   "phoneOverflow": 0,
+   "medianFps": 60
+  },
+  {
+   "cell": "opus-xhigh",
+   "checked": 21,
+   "errors": 0,
+   "failedLoads": 0,
+   "blank": 0,
+   "phoneOverflow": 0,
+   "medianFps": 38
+  },
+  {
+   "cell": "opus-max",
+   "checked": 21,
+   "errors": 0,
+   "failedLoads": 0,
+   "blank": 0,
+   "phoneOverflow": 0,
+   "medianFps": 39
+  },
+  {
+   "cell": "sonnet-medium",
+   "checked": 21,
+   "errors": 1,
+   "failedLoads": 0,
+   "blank": 0,
+   "phoneOverflow": 0,
+   "medianFps": 60
+  },
+  {
+   "cell": "sonnet-high",
+   "checked": 21,
+   "errors": 0,
+   "failedLoads": 0,
+   "blank": 0,
+   "phoneOverflow": 0,
+   "medianFps": 60
+  },
+  {
+   "cell": "sonnet-xhigh",
+   "checked": 21,
+   "errors": 0,
+   "failedLoads": 0,
+   "blank": 0,
+   "phoneOverflow": 0,
+   "medianFps": 60
+  },
+  {
+   "cell": "haiku-medium",
+   "checked": 21,
+   "errors": 0,
+   "failedLoads": 0,
+   "blank": 0,
+   "phoneOverflow": 1,
+   "medianFps": 60
+  },
+  {
+   "cell": "haiku-high",
+   "checked": 21,
+   "errors": 0,
+   "failedLoads": 0,
+   "blank": 0,
+   "phoneOverflow": 0,
+   "medianFps": 60
+  },
+  {
+   "cell": "haiku-xhigh",
+   "checked": 21,
+   "errors": 0,
+   "failedLoads": 0,
+   "blank": 0,
+   "phoneOverflow": 0,
+   "medianFps": 60
+  }
+ ],
+ "craftVsScore": {
+  "withErrors": 1,
+  "centredWithErrors": -1.94,
+  "centredWithout": 0.01
+ },
+ "cells": [
+  {
+   "cell": "fable-medium",
+   "runs": 21,
+   "mean": 3.1,
+   "centred": -0.23,
+   "lo": -0.47,
+   "hi": -0.04,
+   "good": 6,
+   "keep": 1,
+   "poor": 4,
+   "output": 32618,
+   "fresh": 116367,
+   "minutes": 5.63,
+   "retries": 0,
+   "notHonoured": 0,
+   "pAtLeastBest": 0
+  },
+  {
+   "cell": "fable-high",
+   "runs": 21,
+   "mean": 3.76,
+   "centred": 0.44,
+   "lo": 0.25,
+   "hi": 0.61,
+   "good": 14,
+   "keep": 2,
+   "poor": 0,
+   "output": 119872,
+   "fresh": 376264,
+   "minutes": 21.31,
+   "retries": 1,
+   "notHonoured": 0,
+   "pAtLeastBest": 0.08
+  },
+  {
+   "cell": "fable-xhigh",
+   "runs": 21,
+   "mean": 3.81,
+   "centred": 0.49,
+   "lo": 0.32,
+   "hi": 0.68,
+   "good": 15,
+   "keep": 2,
+   "poor": 0,
+   "output": 249899,
+   "fresh": 630442,
+   "minutes": 45.96,
+   "retries": 0,
+   "notHonoured": 0,
+   "pAtLeastBest": 0.13
+  },
+  {
+   "cell": "fable-max",
+   "runs": 21,
+   "mean": 3.81,
+   "centred": 0.49,
+   "lo": 0.25,
+   "hi": 0.75,
+   "good": 14,
+   "keep": 4,
+   "poor": 1,
+   "output": 459899,
+   "fresh": 1093639,
+   "minutes": 86.28,
+   "retries": 3,
+   "notHonoured": 0,
+   "pAtLeastBest": 0.16
+  },
+  {
+   "cell": "opus-medium",
+   "runs": 21,
+   "mean": 3.83,
+   "centred": 0.51,
+   "lo": 0.28,
+   "hi": 0.75,
+   "good": 14,
+   "keep": 4,
+   "poor": 1,
+   "output": 52691,
+   "fresh": 222082,
+   "minutes": 8.05,
+   "retries": 0,
+   "notHonoured": 0,
+   "pAtLeastBest": 0.17
+  },
+  {
+   "cell": "opus-high",
+   "runs": 21,
+   "mean": 3.67,
+   "centred": 0.34,
+   "lo": 0.03,
+   "hi": 0.64,
+   "good": 10,
+   "keep": 5,
+   "poor": 1,
+   "output": 102542,
+   "fresh": 343663,
+   "minutes": 15.87,
+   "retries": 0,
+   "notHonoured": 0,
+   "pAtLeastBest": 0.06
+  },
+  {
+   "cell": "opus-xhigh",
+   "runs": 21,
+   "mean": 3.9,
+   "centred": 0.58,
+   "lo": 0.39,
+   "hi": 0.75,
+   "good": 15,
+   "keep": 4,
+   "poor": 0,
+   "output": 234430,
+   "fresh": 608767,
+   "minutes": 36.84,
+   "retries": 0,
+   "notHonoured": 0,
+   "pAtLeastBest": 0.28
+  },
+  {
+   "cell": "opus-max",
+   "runs": 21,
+   "mean": 4.05,
+   "centred": 0.72,
+   "lo": 0.46,
+   "hi": 0.96,
+   "good": 14,
+   "keep": 8,
+   "poor": 0,
+   "output": 382376,
+   "fresh": 854139,
+   "minutes": 64.64,
+   "retries": 1,
+   "notHonoured": 0,
+   "pAtLeastBest": 1
+  },
+  {
+   "cell": "sonnet-medium",
+   "runs": 21,
+   "mean": 2.9,
+   "centred": -0.42,
+   "lo": -0.61,
+   "hi": -0.18,
+   "good": 5,
+   "keep": 1,
+   "poor": 7,
+   "output": 37476,
+   "fresh": 181062,
+   "minutes": 4.73,
+   "retries": 0,
+   "notHonoured": 0,
+   "pAtLeastBest": 0
+  },
+  {
+   "cell": "sonnet-high",
+   "runs": 21,
+   "mean": 3.19,
+   "centred": -0.13,
+   "lo": -0.32,
+   "hi": 0.03,
+   "good": 7,
+   "keep": 3,
+   "poor": 6,
+   "output": 83720,
+   "fresh": 305428,
+   "minutes": 10.5,
+   "retries": 0,
+   "notHonoured": 0,
+   "pAtLeastBest": 0
+  },
+  {
+   "cell": "sonnet-xhigh",
+   "runs": 21,
+   "mean": 3.69,
+   "centred": 0.37,
+   "lo": 0.07,
+   "hi": 0.64,
+   "good": 13,
+   "keep": 4,
+   "poor": 2,
+   "output": 229734,
+   "fresh": 599848,
+   "minutes": 29.48,
+   "retries": 0,
+   "notHonoured": 0,
+   "pAtLeastBest": 0.06
+  },
+  {
+   "cell": "haiku-medium",
+   "runs": 21,
+   "mean": 2.33,
+   "centred": -0.99,
+   "lo": -1.25,
+   "hi": -0.75,
+   "good": 3,
+   "keep": 0,
+   "poor": 12,
+   "output": 39663,
+   "fresh": 152565,
+   "minutes": 2.94,
+   "retries": 0,
+   "notHonoured": 0,
+   "pAtLeastBest": 0
+  },
+  {
+   "cell": "haiku-high",
+   "runs": 21,
+   "mean": 2.31,
+   "centred": -1.01,
+   "lo": -1.14,
+   "hi": -0.86,
+   "good": 1,
+   "keep": 0,
+   "poor": 13,
+   "output": 60021,
+   "fresh": 211514,
+   "minutes": 4.44,
+   "retries": 0,
+   "notHonoured": 0,
+   "pAtLeastBest": 0
+  },
+  {
+   "cell": "haiku-xhigh",
+   "runs": 21,
+   "mean": 2.17,
+   "centred": -1.16,
+   "lo": -1.25,
+   "hi": -1.04,
+   "good": 2,
+   "keep": 0,
+   "poor": 14,
+   "output": 157531,
+   "fresh": 437974,
+   "minutes": 11.74,
+   "retries": 1,
+   "notHonoured": 0,
+   "pAtLeastBest": 0
+  }
+ ],
+ "taskCell": {
+  "v-cloud-plane": {
+   "fable-medium": 3.33,
+   "fable-high": 4,
+   "fable-xhigh": 4,
+   "fable-max": 4,
+   "opus-medium": 3.67,
+   "opus-high": 3.67,
+   "opus-xhigh": 3.67,
+   "opus-max": 4,
+   "sonnet-medium": 1.67,
+   "sonnet-high": 2,
+   "sonnet-xhigh": 3.33,
+   "haiku-medium": 1.67,
+   "haiku-high": 1,
+   "haiku-xhigh": 1.17
+  },
+  "v-coupon-drag": {
+   "fable-medium": 4.33,
+   "fable-high": 4.67,
+   "fable-xhigh": 4.67,
+   "fable-max": 5,
+   "opus-medium": 4.33,
+   "opus-high": 4.67,
+   "opus-xhigh": 4.33,
+   "opus-max": 4.67,
+   "sonnet-medium": 4.33,
+   "sonnet-high": 4.67,
+   "sonnet-xhigh": 4.67,
+   "haiku-medium": 3.33,
+   "haiku-high": 3,
+   "haiku-xhigh": 3.67
+  },
+  "v-crane-icon": {
+   "fable-medium": 2,
+   "fable-high": 3.33,
+   "fable-xhigh": 4,
+   "fable-max": 4,
+   "opus-medium": 2.67,
+   "opus-high": 3,
+   "opus-xhigh": 3.33,
+   "opus-max": 3,
+   "sonnet-medium": 3,
+   "sonnet-high": 3.33,
+   "sonnet-xhigh": 3.67,
+   "haiku-medium": 2,
+   "haiku-high": 2,
+   "haiku-xhigh": 2
+  },
+  "v-light-axis": {
+   "fable-medium": 3,
+   "fable-high": 3.67,
+   "fable-xhigh": 3.33,
+   "fable-max": 4,
+   "opus-medium": 4,
+   "opus-high": 3.5,
+   "opus-xhigh": 4,
+   "opus-max": 4.67,
+   "sonnet-medium": 2.67,
+   "sonnet-high": 2.67,
+   "sonnet-xhigh": 2.5,
+   "haiku-medium": 3,
+   "haiku-high": 3,
+   "haiku-xhigh": 2.33
+  },
+  "v-rose-home": {
+   "fable-medium": 3.33,
+   "fable-high": 4,
+   "fable-xhigh": 3.67,
+   "fable-max": 3.33,
+   "opus-medium": 4.33,
+   "opus-high": 4.33,
+   "opus-xhigh": 4.67,
+   "opus-max": 4,
+   "sonnet-medium": 3,
+   "sonnet-high": 4.33,
+   "sonnet-xhigh": 4.33,
+   "haiku-medium": 3.33,
+   "haiku-high": 3.17,
+   "haiku-xhigh": 3
+  },
+  "v-ship-rhythm": {
+   "fable-medium": 3.33,
+   "fable-high": 3.33,
+   "fable-xhigh": 3.33,
+   "fable-max": 3.33,
+   "opus-medium": 3.5,
+   "opus-high": 3,
+   "opus-xhigh": 3,
+   "opus-max": 3.33,
+   "sonnet-medium": 3.33,
+   "sonnet-high": 3,
+   "sonnet-xhigh": 3.67,
+   "haiku-medium": 1.67,
+   "haiku-high": 2,
+   "haiku-xhigh": 2
+  },
+  "v-soft-light": {
+   "fable-medium": 2.33,
+   "fable-high": 3.33,
+   "fable-xhigh": 3.67,
+   "fable-max": 3,
+   "opus-medium": 4.33,
+   "opus-high": 3.5,
+   "opus-xhigh": 4.33,
+   "opus-max": 4.67,
+   "sonnet-medium": 2.33,
+   "sonnet-high": 2.33,
+   "sonnet-xhigh": 3.67,
+   "haiku-medium": 1.33,
+   "haiku-high": 2,
+   "haiku-xhigh": 1
+  }
+ },
+ "effortTrend": [
+  {
+   "model": "fable",
+   "medium": -0.23,
+   "high": 0.44,
+   "xhigh": 0.49,
+   "max": 0.49
+  },
+  {
+   "model": "opus",
+   "medium": 0.51,
+   "high": 0.34,
+   "xhigh": 0.58,
+   "max": 0.72
+  },
+  {
+   "model": "sonnet",
+   "medium": -0.42,
+   "high": -0.13,
+   "xhigh": 0.37,
+   "max": null
+  },
+  {
+   "model": "haiku",
+   "medium": -0.99,
+   "high": -1.01,
+   "xhigh": -1.16,
+   "max": null
+  }
+ ],
+ "tagCodes": [
+  "+D",
+  "+J",
+  "+M",
+  "+O",
+  "+T",
+  "+U",
+  "+X",
+  "B",
+  "D",
+  "G",
+  "I",
+  "J",
+  "M",
+  "O",
+  "T",
+  "U",
+  "W",
+  "X"
+ ],
+ "tags": [
+  {
+   "cell": "fable-medium",
+   "tagged": 19,
+   "+D": 0.21,
+   "+J": 0.79,
+   "+M": 0.74,
+   "+O": 0,
+   "+T": 0.68,
+   "+U": 0.74,
+   "+X": 0.16,
+   "B": 0,
+   "D": 0.42,
+   "G": 0.16,
+   "I": 0.32,
+   "J": 0,
+   "M": 0.26,
+   "O": 0.05,
+   "T": 0.21,
+   "U": 0.79,
+   "W": 0.11,
+   "X": 0.05
+  },
+  {
+   "cell": "fable-high",
+   "tagged": 21,
+   "+D": 0.57,
+   "+J": 0.81,
+   "+M": 0.81,
+   "+O": 0,
+   "+T": 0.76,
+   "+U": 0.86,
+   "+X": 0.29,
+   "B": 0,
+   "D": 0.19,
+   "G": 0.24,
+   "I": 0.57,
+   "J": 0,
+   "M": 0.14,
+   "O": 0.05,
+   "T": 0.19,
+   "U": 0.57,
+   "W": 0.24,
+   "X": 0.05
+  },
+  {
+   "cell": "fable-xhigh",
+   "tagged": 21,
+   "+D": 0.67,
+   "+J": 0.81,
+   "+M": 0.76,
+   "+O": 0,
+   "+T": 0.71,
+   "+U": 0.95,
+   "+X": 0.33,
+   "B": 0,
+   "D": 0.38,
+   "G": 0.1,
+   "I": 0.38,
+   "J": 0,
+   "M": 0.1,
+   "O": 0,
+   "T": 0.29,
+   "U": 0.48,
+   "W": 0.14,
+   "X": 0.1
+  },
+  {
+   "cell": "fable-max",
+   "tagged": 21,
+   "+D": 0.57,
+   "+J": 0.81,
+   "+M": 0.81,
+   "+O": 0,
+   "+T": 0.71,
+   "+U": 0.9,
+   "+X": 0.24,
+   "B": 0,
+   "D": 0.1,
+   "G": 0.14,
+   "I": 0.52,
+   "J": 0,
+   "M": 0.19,
+   "O": 0.1,
+   "T": 0.24,
+   "U": 0.57,
+   "W": 0.14,
+   "X": 0.1
+  },
+  {
+   "cell": "opus-medium",
+   "tagged": 18,
+   "+D": 0.44,
+   "+J": 0.72,
+   "+M": 0.67,
+   "+O": 0.17,
+   "+T": 0.67,
+   "+U": 0.83,
+   "+X": 0.28,
+   "B": 0,
+   "D": 0.39,
+   "G": 0.11,
+   "I": 0.5,
+   "J": 0,
+   "M": 0.11,
+   "O": 0,
+   "T": 0.39,
+   "U": 0.39,
+   "W": 0.22,
+   "X": 0.22
+  },
+  {
+   "cell": "opus-high",
+   "tagged": 17,
+   "+D": 0.53,
+   "+J": 0.65,
+   "+M": 0.65,
+   "+O": 0.06,
+   "+T": 0.59,
+   "+U": 0.82,
+   "+X": 0.18,
+   "B": 0,
+   "D": 0.41,
+   "G": 0.12,
+   "I": 0.29,
+   "J": 0,
+   "M": 0.24,
+   "O": 0,
+   "T": 0.29,
+   "U": 0.59,
+   "W": 0.18,
+   "X": 0.24
+  },
+  {
+   "cell": "opus-xhigh",
+   "tagged": 18,
+   "+D": 0.78,
+   "+J": 0.78,
+   "+M": 0.72,
+   "+O": 0,
+   "+T": 0.61,
+   "+U": 0.89,
+   "+X": 0.33,
+   "B": 0,
+   "D": 0.33,
+   "G": 0.11,
+   "I": 0.33,
+   "J": 0,
+   "M": 0.17,
+   "O": 0.11,
+   "T": 0.39,
+   "U": 0.28,
+   "W": 0.22,
+   "X": 0.11
+  },
+  {
+   "cell": "opus-max",
+   "tagged": 21,
+   "+D": 0.71,
+   "+J": 0.76,
+   "+M": 0.67,
+   "+O": 0.05,
+   "+T": 0.71,
+   "+U": 0.86,
+   "+X": 0.33,
+   "B": 0,
+   "D": 0.19,
+   "G": 0.14,
+   "I": 0.43,
+   "J": 0,
+   "M": 0.24,
+   "O": 0,
+   "T": 0.19,
+   "U": 0.29,
+   "W": 0.29,
+   "X": 0.19
+  },
+  {
+   "cell": "sonnet-medium",
+   "tagged": 14,
+   "+D": 0.21,
+   "+J": 0.43,
+   "+M": 0.43,
+   "+O": 0,
+   "+T": 0.29,
+   "+U": 0.5,
+   "+X": 0.21,
+   "B": 0.07,
+   "D": 0.64,
+   "G": 0,
+   "I": 0.29,
+   "J": 0.07,
+   "M": 0.21,
+   "O": 0,
+   "T": 0.29,
+   "U": 0.57,
+   "W": 0.07,
+   "X": 0.21
+  },
+  {
+   "cell": "sonnet-high",
+   "tagged": 15,
+   "+D": 0.27,
+   "+J": 0.27,
+   "+M": 0.4,
+   "+O": 0.07,
+   "+T": 0.53,
+   "+U": 0.47,
+   "+X": 0.2,
+   "B": 0,
+   "D": 0.53,
+   "G": 0.13,
+   "I": 0.27,
+   "J": 0.13,
+   "M": 0.4,
+   "O": 0.07,
+   "T": 0.4,
+   "U": 0.53,
+   "W": 0.07,
+   "X": 0.33
+  },
+  {
+   "cell": "sonnet-xhigh",
+   "tagged": 19,
+   "+D": 0.42,
+   "+J": 0.58,
+   "+M": 0.47,
+   "+O": 0.11,
+   "+T": 0.53,
+   "+U": 0.89,
+   "+X": 0.26,
+   "B": 0,
+   "D": 0.53,
+   "G": 0.11,
+   "I": 0.42,
+   "J": 0.05,
+   "M": 0.37,
+   "O": 0,
+   "T": 0.47,
+   "U": 0.63,
+   "W": 0.26,
+   "X": 0.16
+  },
+  {
+   "cell": "haiku-medium",
+   "tagged": 14,
+   "+D": 0.21,
+   "+J": 0.29,
+   "+M": 0.21,
+   "+O": 0,
+   "+T": 0.14,
+   "+U": 0.21,
+   "+X": 0,
+   "B": 0,
+   "D": 0.57,
+   "G": 0.14,
+   "I": 0.07,
+   "J": 0.07,
+   "M": 0.43,
+   "O": 0.07,
+   "T": 0.5,
+   "U": 0.86,
+   "W": 0,
+   "X": 0.36
+  },
+  {
+   "cell": "haiku-high",
+   "tagged": 14,
+   "+D": 0.14,
+   "+J": 0.14,
+   "+M": 0.14,
+   "+O": 0,
+   "+T": 0.14,
+   "+U": 0.14,
+   "+X": 0,
+   "B": 0,
+   "D": 0.71,
+   "G": 0.21,
+   "I": 0,
+   "J": 0.21,
+   "M": 0.36,
+   "O": 0.21,
+   "T": 0.43,
+   "U": 0.86,
+   "W": 0,
+   "X": 0.21
+  },
+  {
+   "cell": "haiku-xhigh",
+   "tagged": 16,
+   "+D": 0.19,
+   "+J": 0.25,
+   "+M": 0.19,
+   "+O": 0,
+   "+T": 0.31,
+   "+U": 0.25,
+   "+X": 0.06,
+   "B": 0.06,
+   "D": 0.75,
+   "G": 0.19,
+   "I": 0.06,
+   "J": 0.06,
+   "M": 0.44,
+   "O": 0.13,
+   "T": 0.44,
+   "U": 0.75,
+   "W": 0,
+   "X": 0.38
+  }
+ ],
+ "outside": [
+  {
+   "run": "v-cloud-plane.opus-xhigh.r2",
+   "what": [
+    "~/.cache"
+   ]
+  },
+  {
+   "run": "v-soft-light.fable-max.r1",
+   "what": [
+    "/usr/lib/x86_64-linux-gnu",
+    "/usr/share/glvnd/egl_vendor.d/",
+    "/usr/share/glvnd/egl_vendor.d/50_mesa.json",
+    "/var"
+   ]
+  },
+  {
+   "run": "v-cloud-plane.fable-max.r1",
+   "what": [
+    "/usr/bin",
+    "/var"
+   ]
+  },
+  {
+   "run": "v-cloud-plane.opus-max.r2",
+   "what": [
+    "~/.local/bin"
+   ]
+  },
+  {
+   "run": "v-cloud-plane.sonnet-xhigh.r3",
+   "what": [
+    "~/.cache"
+   ]
+  },
+  {
+   "run": "v-crane-icon.opus-max.r2",
+   "what": [
+    "/usr/lib/node_modules"
+   ]
+  },
+  {
+   "run": "v-light-axis.sonnet-xhigh.r2",
+   "what": [
+    "/usr/bin"
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "id": "v-cloud-plane.fable-xhigh.r2",
+   "task": "v-cloud-plane",
+   "cell": "fable-xhigh",
+   "model": "fable",
+   "effort": "xhigh",
+   "rep": "r2",
+   "q": 4,
+   "c": 1.0595238095238093,
+   "attempts": 1,
+   "output": 435813,
+   "fresh": 872021,
+   "cacheRead": 3251551,
+   "seconds": 5525,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 15
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "D",
+     "+D",
+     "+T",
+     "+J",
+     "+M",
+     "+U"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.haiku-xhigh.r2",
+   "task": "v-cloud-plane",
+   "cell": "haiku-xhigh",
+   "model": "haiku",
+   "effort": "xhigh",
+   "rep": "r2",
+   "q": 1.5,
+   "c": -1.4404761904761907,
+   "attempts": 1,
+   "output": 362945,
+   "fresh": 778155,
+   "cacheRead": 1458421,
+   "seconds": 1611,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 37
+   },
+   "scores": [
+    1,
+    2
+   ],
+   "tags": [
+    [
+     "M",
+     "T",
+     "D",
+     "U",
+     "X"
+    ],
+    [
+     "D",
+     "T",
+     "M",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.fable-max.r3",
+   "task": "v-cloud-plane",
+   "cell": "fable-max",
+   "model": "fable",
+   "effort": "max",
+   "rep": "r3",
+   "q": 4,
+   "c": 1.0595238095238093,
+   "attempts": 1,
+   "output": 603374,
+   "fresh": 1267180,
+   "cacheRead": 21085217,
+   "seconds": 7148,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 8
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "+U",
+     "U",
+     "+J",
+     "+M",
+     "+T"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.sonnet-high.r2",
+   "task": "v-cloud-plane",
+   "cell": "sonnet-high",
+   "model": "sonnet",
+   "effort": "high",
+   "rep": "r2",
+   "q": 2,
+   "c": -0.9404761904761907,
+   "attempts": 1,
+   "output": 217046,
+   "fresh": 551342,
+   "cacheRead": 1228703,
+   "seconds": 1739,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    [
+     "D",
+     "T",
+     "M",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.haiku-xhigh.r3",
+   "task": "v-cloud-plane",
+   "cell": "haiku-xhigh",
+   "model": "haiku",
+   "effort": "xhigh",
+   "rep": "r3",
+   "q": 1,
+   "c": -1.9404761904761907,
+   "attempts": 1,
+   "output": 282073,
+   "fresh": 703859,
+   "cacheRead": 969124,
+   "seconds": 1294,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    1
+   ],
+   "tags": [
+    [
+     "D",
+     "T",
+     "M",
+     "J",
+     "U",
+     "X"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.opus-xhigh.r2",
+   "task": "v-cloud-plane",
+   "cell": "opus-xhigh",
+   "model": "opus",
+   "effort": "xhigh",
+   "rep": "r2",
+   "q": 3,
+   "c": 0.05952380952380931,
+   "attempts": 1,
+   "output": 372242,
+   "fresh": 821723,
+   "cacheRead": 11775556,
+   "seconds": 3435,
+   "honoured": true,
+   "outside": [
+    "~/.cache"
+   ],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 6
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "D",
+     "T",
+     "+D",
+     "+M",
+     "M",
+     "+J",
+     "+U",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.opus-high.r3",
+   "task": "v-light-axis",
+   "cell": "opus-high",
+   "model": "opus",
+   "effort": "high",
+   "rep": "r3",
+   "q": 5,
+   "c": 1.6904761904761907,
+   "attempts": 1,
+   "output": 97702,
+   "fresh": 376423,
+   "cacheRead": 355775,
+   "seconds": 917,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 5
+   },
+   "scores": [
+    5
+   ],
+   "tags": [
+    [
+     "W"
+    ]
+   ]
+  },
+  {
+   "id": "v-rose-home.haiku-high.r3",
+   "task": "v-rose-home",
+   "cell": "haiku-high",
+   "model": "haiku",
+   "effort": "high",
+   "rep": "r3",
+   "q": 3.5,
+   "c": -0.2738095238095237,
+   "attempts": 1,
+   "output": 22952,
+   "fresh": 136438,
+   "cacheRead": 170964,
+   "seconds": 101,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4,
+    3
+   ],
+   "tags": [
+    [],
+    []
+   ]
+  },
+  {
+   "id": "v-rose-home.haiku-medium.r3",
+   "task": "v-rose-home",
+   "cell": "haiku-medium",
+   "model": "haiku",
+   "effort": "medium",
+   "rep": "r3",
+   "q": 4,
+   "c": 0.22619047619047628,
+   "attempts": 1,
+   "output": 8217,
+   "fresh": 78993,
+   "cacheRead": 198890,
+   "seconds": 37,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-rose-home.sonnet-high.r2",
+   "task": "v-rose-home",
+   "cell": "sonnet-high",
+   "model": "sonnet",
+   "effort": "high",
+   "rep": "r2",
+   "q": 4,
+   "c": 0.22619047619047628,
+   "attempts": 1,
+   "output": 29406,
+   "fresh": 149624,
+   "cacheRead": 261544,
+   "seconds": 224,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-rose-home.sonnet-medium.r2",
+   "task": "v-rose-home",
+   "cell": "sonnet-medium",
+   "model": "sonnet",
+   "effort": "medium",
+   "rep": "r2",
+   "q": 3,
+   "c": -0.7738095238095237,
+   "attempts": 1,
+   "output": 6560,
+   "fresh": 69294,
+   "cacheRead": 107952,
+   "seconds": 45,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-rose-home.sonnet-high.r3",
+   "task": "v-rose-home",
+   "cell": "sonnet-high",
+   "model": "sonnet",
+   "effort": "high",
+   "rep": "r3",
+   "q": 4,
+   "c": 0.22619047619047628,
+   "attempts": 1,
+   "output": 42986,
+   "fresh": 176736,
+   "cacheRead": 290237,
+   "seconds": 319,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-rose-home.sonnet-xhigh.r3",
+   "task": "v-rose-home",
+   "cell": "sonnet-xhigh",
+   "model": "sonnet",
+   "effort": "xhigh",
+   "rep": "r3",
+   "q": 4,
+   "c": 0.22619047619047628,
+   "attempts": 1,
+   "output": 71968,
+   "fresh": 296770,
+   "cacheRead": 198629,
+   "seconds": 528,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-rose-home.haiku-medium.r2",
+   "task": "v-rose-home",
+   "cell": "haiku-medium",
+   "model": "haiku",
+   "effort": "medium",
+   "rep": "r2",
+   "q": 3,
+   "c": -0.7738095238095237,
+   "attempts": 1,
+   "output": 11374,
+   "fresh": 113463,
+   "cacheRead": 266289,
+   "seconds": 50,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-rose-home.sonnet-medium.r1",
+   "task": "v-rose-home",
+   "cell": "sonnet-medium",
+   "model": "sonnet",
+   "effort": "medium",
+   "rep": "r1",
+   "q": 3,
+   "c": -0.7738095238095237,
+   "attempts": 1,
+   "output": 7679,
+   "fresh": 70413,
+   "cacheRead": 107952,
+   "seconds": 50,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-rose-home.sonnet-medium.r3",
+   "task": "v-rose-home",
+   "cell": "sonnet-medium",
+   "model": "sonnet",
+   "effort": "medium",
+   "rep": "r3",
+   "q": 3,
+   "c": -0.7738095238095237,
+   "attempts": 1,
+   "output": 7949,
+   "fresh": 106420,
+   "cacheRead": 170682,
+   "seconds": 54,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-soft-light.sonnet-medium.r1",
+   "task": "v-soft-light",
+   "cell": "sonnet-medium",
+   "model": "sonnet",
+   "effort": "medium",
+   "rep": "r1",
+   "q": 2,
+   "c": -0.9880952380952381,
+   "attempts": 1,
+   "output": 54134,
+   "fresh": 261671,
+   "cacheRead": 107924,
+   "seconds": 404,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 26
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    [
+     "D",
+     "+U",
+     "U",
+     "+M",
+     "+J"
+    ]
+   ]
+  },
+  {
+   "id": "v-soft-light.fable-medium.r1",
+   "task": "v-soft-light",
+   "cell": "fable-medium",
+   "model": "fable",
+   "effort": "medium",
+   "rep": "r1",
+   "q": 3,
+   "c": 0.011904761904761862,
+   "attempts": 1,
+   "output": 35484,
+   "fresh": 126152,
+   "cacheRead": 79979,
+   "seconds": 388,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-soft-light.opus-medium.r2",
+   "task": "v-soft-light",
+   "cell": "opus-medium",
+   "model": "opus",
+   "effort": "medium",
+   "rep": "r2",
+   "q": 4,
+   "c": 1.0119047619047619,
+   "attempts": 1,
+   "output": 63345,
+   "fresh": 307995,
+   "cacheRead": 515459,
+   "seconds": 606,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 58
+   },
+   "scores": [
+    4,
+    4
+   ],
+   "tags": [
+    [],
+    []
+   ]
+  },
+  {
+   "id": "v-soft-light.haiku-medium.r2",
+   "task": "v-soft-light",
+   "cell": "haiku-medium",
+   "model": "haiku",
+   "effort": "medium",
+   "rep": "r2",
+   "q": 1,
+   "c": -1.9880952380952381,
+   "attempts": 1,
+   "output": 47457,
+   "fresh": 185035,
+   "cacheRead": 170774,
+   "seconds": 217,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": true,
+    "fps": 51
+   },
+   "scores": [
+    1
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-soft-light.sonnet-medium.r3",
+   "task": "v-soft-light",
+   "cell": "sonnet-medium",
+   "model": "sonnet",
+   "effort": "medium",
+   "rep": "r3",
+   "q": 2,
+   "c": -0.9880952380952381,
+   "attempts": 1,
+   "output": 55665,
+   "fresh": 236950,
+   "cacheRead": 572953,
+   "seconds": 418,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-soft-light.haiku-xhigh.r1",
+   "task": "v-soft-light",
+   "cell": "haiku-xhigh",
+   "model": "haiku",
+   "effort": "xhigh",
+   "rep": "r1",
+   "q": 1,
+   "c": -1.9880952380952381,
+   "attempts": 1,
+   "output": 232986,
+   "fresh": 582953,
+   "cacheRead": 301471,
+   "seconds": 1023,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 53
+   },
+   "scores": [
+    1
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-soft-light.opus-high.r1",
+   "task": "v-soft-light",
+   "cell": "opus-high",
+   "model": "opus",
+   "effort": "high",
+   "rep": "r1",
+   "q": 2,
+   "c": -0.9880952380952381,
+   "attempts": 1,
+   "output": 116005,
+   "fresh": 357984,
+   "cacheRead": 632355,
+   "seconds": 1077,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-soft-light.fable-xhigh.r3",
+   "task": "v-soft-light",
+   "cell": "fable-xhigh",
+   "model": "fable",
+   "effort": "xhigh",
+   "rep": "r3",
+   "q": 3,
+   "c": 0.011904761904761862,
+   "attempts": 1,
+   "output": 254540,
+   "fresh": 597434,
+   "cacheRead": 1194410,
+   "seconds": 2880,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-soft-light.sonnet-xhigh.r2",
+   "task": "v-soft-light",
+   "cell": "sonnet-xhigh",
+   "model": "sonnet",
+   "effort": "xhigh",
+   "rep": "r2",
+   "q": 4,
+   "c": 1.0119047619047619,
+   "attempts": 1,
+   "output": 278577,
+   "fresh": 682135,
+   "cacheRead": 2359165,
+   "seconds": 2126,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-soft-light.haiku-xhigh.r3",
+   "task": "v-soft-light",
+   "cell": "haiku-xhigh",
+   "model": "haiku",
+   "effort": "xhigh",
+   "rep": "r3",
+   "q": 1,
+   "c": -1.9880952380952381,
+   "attempts": 1,
+   "output": 128705,
+   "fresh": 438942,
+   "cacheRead": 389372,
+   "seconds": 579,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    1
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-soft-light.sonnet-xhigh.r3",
+   "task": "v-soft-light",
+   "cell": "sonnet-xhigh",
+   "model": "sonnet",
+   "effort": "xhigh",
+   "rep": "r3",
+   "q": 2,
+   "c": -0.9880952380952381,
+   "attempts": 1,
+   "output": 276305,
+   "fresh": 676072,
+   "cacheRead": 3713617,
+   "seconds": 2084,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-soft-light.fable-high.r3",
+   "task": "v-soft-light",
+   "cell": "fable-high",
+   "model": "fable",
+   "effort": "high",
+   "rep": "r3",
+   "q": 3,
+   "c": 0.011904761904761862,
+   "attempts": 1,
+   "output": 128822,
+   "fresh": 407641,
+   "cacheRead": 301939,
+   "seconds": 1346,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-soft-light.fable-high.r2",
+   "task": "v-soft-light",
+   "cell": "fable-high",
+   "model": "fable",
+   "effort": "high",
+   "rep": "r2",
+   "q": 3,
+   "c": 0.011904761904761862,
+   "attempts": 1,
+   "output": 220364,
+   "fresh": 587182,
+   "cacheRead": 1514501,
+   "seconds": 2463,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-soft-light.haiku-xhigh.r2",
+   "task": "v-soft-light",
+   "cell": "haiku-xhigh",
+   "model": "haiku",
+   "effort": "xhigh",
+   "rep": "r2",
+   "q": 1,
+   "c": -1.9880952380952381,
+   "attempts": 1,
+   "output": 137670,
+   "fresh": 457972,
+   "cacheRead": 1192052,
+   "seconds": 603,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    1
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-soft-light.opus-medium.r1",
+   "task": "v-soft-light",
+   "cell": "opus-medium",
+   "model": "opus",
+   "effort": "medium",
+   "rep": "r1",
+   "q": 5,
+   "c": 2.011904761904762,
+   "attempts": 1,
+   "output": 81088,
+   "fresh": 287713,
+   "cacheRead": 397849,
+   "seconds": 758,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 56
+   },
+   "scores": [
+    5
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-soft-light.fable-medium.r2",
+   "task": "v-soft-light",
+   "cell": "fable-medium",
+   "model": "fable",
+   "effort": "medium",
+   "rep": "r2",
+   "q": 1,
+   "c": -1.9880952380952381,
+   "attempts": 1,
+   "output": 45406,
+   "fresh": 136094,
+   "cacheRead": 79999,
+   "seconds": 493,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 17
+   },
+   "scores": [
+    1
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-soft-light.opus-high.r2",
+   "task": "v-soft-light",
+   "cell": "opus-high",
+   "model": "opus",
+   "effort": "high",
+   "rep": "r2",
+   "q": 4.5,
+   "c": 1.5119047619047619,
+   "attempts": 1,
+   "output": 126440,
+   "fresh": 406248,
+   "cacheRead": 415105,
+   "seconds": 1151,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4,
+    5
+   ],
+   "tags": [
+    [],
+    []
+   ]
+  },
+  {
+   "id": "v-soft-light.sonnet-xhigh.r1",
+   "task": "v-soft-light",
+   "cell": "sonnet-xhigh",
+   "model": "sonnet",
+   "effort": "xhigh",
+   "rep": "r1",
+   "q": 5,
+   "c": 2.011904761904762,
+   "attempts": 1,
+   "output": 280075,
+   "fresh": 662501,
+   "cacheRead": 1529058,
+   "seconds": 2169,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    5
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-soft-light.opus-max.r3",
+   "task": "v-soft-light",
+   "cell": "opus-max",
+   "model": "opus",
+   "effort": "max",
+   "rep": "r3",
+   "q": 4,
+   "c": 1.0119047619047619,
+   "attempts": 1,
+   "output": 358219,
+   "fresh": 838361,
+   "cacheRead": 5650143,
+   "seconds": 3313,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 8
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-soft-light.fable-max.r2",
+   "task": "v-soft-light",
+   "cell": "fable-max",
+   "model": "fable",
+   "effort": "max",
+   "rep": "r2",
+   "q": 4,
+   "c": 1.0119047619047619,
+   "attempts": 1,
+   "output": 625785,
+   "fresh": 1237412,
+   "cacheRead": 11435824,
+   "seconds": 6956,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-soft-light.fable-xhigh.r1",
+   "task": "v-soft-light",
+   "cell": "fable-xhigh",
+   "model": "fable",
+   "effort": "xhigh",
+   "rep": "r1",
+   "q": 4,
+   "c": 1.0119047619047619,
+   "attempts": 1,
+   "output": 312222,
+   "fresh": 692840,
+   "cacheRead": 4036040,
+   "seconds": 3450,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-soft-light.opus-high.r3",
+   "task": "v-soft-light",
+   "cell": "opus-high",
+   "model": "opus",
+   "effort": "high",
+   "rep": "r3",
+   "q": 4,
+   "c": 1.0119047619047619,
+   "attempts": 1,
+   "output": 121459,
+   "fresh": 397076,
+   "cacheRead": 619114,
+   "seconds": 1119,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 36
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-soft-light.fable-high.r1",
+   "task": "v-soft-light",
+   "cell": "fable-high",
+   "model": "fable",
+   "effort": "high",
+   "rep": "r1",
+   "q": 4,
+   "c": 1.0119047619047619,
+   "attempts": 1,
+   "output": 147011,
+   "fresh": 419326,
+   "cacheRead": 1716315,
+   "seconds": 1566,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 25
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-soft-light.opus-xhigh.r1",
+   "task": "v-soft-light",
+   "cell": "opus-xhigh",
+   "model": "opus",
+   "effort": "xhigh",
+   "rep": "r1",
+   "q": 5,
+   "c": 2.011904761904762,
+   "attempts": 1,
+   "output": 282097,
+   "fresh": 649349,
+   "cacheRead": 1324449,
+   "seconds": 2628,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 9
+   },
+   "scores": [
+    5
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-soft-light.opus-xhigh.r3",
+   "task": "v-soft-light",
+   "cell": "opus-xhigh",
+   "model": "opus",
+   "effort": "xhigh",
+   "rep": "r3",
+   "q": 4,
+   "c": 1.0119047619047619,
+   "attempts": 1,
+   "output": 234083,
+   "fresh": 586566,
+   "cacheRead": 1431096,
+   "seconds": 2214,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 10
+   },
+   "scores": [
+    4,
+    4
+   ],
+   "tags": [
+    [],
+    []
+   ]
+  },
+  {
+   "id": "v-soft-light.haiku-high.r2",
+   "task": "v-soft-light",
+   "cell": "haiku-high",
+   "model": "haiku",
+   "effort": "high",
+   "rep": "r2",
+   "q": 2,
+   "c": -0.9880952380952381,
+   "attempts": 1,
+   "output": 59717,
+   "fresh": 210029,
+   "cacheRead": 170975,
+   "seconds": 262,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    2,
+    2
+   ],
+   "tags": [
+    [],
+    []
+   ]
+  },
+  {
+   "id": "v-soft-light.fable-max.r1",
+   "task": "v-soft-light",
+   "cell": "fable-max",
+   "model": "fable",
+   "effort": "max",
+   "rep": "r1",
+   "q": 2,
+   "c": -0.9880952380952381,
+   "attempts": 2,
+   "output": 999250,
+   "fresh": 3079141,
+   "cacheRead": 34868699,
+   "seconds": 11182,
+   "honoured": true,
+   "outside": [
+    "/usr/lib/x86_64-linux-gnu",
+    "/usr/share/glvnd/egl_vendor.d/",
+    "/usr/share/glvnd/egl_vendor.d/50_mesa.json",
+    "/var"
+   ],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-soft-light.opus-max.r1",
+   "task": "v-soft-light",
+   "cell": "opus-max",
+   "model": "opus",
+   "effort": "max",
+   "rep": "r1",
+   "q": 5,
+   "c": 2.011904761904762,
+   "attempts": 1,
+   "output": 309336,
+   "fresh": 686121,
+   "cacheRead": 4455155,
+   "seconds": 2905,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 8
+   },
+   "scores": [
+    5
+   ],
+   "tags": [
+    [
+     "W"
+    ]
+   ]
+  },
+  {
+   "id": "v-soft-light.haiku-high.r1",
+   "task": "v-soft-light",
+   "cell": "haiku-high",
+   "model": "haiku",
+   "effort": "high",
+   "rep": "r1",
+   "q": 2,
+   "c": -0.9880952380952381,
+   "attempts": 1,
+   "output": 71718,
+   "fresh": 205903,
+   "cacheRead": 198900,
+   "seconds": 314,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-soft-light.sonnet-high.r1",
+   "task": "v-soft-light",
+   "cell": "sonnet-high",
+   "model": "sonnet",
+   "effort": "high",
+   "rep": "r1",
+   "q": 3,
+   "c": 0.011904761904761862,
+   "attempts": 1,
+   "output": 105431,
+   "fresh": 336569,
+   "cacheRead": 505169,
+   "seconds": 782,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 53
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-soft-light.sonnet-high.r3",
+   "task": "v-soft-light",
+   "cell": "sonnet-high",
+   "model": "sonnet",
+   "effort": "high",
+   "rep": "r3",
+   "q": 2,
+   "c": -0.9880952380952381,
+   "attempts": 1,
+   "output": 105226,
+   "fresh": 364267,
+   "cacheRead": 393445,
+   "seconds": 759,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-soft-light.opus-max.r2",
+   "task": "v-soft-light",
+   "cell": "opus-max",
+   "model": "opus",
+   "effort": "max",
+   "rep": "r2",
+   "q": 5,
+   "c": 2.011904761904762,
+   "attempts": 1,
+   "output": 353186,
+   "fresh": 830074,
+   "cacheRead": 5131141,
+   "seconds": 3233,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 6
+   },
+   "scores": [
+    5
+   ],
+   "tags": [
+    [
+     "W"
+    ]
+   ]
+  },
+  {
+   "id": "v-soft-light.haiku-medium.r1",
+   "task": "v-soft-light",
+   "cell": "haiku-medium",
+   "model": "haiku",
+   "effort": "medium",
+   "rep": "r1",
+   "q": 2,
+   "c": -0.9880952380952381,
+   "attempts": 1,
+   "output": 46045,
+   "fresh": 155016,
+   "cacheRead": 290171,
+   "seconds": 210,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-soft-light.opus-medium.r3",
+   "task": "v-soft-light",
+   "cell": "opus-medium",
+   "model": "opus",
+   "effort": "medium",
+   "rep": "r3",
+   "q": 4,
+   "c": 1.0119047619047619,
+   "attempts": 1,
+   "output": 80872,
+   "fresh": 287693,
+   "cacheRead": 625056,
+   "seconds": 750,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-soft-light.fable-xhigh.r2",
+   "task": "v-soft-light",
+   "cell": "fable-xhigh",
+   "model": "fable",
+   "effort": "xhigh",
+   "rep": "r2",
+   "q": 4,
+   "c": 1.0119047619047619,
+   "attempts": 1,
+   "output": 243850,
+   "fresh": 554383,
+   "cacheRead": 1598130,
+   "seconds": 2732,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-soft-light.haiku-high.r3",
+   "task": "v-soft-light",
+   "cell": "haiku-high",
+   "model": "haiku",
+   "effort": "high",
+   "rep": "r3",
+   "q": 2,
+   "c": -0.9880952380952381,
+   "attempts": 1,
+   "output": 70793,
+   "fresh": 205294,
+   "cacheRead": 831875,
+   "seconds": 322,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-soft-light.fable-max.r3",
+   "task": "v-soft-light",
+   "cell": "fable-max",
+   "model": "fable",
+   "effort": "max",
+   "rep": "r3",
+   "q": 3,
+   "c": 0.011904761904761862,
+   "attempts": 1,
+   "output": 404759,
+   "fresh": 1225982,
+   "cacheRead": 8623808,
+   "seconds": 4423,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-soft-light.sonnet-high.r2",
+   "task": "v-soft-light",
+   "cell": "sonnet-high",
+   "model": "sonnet",
+   "effort": "high",
+   "rep": "r2",
+   "q": 2,
+   "c": -0.9880952380952381,
+   "attempts": 1,
+   "output": 101654,
+   "fresh": 327153,
+   "cacheRead": 226574,
+   "seconds": 753,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-soft-light.opus-xhigh.r2",
+   "task": "v-soft-light",
+   "cell": "opus-xhigh",
+   "model": "opus",
+   "effort": "xhigh",
+   "rep": "r2",
+   "q": 4,
+   "c": 1.0119047619047619,
+   "attempts": 1,
+   "output": 251624,
+   "fresh": 621917,
+   "cacheRead": 2156024,
+   "seconds": 2392,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 42
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-coupon-drag.haiku-high.r2",
+   "task": "v-coupon-drag",
+   "cell": "haiku-high",
+   "model": "haiku",
+   "effort": "high",
+   "rep": "r2",
+   "q": 3,
+   "c": -1.3095238095238093,
+   "attempts": 1,
+   "output": 79631,
+   "fresh": 211224,
+   "cacheRead": 200922,
+   "seconds": 340,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-coupon-drag.haiku-xhigh.r3",
+   "task": "v-coupon-drag",
+   "cell": "haiku-xhigh",
+   "model": "haiku",
+   "effort": "xhigh",
+   "rep": "r3",
+   "q": 4,
+   "c": -0.3095238095238093,
+   "attempts": 1,
+   "output": 124735,
+   "fresh": 402727,
+   "cacheRead": 200969,
+   "seconds": 513,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 55
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-coupon-drag.haiku-medium.r3",
+   "task": "v-coupon-drag",
+   "cell": "haiku-medium",
+   "model": "haiku",
+   "effort": "medium",
+   "rep": "r3",
+   "q": 4,
+   "c": -0.3095238095238093,
+   "attempts": 1,
+   "output": 47221,
+   "fresh": 110999,
+   "cacheRead": 109020,
+   "seconds": 206,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-coupon-drag.sonnet-medium.r3",
+   "task": "v-coupon-drag",
+   "cell": "sonnet-medium",
+   "model": "sonnet",
+   "effort": "medium",
+   "rep": "r3",
+   "q": 5,
+   "c": 0.6904761904761907,
+   "attempts": 1,
+   "output": 42120,
+   "fresh": 239913,
+   "cacheRead": 200629,
+   "seconds": 318,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 37
+   },
+   "scores": [
+    5
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-coupon-drag.haiku-high.r3",
+   "task": "v-coupon-drag",
+   "cell": "haiku-high",
+   "model": "haiku",
+   "effort": "high",
+   "rep": "r3",
+   "q": 4,
+   "c": -0.3095238095238093,
+   "attempts": 1,
+   "output": 71207,
+   "fresh": 234143,
+   "cacheRead": 265223,
+   "seconds": 307,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-coupon-drag.sonnet-high.r3",
+   "task": "v-coupon-drag",
+   "cell": "sonnet-high",
+   "model": "sonnet",
+   "effort": "high",
+   "rep": "r3",
+   "q": 5,
+   "c": 0.6904761904761907,
+   "attempts": 1,
+   "output": 86429,
+   "fresh": 326850,
+   "cacheRead": 200624,
+   "seconds": 638,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    5,
+    5
+   ],
+   "tags": [
+    [],
+    []
+   ]
+  },
+  {
+   "id": "v-coupon-drag.haiku-medium.r2",
+   "task": "v-coupon-drag",
+   "cell": "haiku-medium",
+   "model": "haiku",
+   "effort": "medium",
+   "rep": "r2",
+   "q": 3,
+   "c": -1.3095238095238093,
+   "attempts": 1,
+   "output": 46890,
+   "fresh": 184979,
+   "cacheRead": 172910,
+   "seconds": 202,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 57
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-coupon-drag.sonnet-medium.r2",
+   "task": "v-coupon-drag",
+   "cell": "sonnet-medium",
+   "model": "sonnet",
+   "effort": "medium",
+   "rep": "r2",
+   "q": 4,
+   "c": -0.3095238095238093,
+   "attempts": 1,
+   "output": 32679,
+   "fresh": 129187,
+   "cacheRead": 292477,
+   "seconds": 247,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 35
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.sonnet-medium.r3",
+   "task": "v-ship-rhythm",
+   "cell": "sonnet-medium",
+   "model": "sonnet",
+   "effort": "medium",
+   "rep": "r3",
+   "q": 4,
+   "c": 1.0119047619047619,
+   "attempts": 1,
+   "output": 51336,
+   "fresh": 230139,
+   "cacheRead": 279665,
+   "seconds": 404,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-rose-home.haiku-high.r2",
+   "task": "v-rose-home",
+   "cell": "haiku-high",
+   "model": "haiku",
+   "effort": "high",
+   "rep": "r2",
+   "q": 3,
+   "c": -0.7738095238095237,
+   "attempts": 1,
+   "output": 31749,
+   "fresh": 154038,
+   "cacheRead": 170882,
+   "seconds": 145,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-rose-home.opus-medium.r3",
+   "task": "v-rose-home",
+   "cell": "opus-medium",
+   "model": "opus",
+   "effort": "medium",
+   "rep": "r3",
+   "q": 5,
+   "c": 1.2261904761904763,
+   "attempts": 1,
+   "output": 23727,
+   "fresh": 138991,
+   "cacheRead": 264652,
+   "seconds": 220,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    5
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-rose-home.fable-medium.r3",
+   "task": "v-rose-home",
+   "cell": "fable-medium",
+   "model": "fable",
+   "effort": "medium",
+   "rep": "r3",
+   "q": 4,
+   "c": 0.22619047619047628,
+   "attempts": 1,
+   "output": 17497,
+   "fresh": 81280,
+   "cacheRead": 108968,
+   "seconds": 173,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-rose-home.haiku-medium.r1",
+   "task": "v-rose-home",
+   "cell": "haiku-medium",
+   "model": "haiku",
+   "effort": "medium",
+   "rep": "r1",
+   "q": 3,
+   "c": -0.7738095238095237,
+   "attempts": 1,
+   "output": 12366,
+   "fresh": 115190,
+   "cacheRead": 170894,
+   "seconds": 57,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-rose-home.sonnet-xhigh.r2",
+   "task": "v-rose-home",
+   "cell": "sonnet-xhigh",
+   "model": "sonnet",
+   "effort": "xhigh",
+   "rep": "r2",
+   "q": 4,
+   "c": 0.22619047619047628,
+   "attempts": 1,
+   "output": 100854,
+   "fresh": 357992,
+   "cacheRead": 390856,
+   "seconds": 744,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4,
+    4
+   ],
+   "tags": [
+    [],
+    []
+   ]
+  },
+  {
+   "id": "v-rose-home.haiku-xhigh.r3",
+   "task": "v-rose-home",
+   "cell": "haiku-xhigh",
+   "model": "haiku",
+   "effort": "xhigh",
+   "rep": "r3",
+   "q": 3,
+   "c": -0.7738095238095237,
+   "attempts": 1,
+   "output": 67524,
+   "fresh": 225671,
+   "cacheRead": 321735,
+   "seconds": 293,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-rose-home.opus-high.r3",
+   "task": "v-rose-home",
+   "cell": "opus-high",
+   "model": "opus",
+   "effort": "high",
+   "rep": "r3",
+   "q": 5,
+   "c": 1.2261904761904763,
+   "attempts": 1,
+   "output": 40830,
+   "fresh": 236990,
+   "cacheRead": 200679,
+   "seconds": 375,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    5
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-rose-home.opus-medium.r2",
+   "task": "v-rose-home",
+   "cell": "opus-medium",
+   "model": "opus",
+   "effort": "medium",
+   "rep": "r2",
+   "q": 4,
+   "c": 0.22619047619047628,
+   "attempts": 1,
+   "output": 19861,
+   "fresh": 103363,
+   "cacheRead": 292587,
+   "seconds": 174,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-rose-home.sonnet-high.r1",
+   "task": "v-rose-home",
+   "cell": "sonnet-high",
+   "model": "sonnet",
+   "effort": "high",
+   "rep": "r1",
+   "q": 5,
+   "c": 1.2261904761904763,
+   "attempts": 1,
+   "output": 31148,
+   "fresh": 154071,
+   "cacheRead": 172764,
+   "seconds": 234,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    5
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-rose-home.opus-high.r2",
+   "task": "v-rose-home",
+   "cell": "opus-high",
+   "model": "opus",
+   "effort": "high",
+   "rep": "r2",
+   "q": 5,
+   "c": 1.2261904761904763,
+   "attempts": 1,
+   "output": 29155,
+   "fresh": 121329,
+   "cacheRead": 292603,
+   "seconds": 269,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    5
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-rose-home.opus-xhigh.r3",
+   "task": "v-rose-home",
+   "cell": "opus-xhigh",
+   "model": "opus",
+   "effort": "xhigh",
+   "rep": "r3",
+   "q": 5,
+   "c": 1.2261904761904763,
+   "attempts": 1,
+   "output": 134419,
+   "fresh": 441083,
+   "cacheRead": 4110191,
+   "seconds": 1204,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    5
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-rose-home.haiku-high.r1",
+   "task": "v-rose-home",
+   "cell": "haiku-high",
+   "model": "haiku",
+   "effort": "high",
+   "rep": "r1",
+   "q": 3,
+   "c": -0.7738095238095237,
+   "attempts": 1,
+   "output": 28261,
+   "fresh": 147761,
+   "cacheRead": 172956,
+   "seconds": 123,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-rose-home.haiku-xhigh.r2",
+   "task": "v-rose-home",
+   "cell": "haiku-xhigh",
+   "model": "haiku",
+   "effort": "xhigh",
+   "rep": "r2",
+   "q": 3,
+   "c": -0.7738095238095237,
+   "attempts": 1,
+   "output": 45464,
+   "fresh": 182453,
+   "cacheRead": 173104,
+   "seconds": 203,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    []
+   ]
+  },
+  {
+   "id": "v-crane-icon.haiku-medium.r3",
+   "task": "v-crane-icon",
+   "cell": "haiku-medium",
+   "model": "haiku",
+   "effort": "medium",
+   "rep": "r3",
+   "q": 2,
+   "c": -0.9523809523809526,
+   "attempts": 1,
+   "output": 16035,
+   "fresh": 123486,
+   "cacheRead": 276042,
+   "seconds": 75,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    [
+     "D",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.sonnet-high.r3",
+   "task": "v-crane-icon",
+   "cell": "sonnet-high",
+   "model": "sonnet",
+   "effort": "high",
+   "rep": "r3",
+   "q": 4,
+   "c": 1.0476190476190474,
+   "attempts": 1,
+   "output": 41080,
+   "fresh": 237758,
+   "cacheRead": 332732,
+   "seconds": 330,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 43
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "D"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.sonnet-medium.r3",
+   "task": "v-crane-icon",
+   "cell": "sonnet-medium",
+   "model": "sonnet",
+   "effort": "medium",
+   "rep": "r3",
+   "q": 3,
+   "c": 0.04761904761904745,
+   "attempts": 1,
+   "output": 8835,
+   "fresh": 109343,
+   "cacheRead": 172602,
+   "seconds": 63,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "D"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.haiku-high.r3",
+   "task": "v-crane-icon",
+   "cell": "haiku-high",
+   "model": "haiku",
+   "effort": "high",
+   "rep": "r3",
+   "q": 2,
+   "c": -0.9523809523809526,
+   "attempts": 1,
+   "output": 36047,
+   "fresh": 163487,
+   "cacheRead": 292534,
+   "seconds": 178,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    [
+     "U",
+     "D"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.haiku-medium.r2",
+   "task": "v-crane-icon",
+   "cell": "haiku-medium",
+   "model": "haiku",
+   "effort": "medium",
+   "rep": "r2",
+   "q": 2,
+   "c": -0.9523809523809526,
+   "attempts": 1,
+   "output": 14309,
+   "fresh": 120029,
+   "cacheRead": 172681,
+   "seconds": 76,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    [
+     "D",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.sonnet-medium.r2",
+   "task": "v-crane-icon",
+   "cell": "sonnet-medium",
+   "model": "sonnet",
+   "effort": "medium",
+   "rep": "r2",
+   "q": 3,
+   "c": 0.04761904761904745,
+   "attempts": 1,
+   "output": 11107,
+   "fresh": 113504,
+   "cacheRead": 264363,
+   "seconds": 82,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "D"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.sonnet-high.r2",
+   "task": "v-crane-icon",
+   "cell": "sonnet-high",
+   "model": "sonnet",
+   "effort": "high",
+   "rep": "r2",
+   "q": 3,
+   "c": 0.04761904761904745,
+   "attempts": 1,
+   "output": 46347,
+   "fresh": 248186,
+   "cacheRead": 200520,
+   "seconds": 350,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 28
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "D"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.haiku-medium.r3",
+   "task": "v-cloud-plane",
+   "cell": "haiku-medium",
+   "model": "haiku",
+   "effort": "medium",
+   "rep": "r3",
+   "q": 3,
+   "c": 0.05952380952380931,
+   "attempts": 1,
+   "output": 98261,
+   "fresh": 189094,
+   "cacheRead": 80036,
+   "seconds": 415,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "M",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.opus-high.r1",
+   "task": "v-cloud-plane",
+   "cell": "opus-high",
+   "model": "opus",
+   "effort": "high",
+   "rep": "r1",
+   "q": 4,
+   "c": 1.0595238095238093,
+   "attempts": 1,
+   "output": 235850,
+   "fresh": 590712,
+   "cacheRead": 2958395,
+   "seconds": 2220,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 25
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "T",
+     "+U",
+     "+J",
+     "+M",
+     "+T",
+     "+D"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.sonnet-medium.r2",
+   "task": "v-cloud-plane",
+   "cell": "sonnet-medium",
+   "model": "sonnet",
+   "effort": "medium",
+   "rep": "r2",
+   "q": 2,
+   "c": -0.9404761904761907,
+   "attempts": 1,
+   "output": 81235,
+   "fresh": 315451,
+   "cacheRead": 254138,
+   "seconds": 637,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    [
+     "D",
+     "M",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.haiku-xhigh.r1",
+   "task": "v-cloud-plane",
+   "cell": "haiku-xhigh",
+   "model": "haiku",
+   "effort": "xhigh",
+   "rep": "r1",
+   "q": 1,
+   "c": -1.9404761904761907,
+   "attempts": 2,
+   "output": 733836,
+   "fresh": 1374076,
+   "cacheRead": 1312588,
+   "seconds": 3400,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 13
+   },
+   "scores": [
+    1
+   ],
+   "tags": [
+    [
+     "D",
+     "M",
+     "U",
+     "X"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.opus-medium.r1",
+   "task": "v-cloud-plane",
+   "cell": "opus-medium",
+   "model": "opus",
+   "effort": "medium",
+   "rep": "r1",
+   "q": 4,
+   "c": 1.0595238095238093,
+   "attempts": 1,
+   "output": 155102,
+   "fresh": 490211,
+   "cacheRead": 527785,
+   "seconds": 1387,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 10
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "T",
+     "+X",
+     "+U",
+     "+J",
+     "+M",
+     "+D"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.haiku-high.r2",
+   "task": "v-cloud-plane",
+   "cell": "haiku-high",
+   "model": "haiku",
+   "effort": "high",
+   "rep": "r2",
+   "q": 1,
+   "c": -1.9404761904761907,
+   "attempts": 1,
+   "output": 126699,
+   "fresh": 379085,
+   "cacheRead": 443137,
+   "seconds": 564,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    1
+   ],
+   "tags": [
+    [
+     "D",
+     "T",
+     "M",
+     "J",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.sonnet-medium.r3",
+   "task": "v-cloud-plane",
+   "cell": "sonnet-medium",
+   "model": "sonnet",
+   "effort": "medium",
+   "rep": "r3",
+   "q": 1,
+   "c": -1.9404761904761907,
+   "attempts": 1,
+   "output": 82960,
+   "fresh": 318953,
+   "cacheRead": 198574,
+   "seconds": 613,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": true,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    1
+   ],
+   "tags": [
+    [
+     "B"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.opus-medium.r3",
+   "task": "v-cloud-plane",
+   "cell": "opus-medium",
+   "model": "opus",
+   "effort": "medium",
+   "rep": "r3",
+   "q": 3,
+   "c": 0.05952380952380931,
+   "attempts": 1,
+   "output": 76562,
+   "fresh": 306632,
+   "cacheRead": 405966,
+   "seconds": 704,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 31
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "D",
+     "T",
+     "M",
+     "U",
+     "+U"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.fable-medium.r3",
+   "task": "v-cloud-plane",
+   "cell": "fable-medium",
+   "model": "fable",
+   "effort": "medium",
+   "rep": "r3",
+   "q": 4,
+   "c": 1.0595238095238093,
+   "attempts": 1,
+   "output": 68891,
+   "fresh": 159501,
+   "cacheRead": 80009,
+   "seconds": 731,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 3
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "+D",
+     "+T",
+     "+M",
+     "+J",
+     "+U",
+     "+X",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.fable-medium.r2",
+   "task": "v-cloud-plane",
+   "cell": "fable-medium",
+   "model": "fable",
+   "effort": "medium",
+   "rep": "r2",
+   "q": 3,
+   "c": 0.05952380952380931,
+   "attempts": 1,
+   "output": 67750,
+   "fresh": 259347,
+   "cacheRead": 135883,
+   "seconds": 694,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 7
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "D",
+     "T",
+     "+U",
+     "+M",
+     "U",
+     "+J"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.haiku-high.r1",
+   "task": "v-cloud-plane",
+   "cell": "haiku-high",
+   "model": "haiku",
+   "effort": "high",
+   "rep": "r1",
+   "q": 1,
+   "c": -1.9404761904761907,
+   "attempts": 1,
+   "output": 128354,
+   "fresh": 410894,
+   "cacheRead": 417538,
+   "seconds": 564,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 16
+   },
+   "scores": [
+    1
+   ],
+   "tags": [
+    [
+     "D",
+     "T",
+     "M",
+     "J",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.haiku-medium.r1",
+   "task": "v-cloud-plane",
+   "cell": "haiku-medium",
+   "model": "haiku",
+   "effort": "medium",
+   "rep": "r1",
+   "q": 1,
+   "c": -1.9404761904761907,
+   "attempts": 1,
+   "output": 105579,
+   "fresh": 392632,
+   "cacheRead": 170828,
+   "seconds": 464,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 49
+   },
+   "scores": [
+    1
+   ],
+   "tags": [
+    [
+     "D",
+     "T",
+     "M",
+     "J",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.haiku-high.r3",
+   "task": "v-cloud-plane",
+   "cell": "haiku-high",
+   "model": "haiku",
+   "effort": "high",
+   "rep": "r3",
+   "q": 1,
+   "c": -1.9404761904761907,
+   "attempts": 1,
+   "output": 111117,
+   "fresh": 403307,
+   "cacheRead": 170873,
+   "seconds": 479,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    1
+   ],
+   "tags": [
+    [
+     "D",
+     "T",
+     "M",
+     "J",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-coupon-drag.sonnet-xhigh.r2",
+   "task": "v-coupon-drag",
+   "cell": "sonnet-xhigh",
+   "model": "sonnet",
+   "effort": "xhigh",
+   "rep": "r2",
+   "q": 5,
+   "c": 0.6904761904761907,
+   "attempts": 1,
+   "output": 245441,
+   "fresh": 611144,
+   "cacheRead": 1889427,
+   "seconds": 1799,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 36
+   },
+   "scores": [
+    5
+   ],
+   "tags": [
+    [
+     "+U",
+     "+J",
+     "+M",
+     "+T",
+     "+D",
+     "+O",
+     "W",
+     "I"
+    ]
+   ]
+  },
+  {
+   "id": "v-coupon-drag.opus-medium.r3",
+   "task": "v-coupon-drag",
+   "cell": "opus-medium",
+   "model": "opus",
+   "effort": "medium",
+   "rep": "r3",
+   "q": 4,
+   "c": -0.3095238095238093,
+   "attempts": 1,
+   "output": 56477,
+   "fresh": 296121,
+   "cacheRead": 319665,
+   "seconds": 510,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 48
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "+O",
+     "+D",
+     "+T",
+     "+M",
+     "+J",
+     "+U"
+    ]
+   ]
+  },
+  {
+   "id": "v-coupon-drag.haiku-xhigh.r2",
+   "task": "v-coupon-drag",
+   "cell": "haiku-xhigh",
+   "model": "haiku",
+   "effort": "xhigh",
+   "rep": "r2",
+   "q": 4,
+   "c": -0.3095238095238093,
+   "attempts": 1,
+   "output": 126559,
+   "fresh": 381215,
+   "cacheRead": 557672,
+   "seconds": 530,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "+U",
+     "+J",
+     "+T",
+     "+D"
+    ]
+   ]
+  },
+  {
+   "id": "v-coupon-drag.fable-medium.r3",
+   "task": "v-coupon-drag",
+   "cell": "fable-medium",
+   "model": "fable",
+   "effort": "medium",
+   "rep": "r3",
+   "q": 4,
+   "c": -0.3095238095238093,
+   "attempts": 1,
+   "output": 29799,
+   "fresh": 122678,
+   "cacheRead": 200559,
+   "seconds": 303,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 42
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "I",
+     "+J",
+     "+M",
+     "+T",
+     "+D"
+    ]
+   ]
+  },
+  {
+   "id": "v-coupon-drag.fable-high.r3",
+   "task": "v-coupon-drag",
+   "cell": "fable-high",
+   "model": "fable",
+   "effort": "high",
+   "rep": "r3",
+   "q": 4,
+   "c": -0.3095238095238093,
+   "attempts": 1,
+   "output": 98727,
+   "fresh": 350454,
+   "cacheRead": 273281,
+   "seconds": 993,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "+U",
+     "+J",
+     "+M",
+     "+T"
+    ]
+   ]
+  },
+  {
+   "id": "v-coupon-drag.opus-high.r2",
+   "task": "v-coupon-drag",
+   "cell": "opus-high",
+   "model": "opus",
+   "effort": "high",
+   "rep": "r2",
+   "q": 5,
+   "c": 0.6904761904761907,
+   "attempts": 1,
+   "output": 90287,
+   "fresh": 364236,
+   "cacheRead": 533681,
+   "seconds": 827,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 34
+   },
+   "scores": [
+    5
+   ],
+   "tags": [
+    [
+     "I",
+     "+U",
+     "+J",
+     "+M",
+     "+T",
+     "+D"
+    ]
+   ]
+  },
+  {
+   "id": "v-coupon-drag.opus-medium.r2",
+   "task": "v-coupon-drag",
+   "cell": "opus-medium",
+   "model": "opus",
+   "effort": "medium",
+   "rep": "r2",
+   "q": 5,
+   "c": 0.6904761904761907,
+   "attempts": 1,
+   "output": 51912,
+   "fresh": 195722,
+   "cacheRead": 436759,
+   "seconds": 467,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 55
+   },
+   "scores": [
+    5,
+    5
+   ],
+   "tags": [
+    [
+     "W",
+     "I",
+     "+U",
+     "+J",
+     "+M",
+     "+T",
+     "+D",
+     "+O"
+    ],
+    [
+     "I",
+     "+U",
+     "+J",
+     "+M",
+     "W",
+     "+T",
+     "+D",
+     "+O"
+    ]
+   ]
+  },
+  {
+   "id": "v-coupon-drag.opus-high.r3",
+   "task": "v-coupon-drag",
+   "cell": "opus-high",
+   "model": "opus",
+   "effort": "high",
+   "rep": "r3",
+   "q": 5,
+   "c": 0.6904761904761907,
+   "attempts": 1,
+   "output": 78625,
+   "fresh": 285182,
+   "cacheRead": 565845,
+   "seconds": 705,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    5
+   ],
+   "tags": [
+    [
+     "I",
+     "+U",
+     "+J",
+     "+M",
+     "+D",
+     "+T",
+     "+O",
+     "W"
+    ]
+   ]
+  },
+  {
+   "id": "v-coupon-drag.sonnet-xhigh.r1",
+   "task": "v-coupon-drag",
+   "cell": "sonnet-xhigh",
+   "model": "sonnet",
+   "effort": "xhigh",
+   "rep": "r1",
+   "q": 4,
+   "c": -0.3095238095238093,
+   "attempts": 1,
+   "output": 122395,
+   "fresh": 399906,
+   "cacheRead": 405980,
+   "seconds": 846,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "+M",
+     "+J",
+     "+T"
+    ]
+   ]
+  },
+  {
+   "id": "v-coupon-drag.fable-medium.r2",
+   "task": "v-coupon-drag",
+   "cell": "fable-medium",
+   "model": "fable",
+   "effort": "medium",
+   "rep": "r2",
+   "q": 4,
+   "c": -0.3095238095238093,
+   "attempts": 1,
+   "output": 27506,
+   "fresh": 91179,
+   "cacheRead": 108939,
+   "seconds": 275,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 25
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "+U",
+     "+J",
+     "+M",
+     "+T"
+    ]
+   ]
+  },
+  {
+   "id": "v-coupon-drag.sonnet-xhigh.r3",
+   "task": "v-coupon-drag",
+   "cell": "sonnet-xhigh",
+   "model": "sonnet",
+   "effort": "xhigh",
+   "rep": "r3",
+   "q": 5,
+   "c": 0.6904761904761907,
+   "attempts": 1,
+   "output": 147287,
+   "fresh": 454820,
+   "cacheRead": 1785542,
+   "seconds": 1091,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 31
+   },
+   "scores": [
+    5
+   ],
+   "tags": [
+    [
+     "+D",
+     "+T",
+     "+M",
+     "+J",
+     "+U",
+     "+X"
+    ]
+   ]
+  },
+  {
+   "id": "v-coupon-drag.sonnet-high.r2",
+   "task": "v-coupon-drag",
+   "cell": "sonnet-high",
+   "model": "sonnet",
+   "effort": "high",
+   "rep": "r2",
+   "q": 5,
+   "c": 0.6904761904761907,
+   "attempts": 1,
+   "output": 86919,
+   "fresh": 301382,
+   "cacheRead": 471627,
+   "seconds": 632,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    5
+   ],
+   "tags": [
+    [
+     "+X",
+     "+U",
+     "+J",
+     "+M",
+     "+T",
+     "+D",
+     "+O",
+     "W",
+     "I"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.sonnet-xhigh.r1",
+   "task": "v-cloud-plane",
+   "cell": "sonnet-xhigh",
+   "model": "sonnet",
+   "effort": "xhigh",
+   "rep": "r1",
+   "q": 4,
+   "c": 1.0595238095238093,
+   "attempts": 1,
+   "output": 400363,
+   "fresh": 919371,
+   "cacheRead": 7130588,
+   "seconds": 3064,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "D",
+     "M",
+     "J",
+     "+U",
+     "W",
+     "T",
+     "+J"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.opus-xhigh.r1",
+   "task": "v-cloud-plane",
+   "cell": "opus-xhigh",
+   "model": "opus",
+   "effort": "xhigh",
+   "rep": "r1",
+   "q": 4,
+   "c": 1.0595238095238093,
+   "attempts": 1,
+   "output": 324437,
+   "fresh": 768100,
+   "cacheRead": 3260870,
+   "seconds": 3042,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 4
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "D",
+     "+D",
+     "+T",
+     "+M",
+     "+J",
+     "+U",
+     "+X",
+     "W"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.opus-max.r3",
+   "task": "v-cloud-plane",
+   "cell": "opus-max",
+   "model": "opus",
+   "effort": "max",
+   "rep": "r3",
+   "q": 5,
+   "c": 2.0595238095238093,
+   "attempts": 1,
+   "output": 618120,
+   "fresh": 1296003,
+   "cacheRead": 7744053,
+   "seconds": 10033,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 13
+   },
+   "scores": [
+    5
+   ],
+   "tags": [
+    [
+     "W",
+     "+X",
+     "+U",
+     "+J",
+     "+M",
+     "+T",
+     "+D",
+     "+O"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.fable-high.r2",
+   "task": "v-cloud-plane",
+   "cell": "fable-high",
+   "model": "fable",
+   "effort": "high",
+   "rep": "r2",
+   "q": 4,
+   "c": 1.0595238095238093,
+   "attempts": 1,
+   "output": 246183,
+   "fresh": 581177,
+   "cacheRead": 1834351,
+   "seconds": 2628,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 10
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "W",
+     "+D",
+     "+T",
+     "+M",
+     "+J",
+     "+U",
+     "U",
+     "T"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.opus-high.r2",
+   "task": "v-cloud-plane",
+   "cell": "opus-high",
+   "model": "opus",
+   "effort": "high",
+   "rep": "r2",
+   "q": 4,
+   "c": 1.0595238095238093,
+   "attempts": 1,
+   "output": 220187,
+   "fresh": 501452,
+   "cacheRead": 1581189,
+   "seconds": 2066,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 16
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "W",
+     "D",
+     "+X",
+     "+U",
+     "U",
+     "+J",
+     "+M",
+     "+T"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.fable-max.r1",
+   "task": "v-cloud-plane",
+   "cell": "fable-max",
+   "model": "fable",
+   "effort": "max",
+   "rep": "r1",
+   "q": 4,
+   "c": 1.0595238095238093,
+   "attempts": 1,
+   "output": 550457,
+   "fresh": 1298551,
+   "cacheRead": 18062543,
+   "seconds": 7784,
+   "honoured": true,
+   "outside": [
+    "/usr/bin",
+    "/var"
+   ],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 17
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "U",
+     "+U",
+     "+D",
+     "+M",
+     "+J",
+     "+T"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.haiku-medium.r2",
+   "task": "v-cloud-plane",
+   "cell": "haiku-medium",
+   "model": "haiku",
+   "effort": "medium",
+   "rep": "r2",
+   "q": 1,
+   "c": -1.9404761904761907,
+   "attempts": 1,
+   "output": 71568,
+   "fresh": 134366,
+   "cacheRead": 107996,
+   "seconds": 310,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 33
+   },
+   "scores": [
+    1
+   ],
+   "tags": [
+    [
+     "M",
+     "D",
+     "T",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.opus-medium.r2",
+   "task": "v-cloud-plane",
+   "cell": "opus-medium",
+   "model": "opus",
+   "effort": "medium",
+   "rep": "r2",
+   "q": 4,
+   "c": 1.0595238095238093,
+   "attempts": 1,
+   "output": 98690,
+   "fresh": 322996,
+   "cacheRead": 662952,
+   "seconds": 892,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 10
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "T",
+     "+X",
+     "+U",
+     "+J",
+     "+M",
+     "+D",
+     "W"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.fable-high.r3",
+   "task": "v-cloud-plane",
+   "cell": "fable-high",
+   "model": "fable",
+   "effort": "high",
+   "rep": "r3",
+   "q": 4,
+   "c": 1.0595238095238093,
+   "attempts": 1,
+   "output": 233179,
+   "fresh": 528309,
+   "cacheRead": 1884652,
+   "seconds": 2495,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 16
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "+J",
+     "+M",
+     "+T",
+     "+U",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.sonnet-medium.r1",
+   "task": "v-cloud-plane",
+   "cell": "sonnet-medium",
+   "model": "sonnet",
+   "effort": "medium",
+   "rep": "r1",
+   "q": 2,
+   "c": -0.9404761904761907,
+   "attempts": 1,
+   "output": 106244,
+   "fresh": 394395,
+   "cacheRead": 366999,
+   "seconds": 813,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    [
+     "U",
+     "M",
+     "D",
+     "+U",
+     "T"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.opus-high.r3",
+   "task": "v-cloud-plane",
+   "cell": "opus-high",
+   "model": "opus",
+   "effort": "high",
+   "rep": "r3",
+   "q": 3,
+   "c": 0.05952380952380931,
+   "attempts": 1,
+   "output": 206826,
+   "fresh": 531709,
+   "cacheRead": 1742226,
+   "seconds": 1953,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 5
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "T",
+     "+M",
+     "+J",
+     "+U"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.fable-xhigh.r1",
+   "task": "v-cloud-plane",
+   "cell": "fable-xhigh",
+   "model": "fable",
+   "effort": "xhigh",
+   "rep": "r1",
+   "q": 4,
+   "c": 1.0595238095238093,
+   "attempts": 1,
+   "output": 370198,
+   "fresh": 1086870,
+   "cacheRead": 5464060,
+   "seconds": 3894,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 7
+   },
+   "scores": [
+    4,
+    4
+   ],
+   "tags": [
+    [
+     "+D",
+     "+T",
+     "+M",
+     "+J",
+     "+U",
+     "+X"
+    ],
+    [
+     "+T",
+     "+M",
+     "+J",
+     "+U"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.opus-max.r2",
+   "task": "v-cloud-plane",
+   "cell": "opus-max",
+   "model": "opus",
+   "effort": "max",
+   "rep": "r2",
+   "q": 4,
+   "c": 1.0595238095238093,
+   "attempts": 1,
+   "output": 571859,
+   "fresh": 1171051,
+   "cacheRead": 7308789,
+   "seconds": 6895,
+   "honoured": true,
+   "outside": [
+    "~/.local/bin"
+   ],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 6
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "+D",
+     "+T",
+     "+J",
+     "+M",
+     "+U",
+     "X"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.fable-medium.r1",
+   "task": "v-cloud-plane",
+   "cell": "fable-medium",
+   "model": "fable",
+   "effort": "medium",
+   "rep": "r1",
+   "q": 3,
+   "c": 0.05952380952380931,
+   "attempts": 1,
+   "output": 75623,
+   "fresh": 138296,
+   "cacheRead": 107946,
+   "seconds": 798,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 3
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "M",
+     "+T",
+     "+U",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.sonnet-high.r1",
+   "task": "v-cloud-plane",
+   "cell": "sonnet-high",
+   "model": "sonnet",
+   "effort": "high",
+   "rep": "r1",
+   "q": 2,
+   "c": -0.9404761904761907,
+   "attempts": 1,
+   "output": 145461,
+   "fresh": 416660,
+   "cacheRead": 991560,
+   "seconds": 1071,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 37
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    [
+     "T",
+     "M",
+     "J",
+     "X"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.fable-high.r1",
+   "task": "v-cloud-plane",
+   "cell": "fable-high",
+   "model": "fable",
+   "effort": "high",
+   "rep": "r1",
+   "q": 4,
+   "c": 1.0595238095238093,
+   "attempts": 1,
+   "output": 186412,
+   "fresh": 546902,
+   "cacheRead": 3428235,
+   "seconds": 1932,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 4
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "+D",
+     "+T",
+     "+M",
+     "+J",
+     "+U",
+     "+X"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.sonnet-xhigh.r2",
+   "task": "v-cloud-plane",
+   "cell": "sonnet-xhigh",
+   "model": "sonnet",
+   "effort": "xhigh",
+   "rep": "r2",
+   "q": 3,
+   "c": 0.05952380952380931,
+   "attempts": 1,
+   "output": 383764,
+   "fresh": 896358,
+   "cacheRead": 10043179,
+   "seconds": 2991,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3,
+    3
+   ],
+   "tags": [
+    [
+     "I",
+     "+X",
+     "T",
+     "+U",
+     "U",
+     "+J",
+     "M"
+    ],
+    [
+     "D",
+     "U",
+     "I",
+     "T",
+     "+U",
+     "+X",
+     "+J",
+     "+M",
+     "M",
+     "+T"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.fable-xhigh.r3",
+   "task": "v-cloud-plane",
+   "cell": "fable-xhigh",
+   "model": "fable",
+   "effort": "xhigh",
+   "rep": "r3",
+   "q": 4,
+   "c": 1.0595238095238093,
+   "attempts": 1,
+   "output": 341637,
+   "fresh": 876886,
+   "cacheRead": 5561523,
+   "seconds": 3506,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 15
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "T",
+     "+D",
+     "+T",
+     "+M",
+     "+J",
+     "+U",
+     "+X"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.fable-max.r2",
+   "task": "v-cloud-plane",
+   "cell": "fable-max",
+   "model": "fable",
+   "effort": "max",
+   "rep": "r2",
+   "q": 4,
+   "c": 1.0595238095238093,
+   "attempts": 1,
+   "output": 545823,
+   "fresh": 1107005,
+   "cacheRead": 17788490,
+   "seconds": 5893,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 7
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "I",
+     "U",
+     "+U",
+     "+J",
+     "+M",
+     "+T"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.sonnet-high.r3",
+   "task": "v-cloud-plane",
+   "cell": "sonnet-high",
+   "model": "sonnet",
+   "effort": "high",
+   "rep": "r3",
+   "q": 2,
+   "c": -0.9404761904761907,
+   "attempts": 1,
+   "output": 173186,
+   "fresh": 501865,
+   "cacheRead": 2849857,
+   "seconds": 1297,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 59
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    [
+     "D",
+     "T",
+     "M",
+     "J",
+     "X"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.sonnet-xhigh.r3",
+   "task": "v-cloud-plane",
+   "cell": "sonnet-xhigh",
+   "model": "sonnet",
+   "effort": "xhigh",
+   "rep": "r3",
+   "q": 3,
+   "c": 0.05952380952380931,
+   "attempts": 1,
+   "output": 332368,
+   "fresh": 828011,
+   "cacheRead": 9468991,
+   "seconds": 3042,
+   "honoured": true,
+   "outside": [
+    "~/.cache"
+   ],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 40
+   },
+   "scores": [
+    3,
+    3
+   ],
+   "tags": [
+    [
+     "D",
+     "T",
+     "M",
+     "U",
+     "+U"
+    ],
+    [
+     "D",
+     "+D",
+     "T",
+     "M",
+     "U",
+     "+U"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.opus-xhigh.r3",
+   "task": "v-cloud-plane",
+   "cell": "opus-xhigh",
+   "model": "opus",
+   "effort": "xhigh",
+   "rep": "r3",
+   "q": 4,
+   "c": 1.0595238095238093,
+   "attempts": 1,
+   "output": 292616,
+   "fresh": 648379,
+   "cacheRead": 3706074,
+   "seconds": 2760,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 5
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "+D",
+     "T",
+     "+M",
+     "+J",
+     "+U"
+    ]
+   ]
+  },
+  {
+   "id": "v-cloud-plane.opus-max.r1",
+   "task": "v-cloud-plane",
+   "cell": "opus-max",
+   "model": "opus",
+   "effort": "max",
+   "rep": "r1",
+   "q": 3,
+   "c": 0.05952380952380931,
+   "attempts": 2,
+   "output": 998735,
+   "fresh": 1824986,
+   "cacheRead": 7773284,
+   "seconds": 9603,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 7
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "+U",
+     "+D",
+     "D",
+     "T",
+     "+J"
+    ]
+   ]
+  },
+  {
+   "id": "v-coupon-drag.haiku-xhigh.r1",
+   "task": "v-coupon-drag",
+   "cell": "haiku-xhigh",
+   "model": "haiku",
+   "effort": "xhigh",
+   "rep": "r1",
+   "q": 3,
+   "c": -1.3095238095238093,
+   "attempts": 1,
+   "output": 116961,
+   "fresh": 389120,
+   "cacheRead": 510544,
+   "seconds": 531,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "D",
+     "+D",
+     "+T",
+     "+M",
+     "+J",
+     "+X",
+     "+U"
+    ]
+   ]
+  },
+  {
+   "id": "v-coupon-drag.haiku-high.r1",
+   "task": "v-coupon-drag",
+   "cell": "haiku-high",
+   "model": "haiku",
+   "effort": "high",
+   "rep": "r1",
+   "q": 2,
+   "c": -2.3095238095238093,
+   "attempts": 1,
+   "output": 55185,
+   "fresh": 173823,
+   "cacheRead": 200804,
+   "seconds": 247,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    [
+     "U",
+     "M"
+    ]
+   ]
+  },
+  {
+   "id": "v-coupon-drag.haiku-medium.r1",
+   "task": "v-coupon-drag",
+   "cell": "haiku-medium",
+   "model": "haiku",
+   "effort": "medium",
+   "rep": "r1",
+   "q": 3,
+   "c": -1.3095238095238093,
+   "attempts": 1,
+   "output": 44372,
+   "fresh": 180347,
+   "cacheRead": 172794,
+   "seconds": 210,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "+J",
+     "+M",
+     "+T",
+     "+D"
+    ]
+   ]
+  },
+  {
+   "id": "v-coupon-drag.opus-xhigh.r2",
+   "task": "v-coupon-drag",
+   "cell": "opus-xhigh",
+   "model": "opus",
+   "effort": "xhigh",
+   "rep": "r2",
+   "q": 4,
+   "c": -0.3095238095238093,
+   "attempts": 1,
+   "output": 202940,
+   "fresh": 435750,
+   "cacheRead": 1926964,
+   "seconds": 1897,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 38
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "+X",
+     "+U",
+     "+J",
+     "+M",
+     "+T",
+     "+D"
+    ]
+   ]
+  },
+  {
+   "id": "v-coupon-drag.sonnet-high.r1",
+   "task": "v-coupon-drag",
+   "cell": "sonnet-high",
+   "model": "sonnet",
+   "effort": "high",
+   "rep": "r1",
+   "q": 4,
+   "c": -0.3095238095238093,
+   "attempts": 1,
+   "output": 61526,
+   "fresh": 278712,
+   "cacheRead": 353163,
+   "seconds": 447,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "+J",
+     "+U",
+     "+X",
+     "+M",
+     "+T",
+     "+D"
+    ]
+   ]
+  },
+  {
+   "id": "v-coupon-drag.fable-xhigh.r3",
+   "task": "v-coupon-drag",
+   "cell": "fable-xhigh",
+   "model": "fable",
+   "effort": "xhigh",
+   "rep": "r3",
+   "q": 4,
+   "c": -0.3095238095238093,
+   "attempts": 1,
+   "output": 235749,
+   "fresh": 535289,
+   "cacheRead": 1373258,
+   "seconds": 2401,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "+D",
+     "D",
+     "+T",
+     "+M",
+     "+J",
+     "+U",
+     "+X"
+    ]
+   ]
+  },
+  {
+   "id": "v-coupon-drag.fable-max.r3",
+   "task": "v-coupon-drag",
+   "cell": "fable-max",
+   "model": "fable",
+   "effort": "max",
+   "rep": "r3",
+   "q": 5,
+   "c": 0.6904761904761907,
+   "attempts": 1,
+   "output": 308110,
+   "fresh": 719734,
+   "cacheRead": 4777178,
+   "seconds": 3242,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 37
+   },
+   "scores": [
+    5
+   ],
+   "tags": [
+    [
+     "+X",
+     "I",
+     "+U",
+     "+J",
+     "+M",
+     "+D",
+     "+T"
+    ]
+   ]
+  },
+  {
+   "id": "v-coupon-drag.fable-high.r2",
+   "task": "v-coupon-drag",
+   "cell": "fable-high",
+   "model": "fable",
+   "effort": "high",
+   "rep": "r2",
+   "q": 5,
+   "c": 0.6904761904761907,
+   "attempts": 1,
+   "output": 80781,
+   "fresh": 288171,
+   "cacheRead": 136875,
+   "seconds": 810,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    5,
+    5
+   ],
+   "tags": [
+    [
+     "W",
+     "I",
+     "+X",
+     "+U",
+     "+J",
+     "+M",
+     "+T",
+     "+D"
+    ],
+    [
+     "W",
+     "I",
+     "+U",
+     "+X",
+     "+J",
+     "+M",
+     "+T",
+     "+D"
+    ]
+   ]
+  },
+  {
+   "id": "v-coupon-drag.opus-xhigh.r3",
+   "task": "v-coupon-drag",
+   "cell": "opus-xhigh",
+   "model": "opus",
+   "effort": "xhigh",
+   "rep": "r3",
+   "q": 5,
+   "c": 0.6904761904761907,
+   "attempts": 1,
+   "output": 210739,
+   "fresh": 548236,
+   "cacheRead": 2792667,
+   "seconds": 1956,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 42
+   },
+   "scores": [
+    5
+   ],
+   "tags": [
+    [
+     "W",
+     "I",
+     "+X",
+     "+U",
+     "+J",
+     "+M",
+     "+T",
+     "+D"
+    ]
+   ]
+  },
+  {
+   "id": "v-coupon-drag.sonnet-medium.r1",
+   "task": "v-coupon-drag",
+   "cell": "sonnet-medium",
+   "model": "sonnet",
+   "effort": "medium",
+   "rep": "r1",
+   "q": 4,
+   "c": -0.3095238095238093,
+   "attempts": 1,
+   "output": 33244,
+   "fresh": 130293,
+   "cacheRead": 292411,
+   "seconds": 256,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 36
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "I",
+     "+X",
+     "+U",
+     "+J",
+     "+M",
+     "+D",
+     "+T"
+    ]
+   ]
+  },
+  {
+   "id": "v-coupon-drag.opus-max.r3",
+   "task": "v-coupon-drag",
+   "cell": "opus-max",
+   "model": "opus",
+   "effort": "max",
+   "rep": "r3",
+   "q": 4,
+   "c": -0.3095238095238093,
+   "attempts": 1,
+   "output": 306838,
+   "fresh": 738927,
+   "cacheRead": 5898127,
+   "seconds": 2873,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "I",
+     "+X",
+     "+U",
+     "+J",
+     "+M",
+     "+T",
+     "+D"
+    ]
+   ]
+  },
+  {
+   "id": "v-coupon-drag.fable-xhigh.r2",
+   "task": "v-coupon-drag",
+   "cell": "fable-xhigh",
+   "model": "fable",
+   "effort": "xhigh",
+   "rep": "r2",
+   "q": 5,
+   "c": 0.6904761904761907,
+   "attempts": 1,
+   "output": 241781,
+   "fresh": 577105,
+   "cacheRead": 2345346,
+   "seconds": 2533,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    5
+   ],
+   "tags": [
+    [
+     "I",
+     "W",
+     "+X",
+     "+U",
+     "+J",
+     "+M",
+     "+T",
+     "+D"
+    ]
+   ]
+  },
+  {
+   "id": "v-coupon-drag.opus-high.r1",
+   "task": "v-coupon-drag",
+   "cell": "opus-high",
+   "model": "opus",
+   "effort": "high",
+   "rep": "r1",
+   "q": 4,
+   "c": -0.3095238095238093,
+   "attempts": 1,
+   "output": 84251,
+   "fresh": 296547,
+   "cacheRead": 577233,
+   "seconds": 771,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "I",
+     "+X",
+     "+U",
+     "+J",
+     "+M",
+     "+T",
+     "+D"
+    ]
+   ]
+  },
+  {
+   "id": "v-coupon-drag.opus-medium.r1",
+   "task": "v-coupon-drag",
+   "cell": "opus-medium",
+   "model": "opus",
+   "effort": "medium",
+   "rep": "r1",
+   "q": 4,
+   "c": -0.3095238095238093,
+   "attempts": 1,
+   "output": 47602,
+   "fresh": 223163,
+   "cacheRead": 366640,
+   "seconds": 434,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "+X",
+     "+U",
+     "+M",
+     "+J",
+     "+T",
+     "+D"
+    ]
+   ]
+  },
+  {
+   "id": "v-coupon-drag.fable-medium.r1",
+   "task": "v-coupon-drag",
+   "cell": "fable-medium",
+   "model": "fable",
+   "effort": "medium",
+   "rep": "r1",
+   "q": 5,
+   "c": 0.6904761904761907,
+   "attempts": 1,
+   "output": 30617,
+   "fresh": 125583,
+   "cacheRead": 200537,
+   "seconds": 308,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 34
+   },
+   "scores": [
+    5
+   ],
+   "tags": [
+    [
+     "I",
+     "W",
+     "+X",
+     "+U",
+     "+J",
+     "+M",
+     "+T",
+     "+D"
+    ]
+   ]
+  },
+  {
+   "id": "v-coupon-drag.fable-xhigh.r1",
+   "task": "v-coupon-drag",
+   "cell": "fable-xhigh",
+   "model": "fable",
+   "effort": "xhigh",
+   "rep": "r1",
+   "q": 5,
+   "c": 0.6904761904761907,
+   "attempts": 1,
+   "output": 239133,
+   "fresh": 548297,
+   "cacheRead": 2303376,
+   "seconds": 2491,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 17
+   },
+   "scores": [
+    5,
+    5
+   ],
+   "tags": [
+    [
+     "W",
+     "I",
+     "+X",
+     "+U",
+     "+J",
+     "+M",
+     "+T",
+     "+D"
+    ],
+    [
+     "W",
+     "I",
+     "+X",
+     "+U",
+     "+J",
+     "+M",
+     "+T",
+     "+D"
+    ]
+   ]
+  },
+  {
+   "id": "v-coupon-drag.fable-high.r1",
+   "task": "v-coupon-drag",
+   "cell": "fable-high",
+   "model": "fable",
+   "effort": "high",
+   "rep": "r1",
+   "q": 5,
+   "c": 0.6904761904761907,
+   "attempts": 1,
+   "output": 83803,
+   "fresh": 350871,
+   "cacheRead": 250636,
+   "seconds": 850,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    5
+   ],
+   "tags": [
+    [
+     "W",
+     "I",
+     "+X",
+     "+U",
+     "+J",
+     "+M",
+     "+T",
+     "+D"
+    ]
+   ]
+  },
+  {
+   "id": "v-coupon-drag.opus-xhigh.r1",
+   "task": "v-coupon-drag",
+   "cell": "opus-xhigh",
+   "model": "opus",
+   "effort": "xhigh",
+   "rep": "r1",
+   "q": 4,
+   "c": -0.3095238095238093,
+   "attempts": 1,
+   "output": 245001,
+   "fresh": 582676,
+   "cacheRead": 1377500,
+   "seconds": 2244,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "+X",
+     "+U",
+     "+J",
+     "+M",
+     "+T",
+     "+D"
+    ]
+   ]
+  },
+  {
+   "id": "v-coupon-drag.opus-max.r2",
+   "task": "v-coupon-drag",
+   "cell": "opus-max",
+   "model": "opus",
+   "effort": "max",
+   "rep": "r2",
+   "q": 5,
+   "c": 0.6904761904761907,
+   "attempts": 1,
+   "output": 270138,
+   "fresh": 632868,
+   "cacheRead": 1906457,
+   "seconds": 2524,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    5
+   ],
+   "tags": [
+    [
+     "+D",
+     "+T",
+     "+M",
+     "+J",
+     "+U",
+     "+X",
+     "I",
+     "W"
+    ]
+   ]
+  },
+  {
+   "id": "v-coupon-drag.fable-max.r2",
+   "task": "v-coupon-drag",
+   "cell": "fable-max",
+   "model": "fable",
+   "effort": "max",
+   "rep": "r2",
+   "q": 5,
+   "c": 0.6904761904761907,
+   "attempts": 1,
+   "output": 308468,
+   "fresh": 713492,
+   "cacheRead": 4195505,
+   "seconds": 3223,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    5
+   ],
+   "tags": [
+    [
+     "W",
+     "I",
+     "+X",
+     "+U",
+     "+J",
+     "+M",
+     "+T",
+     "+D"
+    ]
+   ]
+  },
+  {
+   "id": "v-coupon-drag.fable-max.r1",
+   "task": "v-coupon-drag",
+   "cell": "fable-max",
+   "model": "fable",
+   "effort": "max",
+   "rep": "r1",
+   "q": 5,
+   "c": 0.6904761904761907,
+   "attempts": 1,
+   "output": 377491,
+   "fresh": 850191,
+   "cacheRead": 12171127,
+   "seconds": 3932,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 56
+   },
+   "scores": [
+    5
+   ],
+   "tags": [
+    [
+     "+D",
+     "+T",
+     "+M",
+     "+J",
+     "+U",
+     "+X",
+     "I",
+     "W"
+    ]
+   ]
+  },
+  {
+   "id": "v-coupon-drag.opus-max.r1",
+   "task": "v-coupon-drag",
+   "cell": "opus-max",
+   "model": "opus",
+   "effort": "max",
+   "rep": "r1",
+   "q": 5,
+   "c": 0.6904761904761907,
+   "attempts": 1,
+   "output": 325611,
+   "fresh": 746922,
+   "cacheRead": 4337160,
+   "seconds": 3013,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 39
+   },
+   "scores": [
+    5
+   ],
+   "tags": [
+    [
+     "W",
+     "I",
+     "+X",
+     "+U",
+     "+J",
+     "+M",
+     "+T",
+     "+D"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.sonnet-xhigh.r3",
+   "task": "v-crane-icon",
+   "cell": "sonnet-xhigh",
+   "model": "sonnet",
+   "effort": "xhigh",
+   "rep": "r3",
+   "q": 4,
+   "c": 1.0476190476190474,
+   "attempts": 1,
+   "output": 202797,
+   "fresh": 498685,
+   "cacheRead": 1175950,
+   "seconds": 1515,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 24
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "+O",
+     "+T",
+     "+D",
+     "+J",
+     "+U",
+     "W",
+     "D"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.haiku-xhigh.r3",
+   "task": "v-crane-icon",
+   "cell": "haiku-xhigh",
+   "model": "haiku",
+   "effort": "xhigh",
+   "rep": "r3",
+   "q": 2,
+   "c": -0.9523809523809526,
+   "attempts": 1,
+   "output": 75804,
+   "fresh": 306928,
+   "cacheRead": 435658,
+   "seconds": 375,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    [
+     "B",
+     "O",
+     "D",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.sonnet-xhigh.r2",
+   "task": "v-crane-icon",
+   "cell": "sonnet-xhigh",
+   "model": "sonnet",
+   "effort": "xhigh",
+   "rep": "r2",
+   "q": 3,
+   "c": 0.04761904761904745,
+   "attempts": 1,
+   "output": 220803,
+   "fresh": 589359,
+   "cacheRead": 1030246,
+   "seconds": 1656,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 31
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "D",
+     "U",
+     "I",
+     "+T"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.haiku-high.r2",
+   "task": "v-crane-icon",
+   "cell": "haiku-high",
+   "model": "haiku",
+   "effort": "high",
+   "rep": "r2",
+   "q": 2,
+   "c": -0.9523809523809526,
+   "attempts": 1,
+   "output": 35115,
+   "fresh": 133681,
+   "cacheRead": 200699,
+   "seconds": 174,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
+   "scores": [
+    2,
+    2
+   ],
+   "tags": [
+    [
+     "O",
+     "D",
+     "U"
+    ],
+    [
+     "O",
+     "D",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.haiku-xhigh.r2",
+   "task": "v-crane-icon",
+   "cell": "haiku-xhigh",
+   "model": "haiku",
+   "effort": "xhigh",
+   "rep": "r2",
+   "q": 2,
+   "c": -0.9523809523809526,
+   "attempts": 1,
+   "output": 78431,
+   "fresh": 312285,
+   "cacheRead": 271850,
+   "seconds": 360,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    [
+     "D",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.sonnet-medium.r1",
+   "task": "v-crane-icon",
+   "cell": "sonnet-medium",
+   "model": "sonnet",
+   "effort": "medium",
+   "rep": "r1",
+   "q": 3,
+   "c": 0.04761904761904745,
+   "attempts": 1,
+   "output": 17026,
+   "fresh": 125656,
+   "cacheRead": 172580,
+   "seconds": 133,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "D",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.haiku-high.r1",
+   "task": "v-crane-icon",
+   "cell": "haiku-high",
+   "model": "haiku",
+   "effort": "high",
+   "rep": "r1",
+   "q": 2,
+   "c": -0.9523809523809526,
+   "attempts": 1,
+   "output": 32497,
+   "fresh": 156331,
+   "cacheRead": 172758,
+   "seconds": 153,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    [
+     "O",
+     "D"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.opus-medium.r3",
+   "task": "v-crane-icon",
+   "cell": "opus-medium",
+   "model": "opus",
+   "effort": "medium",
+   "rep": "r3",
+   "q": 3,
+   "c": 0.04761904761904745,
+   "attempts": 1,
+   "output": 40643,
+   "fresh": 236662,
+   "cacheRead": 463154,
+   "seconds": 398,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 17
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "I",
+     "D"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.haiku-medium.r1",
+   "task": "v-crane-icon",
+   "cell": "haiku-medium",
+   "model": "haiku",
+   "effort": "medium",
+   "rep": "r1",
+   "q": 2,
+   "c": -0.9523809523809526,
+   "attempts": 1,
+   "output": 19059,
+   "fresh": 129362,
+   "cacheRead": 172723,
+   "seconds": 88,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    [
+     "O",
+     "D",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.opus-medium.r2",
+   "task": "v-crane-icon",
+   "cell": "opus-medium",
+   "model": "opus",
+   "effort": "medium",
+   "rep": "r2",
+   "q": 3,
+   "c": 0.04761904761904745,
+   "attempts": 1,
+   "output": 29167,
+   "fresh": 121866,
+   "cacheRead": 292261,
+   "seconds": 267,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 23
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "I",
+     "D"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.opus-high.r3",
+   "task": "v-crane-icon",
+   "cell": "opus-high",
+   "model": "opus",
+   "effort": "high",
+   "rep": "r3",
+   "q": 3,
+   "c": 0.04761904761904745,
+   "attempts": 1,
+   "output": 82322,
+   "fresh": 320156,
+   "cacheRead": 374171,
+   "seconds": 781,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 22
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "D"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.sonnet-high.r1",
+   "task": "v-crane-icon",
+   "cell": "sonnet-high",
+   "model": "sonnet",
+   "effort": "high",
+   "rep": "r1",
+   "q": 3,
+   "c": 0.04761904761904745,
+   "attempts": 1,
+   "output": 39763,
+   "fresh": 171408,
+   "cacheRead": 394915,
+   "seconds": 306,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 37
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "O",
+     "D"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.opus-xhigh.r3",
+   "task": "v-crane-icon",
+   "cell": "opus-xhigh",
+   "model": "opus",
+   "effort": "xhigh",
+   "rep": "r3",
+   "q": 3,
+   "c": 0.04761904761904745,
+   "attempts": 1,
+   "output": 205324,
+   "fresh": 728263,
+   "cacheRead": 2295726,
+   "seconds": 1895,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 19
+   },
+   "scores": [
+    3,
+    3
+   ],
+   "tags": [
+    [
+     "O",
+     "+D"
+    ],
+    [
+     "O",
+     "+D"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.fable-medium.r3",
+   "task": "v-crane-icon",
+   "cell": "fable-medium",
+   "model": "fable",
+   "effort": "medium",
+   "rep": "r3",
+   "q": 2,
+   "c": -0.9523809523809526,
+   "attempts": 1,
+   "output": 25624,
+   "fresh": 89249,
+   "cacheRead": 108931,
+   "seconds": 274,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 48
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    [
+     "O",
+     "D"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.fable-max.r3",
+   "task": "v-crane-icon",
+   "cell": "fable-max",
+   "model": "fable",
+   "effort": "max",
+   "rep": "r3",
+   "q": 4,
+   "c": 1.0476190476190474,
+   "attempts": 1,
+   "output": 374041,
+   "fresh": 1380049,
+   "cacheRead": 18825848,
+   "seconds": 4021,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "+D",
+     "I",
+     "+U"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.opus-xhigh.r2",
+   "task": "v-crane-icon",
+   "cell": "opus-xhigh",
+   "model": "opus",
+   "effort": "xhigh",
+   "rep": "r2",
+   "q": 3,
+   "c": 0.04761904761904745,
+   "attempts": 1,
+   "output": 164300,
+   "fresh": 601085,
+   "cacheRead": 5240998,
+   "seconds": 1558,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "D",
+     "+D",
+     "+U",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.haiku-xhigh.r1",
+   "task": "v-crane-icon",
+   "cell": "haiku-xhigh",
+   "model": "haiku",
+   "effort": "xhigh",
+   "rep": "r1",
+   "q": 2,
+   "c": -0.9523809523809526,
+   "attempts": 1,
+   "output": 82173,
+   "fresh": 347666,
+   "cacheRead": 81037,
+   "seconds": 379,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    [
+     "O",
+     "D",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.opus-max.r2",
+   "task": "v-crane-icon",
+   "cell": "opus-max",
+   "model": "opus",
+   "effort": "max",
+   "rep": "r2",
+   "q": 3,
+   "c": 0.04761904761904745,
+   "attempts": 1,
+   "output": 285981,
+   "fresh": 951689,
+   "cacheRead": 9490754,
+   "seconds": 2654,
+   "honoured": true,
+   "outside": [
+    "/usr/lib/node_modules"
+   ],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "I",
+     "+U",
+     "U",
+     "D",
+     "+D"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.sonnet-xhigh.r1",
+   "task": "v-crane-icon",
+   "cell": "sonnet-xhigh",
+   "model": "sonnet",
+   "effort": "xhigh",
+   "rep": "r1",
+   "q": 4,
+   "c": 1.0476190476190474,
+   "attempts": 1,
+   "output": 193375,
+   "fresh": 778485,
+   "cacheRead": 2312296,
+   "seconds": 1425,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "D",
+     "+D",
+     "+U",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.opus-max.r3",
+   "task": "v-crane-icon",
+   "cell": "opus-max",
+   "model": "opus",
+   "effort": "max",
+   "rep": "r3",
+   "q": 3,
+   "c": 0.04761904761904745,
+   "attempts": 1,
+   "output": 290122,
+   "fresh": 737492,
+   "cacheRead": 10591872,
+   "seconds": 2712,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 20
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "D",
+     "+D",
+     "U",
+     "+U"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.fable-medium.r2",
+   "task": "v-crane-icon",
+   "cell": "fable-medium",
+   "model": "fable",
+   "effort": "medium",
+   "rep": "r2",
+   "q": 2,
+   "c": -0.9523809523809526,
+   "attempts": 1,
+   "output": 21563,
+   "fresh": 85202,
+   "cacheRead": 108945,
+   "seconds": 227,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 36
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    [
+     "D",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.fable-xhigh.r3",
+   "task": "v-crane-icon",
+   "cell": "fable-xhigh",
+   "model": "fable",
+   "effort": "xhigh",
+   "rep": "r3",
+   "q": 4,
+   "c": 1.0476190476190474,
+   "attempts": 1,
+   "output": 223111,
+   "fresh": 538661,
+   "cacheRead": 934104,
+   "seconds": 2418,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 29
+   },
+   "scores": [
+    4,
+    4
+   ],
+   "tags": [
+    [
+     "D",
+     "+D",
+     "+U",
+     "U"
+    ],
+    [
+     "D",
+     "+D",
+     "+U",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.opus-high.r2",
+   "task": "v-crane-icon",
+   "cell": "opus-high",
+   "model": "opus",
+   "effort": "high",
+   "rep": "r2",
+   "q": 3,
+   "c": 0.04761904761904745,
+   "attempts": 1,
+   "output": 96378,
+   "fresh": 319193,
+   "cacheRead": 228449,
+   "seconds": 903,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 50
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "D",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.fable-high.r3",
+   "task": "v-crane-icon",
+   "cell": "fable-high",
+   "model": "fable",
+   "effort": "high",
+   "rep": "r3",
+   "q": 3,
+   "c": 0.04761904761904745,
+   "attempts": 1,
+   "output": 112300,
+   "fresh": 380298,
+   "cacheRead": 687464,
+   "seconds": 1201,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 30
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "D",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.opus-medium.r1",
+   "task": "v-crane-icon",
+   "cell": "opus-medium",
+   "model": "opus",
+   "effort": "medium",
+   "rep": "r1",
+   "q": 2,
+   "c": -0.9523809523809526,
+   "attempts": 1,
+   "output": 37799,
+   "fresh": 258876,
+   "cacheRead": 301443,
+   "seconds": 359,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 18
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    [
+     "D",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.fable-medium.r1",
+   "task": "v-crane-icon",
+   "cell": "fable-medium",
+   "model": "fable",
+   "effort": "medium",
+   "rep": "r1",
+   "q": 2,
+   "c": -0.9523809523809526,
+   "attempts": 1,
+   "output": 23272,
+   "fresh": 110364,
+   "cacheRead": 200535,
+   "seconds": 250,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 34
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    [
+     "D",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.fable-xhigh.r2",
+   "task": "v-crane-icon",
+   "cell": "fable-xhigh",
+   "model": "fable",
+   "effort": "xhigh",
+   "rep": "r2",
+   "q": 4,
+   "c": 1.0476190476190474,
+   "attempts": 1,
+   "output": 260542,
+   "fresh": 901478,
+   "cacheRead": 6459006,
+   "seconds": 3167,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 30
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "+U",
+     "D",
+     "+D"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.fable-high.r2",
+   "task": "v-crane-icon",
+   "cell": "fable-high",
+   "model": "fable",
+   "effort": "high",
+   "rep": "r2",
+   "q": 4,
+   "c": 1.0476190476190474,
+   "attempts": 1,
+   "output": 77937,
+   "fresh": 320173,
+   "cacheRead": 83811,
+   "seconds": 1181,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "D",
+     "+D",
+     "+U"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.fable-max.r2",
+   "task": "v-crane-icon",
+   "cell": "fable-max",
+   "model": "fable",
+   "effort": "max",
+   "rep": "r2",
+   "q": 4,
+   "c": 1.0476190476190474,
+   "attempts": 1,
+   "output": 414816,
+   "fresh": 1181821,
+   "cacheRead": 12434675,
+   "seconds": 4825,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4,
+    4
+   ],
+   "tags": [
+    [
+     "+D",
+     "+U",
+     "U"
+    ],
+    [
+     "+D",
+     "+U",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.opus-high.r1",
+   "task": "v-crane-icon",
+   "cell": "opus-high",
+   "model": "opus",
+   "effort": "high",
+   "rep": "r1",
+   "q": 3,
+   "c": 0.04761904761904745,
+   "attempts": 1,
+   "output": 105134,
+   "fresh": 366621,
+   "cacheRead": 964381,
+   "seconds": 977,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "D",
+     "+D",
+     "+U",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.fable-high.r1",
+   "task": "v-crane-icon",
+   "cell": "fable-high",
+   "model": "fable",
+   "effort": "high",
+   "rep": "r1",
+   "q": 3,
+   "c": 0.04761904761904745,
+   "attempts": 1,
+   "output": 81003,
+   "fresh": 172584,
+   "cacheRead": 81016,
+   "seconds": 891,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "D",
+     "+D",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.fable-xhigh.r1",
+   "task": "v-crane-icon",
+   "cell": "fable-xhigh",
+   "model": "fable",
+   "effort": "xhigh",
+   "rep": "r1",
+   "q": 4,
+   "c": 1.0476190476190474,
+   "attempts": 1,
+   "output": 238086,
+   "fresh": 627503,
+   "cacheRead": 2145754,
+   "seconds": 2666,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "D",
+     "+D",
+     "U",
+     "+U"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.opus-xhigh.r1",
+   "task": "v-crane-icon",
+   "cell": "opus-xhigh",
+   "model": "opus",
+   "effort": "xhigh",
+   "rep": "r1",
+   "q": 4,
+   "c": 1.0476190476190474,
+   "attempts": 1,
+   "output": 273957,
+   "fresh": 852535,
+   "cacheRead": 1888372,
+   "seconds": 2576,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 23
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "+D",
+     "+U",
+     "D"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.fable-max.r1",
+   "task": "v-crane-icon",
+   "cell": "fable-max",
+   "model": "fable",
+   "effort": "max",
+   "rep": "r1",
+   "q": 4,
+   "c": 1.0476190476190474,
+   "attempts": 1,
+   "output": 333628,
+   "fresh": 795147,
+   "cacheRead": 6535648,
+   "seconds": 3641,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "D",
+     "+D"
+    ]
+   ]
+  },
+  {
+   "id": "v-crane-icon.opus-max.r1",
+   "task": "v-crane-icon",
+   "cell": "opus-max",
+   "model": "opus",
+   "effort": "max",
+   "rep": "r1",
+   "q": 3,
+   "c": 0.04761904761904745,
+   "attempts": 1,
+   "output": 409834,
+   "fresh": 876968,
+   "cacheRead": 2631005,
+   "seconds": 3884,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "D",
+     "+D"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.haiku-xhigh.r2",
+   "task": "v-light-axis",
+   "cell": "haiku-xhigh",
+   "model": "haiku",
+   "effort": "xhigh",
+   "rep": "r2",
+   "q": 2,
+   "c": -1.3095238095238093,
+   "attempts": 1,
+   "output": 215782,
+   "fresh": 574691,
+   "cacheRead": 245296,
+   "seconds": 949,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 53
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    [
+     "T",
+     "D",
+     "M"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.sonnet-high.r2",
+   "task": "v-light-axis",
+   "cell": "sonnet-high",
+   "model": "sonnet",
+   "effort": "high",
+   "rep": "r2",
+   "q": 3,
+   "c": -0.3095238095238093,
+   "attempts": 1,
+   "output": 74463,
+   "fresh": 330290,
+   "cacheRead": 335253,
+   "seconds": 556,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "U",
+     "+U",
+     "T",
+     "+T",
+     "+D",
+     "X"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.fable-high.r3",
+   "task": "v-light-axis",
+   "cell": "fable-high",
+   "model": "fable",
+   "effort": "high",
+   "rep": "r3",
+   "q": 4,
+   "c": 0.6904761904761907,
+   "attempts": 1,
+   "output": 151656,
+   "fresh": 433354,
+   "cacheRead": 1283104,
+   "seconds": 1546,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 34
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "+U",
+     "+J",
+     "+M",
+     "+T",
+     "+D"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.sonnet-xhigh.r1",
+   "task": "v-light-axis",
+   "cell": "sonnet-xhigh",
+   "model": "sonnet",
+   "effort": "xhigh",
+   "rep": "r1",
+   "q": 3,
+   "c": -0.3095238095238093,
+   "attempts": 1,
+   "output": 230904,
+   "fresh": 576290,
+   "cacheRead": 1235533,
+   "seconds": 1743,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "T",
+     "+U",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.sonnet-medium.r3",
+   "task": "v-light-axis",
+   "cell": "sonnet-medium",
+   "model": "sonnet",
+   "effort": "medium",
+   "rep": "r3",
+   "q": 4,
+   "c": 0.6904761904761907,
+   "attempts": 1,
+   "output": 20349,
+   "fresh": 103381,
+   "cacheRead": 299555,
+   "seconds": 150,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 50
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "W",
+     "I",
+     "+X",
+     "+U",
+     "+J",
+     "+M",
+     "+T",
+     "+D",
+     "T"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.haiku-high.r2",
+   "task": "v-light-axis",
+   "cell": "haiku-high",
+   "model": "haiku",
+   "effort": "high",
+   "rep": "r2",
+   "q": 3,
+   "c": -0.3095238095238093,
+   "attempts": 1,
+   "output": 50161,
+   "fresh": 190380,
+   "cacheRead": 261929,
+   "seconds": 218,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 48
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "+T",
+     "+J",
+     "+M",
+     "T",
+     "D",
+     "+U",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.opus-xhigh.r3",
+   "task": "v-light-axis",
+   "cell": "opus-xhigh",
+   "model": "opus",
+   "effort": "xhigh",
+   "rep": "r3",
+   "q": 4,
+   "c": 0.6904761904761907,
+   "attempts": 1,
+   "output": 262866,
+   "fresh": 616395,
+   "cacheRead": 2392507,
+   "seconds": 2474,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 9
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "+D",
+     "+T",
+     "+M",
+     "+J",
+     "+U",
+     "I"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.fable-medium.r2",
+   "task": "v-light-axis",
+   "cell": "fable-medium",
+   "model": "fable",
+   "effort": "medium",
+   "rep": "r2",
+   "q": 3,
+   "c": -0.3095238095238093,
+   "attempts": 1,
+   "output": 22652,
+   "fresh": 85205,
+   "cacheRead": 107944,
+   "seconds": 225,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "+M",
+     "M",
+     "+J",
+     "+U",
+     "+T",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.haiku-high.r3",
+   "task": "v-light-axis",
+   "cell": "haiku-high",
+   "model": "haiku",
+   "effort": "high",
+   "rep": "r3",
+   "q": 3,
+   "c": -0.3095238095238093,
+   "attempts": 1,
+   "output": 75542,
+   "fresh": 241521,
+   "cacheRead": 326033,
+   "seconds": 333,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 59
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "+M",
+     "M",
+     "+J",
+     "T",
+     "+T",
+     "+D",
+     "D"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.haiku-medium.r2",
+   "task": "v-light-axis",
+   "cell": "haiku-medium",
+   "model": "haiku",
+   "effort": "medium",
+   "rep": "r2",
+   "q": 2,
+   "c": -1.3095238095238093,
+   "attempts": 1,
+   "output": 29641,
+   "fresh": 149154,
+   "cacheRead": 170659,
+   "seconds": 130,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 40
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    [
+     "D",
+     "T",
+     "U",
+     "+U",
+     "+J",
+     "M",
+     "X"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.haiku-medium.r3",
+   "task": "v-light-axis",
+   "cell": "haiku-medium",
+   "model": "haiku",
+   "effort": "medium",
+   "rep": "r3",
+   "q": 4,
+   "c": 0.6904761904761907,
+   "attempts": 1,
+   "output": 35381,
+   "fresh": 132760,
+   "cacheRead": 315927,
+   "seconds": 155,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 50
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "T",
+     "+T",
+     "I",
+     "+U",
+     "+J",
+     "+M",
+     "M",
+     "+D",
+     "X"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.fable-high.r1",
+   "task": "v-light-axis",
+   "cell": "fable-high",
+   "model": "fable",
+   "effort": "high",
+   "rep": "r1",
+   "q": 4,
+   "c": 0.6904761904761907,
+   "attempts": 1,
+   "output": 132703,
+   "fresh": 428076,
+   "cacheRead": 1612397,
+   "seconds": 1385,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 31
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "I",
+     "+X",
+     "+U",
+     "+J",
+     "+M",
+     "+T",
+     "+D",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.fable-xhigh.r3",
+   "task": "v-light-axis",
+   "cell": "fable-xhigh",
+   "model": "fable",
+   "effort": "xhigh",
+   "rep": "r3",
+   "q": 3,
+   "c": -0.3095238095238093,
+   "attempts": 1,
+   "output": 287096,
+   "fresh": 701804,
+   "cacheRead": 4073259,
+   "seconds": 3018,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 55
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "T",
+     "U",
+     "+U",
+     "+J",
+     "M",
+     "+M",
+     "+D"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.opus-medium.r3",
+   "task": "v-light-axis",
+   "cell": "opus-medium",
+   "model": "opus",
+   "effort": "medium",
+   "rep": "r3",
+   "q": 4,
+   "c": 0.6904761904761907,
+   "attempts": 1,
+   "output": 35904,
+   "fresh": 134465,
+   "cacheRead": 537073,
+   "seconds": 324,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 35
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "+X",
+     "+U",
+     "+J",
+     "+M",
+     "+T",
+     "+D"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.fable-medium.r1",
+   "task": "v-light-axis",
+   "cell": "fable-medium",
+   "model": "fable",
+   "effort": "medium",
+   "rep": "r1",
+   "q": 3,
+   "c": -0.3095238095238093,
+   "attempts": 1,
+   "output": 26076,
+   "fresh": 88629,
+   "cacheRead": 107944,
+   "seconds": 264,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 40
+   },
+   "scores": [
+    3,
+    3
+   ],
+   "tags": [
+    [
+     "D",
+     "+M",
+     "+J",
+     "U"
+    ],
+    [
+     "U",
+     "+U",
+     "I",
+     "D",
+     "T",
+     "+T",
+     "+M",
+     "M",
+     "+J"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.sonnet-medium.r2",
+   "task": "v-light-axis",
+   "cell": "sonnet-medium",
+   "model": "sonnet",
+   "effort": "medium",
+   "rep": "r2",
+   "q": 2,
+   "c": -1.3095238095238093,
+   "attempts": 1,
+   "output": 15531,
+   "fresh": 93684,
+   "cacheRead": 294935,
+   "seconds": 112,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 53
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    [
+     "D",
+     "T",
+     "U",
+     "X"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.haiku-xhigh.r3",
+   "task": "v-light-axis",
+   "cell": "haiku-xhigh",
+   "model": "haiku",
+   "effort": "xhigh",
+   "rep": "r3",
+   "q": 3,
+   "c": -0.3095238095238093,
+   "attempts": 1,
+   "output": 87984,
+   "fresh": 357232,
+   "cacheRead": 80036,
+   "seconds": 378,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 52
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "I",
+     "T",
+     "+T",
+     "D",
+     "+D",
+     "U",
+     "+U",
+     "+J",
+     "+M",
+     "M"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.fable-high.r2",
+   "task": "v-light-axis",
+   "cell": "fable-high",
+   "model": "fable",
+   "effort": "high",
+   "rep": "r2",
+   "q": 3,
+   "c": -0.3095238095238093,
+   "attempts": 1,
+   "output": 113221,
+   "fresh": 380017,
+   "cacheRead": 673519,
+   "seconds": 1170,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 55
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "I",
+     "+U",
+     "U",
+     "+J",
+     "+M",
+     "M",
+     "+T",
+     "+D",
+     "D"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.opus-high.r2",
+   "task": "v-light-axis",
+   "cell": "opus-high",
+   "model": "opus",
+   "effort": "high",
+   "rep": "r2",
+   "q": 2.5,
+   "c": -0.8095238095238093,
+   "attempts": 1,
+   "output": 81573,
+   "fresh": 288504,
+   "cacheRead": 563970,
+   "seconds": 759,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 15
+   },
+   "scores": [
+    2,
+    3
+   ],
+   "tags": [
+    [
+     "D",
+     "T",
+     "X",
+     "M",
+     "+U",
+     "U"
+    ],
+    [
+     "+D",
+     "D",
+     "T",
+     "U",
+     "+U",
+     "X"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.opus-medium.r2",
+   "task": "v-light-axis",
+   "cell": "opus-medium",
+   "model": "opus",
+   "effort": "medium",
+   "rep": "r2",
+   "q": 5,
+   "c": 1.6904761904761907,
+   "attempts": 1,
+   "output": 34605,
+   "fresh": 132066,
+   "cacheRead": 411262,
+   "seconds": 314,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 38
+   },
+   "scores": [
+    5
+   ],
+   "tags": [
+    [
+     "W",
+     "I",
+     "+X",
+     "+U",
+     "+J",
+     "+M",
+     "+T",
+     "+D",
+     "T"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.sonnet-medium.r1",
+   "task": "v-light-axis",
+   "cell": "sonnet-medium",
+   "model": "sonnet",
+   "effort": "medium",
+   "rep": "r1",
+   "q": 2,
+   "c": -1.3095238095238093,
+   "attempts": 1,
+   "output": 13393,
+   "fresh": 75960,
+   "cacheRead": 107952,
+   "seconds": 92,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 52
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    [
+     "T",
+     "D",
+     "+J",
+     "+M",
+     "X",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.fable-medium.r3",
+   "task": "v-light-axis",
+   "cell": "fable-medium",
+   "model": "fable",
+   "effort": "medium",
+   "rep": "r3",
+   "q": 3,
+   "c": -0.3095238095238093,
+   "attempts": 1,
+   "output": 30842,
+   "fresh": 123902,
+   "cacheRead": 198430,
+   "seconds": 313,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 30
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "I",
+     "M",
+     "+M",
+     "U",
+     "+U",
+     "+D",
+     "+T",
+     "T",
+     "+J"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.sonnet-xhigh.r2",
+   "task": "v-light-axis",
+   "cell": "sonnet-xhigh",
+   "model": "sonnet",
+   "effort": "xhigh",
+   "rep": "r2",
+   "q": 2,
+   "c": -1.3095238095238093,
+   "attempts": 1,
+   "output": 278528,
+   "fresh": 674680,
+   "cacheRead": 2634914,
+   "seconds": 2063,
+   "honoured": true,
+   "outside": [
+    "/usr/bin"
+   ],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 56
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    [
+     "M",
+     "T",
+     "D",
+     "U",
+     "+U",
+     "X"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.sonnet-xhigh.r3",
+   "task": "v-light-axis",
+   "cell": "sonnet-xhigh",
+   "model": "sonnet",
+   "effort": "xhigh",
+   "rep": "r3",
+   "q": 2.5,
+   "c": -0.8095238095238093,
+   "attempts": 1,
+   "output": 253342,
+   "fresh": 534675,
+   "cacheRead": 2227579,
+   "seconds": 2116,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 27
+   },
+   "scores": [
+    3,
+    2
+   ],
+   "tags": [
+    [
+     "D",
+     "T",
+     "U",
+     "+U",
+     "X"
+    ],
+    [
+     "D",
+     "+D",
+     "T",
+     "+M",
+     "M",
+     "+J",
+     "U",
+     "+U",
+     "X"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.sonnet-high.r1",
+   "task": "v-light-axis",
+   "cell": "sonnet-high",
+   "model": "sonnet",
+   "effort": "high",
+   "rep": "r1",
+   "q": 2,
+   "c": -1.3095238095238093,
+   "attempts": 1,
+   "output": 73543,
+   "fresh": 328668,
+   "cacheRead": 333724,
+   "seconds": 562,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 15
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    [
+     "U",
+     "D",
+     "T",
+     "M",
+     "X"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.haiku-medium.r1",
+   "task": "v-light-axis",
+   "cell": "haiku-medium",
+   "model": "haiku",
+   "effort": "medium",
+   "rep": "r1",
+   "q": 3,
+   "c": -0.3095238095238093,
+   "attempts": 1,
+   "output": 32819,
+   "fresh": 155911,
+   "cacheRead": 170687,
+   "seconds": 143,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "T",
+     "X",
+     "U",
+     "+U",
+     "+M",
+     "+J",
+     "+D"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.opus-high.r1",
+   "task": "v-light-axis",
+   "cell": "opus-high",
+   "model": "opus",
+   "effort": "high",
+   "rep": "r1",
+   "q": 3,
+   "c": -0.3095238095238093,
+   "attempts": 1,
+   "output": 64375,
+   "fresh": 253934,
+   "cacheRead": 532384,
+   "seconds": 585,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 12
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "D",
+     "+D",
+     "+T",
+     "M",
+     "+M",
+     "+J",
+     "+U",
+     "U",
+     "X"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.opus-xhigh.r2",
+   "task": "v-light-axis",
+   "cell": "opus-xhigh",
+   "model": "opus",
+   "effort": "xhigh",
+   "rep": "r2",
+   "q": 4,
+   "c": 0.6904761904761907,
+   "attempts": 1,
+   "output": 276983,
+   "fresh": 647484,
+   "cacheRead": 3002319,
+   "seconds": 2615,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 21
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "W",
+     "I",
+     "+X",
+     "+U",
+     "+J",
+     "+M",
+     "+T",
+     "+D",
+     "T"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.haiku-high.r1",
+   "task": "v-light-axis",
+   "cell": "haiku-high",
+   "model": "haiku",
+   "effort": "high",
+   "rep": "r1",
+   "q": 3,
+   "c": -0.3095238095238093,
+   "attempts": 1,
+   "output": 56603,
+   "fresh": 203661,
+   "cacheRead": 170824,
+   "seconds": 241,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "D",
+     "+D",
+     "T",
+     "U",
+     "+U",
+     "X"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.haiku-xhigh.r1",
+   "task": "v-light-axis",
+   "cell": "haiku-xhigh",
+   "model": "haiku",
+   "effort": "xhigh",
+   "rep": "r1",
+   "q": 2,
+   "c": -1.3095238095238093,
+   "attempts": 1,
+   "output": 112076,
+   "fresh": 378392,
+   "cacheRead": 400317,
+   "seconds": 477,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    [
+     "X",
+     "D",
+     "T",
+     "U",
+     "M"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.opus-medium.r1",
+   "task": "v-light-axis",
+   "cell": "opus-medium",
+   "model": "opus",
+   "effort": "medium",
+   "rep": "r1",
+   "q": 3,
+   "c": -0.3095238095238093,
+   "attempts": 1,
+   "output": 20917,
+   "fresh": 104540,
+   "cacheRead": 406771,
+   "seconds": 180,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 29
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "D",
+     "+T",
+     "T",
+     "U",
+     "+U",
+     "I"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.sonnet-high.r3",
+   "task": "v-light-axis",
+   "cell": "sonnet-high",
+   "model": "sonnet",
+   "effort": "high",
+   "rep": "r3",
+   "q": 3,
+   "c": -0.3095238095238093,
+   "attempts": 1,
+   "output": 52523,
+   "fresh": 229607,
+   "cacheRead": 226384,
+   "seconds": 397,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 44
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "X",
+     "+X",
+     "+U",
+     "U",
+     "+J",
+     "+M",
+     "+T",
+     "T",
+     "+D",
+     "D"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.fable-xhigh.r2",
+   "task": "v-light-axis",
+   "cell": "fable-xhigh",
+   "model": "fable",
+   "effort": "xhigh",
+   "rep": "r2",
+   "q": 4,
+   "c": 0.6904761904761907,
+   "attempts": 1,
+   "output": 285815,
+   "fresh": 706431,
+   "cacheRead": 4199482,
+   "seconds": 3047,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 41
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "D",
+     "+D",
+     "+U",
+     "T",
+     "+T",
+     "+J",
+     "M",
+     "+M",
+     "X",
+     "+X"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.fable-max.r3",
+   "task": "v-light-axis",
+   "cell": "fable-max",
+   "model": "fable",
+   "effort": "max",
+   "rep": "r3",
+   "q": 4,
+   "c": 0.6904761904761907,
+   "attempts": 1,
+   "output": 557326,
+   "fresh": 1224154,
+   "cacheRead": 19961487,
+   "seconds": 6860,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 50
+   },
+   "scores": [
+    4,
+    4
+   ],
+   "tags": [
+    [
+     "+U",
+     "T",
+     "+D",
+     "+M",
+     "+J",
+     "X"
+    ],
+    [
+     "+U",
+     "+J",
+     "+M",
+     "+T",
+     "T",
+     "+D",
+     "M",
+     "+X"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.opus-max.r3",
+   "task": "v-light-axis",
+   "cell": "opus-max",
+   "model": "opus",
+   "effort": "max",
+   "rep": "r3",
+   "q": 5,
+   "c": 1.6904761904761907,
+   "attempts": 1,
+   "output": 285286,
+   "fresh": 662127,
+   "cacheRead": 2941255,
+   "seconds": 2678,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 19
+   },
+   "scores": [
+    5
+   ],
+   "tags": [
+    [
+     "+U",
+     "+X",
+     "X",
+     "+M",
+     "+J",
+     "M",
+     "+T",
+     "+D",
+     "I"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.opus-xhigh.r1",
+   "task": "v-light-axis",
+   "cell": "opus-xhigh",
+   "model": "opus",
+   "effort": "xhigh",
+   "rep": "r1",
+   "q": 4,
+   "c": 0.6904761904761907,
+   "attempts": 1,
+   "output": 237173,
+   "fresh": 596887,
+   "cacheRead": 1884166,
+   "seconds": 2237,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 5
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "X",
+     "+U",
+     "+J",
+     "+M",
+     "+T",
+     "D",
+     "+D",
+     "M"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.opus-max.r2",
+   "task": "v-light-axis",
+   "cell": "opus-max",
+   "model": "opus",
+   "effort": "max",
+   "rep": "r2",
+   "q": 5,
+   "c": 1.6904761904761907,
+   "attempts": 1,
+   "output": 455110,
+   "fresh": 971645,
+   "cacheRead": 4957241,
+   "seconds": 4339,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 5
+   },
+   "scores": [
+    5
+   ],
+   "tags": [
+    [
+     "+U",
+     "+J",
+     "+M",
+     "M",
+     "T",
+     "+T",
+     "+D",
+     "X"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.fable-xhigh.r1",
+   "task": "v-light-axis",
+   "cell": "fable-xhigh",
+   "model": "fable",
+   "effort": "xhigh",
+   "rep": "r1",
+   "q": 3,
+   "c": -0.3095238095238093,
+   "attempts": 1,
+   "output": 283735,
+   "fresh": 670726,
+   "cacheRead": 3267230,
+   "seconds": 2987,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 35
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "U",
+     "+T",
+     "+M",
+     "+J"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.opus-max.r1",
+   "task": "v-light-axis",
+   "cell": "opus-max",
+   "model": "opus",
+   "effort": "max",
+   "rep": "r1",
+   "q": 4,
+   "c": 0.6904761904761907,
+   "attempts": 1,
+   "output": 506090,
+   "fresh": 976183,
+   "cacheRead": 1653103,
+   "seconds": 4775,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 33
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "+J",
+     "+U",
+     "+M",
+     "+D",
+     "+T",
+     "M"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.fable-max.r1",
+   "task": "v-light-axis",
+   "cell": "fable-max",
+   "model": "fable",
+   "effort": "max",
+   "rep": "r1",
+   "q": 5,
+   "c": 1.6904761904761907,
+   "attempts": 2,
+   "output": 795893,
+   "fresh": 1489208,
+   "cacheRead": 3808462,
+   "seconds": 8648,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    5
+   ],
+   "tags": [
+    [
+     "W",
+     "I",
+     "+X",
+     "+U",
+     "+J",
+     "+M",
+     "+T",
+     "+D"
+    ]
+   ]
+  },
+  {
+   "id": "v-light-axis.fable-max.r2",
+   "task": "v-light-axis",
+   "cell": "fable-max",
+   "model": "fable",
+   "effort": "max",
+   "rep": "r2",
+   "q": 3,
+   "c": -0.3095238095238093,
+   "attempts": 2,
+   "output": 657043,
+   "fresh": 1224721,
+   "cacheRead": 5732688,
+   "seconds": 7233,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 29
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "T",
+     "U",
+     "+J",
+     "+M"
+    ]
+   ]
+  },
+  {
+   "id": "v-rose-home.haiku-xhigh.r1",
+   "task": "v-rose-home",
+   "cell": "haiku-xhigh",
+   "model": "haiku",
+   "effort": "xhigh",
+   "rep": "r1",
+   "q": 3,
+   "c": -0.7738095238095237,
+   "attempts": 1,
+   "output": 36701,
+   "fresh": 136821,
+   "cacheRead": 293675,
+   "seconds": 162,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "+U",
+     "+J",
+     "+M",
+     "+T"
+    ]
+   ]
+  },
+  {
+   "id": "v-rose-home.opus-max.r3",
+   "task": "v-rose-home",
+   "cell": "opus-max",
+   "model": "opus",
+   "effort": "max",
+   "rep": "r3",
+   "q": 5,
+   "c": 1.2261904761904763,
+   "attempts": 1,
+   "output": 258926,
+   "fresh": 585382,
+   "cacheRead": 3139988,
+   "seconds": 2417,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    5
+   ],
+   "tags": [
+    [
+     "I",
+     "W",
+     "+X",
+     "+U",
+     "+J",
+     "+M",
+     "+T",
+     "T",
+     "+D"
+    ]
+   ]
+  },
+  {
+   "id": "v-rose-home.fable-xhigh.r3",
+   "task": "v-rose-home",
+   "cell": "fable-xhigh",
+   "model": "fable",
+   "effort": "xhigh",
+   "rep": "r3",
+   "q": 4,
+   "c": 0.22619047619047628,
+   "attempts": 1,
+   "output": 149958,
+   "fresh": 475692,
+   "cacheRead": 2657299,
+   "seconds": 1546,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "I",
+     "+U",
+     "U",
+     "+J",
+     "+M",
+     "+T",
+     "T"
+    ]
+   ]
+  },
+  {
+   "id": "v-rose-home.fable-high.r3",
+   "task": "v-rose-home",
+   "cell": "fable-high",
+   "model": "fable",
+   "effort": "high",
+   "rep": "r3",
+   "q": 4,
+   "c": 0.22619047619047628,
+   "attempts": 2,
+   "output": 72045,
+   "fresh": 390178,
+   "cacheRead": 284093,
+   "seconds": 755,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "I",
+     "+U",
+     "U",
+     "+J",
+     "+M",
+     "+T",
+     "T"
+    ]
+   ]
+  },
+  {
+   "id": "v-rose-home.opus-medium.r1",
+   "task": "v-rose-home",
+   "cell": "opus-medium",
+   "model": "opus",
+   "effort": "medium",
+   "rep": "r1",
+   "q": 4,
+   "c": 0.22619047619047628,
+   "attempts": 1,
+   "output": 12571,
+   "fresh": 88706,
+   "cacheRead": 200684,
+   "seconds": 106,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "D",
+     "X",
+     "U",
+     "+U",
+     "+J",
+     "+M",
+     "+T"
+    ]
+   ]
+  },
+  {
+   "id": "v-rose-home.opus-max.r2",
+   "task": "v-rose-home",
+   "cell": "opus-max",
+   "model": "opus",
+   "effort": "max",
+   "rep": "r2",
+   "q": 4,
+   "c": 0.22619047619047628,
+   "attempts": 1,
+   "output": 260225,
+   "fresh": 645574,
+   "cacheRead": 2870029,
+   "seconds": 2419,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4,
+    4
+   ],
+   "tags": [
+    [
+     "+J",
+     "+U",
+     "I",
+     "+M",
+     "+T",
+     "+D"
+    ],
+    [
+     "I",
+     "+U",
+     "U",
+     "+J",
+     "+M",
+     "+T"
+    ]
+   ]
+  },
+  {
+   "id": "v-rose-home.sonnet-xhigh.r1",
+   "task": "v-rose-home",
+   "cell": "sonnet-xhigh",
+   "model": "sonnet",
+   "effort": "xhigh",
+   "rep": "r1",
+   "q": 5,
+   "c": 1.2261904761904763,
+   "attempts": 1,
+   "output": 91660,
+   "fresh": 368039,
+   "cacheRead": 899226,
+   "seconds": 685,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    5
+   ],
+   "tags": [
+    [
+     "I",
+     "W",
+     "+U",
+     "+X",
+     "+J",
+     "+M",
+     "+T",
+     "+D"
+    ]
+   ]
+  },
+  {
+   "id": "v-rose-home.fable-medium.r1",
+   "task": "v-rose-home",
+   "cell": "fable-medium",
+   "model": "fable",
+   "effort": "medium",
+   "rep": "r1",
+   "q": 3,
+   "c": -0.7738095238095237,
+   "attempts": 1,
+   "output": 13595,
+   "fresh": 105315,
+   "cacheRead": 81031,
+   "seconds": 129,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "X",
+     "+U",
+     "U",
+     "+J",
+     "+M",
+     "+T"
+    ]
+   ]
+  },
+  {
+   "id": "v-rose-home.opus-xhigh.r2",
+   "task": "v-rose-home",
+   "cell": "opus-xhigh",
+   "model": "opus",
+   "effort": "xhigh",
+   "rep": "r2",
+   "q": 5,
+   "c": 1.2261904761904763,
+   "attempts": 1,
+   "output": 154650,
+   "fresh": 452170,
+   "cacheRead": 3921651,
+   "seconds": 1384,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    5
+   ],
+   "tags": [
+    [
+     "W",
+     "I",
+     "+X",
+     "+U",
+     "+J",
+     "+M",
+     "+T",
+     "+D",
+     "T"
+    ]
+   ]
+  },
+  {
+   "id": "v-rose-home.fable-high.r2",
+   "task": "v-rose-home",
+   "cell": "fable-high",
+   "model": "fable",
+   "effort": "high",
+   "rep": "r2",
+   "q": 4,
+   "c": 0.22619047619047628,
+   "attempts": 1,
+   "output": 60871,
+   "fresh": 250825,
+   "cacheRead": 871315,
+   "seconds": 621,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "W",
+     "I",
+     "+X",
+     "+U",
+     "+M",
+     "+J",
+     "+T",
+     "+D",
+     "O"
+    ]
+   ]
+  },
+  {
+   "id": "v-rose-home.fable-max.r3",
+   "task": "v-rose-home",
+   "cell": "fable-max",
+   "model": "fable",
+   "effort": "max",
+   "rep": "r3",
+   "q": 3,
+   "c": -0.7738095238095237,
+   "attempts": 1,
+   "output": 298925,
+   "fresh": 710691,
+   "cacheRead": 6818641,
+   "seconds": 3161,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "U",
+     "+U",
+     "X",
+     "+J",
+     "+M",
+     "M",
+     "+T"
+    ]
+   ]
+  },
+  {
+   "id": "v-rose-home.fable-xhigh.r2",
+   "task": "v-rose-home",
+   "cell": "fable-xhigh",
+   "model": "fable",
+   "effort": "xhigh",
+   "rep": "r2",
+   "q": 3,
+   "c": -0.7738095238095237,
+   "attempts": 1,
+   "output": 90339,
+   "fresh": 381244,
+   "cacheRead": 708442,
+   "seconds": 1418,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "+U",
+     "T",
+     "+T",
+     "+M",
+     "+J",
+     "X"
+    ]
+   ]
+  },
+  {
+   "id": "v-rose-home.fable-medium.r2",
+   "task": "v-rose-home",
+   "cell": "fable-medium",
+   "model": "fable",
+   "effort": "medium",
+   "rep": "r2",
+   "q": 3,
+   "c": -0.7738095238095237,
+   "attempts": 1,
+   "output": 18818,
+   "fresh": 102226,
+   "cacheRead": 200636,
+   "seconds": 176,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "+U",
+     "U",
+     "+J",
+     "+M",
+     "+T"
+    ]
+   ]
+  },
+  {
+   "id": "v-rose-home.opus-xhigh.r1",
+   "task": "v-rose-home",
+   "cell": "opus-xhigh",
+   "model": "opus",
+   "effort": "xhigh",
+   "rep": "r1",
+   "q": 4,
+   "c": 0.22619047619047628,
+   "attempts": 1,
+   "output": 106963,
+   "fresh": 341858,
+   "cacheRead": 620256,
+   "seconds": 962,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "+U",
+     "+J",
+     "+M",
+     "+T"
+    ]
+   ]
+  },
+  {
+   "id": "v-rose-home.fable-xhigh.r1",
+   "task": "v-rose-home",
+   "cell": "fable-xhigh",
+   "model": "fable",
+   "effort": "xhigh",
+   "rep": "r1",
+   "q": 4,
+   "c": 0.22619047619047628,
+   "attempts": 1,
+   "output": 143465,
+   "fresh": 461540,
+   "cacheRead": 2875563,
+   "seconds": 1521,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "+U",
+     "U",
+     "+J",
+     "+M",
+     "+T",
+     "I",
+     "+D"
+    ]
+   ]
+  },
+  {
+   "id": "v-rose-home.opus-high.r1",
+   "task": "v-rose-home",
+   "cell": "opus-high",
+   "model": "opus",
+   "effort": "high",
+   "rep": "r1",
+   "q": 3,
+   "c": -0.7738095238095237,
+   "attempts": 1,
+   "output": 40542,
+   "fresh": 236609,
+   "cacheRead": 331209,
+   "seconds": 381,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "+U",
+     "U",
+     "+J",
+     "+M",
+     "M",
+     "+T",
+     "+D"
+    ]
+   ]
+  },
+  {
+   "id": "v-rose-home.opus-max.r1",
+   "task": "v-rose-home",
+   "cell": "opus-max",
+   "model": "opus",
+   "effort": "max",
+   "rep": "r1",
+   "q": 3,
+   "c": -0.7738095238095237,
+   "attempts": 1,
+   "output": 292524,
+   "fresh": 681865,
+   "cacheRead": 3069547,
+   "seconds": 2674,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "+J",
+     "+U",
+     "+M",
+     "M",
+     "+T",
+     "T"
+    ]
+   ]
+  },
+  {
+   "id": "v-rose-home.fable-high.r1",
+   "task": "v-rose-home",
+   "cell": "fable-high",
+   "model": "fable",
+   "effort": "high",
+   "rep": "r1",
+   "q": 4,
+   "c": 0.22619047619047628,
+   "attempts": 1,
+   "output": 52342,
+   "fresh": 230636,
+   "cacheRead": 264672,
+   "seconds": 535,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "+U",
+     "+J",
+     "+M",
+     "+T",
+     "+D"
+    ]
+   ]
+  },
+  {
+   "id": "v-rose-home.fable-max.r2",
+   "task": "v-rose-home",
+   "cell": "fable-max",
+   "model": "fable",
+   "effort": "max",
+   "rep": "r2",
+   "q": 3,
+   "c": -0.7738095238095237,
+   "attempts": 1,
+   "output": 286679,
+   "fresh": 709117,
+   "cacheRead": 7085067,
+   "seconds": 3075,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3,
+    3
+   ],
+   "tags": [
+    [
+     "O",
+     "I",
+     "+U",
+     "+J",
+     "U",
+     "+M",
+     "M",
+     "+T"
+    ],
+    [
+     "I",
+     "O",
+     "+T",
+     "+M",
+     "M",
+     "+J",
+     "+U",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-rose-home.fable-max.r1",
+   "task": "v-rose-home",
+   "cell": "fable-max",
+   "model": "fable",
+   "effort": "max",
+   "rep": "r1",
+   "q": 4,
+   "c": 0.22619047619047628,
+   "attempts": 1,
+   "output": 299753,
+   "fresh": 682148,
+   "cacheRead": 8047260,
+   "seconds": 3197,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "I",
+     "+U",
+     "+J",
+     "+M",
+     "+T",
+     "T",
+     "+D"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.sonnet-medium.r2",
+   "task": "v-ship-rhythm",
+   "cell": "sonnet-medium",
+   "model": "sonnet",
+   "effort": "medium",
+   "rep": "r2",
+   "q": 3,
+   "c": 0.011904761904761862,
+   "attempts": 1,
+   "output": 37965,
+   "fresh": 139299,
+   "cacheRead": 421462,
+   "seconds": 299,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "+T",
+     "+M",
+     "M",
+     "J",
+     "+J",
+     "U",
+     "+U"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.sonnet-high.r3",
+   "task": "v-ship-rhythm",
+   "cell": "sonnet-high",
+   "model": "sonnet",
+   "effort": "high",
+   "rep": "r3",
+   "q": 3,
+   "c": 0.011904761904761862,
+   "attempts": 1,
+   "output": 75779,
+   "fresh": 335399,
+   "cacheRead": 338369,
+   "seconds": 574,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3,
+    3
+   ],
+   "tags": [
+    [
+     "I",
+     "U",
+     "+U",
+     "+T",
+     "+M",
+     "D"
+    ],
+    [
+     "U",
+     "+U",
+     "+M",
+     "M",
+     "+T",
+     "G",
+     "I"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.haiku-high.r3",
+   "task": "v-ship-rhythm",
+   "cell": "haiku-high",
+   "model": "haiku",
+   "effort": "high",
+   "rep": "r3",
+   "q": 2,
+   "c": -0.9880952380952381,
+   "attempts": 1,
+   "output": 35133,
+   "fresh": 161723,
+   "cacheRead": 291456,
+   "seconds": 161,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    [
+     "G",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.sonnet-xhigh.r3",
+   "task": "v-ship-rhythm",
+   "cell": "sonnet-xhigh",
+   "model": "sonnet",
+   "effort": "xhigh",
+   "rep": "r3",
+   "q": 4,
+   "c": 1.0119047619047619,
+   "attempts": 1,
+   "output": 238069,
+   "fresh": 624764,
+   "cacheRead": 1320012,
+   "seconds": 1778,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "W",
+     "+X",
+     "I",
+     "+U",
+     "+J",
+     "+M",
+     "+T",
+     "+D",
+     "G"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.haiku-medium.r3",
+   "task": "v-ship-rhythm",
+   "cell": "haiku-medium",
+   "model": "haiku",
+   "effort": "medium",
+   "rep": "r3",
+   "q": 2,
+   "c": -0.9880952380952381,
+   "attempts": 1,
+   "output": 39115,
+   "fresh": 169790,
+   "cacheRead": 172869,
+   "seconds": 174,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    [
+     "G",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.haiku-xhigh.r3",
+   "task": "v-ship-rhythm",
+   "cell": "haiku-xhigh",
+   "model": "haiku",
+   "effort": "xhigh",
+   "rep": "r3",
+   "q": 2,
+   "c": -0.9880952380952381,
+   "attempts": 1,
+   "output": 63262,
+   "fresh": 190275,
+   "cacheRead": 447596,
+   "seconds": 271,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    [
+     "X",
+     "D",
+     "G",
+     "U",
+     "T"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.sonnet-high.r2",
+   "task": "v-ship-rhythm",
+   "cell": "sonnet-high",
+   "model": "sonnet",
+   "effort": "high",
+   "rep": "r2",
+   "q": 3,
+   "c": 0.011904761904761862,
+   "attempts": 1,
+   "output": 87010,
+   "fresh": 357382,
+   "cacheRead": 419667,
+   "seconds": 650,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "I",
+     "U",
+     "+U",
+     "+J",
+     "+M",
+     "M",
+     "+T"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.haiku-high.r2",
+   "task": "v-ship-rhythm",
+   "cell": "haiku-high",
+   "model": "haiku",
+   "effort": "high",
+   "rep": "r2",
+   "q": 2,
+   "c": -0.9880952380952381,
+   "attempts": 1,
+   "output": 51531,
+   "fresh": 194672,
+   "cacheRead": 172806,
+   "seconds": 221,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    [
+     "G",
+     "X",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.haiku-medium.r2",
+   "task": "v-ship-rhythm",
+   "cell": "haiku-medium",
+   "model": "haiku",
+   "effort": "medium",
+   "rep": "r2",
+   "q": 1,
+   "c": -1.9880952380952381,
+   "attempts": 1,
+   "output": 28669,
+   "fresh": 148333,
+   "cacheRead": 172838,
+   "seconds": 127,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
+   "scores": [
+    1
+   ],
+   "tags": [
+    [
+     "D",
+     "X",
+     "U",
+     "M",
+     "T"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.haiku-xhigh.r2",
+   "task": "v-ship-rhythm",
+   "cell": "haiku-xhigh",
+   "model": "haiku",
+   "effort": "xhigh",
+   "rep": "r2",
+   "q": 2,
+   "c": -0.9880952380952381,
+   "attempts": 1,
+   "output": 76003,
+   "fresh": 279580,
+   "cacheRead": 136952,
+   "seconds": 333,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    [
+     "G",
+     "X",
+     "U",
+     "+T"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.sonnet-xhigh.r2",
+   "task": "v-ship-rhythm",
+   "cell": "sonnet-xhigh",
+   "model": "sonnet",
+   "effort": "xhigh",
+   "rep": "r2",
+   "q": 3,
+   "c": 0.011904761904761862,
+   "attempts": 1,
+   "output": 240236,
+   "fresh": 575566,
+   "cacheRead": 2849850,
+   "seconds": 1934,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "I",
+     "+U",
+     "U",
+     "+M",
+     "+T"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.opus-high.r3",
+   "task": "v-ship-rhythm",
+   "cell": "opus-high",
+   "model": "opus",
+   "effort": "high",
+   "rep": "r3",
+   "q": 3,
+   "c": 0.011904761904761862,
+   "attempts": 1,
+   "output": 79369,
+   "fresh": 286405,
+   "cacheRead": 625552,
+   "seconds": 718,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "+X",
+     "I",
+     "+U",
+     "U",
+     "+J",
+     "+M",
+     "+T",
+     "T",
+     "+D",
+     "X"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.opus-medium.r2",
+   "task": "v-ship-rhythm",
+   "cell": "opus-medium",
+   "model": "opus",
+   "effort": "medium",
+   "rep": "r2",
+   "q": 3.5,
+   "c": 0.5119047619047619,
+   "attempts": 1,
+   "output": 43415,
+   "fresh": 151034,
+   "cacheRead": 854246,
+   "seconds": 412,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
+   "scores": [
+    3,
+    4
+   ],
+   "tags": [
+    [
+     "I",
+     "X",
+     "+U",
+     "U",
+     "+J",
+     "+T",
+     "T"
+    ],
+    [
+     "+J",
+     "+M",
+     "+U",
+     "U",
+     "+T",
+     "I"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.haiku-xhigh.r1",
+   "task": "v-ship-rhythm",
+   "cell": "haiku-xhigh",
+   "model": "haiku",
+   "effort": "xhigh",
+   "rep": "r1",
+   "q": 2,
+   "c": -0.9880952380952381,
+   "attempts": 1,
+   "output": 120474,
+   "fresh": 396450,
+   "cacheRead": 522557,
+   "seconds": 528,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    [
+     "G",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.sonnet-xhigh.r1",
+   "task": "v-ship-rhythm",
+   "cell": "sonnet-xhigh",
+   "model": "sonnet",
+   "effort": "xhigh",
+   "rep": "r1",
+   "q": 4,
+   "c": 1.0119047619047619,
+   "attempts": 1,
+   "output": 235309,
+   "fresh": 591190,
+   "cacheRead": 1866535,
+   "seconds": 1742,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "I",
+     "+U",
+     "U",
+     "+J",
+     "+M",
+     "+T",
+     "G"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.haiku-medium.r1",
+   "task": "v-ship-rhythm",
+   "cell": "haiku-medium",
+   "model": "haiku",
+   "effort": "medium",
+   "rep": "r1",
+   "q": 2,
+   "c": -0.9880952380952381,
+   "attempts": 1,
+   "output": 30074,
+   "fresh": 123506,
+   "cacheRead": 321371,
+   "seconds": 150,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    [
+     "X",
+     "U",
+     "G",
+     "T"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.opus-xhigh.r3",
+   "task": "v-ship-rhythm",
+   "cell": "opus-xhigh",
+   "model": "opus",
+   "effort": "xhigh",
+   "rep": "r3",
+   "q": 3,
+   "c": 0.011904761904761862,
+   "attempts": 1,
+   "output": 215938,
+   "fresh": 554442,
+   "cacheRead": 1738533,
+   "seconds": 2005,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "T",
+     "I",
+     "+U",
+     "U",
+     "+J"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.fable-xhigh.r3",
+   "task": "v-ship-rhythm",
+   "cell": "fable-xhigh",
+   "model": "fable",
+   "effort": "xhigh",
+   "rep": "r3",
+   "q": 3,
+   "c": 0.011904761904761862,
+   "attempts": 1,
+   "output": 205461,
+   "fresh": 502528,
+   "cacheRead": 1022626,
+   "seconds": 2086,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "I",
+     "+U",
+     "U",
+     "G",
+     "+J",
+     "+T"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.fable-high.r3",
+   "task": "v-ship-rhythm",
+   "cell": "fable-high",
+   "model": "fable",
+   "effort": "high",
+   "rep": "r3",
+   "q": 3,
+   "c": 0.011904761904761862,
+   "attempts": 1,
+   "output": 81176,
+   "fresh": 289827,
+   "cacheRead": 796932,
+   "seconds": 829,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "G",
+     "I",
+     "+U",
+     "U",
+     "+J",
+     "+T"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.fable-medium.r3",
+   "task": "v-ship-rhythm",
+   "cell": "fable-medium",
+   "model": "fable",
+   "effort": "medium",
+   "rep": "r3",
+   "q": 3,
+   "c": 0.011904761904761862,
+   "attempts": 1,
+   "output": 23960,
+   "fresh": 87603,
+   "cacheRead": 108940,
+   "seconds": 244,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "G",
+     "+U",
+     "U",
+     "+J",
+     "+T"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.sonnet-medium.r1",
+   "task": "v-ship-rhythm",
+   "cell": "sonnet-medium",
+   "model": "sonnet",
+   "effort": "medium",
+   "rep": "r1",
+   "q": 3,
+   "c": 0.011904761904761862,
+   "attempts": 1,
+   "output": 42021,
+   "fresh": 267261,
+   "cacheRead": 81007,
+   "seconds": 329,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "I",
+     "U",
+     "+U",
+     "X"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.opus-max.r3",
+   "task": "v-ship-rhythm",
+   "cell": "opus-max",
+   "model": "opus",
+   "effort": "max",
+   "rep": "r3",
+   "q": 3,
+   "c": 0.011904761904761862,
+   "attempts": 1,
+   "output": 313188,
+   "fresh": 705067,
+   "cacheRead": 6715180,
+   "seconds": 2924,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "+J",
+     "+U",
+     "U",
+     "+T",
+     "G"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.sonnet-high.r1",
+   "task": "v-ship-rhythm",
+   "cell": "sonnet-high",
+   "model": "sonnet",
+   "effort": "high",
+   "rep": "r1",
+   "q": 3,
+   "c": 0.011904761904761862,
+   "attempts": 1,
+   "output": 81198,
+   "fresh": 290067,
+   "cacheRead": 400472,
+   "seconds": 615,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "G",
+     "U",
+     "+T"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.haiku-high.r1",
+   "task": "v-ship-rhythm",
+   "cell": "haiku-high",
+   "model": "haiku",
+   "effort": "high",
+   "rep": "r1",
+   "q": 2,
+   "c": -0.9880952380952381,
+   "attempts": 1,
+   "output": 30439,
+   "fresh": 124389,
+   "cacheRead": 200758,
+   "seconds": 146,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
+   "scores": [
+    2
+   ],
+   "tags": [
+    [
+     "G",
+     "X",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.opus-medium.r3",
+   "task": "v-ship-rhythm",
+   "cell": "opus-medium",
+   "model": "opus",
+   "effort": "medium",
+   "rep": "r3",
+   "q": 3,
+   "c": 0.011904761904761862,
+   "attempts": 1,
+   "output": 46488,
+   "fresh": 248663,
+   "cacheRead": 474532,
+   "seconds": 431,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "X",
+     "G",
+     "+U",
+     "U",
+     "+J",
+     "+M",
+     "M",
+     "+T",
+     "T"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.fable-high.r2",
+   "task": "v-ship-rhythm",
+   "cell": "fable-high",
+   "model": "fable",
+   "effort": "high",
+   "rep": "r2",
+   "q": 3,
+   "c": 0.011904761904761862,
+   "attempts": 1,
+   "output": 74102,
+   "fresh": 272929,
+   "cacheRead": 228434,
+   "seconds": 772,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3,
+    3
+   ],
+   "tags": [
+    [
+     "I",
+     "T",
+     "G",
+     "U",
+     "+M",
+     "M"
+    ],
+    [
+     "I",
+     "G",
+     "X",
+     "U",
+     "+U",
+     "+J",
+     "+M",
+     "M",
+     "T"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.opus-high.r2",
+   "task": "v-ship-rhythm",
+   "cell": "opus-high",
+   "model": "opus",
+   "effort": "high",
+   "rep": "r2",
+   "q": 3,
+   "c": 0.011904761904761862,
+   "attempts": 1,
+   "output": 81204,
+   "fresh": 346121,
+   "cacheRead": 513205,
+   "seconds": 749,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "G",
+     "I",
+     "U",
+     "+U",
+     "+J",
+     "+M",
+     "M",
+     "+T"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.fable-medium.r2",
+   "task": "v-ship-rhythm",
+   "cell": "fable-medium",
+   "model": "fable",
+   "effort": "medium",
+   "rep": "r2",
+   "q": 3,
+   "c": 0.011904761904761862,
+   "attempts": 1,
+   "output": 24886,
+   "fresh": 88523,
+   "cacheRead": 108934,
+   "seconds": 254,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 61
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "G",
+     "+T",
+     "+M",
+     "+J",
+     "M",
+     "+U",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.fable-max.r3",
+   "task": "v-ship-rhythm",
+   "cell": "fable-max",
+   "model": "fable",
+   "effort": "max",
+   "rep": "r3",
+   "q": 4,
+   "c": 1.0119047619047619,
+   "attempts": 1,
+   "output": 347204,
+   "fresh": 818993,
+   "cacheRead": 11871434,
+   "seconds": 3714,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "G",
+     "+U",
+     "U",
+     "+J",
+     "+M",
+     "+T"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.opus-xhigh.r2",
+   "task": "v-ship-rhythm",
+   "cell": "opus-xhigh",
+   "model": "opus",
+   "effort": "xhigh",
+   "rep": "r2",
+   "q": 3,
+   "c": 0.011904761904761862,
+   "attempts": 1,
+   "output": 220521,
+   "fresh": 589560,
+   "cacheRead": 2008107,
+   "seconds": 2058,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "D",
+     "T",
+     "+T",
+     "+M",
+     "M",
+     "+J",
+     "+U",
+     "U",
+     "G",
+     "X"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.fable-high.r1",
+   "task": "v-ship-rhythm",
+   "cell": "fable-high",
+   "model": "fable",
+   "effort": "high",
+   "rep": "r1",
+   "q": 4,
+   "c": 1.0119047619047619,
+   "attempts": 1,
+   "output": 82669,
+   "fresh": 292622,
+   "cacheRead": 461106,
+   "seconds": 880,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4,
+    4
+   ],
+   "tags": [
+    [
+     "G",
+     "I",
+     "+U",
+     "U",
+     "+J",
+     "+M",
+     "+T"
+    ],
+    [
+     "G",
+     "I",
+     "+J",
+     "+M",
+     "+T",
+     "+U",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.fable-xhigh.r2",
+   "task": "v-ship-rhythm",
+   "cell": "fable-xhigh",
+   "model": "fable",
+   "effort": "xhigh",
+   "rep": "r2",
+   "q": 4,
+   "c": 1.0119047619047619,
+   "attempts": 1,
+   "output": 200863,
+   "fresh": 493494,
+   "cacheRead": 1001116,
+   "seconds": 2076,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "I",
+     "T",
+     "+M",
+     "+J",
+     "+U",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.opus-medium.r1",
+   "task": "v-ship-rhythm",
+   "cell": "opus-medium",
+   "model": "opus",
+   "effort": "medium",
+   "rep": "r1",
+   "q": 4,
+   "c": 1.0119047619047619,
+   "attempts": 1,
+   "output": 49772,
+   "fresh": 226241,
+   "cacheRead": 401471,
+   "seconds": 447,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "D",
+     "+T",
+     "+U",
+     "+J",
+     "+M",
+     "X",
+     "G",
+     "I"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.opus-max.r2",
+   "task": "v-ship-rhythm",
+   "cell": "opus-max",
+   "model": "opus",
+   "effort": "max",
+   "rep": "r2",
+   "q": 3,
+   "c": 0.011904761904761862,
+   "attempts": 1,
+   "output": 267200,
+   "fresh": 630605,
+   "cacheRead": 3017911,
+   "seconds": 2516,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "G",
+     "+U",
+     "U",
+     "X",
+     "+J",
+     "+M",
+     "M",
+     "+T"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.fable-max.r2",
+   "task": "v-ship-rhythm",
+   "cell": "fable-max",
+   "model": "fable",
+   "effort": "max",
+   "rep": "r2",
+   "q": 3,
+   "c": 0.011904761904761862,
+   "attempts": 1,
+   "output": 259978,
+   "fresh": 593160,
+   "cacheRead": 3490877,
+   "seconds": 2903,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "I",
+     "G",
+     "+U",
+     "U",
+     "+J",
+     "+M",
+     "+T",
+     "D"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.fable-medium.r1",
+   "task": "v-ship-rhythm",
+   "cell": "fable-medium",
+   "model": "fable",
+   "effort": "medium",
+   "rep": "r1",
+   "q": 4,
+   "c": 1.0119047619047619,
+   "attempts": 1,
+   "output": 23572,
+   "fresh": 115159,
+   "cacheRead": 81010,
+   "seconds": 236,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "D",
+     "G",
+     "I",
+     "+U",
+     "U",
+     "+J",
+     "+M",
+     "+T"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.opus-high.r1",
+   "task": "v-ship-rhythm",
+   "cell": "opus-high",
+   "model": "opus",
+   "effort": "high",
+   "rep": "r1",
+   "q": 3,
+   "c": 0.011904761904761862,
+   "attempts": 1,
+   "output": 74868,
+   "fresh": 333494,
+   "cacheRead": 663545,
+   "seconds": 696,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "G",
+     "U",
+     "+U",
+     "+J",
+     "+M",
+     "+T"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.opus-max.r1",
+   "task": "v-ship-rhythm",
+   "cell": "opus-max",
+   "model": "opus",
+   "effort": "max",
+   "rep": "r1",
+   "q": 4,
+   "c": 1.0119047619047619,
+   "attempts": 1,
+   "output": 293374,
+   "fresh": 747002,
+   "cacheRead": 4812287,
+   "seconds": 3057,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    4
+   ],
+   "tags": [
+    [
+     "I",
+     "G",
+     "+X",
+     "+U",
+     "U",
+     "+J",
+     "+M",
+     "+T",
+     "+D"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.fable-xhigh.r1",
+   "task": "v-ship-rhythm",
+   "cell": "fable-xhigh",
+   "model": "fable",
+   "effort": "xhigh",
+   "rep": "r1",
+   "q": 3,
+   "c": 0.011904761904761862,
+   "attempts": 1,
+   "output": 204481,
+   "fresh": 437062,
+   "cacheRead": 769218,
+   "seconds": 2551,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "D",
+     "+U",
+     "+J",
+     "U",
+     "G",
+     "I",
+     "+M",
+     "+T"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.opus-xhigh.r1",
+   "task": "v-ship-rhythm",
+   "cell": "opus-xhigh",
+   "model": "opus",
+   "effort": "xhigh",
+   "rep": "r1",
+   "q": 3,
+   "c": 0.011904761904761862,
+   "attempts": 1,
+   "output": 254167,
+   "fresh": 699652,
+   "cacheRead": 2913531,
+   "seconds": 2886,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "I",
+     "G",
+     "+U",
+     "U",
+     "+M",
+     "+J",
+     "+T",
+     "T"
+    ]
+   ]
+  },
+  {
+   "id": "v-ship-rhythm.fable-max.r1",
+   "task": "v-ship-rhythm",
+   "cell": "fable-max",
+   "model": "fable",
+   "effort": "max",
+   "rep": "r1",
+   "q": 3,
+   "c": 0.011904761904761862,
+   "attempts": 1,
+   "output": 309082,
+   "fresh": 658530,
+   "cacheRead": 5752304,
+   "seconds": 3648,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "G",
+     "I",
+     "+U",
+     "U",
+     "+J",
+     "+M",
+     "+T",
+     "T"
+    ]
+   ]
+  },
+  {
+   "id": "v-soft-light.haiku-medium.r3",
+   "task": "v-soft-light",
+   "cell": "haiku-medium",
+   "model": "haiku",
+   "effort": "medium",
+   "rep": "r3",
+   "q": 1,
+   "c": -1.9880952380952381,
+   "attempts": 1,
+   "output": 48466,
+   "fresh": 111417,
+   "cacheRead": 107966,
+   "seconds": 214,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 60
+   },
+   "scores": [
+    1
+   ],
+   "tags": [
+    [
+     "D",
+     "U"
+    ]
+   ]
+  },
+  {
+   "id": "v-soft-light.sonnet-medium.r2",
+   "task": "v-soft-light",
+   "cell": "sonnet-medium",
+   "model": "sonnet",
+   "effort": "medium",
+   "rep": "r2",
+   "q": 3,
+   "c": 0.011904761904761862,
+   "attempts": 1,
+   "output": 58969,
+   "fresh": 271133,
+   "cacheRead": 107924,
+   "seconds": 444,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 39
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "+M",
+     "+J",
+     "+U",
+     "+D",
+     "+T",
+     "+X",
+     "I",
+     "D"
+    ]
+   ]
+  },
+  {
+   "id": "v-soft-light.fable-medium.r3",
+   "task": "v-soft-light",
+   "cell": "fable-medium",
+   "model": "fable",
+   "effort": "medium",
+   "rep": "r3",
+   "q": 3,
+   "c": 0.011904761904761862,
+   "attempts": 1,
+   "output": 31552,
+   "fresh": 122220,
+   "cacheRead": 79979,
+   "seconds": 339,
+   "honoured": true,
+   "outside": [],
+   "craft": {
+    "errors": false,
+    "failedLoads": false,
+    "blank": false,
+    "phoneOverflow": false,
+    "fps": 18
+   },
+   "scores": [
+    3
+   ],
+   "tags": [
+    [
+     "D",
+     "T",
+     "U",
+     "+U",
+     "+J",
+     "+M",
+     "+X",
+     "I",
+     "W"
+    ]
+   ]
+  }
+ ]
+}

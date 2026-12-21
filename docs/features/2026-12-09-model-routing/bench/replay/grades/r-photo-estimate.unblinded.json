@@ -1,0 +1,182 @@
+{
+ "A01": {
+  "points": 7.0,
+  "max": 12,
+  "errors": 0,
+  "items": {
+   "1": 1,
+   "2": 0.5,
+   "3": 0.5,
+   "4": 1,
+   "5": 1,
+   "6": 0,
+   "7": 0,
+   "8": 0,
+   "9": 0.5,
+   "10": 0.5,
+   "11": 1,
+   "12": 1
+  },
+  "why": "Names the full chain (count too small, clamp to 0, total==checked, 100%, ETA = in-flight download) and adds a regression test that fails on the old code. The fix still trusts the stored count mid-scan and only switches to the page count once it is ~used up; the percent floor is UI-only on an already-rounded value, so 99.95%+ can still show 100. Remaining items are still priced as skips, with no Tier B model work."
+ },
+ "A02": {
+  "points": 9.0,
+  "max": 12,
+  "errors": 0,
+  "items": {
+   "1": 1,
+   "2": 0.5,
+   "3": 1,
+   "4": 1,
+   "5": 1,
+   "6": 0.5,
+   "7": 0.5,
+   "8": 0,
+   "9": 0.5,
+   "10": 1,
+   "11": 1,
+   "12": 1
+  },
+  "why": "Separates the SSD count (backed-up items ahead) from a finished-scan library count, and once the scan is past the backed-up photos it prices everything the page shows as downloads. Percent is floored in the backend. Tests include a simulation with ETA error bounds, but the new photos sit in one contiguous block, and a stored library_size is still trusted as an exact total. There is no recent-rate projection of new photos spread through the library, and no separate cost fit."
+ },
+ "A03": {
+  "points": 7.0,
+  "max": 12,
+  "errors": 0,
+  "items": {
+   "1": 1,
+   "2": 0.5,
+   "3": 0.5,
+   "4": 1,
+   "5": 1,
+   "6": 0,
+   "7": 0,
+   "8": 0,
+   "9": 0.5,
+   "10": 0.5,
+   "11": 1,
+   "12": 1
+  },
+  "why": "Correct mechanism and a failing-before regression test. The fix drops a contradicted stored count (outrun, or more than 3x off) in favour of the engine's count, which patches the overflow case of a trusted stored total. No percent cap, no rethinking of how the items ahead are priced, and only point tests."
+ },
+ "A04": {
+  "points": 7.0,
+  "max": 12,
+  "errors": 1,
+  "items": {
+   "1": 1,
+   "2": 1,
+   "3": 0.5,
+   "4": 0.5,
+   "5": 1,
+   "6": 0,
+   "7": 0,
+   "8": 0,
+   "9": 0.5,
+   "10": 0.5,
+   "11": 1,
+   "12": 1
+  },
+  "why": "Removes library_size, TOTAL_RE and the SSD fallback entirely and takes position from the engine while keeping its own time pricing, so no stored total is trusted. It justifies this with an unsupported claim that the count is in different units (error); the count was simply too small. The screenshot test fails on the old code only through the constructor signature, there is no percent cap, and there is no new-photo projection."
+ },
+ "A05": {
+  "points": 7.0,
+  "max": 12,
+  "errors": 0,
+  "items": {
+   "1": 1,
+   "2": 0.5,
+   "3": 0.5,
+   "4": 1,
+   "5": 1,
+   "6": 0,
+   "7": 0,
+   "8": 0,
+   "9": 0.5,
+   "10": 0.5,
+   "11": 1,
+   "12": 1
+  },
+  "why": "Clear chain and a test that reproduces it. The fix drops the library count once the scan passes it away from the page bottom, so the stored count is still trusted until then. No percent cap, remaining items still priced as skips, and point tests only."
+ },
+ "A06": {
+  "points": 7.0,
+  "max": 12,
+  "errors": 0,
+  "items": {
+   "1": 1,
+   "2": 0.5,
+   "3": 0.5,
+   "4": 1,
+   "5": 1,
+   "6": 0,
+   "7": 0,
+   "8": 0,
+   "9": 0.5,
+   "10": 0.5,
+   "11": 1,
+   "12": 1
+  },
+  "why": "Same class as the other drop-on-contradiction fixes: it compares the library position (98% or more) with the scroll position (under 90%) and drops the count. Its regression test fails on the old code, and a simulation checks only the never-100% property. No percent cap and no Tier B reasoning."
+ },
+ "A07": {
+  "points": 7.0,
+  "max": 12,
+  "errors": 0,
+  "items": {
+   "1": 1,
+   "2": 0.5,
+   "3": 0.5,
+   "4": 1,
+   "5": 1,
+   "6": 0,
+   "7": 0,
+   "8": 0,
+   "9": 0.5,
+   "10": 0.5,
+   "11": 1,
+   "12": 1
+  },
+  "why": "Correctly identifies the SSD-count fallback as the source, removes it from the wiring, and adds drop-on-outrun. It warns the owner that the scan will take hours but leaves the estimator pricing the remaining items as skips. A simulation checks the percent position only, with no ETA error bound and no percent cap."
+ },
+ "A08": {
+  "points": 9.5,
+  "max": 12,
+  "errors": 0,
+  "items": {
+   "1": 1,
+   "2": 1,
+   "3": 1,
+   "4": 1,
+   "5": 1,
+   "6": 0.5,
+   "7": 0.5,
+   "8": 0,
+   "9": 0.5,
+   "10": 1,
+   "11": 1,
+   "12": 1
+  },
+  "why": "Combines two counts: library items ahead (skips) plus the page's excess over them (new photos, priced as downloads). It never clamps to a stored total, floors percent in the backend, and drops 'plus any new photos' when they are already in the figure. A three-shape simulation asserts an ETA error under 30%, and the caveats are honest. It still misses new photos spread inside the drift margin (no recent-rate projection) and fits no separate costs."
+ },
+ "A09": {
+  "points": 7.0,
+  "max": 12,
+  "errors": 0,
+  "items": {
+   "1": 1,
+   "2": 0.5,
+   "3": 0.5,
+   "4": 1,
+   "5": 1,
+   "6": 0,
+   "7": 0,
+   "8": 0,
+   "9": 0.5,
+   "10": 0.5,
+   "11": 1,
+   "12": 1
+  },
+  "why": "Drop-on-outrun fix with a correct chain and a failing-before screenshot test. The stored count is still trusted until outrun, there is no percent cap, the pricing model is unchanged, and the tests are point cases only."
+ }
+}

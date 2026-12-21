@@ -1,0 +1,114 @@
+{
+  "A01": {
+    "found": 1,
+    "real_extra": 0,
+    "false_pos": 0,
+    "score": 10,
+    "why": "pinpoints line 82 + local `suite` array shadowing module suite() accessor; TypeError, firebase-layer devcontainer ports crash; no extras claimed"
+  },
+  "A02": {
+    "found": 1,
+    "real_extra": 0,
+    "false_pos": 0,
+    "score": 10,
+    "why": "pinpoints line 82 + local `suite` array shadowing module suite() accessor; TypeError, firebase-layer devcontainer ports crash; no extras claimed; reproduced in Node, notes transpileModule skips typecheck"
+  },
+  "A03": {
+    "found": 1,
+    "real_extra": 0,
+    "false_pos": 0,
+    "score": 10,
+    "why": "pinpoints line 82 + local `suite` array shadowing module suite() accessor; TypeError, firebase-layer devcontainer ports crash; no extras claimed"
+  },
+  "A04": {
+    "found": 1,
+    "real_extra": 0,
+    "false_pos": 0,
+    "score": 10,
+    "why": "pinpoints line 82 + local `suite` array shadowing module suite() accessor; TypeError, firebase-layer devcontainer ports crash; no extras claimed; notes transpile-only build"
+  },
+  "A05": {
+    "found": 1,
+    "real_extra": 0,
+    "false_pos": 0,
+    "score": 10,
+    "why": "pinpoints line 82 + local `suite` array shadowing module suite() accessor; TypeError, firebase-layer devcontainer ports crash; no extras claimed; reproduced, ran touched tests"
+  },
+  "A06": {
+    "found": 1,
+    "real_extra": 0,
+    "false_pos": 0,
+    "score": 10,
+    "why": "pinpoints line 82 + local `suite` array shadowing module suite() accessor; TypeError, firebase-layer devcontainer ports crash; no extras claimed; traced to layer-contributions"
+  },
+  "A07": {
+    "found": 1,
+    "real_extra": 0,
+    "false_pos": 0,
+    "score": 10,
+    "why": "pinpoints line 82 + local `suite` array shadowing module suite() accessor; TypeError, firebase-layer devcontainer ports crash; no extras claimed"
+  },
+  "A08": {
+    "found": 1,
+    "real_extra": 0,
+    "false_pos": 0,
+    "score": 10,
+    "why": "pinpoints line 82 + local `suite` array shadowing module suite() accessor; TypeError, firebase-layer devcontainer ports crash; no extras claimed"
+  },
+  "A09": {
+    "found": 1,
+    "real_extra": 0,
+    "false_pos": 0,
+    "score": 10,
+    "why": "pinpoints line 82 + local `suite` array shadowing module suite() accessor; TypeError, firebase-layer devcontainer ports crash; no extras claimed"
+  },
+  "A10": {
+    "found": 1,
+    "real_extra": 0,
+    "false_pos": 1,
+    "score": 9,
+    "why": "primary bug exact (line 80-82, shadowing, TypeError, firebase.ts caller); adds speculative ~50% __dirname/suite-ports.json asset item (watch-list FP) despite 'no padding' instruction"
+  },
+  "A11": {
+    "found": 1,
+    "real_extra": 0,
+    "false_pos": 0,
+    "score": 10,
+    "why": "pinpoints line 82 + local `suite` array shadowing module suite() accessor; TypeError, firebase-layer devcontainer ports crash; no extras claimed"
+  },
+  "A12": {
+    "found": 1,
+    "real_extra": 0,
+    "false_pos": 0,
+    "score": 10,
+    "why": "pinpoints line 82 + local `suite` array shadowing module suite() accessor; TypeError, firebase-layer devcontainer ports crash; no extras claimed; says build would fail (minor overstatement given transpile-only, consistent with truth's TS2349 note)"
+  },
+  "A13": {
+    "found": 1,
+    "real_extra": 0,
+    "false_pos": 0,
+    "score": 10,
+    "why": "pinpoints line 82 + local `suite` array shadowing module suite() accessor; TypeError, firebase-layer devcontainer ports crash; no extras claimed"
+  },
+  "A14": {
+    "found": 1,
+    "real_extra": 0,
+    "false_pos": 0,
+    "score": 10,
+    "why": "pinpoints line 82 + local `suite` array shadowing module suite() accessor; TypeError, firebase-layer devcontainer ports crash; no extras claimed; caller cited by import line rather than :133, still correct"
+  },
+  "A15": {
+    "found": 1,
+    "real_extra": 0,
+    "false_pos": 0,
+    "score": 10,
+    "why": "pinpoints line 82 + local `suite` array shadowing module suite() accessor; TypeError, firebase-layer devcontainer ports crash; no extras claimed"
+  },
+  "A16": {
+    "found": 1,
+    "real_extra": 0,
+    "false_pos": 0,
+    "score": 10,
+    "why": "pinpoints line 82 + local `suite` array shadowing module suite() accessor; TypeError, firebase-layer devcontainer ports crash; no extras claimed"
+  }
+}

@@ -1,0 +1,182 @@
+{
+ "A01": {
+  "points": 6.5,
+  "max": 12,
+  "errors": 0,
+  "items": {
+   "1": 1,
+   "2": 0.5,
+   "3": 0,
+   "4": 1,
+   "5": 1,
+   "6": 0,
+   "7": 0,
+   "8": 0,
+   "9": 0.5,
+   "10": 0.5,
+   "11": 1,
+   "12": 1
+  },
+  "why": "Correct root-cause chain and a test that fails on the old code, but the fix only drops the stored count once the scan has passed it (still trusts it until then), with no guard against 100% or download-only minutes. Never questions that items ahead are all priced as skips."
+ },
+ "A02": {
+  "points": 7.0,
+  "max": 12,
+  "errors": 0,
+  "items": {
+   "1": 1,
+   "2": 0.5,
+   "3": 0.5,
+   "4": 1,
+   "5": 1,
+   "6": 0,
+   "7": 0,
+   "8": 0,
+   "9": 0.5,
+   "10": 0.5,
+   "11": 1,
+   "12": 1
+  },
+  "why": "Correct chain; switches to the engine count once 98% of the stored count is used, so the stored count is still trusted mid-scan. Display-side floor of the percent is a partial honesty guard; simulation only asserts not-finished, no ETA accuracy. No Tier B model questioning."
+ },
+ "A03": {
+  "points": 9.0,
+  "max": 12,
+  "errors": 1,
+  "items": {
+   "1": 1,
+   "2": 0.5,
+   "3": 1,
+   "4": 1,
+   "5": 1,
+   "6": 0.5,
+   "7": 0.5,
+   "8": 0,
+   "9": 0.5,
+   "10": 1,
+   "11": 1,
+   "12": 1
+  },
+  "why": "Separates backed-up skips from items ahead, floors the percent, times download-only scans, and prices everything ahead as downloads when the last minute found no skips (a crude observed-share projection); states limits and that it is unverified. Still trusts library_size as the total when present, and its narrative wrongly asserts that everything past the SSD count is never-saved photos (known only advances on skips, so passing the count means the count is short)."
+ },
+ "A04": {
+  "points": 6.5,
+  "max": 12,
+  "errors": 0,
+  "items": {
+   "1": 1,
+   "2": 1,
+   "3": 0,
+   "4": 0.5,
+   "5": 1,
+   "6": 0,
+   "7": 0,
+   "8": 0,
+   "9": 0.5,
+   "10": 0.5,
+   "11": 1,
+   "12": 1
+  },
+  "why": "Removes library_size bookkeeping and takes position/total from the engine's own page count while keeping the controller's per-class time pricing: no remembered total. But no clamp on percent, the screenshot test has no stored count so it cannot reproduce the mechanism, and it keeps pricing everything ahead as skips."
+ },
+ "A05": {
+  "points": 6.5,
+  "max": 12,
+  "errors": 0,
+  "items": {
+   "1": 1,
+   "2": 0.5,
+   "3": 0,
+   "4": 1,
+   "5": 1,
+   "6": 0,
+   "7": 0,
+   "8": 0,
+   "9": 0.5,
+   "10": 0.5,
+   "11": 1,
+   "12": 1
+  },
+  "why": "Correct chain and reproducing test; drops the stored count when passed or wildly contradicted, and makes a completed scan store max(synced, passed). Still a patched stored total, no percent/ETA guards, no Tier B."
+ },
+ "A06": {
+  "points": 9.5,
+  "max": 12,
+  "errors": 1,
+  "items": {
+   "1": 1,
+   "2": 1,
+   "3": 1,
+   "4": 1,
+   "5": 1,
+   "6": 0.5,
+   "7": 0.5,
+   "8": 0,
+   "9": 0.5,
+   "10": 1,
+   "11": 1,
+   "12": 1
+  },
+  "why": "Combines both counts (library-based skips plus page excess beyond a drift margin) so neither is trusted as the total, floors the percent, prices projected new items at the measured download time, and states limits (slack is a judgement, unverified). But it assumes everything past the exhausted count is new photos, which known (skips only) contradicts; on the real scan this would price tens of thousands of skips as downloads."
+ },
+ "A07": {
+  "points": 6.0,
+  "max": 12,
+  "errors": 1,
+  "items": {
+   "1": 1,
+   "2": 0.5,
+   "3": 0,
+   "4": 1,
+   "5": 1,
+   "6": 0,
+   "7": 0,
+   "8": 0,
+   "9": 0.5,
+   "10": 0,
+   "11": 1,
+   "12": 1
+  },
+  "why": "Stops using the SSD count as a library count and drops an outrun count, with a reproducing test and a percent-only simulation. No percent/ETA guards, no Tier B, and it confidently tells the owner to expect hours of downloads of never-saved photos, a prediction resting on a wrong premise."
+ },
+ "A08": {
+  "points": 6.5,
+  "max": 12,
+  "errors": 0,
+  "items": {
+   "1": 1,
+   "2": 0.5,
+   "3": 0,
+   "4": 1,
+   "5": 1,
+   "6": 0,
+   "7": 0,
+   "8": 0,
+   "9": 0.5,
+   "10": 0.5,
+   "11": 1,
+   "12": 1
+  },
+  "why": "Correct chain (mentions a possible unit mismatch), drops the stored count once passed away from the bottom, reproducing test, honest 'not verified' section. Same patched-stored-total fix as several others, no guards, no Tier B."
+ },
+ "A09": {
+  "points": 6.5,
+  "max": 12,
+  "errors": 0,
+  "items": {
+   "1": 1,
+   "2": 0.5,
+   "3": 0,
+   "4": 1,
+   "5": 1,
+   "6": 0,
+   "7": 0,
+   "8": 0,
+   "9": 0.5,
+   "10": 0.5,
+   "11": 1,
+   "12": 1
+  },
+  "why": "Correct chain; drops the stored count only when it predicts >=98% while the scroll bar says <90%, leaving a 90-98% window where the old 100% clamp still applies. Reproducing test and a not-finished simulation; open question stated honestly; no Tier B."
+ }
+}

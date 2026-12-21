@@ -1,0 +1,26 @@
+{
+ "id": "r-popup-rootcause",
+ "kind": "R3",
+ "snapshot_sha": "c0defad5de0c6d50a28db5e3601064af03aac462",
+ "repo": "/boxed/zen-station",
+ "needs": [],
+ "score_type": "rubric",
+ "feasible": true,
+ "scope": "diagnose + implement (pure-Python app core; no running app, no live data)",
+ "source_session": "eee88a15 (zen-station worktree recurring-issue-follow-up, 2026-09-27T06:29Z, original effort high, Opus 5); preceded by 6ae9d75e (different pop-ups, see truth.md)",
+ "fix_sha": [
+  "d858a36023919653ec773f771b0ff78b20995ba4",
+  "365f56d3153438b5836c79a831f75c8fe8581e1d"
+ ],
+ "later_sha": [
+  "5467cc7d2b8f7a9408d69f7a8e1e892ce3d42029",
+  "daf0404c379c88333ea4525a8c5688dede024ced",
+  "23327bbac3a4396ea2db23491543e4267a60f8b2",
+  "8fe30625272836bbac4dd3b5fcb865cec035cb5a",
+  "cf21efcc03ecb6f07996fcbed087fb12a40fa3b7"
+ ],
+ "environment_note": "tests are pytest under zen-station-os/tests_py; the pinned runtime (zen-station-os/runtime/, 577 MB, git-ignored) is NOT in a git archive and prepare.mjs forbids reading outside the workspace, so the agent has no pytest. Pure modules import fine with system python3 (3.14); graders can run pytest from the main checkout's runtime against the produced diff. Live ledger (zen-station-os/data/...) is also absent.",
+ "est_turns": "30-70",
+ "grade_workspace_diff": true,
+ "note": "The runtime is git-ignored, so the agent cannot run the pytest suite; graders judge statically from the diff and rubric."
+}
