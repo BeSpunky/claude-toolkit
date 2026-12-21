@@ -19,6 +19,8 @@
     { "name": "test-standing", "dir": "tools/test-standing", "command": ["node", "tools/test-standing/run.mjs"], "project": "bespunky-workflow", "needs": ["none"] },
     { "name": "test-supabase", "dir": "tools/test-supabase", "command": ["node", "tools/test-supabase/run.mjs"], "project": "bespunky-house", "needs": ["network"] },
     { "name": "test-tips", "dir": "tools/test-tips", "command": ["node", "tools/test-tips/run.mjs"], "project": "bespunky", "needs": ["none"] },
+    { "name": "test-agent-routing", "dir": "tools/test-agent-routing", "command": ["node", "tools/test-agent-routing/run.mjs"], "project": "bespunky-workflow", "needs": ["none"] },
+    { "name": "test-model-routing-check", "dir": "tools/test-model-routing-check", "command": ["node", "tools/test-model-routing-check/run.mjs"], "project": "bespunky-workflow", "needs": ["none"] },
     { "name": "test-voice", "dir": "tools/test-voice", "command": ["node", "tools/test-voice/run.mjs"], "project": "bespunky-voice", "needs": ["none"] },
     { "name": "test-suites", "dir": "tools/test-suites", "command": ["node", "tools/test-suites/test/run.mjs"], "project": "bespunky-house", "needs": ["none"] },
     { "name": "check-descriptions", "dir": "tools/check-descriptions", "command": ["node", "tools/check-descriptions/check.mjs"], "project": "bespunky-house", "needs": ["none"] },
