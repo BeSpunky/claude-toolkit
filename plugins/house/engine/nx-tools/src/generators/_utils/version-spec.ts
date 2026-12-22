@@ -5,13 +5,15 @@
 // `1.x` were refused by the seam and never reported by the migration.
 
 /**
- * A spec that names a version (or a bounded line of one): `1.2.3`, `1.2.3-rc.1`, `^1.2.3`, `~1.2.3`. Anything else —
- * a dist-tag, `*`, `x`, a bare major, an open `>=` — floats, or is not a registry version at all.
+ * A spec that names a version (or a bounded line of one): `1.2.3`, `1.2.3-rc.1`, `^1.2.3`, `~1.2.3`, or a union of
+ * those (`^12.18.0 || ^13.0.0`, as a package's own peer range is written: every arm bounded, so the union is too).
+ * Anything else — a dist-tag, `*`, `x`, a bare major, an open `>=`, a union with any such arm — floats, or is not a
+ * registry version at all.
  */
 const PINNED = /^[~^]?\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
 
 export function isPinnedSpec(spec: string): boolean {
-  return PINNED.test(spec.trim());
+  return spec.split('||').every((arm) => PINNED.test(arm.trim()));
 }
 
 /**

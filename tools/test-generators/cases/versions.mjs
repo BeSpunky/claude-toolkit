@@ -143,15 +143,31 @@ export default {
       run: async (tree, ctx) => {
         const { declareDependencies } = ctx.load('generators/_utils/dependencies');
         ctx.refused = [];
-        for (const spec of ['latest', 'next', '*', 'x', '', '22', '>=1.0.0', '1.x', 'beta']) {
+        for (const spec of ['latest', 'next', '*', 'x', '', '22', '>=1.0.0', '1.x', 'beta', '^1.0.0 || >=2.0.0', '^1.0.0 ||']) {
           if (await refusal(() => declareDependencies(tree, 'test', { pkg: spec }))) ctx.refused.push(spec);
         }
-        for (const spec of ['1.2.3', '^13.6.0', '~6.0.3', '0.1.0-alpha.0', '21.0.0-rc.1']) declareDependencies(tree, 'test', { [`p${spec}`]: spec });
+        for (const spec of ['1.2.3', '^13.6.0', '~6.0.3', '0.1.0-alpha.0', '21.0.0-rc.1', '^12.18.0 || ^13.0.0']) declareDependencies(tree, 'test', { [`p${spec}`]: spec });
       },
       expect: (tree, t, ctx) => {
-        t.equal(ctx.refused.length, 9, `refused: ${ctx.refused.join(' | ')}`);
+        t.equal(ctx.refused.length, 11, `refused: ${ctx.refused.join(' | ')}`);
         t.equal(deps(tree)['p^13.6.0'], '^13.6.0', 'a pinned range is written');
         t.ok(!('pkg' in deps(tree)), 'a refused spec writes nothing');
+        t.equal(deps(tree)['p^12.18.0 || ^13.0.0'], '^12.18.0 || ^13.0.0', 'a union of bounded arms is written');
+      },
+    },
+    {
+      // 0.57.4 shipped a table row whose firebase range is a union, and the seam refused it: every new Angular + Firebase
+      // project failed. Every range the table hands the seam must be one the seam writes.
+      name: 'every firebase range in the compatibility table is one the seam writes',
+      once: 'asserts a pure table',
+      setup: () => workspace(),
+      run: () => {},
+      expect: (tree, t, ctx) => {
+        const { isPinnedSpec } = ctx.load('generators/_utils/version-spec');
+        const { ANGULARFIRE_BY_ANGULAR_MAJOR } = ctx.load('generators/_utils/firebase-compat');
+        const rows = Object.entries(ANGULARFIRE_BY_ANGULAR_MAJOR).flatMap(([major, r]) => Object.entries(r).filter(([, v]) => v && typeof v === 'object' && 'firebase' in v).map(([k, v]) => [`${major}.${k}`, v.firebase]));
+        const bad = rows.filter(([, spec]) => !isPinnedSpec(spec));
+        t.ok(rows.length > 0 && bad.length === 0, `unwritable: ${bad.map((b) => b.join(' ')).join(', ')}`);
       },
     },
     {
