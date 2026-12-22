@@ -241,3 +241,9 @@ The dogfood (~45 min each) and integration are mine, not counted as agents.
 - **Size:** 6b grows from M to M+ — one more builder (the hook and the report), ~+3 agent-hours. R2 becomes 4 builders;
   the whole build ~28 agents, ~35 agent-hours. Told to the coordinator before R2 starts.
 - **Call 74 (coordinator, 2026-12-22):** approved — the project owns the Claude Code version (one line in `.bespunky/house.json`), the toolkit carries none; the extra builder approved (~28 agents, ~35 agent-hours). R2 after R1.
+- **Call 77 (coordinator, 2026-12-22), on the R1 review's six decisions:** (1) keep the skip-with-warning, add no dependency on
+  the project's behalf; under Shy's "nothing hidden" the warning names the missing package and the one command that adds it.
+  (2) a once-only marker, yes, and the marker itself visible, recorded in the project's own files (its ESLint config, shown in
+  `HOUSE.md`), never a hidden file. (3) as is. (4) report absolute worktrees only on a detected host/container split.
+  (5) document the `allowedExternalImports` limit. (6) as is, provided the consumer run lints a real project with the real
+  `@nx/eslint-plugin` and shows the firewall biting there.
