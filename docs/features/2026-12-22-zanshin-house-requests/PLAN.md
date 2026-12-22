@@ -204,5 +204,16 @@ The dogfood (~45 min each) and integration are mine, not counted as agents.
   coordinator records that change on Zanshin's side.
 - **Q4 (5), call 72:** the gate stands. Zanshin's container runs git 2.56 and its host 2.53, so item 5 is not held for Zanshin.
   The gate stays for other consumers.
-- **Pending with Shy, through the coordinator:** the budget, Q1 (updater off for every project) and Q3 (firewall by default).
-  All code held until relayed.
+- **Shy, relayed by the coordinator (2026-12-22):**
+  - the budget: "Yes, build it (Recommended)" — all three releases, ~27 agents;
+  - Q1 (6b): "Only projects that ask" — the pin with the updater off is OPT-IN, the default stays as today; his concern is the
+    toolkit having "to constantly keep up with Claude updates", so the weekly upstream check gives a notice that makes a bump a
+    one-line release;
+  - Q3 (2): "Every project" — the firewall is written for every project with a code checker, at its next upgrade.
+
+## Amendments at build time
+
+- **Item 1's policy lives IN `eslint.config.mjs`, not in `.bespunky/house.json`.** A lint-time read of a JSON file is an input
+  Nx's lint cache does not know, so a policy change would be served from a stale cache. A hoisted `NEVER_SHIPS` constant beside
+  the workspace's own `OPTIONS` (same pattern, same file, project state) has none of that, and the classifier already parses the
+  config. `.bespunky/house.json` is then only item 6c's (read at generate time).
