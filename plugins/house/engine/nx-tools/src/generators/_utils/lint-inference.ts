@@ -33,6 +33,7 @@ import { type TargetConfiguration, type Tree, getProjects, logger, readJson } fr
 import { updateJsonInPlace } from './json-edits';
 import { projectDefinitionFile, updateProjectConfigurationInPlace } from './project-files';
 import { pluginEntryMatches } from './globs';
+import { infersTargets } from './target-inference';
 
 const PLUGIN = '@nx/eslint/plugin';
 /** The entry `nx add @nx/eslint` (its init generator's addPlugin) writes into nx.json `plugins`. */
@@ -63,12 +64,6 @@ export const EXPLICIT_LINT_TARGET: TargetConfiguration = {
 };
 
 type PluginEntry = string | { plugin?: string; options?: { targetName?: unknown }; include?: string[]; exclude?: string[] };
-
-/** Whether this workspace infers targets from plugins (Nx's default) — the switch Nx's own generators read. */
-export function infersTargets(tree: Tree): boolean {
-  if (process.env.NX_ADD_PLUGINS === 'false') return false;
-  return (tree.exists('nx.json') ? readJson<{ useInferencePlugins?: boolean }>(tree, 'nx.json').useInferencePlugins : undefined) !== false;
-}
 
 function lintEntries(tree: Tree): Exclude<PluginEntry, string>[] {
   if (!tree.exists('nx.json')) return [];

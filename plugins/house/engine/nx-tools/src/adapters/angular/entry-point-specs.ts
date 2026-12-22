@@ -10,6 +10,7 @@
 import { type Tree, readProjectConfiguration, logger } from '@nx/devkit';
 import { updateProjectConfigurationInPlace } from '../../generators/_utils/project-files';
 import { updateJsonInPlace } from '../../generators/_utils/json-edits';
+import { runsRunnerFromItsConfig } from '../../generators/_utils/test-targets';
 import { normalizedPath, under } from '../../generators/_utils/library-files';
 import { type SpecTsconfig, UNIT_TEST_EXECUTORS, holdEntrySources, judgeEntryPointReach } from './entry-point-reach';
 
@@ -79,7 +80,7 @@ export function reachEntryPointSpecs(tree: Tree, name: string): void {
   const targets = readProjectConfiguration(tree, name).targets ?? {};
   if (!Object.values(targets).some((target) => UNIT_TEST_EXECUTORS.has(target.executor ?? ''))) {
     const test = targets.test;
-    if (test && !WALKS_THE_LIBRARY.has(test.executor ?? '')) {
+    if (test && !WALKS_THE_LIBRARY.has(test.executor ?? '') && !runsRunnerFromItsConfig(test)) {
       logger.warn(`[angular] ${name}: its test target uses ${test.executor ?? 'a command'}, so \`nx test ${name}\` may not run the specs of its entry points (at <library>/<entry>). Check that it does.`);
     }
     return;
