@@ -21,6 +21,10 @@ const refuse = (msg) => {
   throw new UsageError(msg);
 };
 const WORKTREES = '.claude/worktrees';
+/** Git records a worktree by absolute path unless told otherwise, so one made on the host is unreachable from a container
+ *  sharing the `.git`, and the reverse. `--relative-paths` (git 2.48) fixes that, and sets `extensions.relativeWorktrees`,
+ *  which makes an OLDER git refuse the whole repository: so it is printed only where the machine running this can read it. */
+const RELATIVE_PATHS_FROM = [2, 48];
 
 export function plan(git, model, gate, args, opts = {}) {
   if (!GATES[gate]) refuse(`unknown gate "${gate}" (gates: ${Object.keys(GATES).join(', ')})`);
@@ -36,6 +40,17 @@ export function plan(git, model, gate, args, opts = {}) {
     return ref ? git.sha(ref) : null;
   };
   const prStyle = model.landing.prStyle;
+  /** Print `git worktree add` — relative-linked when this git can read such a repository (and say what that requires). */
+  const addWorktree = (slug, branch, base) => {
+    const [maj, min] = git.version() ?? [0, 0];
+    if (maj > RELATIVE_PATHS_FROM[0] || (maj === RELATIVE_PATHS_FROM[0] && min >= RELATIVE_PATHS_FROM[1])) {
+      run(`git worktree add --relative-paths ${WORKTREES}/${slug} -b ${branch} ${R}/${base}`);
+      note('--relative-paths keeps the worktree reachable from the host and from a container sharing this .git; it needs git >= 2.48 on EVERY machine that opens the repo (an older git refuses it)');
+    } else {
+      run(`git worktree add ${WORKTREES}/${slug} -b ${branch} ${R}/${base}`);
+      note(`git ${maj}.${min} here is older than 2.48, so this prints the absolute form (unreachable from a container or host that does not share this path); upgrade git and use --relative-paths`);
+    }
+  };
 
   /** Bring `source` into `target` the way the model says lines are joined. */
   const join = (target, source, { via = model.landing.via, ff = false, title } = {}) => {
@@ -120,7 +135,7 @@ export function plan(git, model, gate, args, opts = {}) {
       notOnReleaseUnderUpstreamFirst(base, 'starts on');
       const branch = fill(model.work.pattern, { type, slug });
       run(`git fetch ${R}`);
-      run(`git worktree add ${WORKTREES}/${slug} -b ${branch} ${R}/${base}`);
+      addWorktree(slug, branch, base);
       break;
     }
 
@@ -237,7 +252,7 @@ export function plan(git, model, gate, args, opts = {}) {
       const branch = fill(model.hotfixes.pattern, { line: lineValue, slug });
       const base = model.fixFlow === 'upstream-first' ? integration : line;
       run(`git fetch ${R}`);
-      run(`git worktree add ${WORKTREES}/${slug} -b ${branch} ${R}/${base}`);
+      addWorktree(slug, branch, base);
       if (model.fixFlow === 'upstream-first') note(`upstream-first: the fix lands on ${integration} (plan land ${branch}), then is cherry-picked back to ${line} (plan carry ${branch})`);
       else note(`merge-forward: the fix lands on ${line} (plan land ${branch}), then is carried (plan carry ${branch})`);
       break;

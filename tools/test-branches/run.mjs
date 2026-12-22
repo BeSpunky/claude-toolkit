@@ -234,7 +234,7 @@ function step(r, cmd, where) {
   if (cmd.startsWith('gh ')) return gh(r, cmd);
   const res = spawnSync('bash', ['-c', cmd], { cwd, env: { ...ENV, GIT_EDITOR: 'true' }, encoding: 'utf8' });
   assert.equal(res.status, 0, `step failed: ${cmd}\n${res.stdout}${res.stderr}\n--- trail ---\n${r.trail.join('\n')}`);
-  const add = cmd.match(/^git worktree add (\S+) -b (\S+) /);
+  const add = cmd.match(/^git worktree add (?:--relative-paths )?(\S+) -b (\S+) /);
   if (add) r.worktrees[add[2]] = path.join(cwd, add[1]);
 }
 
@@ -647,7 +647,18 @@ const cases = {
     assert.match(promote.out, /git push origin staging/);
     assert.match(r.run(['plan', 'promote', 'main']).out, /git merge --ff-only origin\/staging/);
     const start = r.run(['plan', 'start', 'feat', 'thing']);
-    assert.match(start.out, /git worktree add \.claude\/worktrees\/thing -b feat\/thing origin\/development/);
+    assert.match(start.out, /git worktree add --relative-paths \.claude\/worktrees\/thing -b feat\/thing origin\/development/);
+    assert.match(start.out, />= 2\.48 on EVERY machine/, 'the requirement is stated beside the command');
+    // An older git would REFUSE the repository once extensions.relativeWorktrees is set: it gets the absolute form and a warning.
+    const shim = path.join(SCRATCH, `old-git-${seq}`);
+    fs.mkdirSync(shim, { recursive: true });
+    const real = execFileSync('bash', ['-c', 'command -v git'], { encoding: 'utf8' }).trim();
+    fs.writeFileSync(path.join(shim, 'git'), `#!/bin/sh\n[ "$1" = "--version" ] && { echo "git version 2.47.3"; exit 0; }\nexec "${real}" "$@"\n`, { mode: 0o755 });
+    const old = r.run(['plan', 'start', 'feat', 'thing'], { env: { ...ENV, PATH: `${shim}${path.delimiter}${ENV.PATH}` } });
+    assert.equal(old.code, 0, old.err);
+    assert.match(old.out, /git worktree add \.claude\/worktrees\/thing -b feat\/thing origin\/development/);
+    assert.doesNotMatch(old.out, /--relative-paths \.claude/, 'never a command that would make the repo unreadable to this machine');
+    assert.match(old.out, /git 2\.47 here is older than 2\.48/);
     assert.equal(r.run(['plan', 'start', 'wip', 'thing']).code, 2, 'undeclared work type refused');
     for (const g of [['cut-release', '1.0'], ['ship-release', '1.0'], ['hotfix', 'main', 'x'], ['carry', 'feat/a'], ['promote', 'qa'], ['teleport']]) {
       const res = r.run(['plan', ...g]);
@@ -678,7 +689,7 @@ const cases = {
     assert.match(ship.out, /git switch main[\s\S]*git merge --no-ff origin\/release\/1\.0[\s\S]*git tag -a v1\.0 origin\/main[\s\S]*git switch develop[\s\S]*git merge --no-ff origin\/release\/1\.0[\s\S]*git push origin --delete release\/1\.0/);
     assert.equal(r.run(['plan', 'ship-release', '9.9']).code, 2, 'shipping a release that does not exist is refused');
     const hot = r.run(['plan', 'hotfix', 'main', 'crash']);
-    assert.match(hot.out, /git worktree add \.claude\/worktrees\/crash -b hotfix\/main\/crash origin\/main/);
+    assert.match(hot.out, /git worktree add --relative-paths \.claude\/worktrees\/crash -b hotfix\/main\/crash origin\/main/);
     r.git('branch', 'hotfix/main/crash', 'main');
     r.sw('hotfix/main/crash');
     r.commit('fix: crash');

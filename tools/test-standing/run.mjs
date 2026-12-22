@@ -420,6 +420,20 @@ const cases = {
     assert.deepEqual(snapshot(), before, 'read-only');
   },
 
+  'a worktree registered by absolute path is reported, a --relative-paths one is not, and nothing is repaired'() {
+    const r = repo();
+    r.git('worktree', 'add', '-q', path.join(r.dir, '.claude/worktrees/abs'), '-b', 'feat/abs');
+    assert.deepEqual(JSON.parse(engine(r.dir)).absoluteWorktrees, ['.claude/worktrees/abs']);
+    const git = execFileSync('git', ['--version'], { encoding: 'utf8' }).match(/(\d+)\.(\d+)/);
+    if (Number(git[1]) < 2 || (Number(git[1]) === 2 && Number(git[2]) < 48)) return console.log('    (git < 2.48: relative half skipped)');
+    r.git('worktree', 'add', '-q', '--relative-paths', path.join(r.dir, '.claude/worktrees/rel'), '-b', 'feat/rel');
+    const before = fs.readFileSync(path.join(r.dir, '.git/worktrees/abs/gitdir'), 'utf8');
+    assert.deepEqual(JSON.parse(engine(r.dir)).absoluteWorktrees, ['.claude/worktrees/abs'], 'only the absolute one');
+    assert.equal(fs.readFileSync(path.join(r.dir, '.git/worktrees/abs/gitdir'), 'utf8'), before, 'detect only: never repaired');
+    r.git('worktree', 'repair', '--relative-paths');
+    assert.deepEqual(JSON.parse(engine(r.dir)).absoluteWorktrees, [], 'the printed fix works');
+  },
+
   'a worktree registered under a path this environment cannot see: its branch is read, its checkout named'() {
     const r = repo();
     r.branch('feat/host', { 'docs/features/2026-01-07-host/BRIEF.md': 'x\n' });
