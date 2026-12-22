@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#040506">
+<title>Thirty-one projects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --room: #040506;
+    --lit: #eef5f6;
+    --mid: #a3aeb1;
+    --low: #7c878a;
+    --edge: clamp(18px, 2.6vw, 38px);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; background: var(--room); overflow: hidden; }
+  body {
+    font: 400 15px/1.4 "Familjen Grotesk", system-ui, sans-serif;
+    color: var(--mid);
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+  }
+  canvas {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    display: block; touch-action: none; cursor: grab; outline: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  canvas.over { cursor: pointer; }
+  canvas.held { cursor: grabbing; }
+
+  header {
+    position: fixed; z-index: 2;
+    top: calc(var(--edge) + env(safe-area-inset-top)); left: var(--edge);
+    pointer-events: none;
+  }
+  h1 { font-size: 15px; font-weight: 500; color: var(--lit); }
+  header button {
+    pointer-events: auto; appearance: none; background: none; border: 0;
+    font: inherit; color: var(--mid); cursor: pointer;
+    padding: 6px 12px 12px 0; text-align: left;
+    transition: color .3s;
+  }
+  header button:hover { color: var(--lit); }
+  header button:focus-visible { outline: 1px solid var(--mid); outline-offset: 2px; color: var(--lit); }
+
+  #hint {
+    position: fixed; z-index: 2; left: var(--edge);
+    bottom: calc(var(--edge) + env(safe-area-inset-bottom));
+    color: var(--low); font-size: 14px; pointer-events: none;
+    transition: opacity 1.2s;
+  }
+  #hint .touch { display: none; }
+  @media (pointer: coarse) { #hint .touch { display: inline; } #hint .mouse { display: none; } }
+  #hint.gone { opacity: 0; }
+
+  #note {
+    position: fixed; z-index: 3; left: 0; top: 0; width: 232px;
+    pointer-events: none; opacity: 0; transition: opacity .22s;
+    font-size: 15px; line-height: 1.35;
+  }
+  #note.on { opacity: 1; }
+  #note p { color: var(--lit); text-wrap: balance; }
+  #note time { display: block; margin-top: 3px; color: var(--mid); font-size: 14px; }
+  #note.low {
+    left: 0; right: 0; top: auto; bottom: 0; width: auto; transform: none !important;
+    text-align: center;
+    padding: 56px 28px calc(20px + env(safe-area-inset-bottom));
+    background: linear-gradient(to top, rgba(4,5,6,.96) 45%, rgba(4,5,6,0));
+  }
+
+  #list { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .flat { overflow: auto; }
+  .flat canvas, .flat #hint, .flat header button { display: none; }
+  .flat #list {
+    position: static; width: auto; height: auto; clip-path: none; list-style: none;
+    padding: 88px var(--edge) 48px; color: var(--mid); columns: 260px; line-height: 2;
+  }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 14px; max-width: 5.5em; line-height: 1.2; }
+    header button { font-size: 14px; line-height: 1.2; max-width: 6em; }
+    #hint { left: 0; right: 0; text-align: center; bottom: calc(14px + env(safe-area-inset-bottom)); font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<canvas id="stage" tabindex="0" aria-label="Projects hung along a beam of light, most recently active at the top. Use the up and down arrows to step through them, left and right to orbit, Escape to step back."></canvas>
+
+<header>
+  <h1>Thirty-one projects</h1>
+  <button id="need" type="button">Three need you</button>
+</header>
+<p id="hint"><span class="mouse">Drag to orbit, scroll to zoom</span><span class="touch">Drag to orbit, pinch to zoom</span></p>
+<div id="note" role="status"><p></p><time></time></div>
+<ol id="list"></ol>
+
+<script type="module">
+/* ---------- the projects, most recent first: name, days since touched, line, needs you ---------- */
+const PROJECTS = [
+  ['Lumenry', 0, 'Lighting plans for small theatres'],
+  ['Harbor Notes', 0, 'Shared logbook for the marina'],
+  ['Tidemark', 1, 'Version 2.4 is built and waiting for your approval', 1],
+  ['Fieldbook', 1, 'Offline notes for site surveys'],
+  ['Quillcast', 2, 'Turns newsletters into audio'],
+  ['Parcelwise', 3, 'Delivery tracking for one-person shops'],
+  ['Nightjar', 4, 'Quiet hours for the whole house'],
+  ['Copperline', 6, 'Invoices and payment reminders'],
+  ['Saltmarsh', 9, 'Tide and bird counts, mapped'],
+  ['Wayfinder', 11, 'Indoor maps for hospitals'],
+  ['Kestrel', 13, 'Uptime checks for the other thirty'],
+  ['Orrery', 15, 'Two database plans are ready, and one needs your pick', 1],
+  ['Plumb', 18, 'Measure a room with a phone'],
+  ['Inkwell', 21, 'A writing app with no toolbar'],
+  ['Rookery', 24, 'Bookings for the community hall'],
+  ['Grainstore', 29, 'Photo archive and backups'],
+  ['Thistle', 36, 'Plant identification for walkers'],
+  ['Moorings', 41, 'Berth rentals by the week'],
+  ['Papertrail', 48, 'Receipts, sorted by themselves'],
+  ['Lanternfish', 55, 'Dive log with depth charts'],
+  ['Birchbark', 63, 'Trail journal for the family'],
+  ['Sundial', 70, 'A clock that follows daylight'],
+  ['Hollis', 78, 'The domain lapses on Friday. Keep it or let it go?', 1],
+  ['Cartwheel', 88, 'Class schedules for a gym'],
+  ['Old Mill', 104, 'Website for the bakery'],
+  ['Fernway', 121, 'Shared garden planner'],
+  ['Pocketwatch', 139, 'Time tracking in one tap'],
+  ['Gantry', 158, 'Deploy scripts, first attempt'],
+  ['Slowcooker', 183, 'Recipes that start in the morning'],
+  ['Marrow', 214, 'Soup club sign-ups'],
+  ['Dovetail', 251, 'Joinery calculator'],
+].map(([name, days, line, need], i) => ({ i, name, days, line, need: !!need }));
+
+const ago = d => d === 0 ? 'Touched today' : d === 1 ? 'Touched yesterday'
+  : d < 14 ? `Touched ${d} days ago`
+  : d < 60 ? `Untouched for ${Math.round(d / 7)} weeks`
+  : `Untouched for ${Math.round(d / 30.4)} months`;
+
+const $ = id => document.getElementById(id);
+const canvas = $('stage'), note = $('note'), hint = $('hint');
+$('list').innerHTML = PROJECTS.map(p => `<li>${p.name}. ${p.line}. ${ago(p.days)}.</li>`).join('');
+
+let THREE;
+try {
+  THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+  start();
+} catch (e) {
+  console.error(e);
+  document.body.classList.add('flat');
+}
+
+function start() {
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const mix = (a, b, t) => a + (b - a) * t;
+const FOV = 36, TAN = Math.tan(FOV * Math.PI / 360);
+
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+renderer.setClearColor(0x040506, 1);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 80);
+
+/* ---------- one source: every surface reads the same light ---------- */
+const APERTURE = 3.55, PLINTH = -3.5, FLOOR = -3.92;
+const L = {
+  uTime:  { value: 0 },
+  uReach: { value: -0.1 },   // how far down the light has travelled (0 aperture, 1 plinth)
+  uPower: { value: 1 },
+  uPulse: { value: -1 },     // a slow swell that rides down the beam
+  uOpen:  { value: 0 },
+  uPx:    { value: 1 },
+};
+const LIGHT = /* glsl */`
+  precision highp float;
+  uniform float uTime, uReach, uPower, uPulse, uOpen;
+  const float A = ${APERTURE.toFixed(3)}, P = ${PLINTH.toFixed(3)}, F = ${FLOOR.toFixed(3)};
+  const vec3 TINT = vec3(.87, .965, 1.0);
+  float along(float y) { return (A - y) / (A - P); }
+  float girth(float t) { return mix(.34, .62, clamp(t, 0., 1.1)); }
+  float lit(float t) {
+    float d = (t - uPulse) / .075;
+    return uPower * (1. - smoothstep(uReach - .16, uReach, t)) * (1. + .32 * exp(-d * d));
+  }
+  float fall(float t) { float g = .34 / girth(t); return g * g * exp(-.3 * max(t, 0.)); }
+  float section(float k) { return (1. - smoothstep(.80, 1.02, k)) * (.42 + .58 * exp(-2.6 * k * k)); }
+  float ign(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }
+  float dither() { return (ign(gl_FragCoord.xy) - .5) * 1.6 / 255.; }
+  float hash(vec3 p) { p = fract(p * .3183099 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+  float noise(vec3 x) {
+    vec3 i = floor(x), f = fract(x); f = f * f * (3. - 2. * f);
+    return mix(mix(mix(hash(i), hash(i + vec3(1,0,0)), f.x), mix(hash(i + vec3(0,1,0)), hash(i + vec3(1,1,0)), f.x), f.y),
+               mix(mix(hash(i + vec3(0,0,1)), hash(i + vec3(1,0,1)), f.x), mix(hash(i + vec3(0,1,1)), hash(i + vec3(1,1,1)), f.x), f.y), f.z);
+  }
+  vec3 develop(vec3 c) { return pow(1. - exp(-c), vec3(1. / 2.2)); }
+`;
+const VERT = /* glsl */`
+  varying vec3 vW, vN; varying vec2 vUv;
+  void main() {
+    vUv = uv;
+    vec4 w = modelMatrix * vec4(position, 1.);
+    vW = w.xyz; vN = mat3(modelMatrix) * normal;
+    gl_Position = projectionMatrix * viewMatrix * w;
+  }`;
+const material = (fragment, extra = {}) => new THREE.ShaderMaterial({
+  uniforms: { ...L, ...(extra.uniforms || {}) },
+  vertexShader: extra.vertex || VERT,
+  fragmentShader: LIGHT + fragment,
+  transparent: !!extra.blend, depthWrite: !extra.blend,
+  blending: extra.blend || THREE.NoBlending,
+  side: extra.side ?? THREE.FrontSide,
+  depthTest: extra.depthTest ?? true,
+});
+const add = (geo, mat, order = 0) => {
+  const m = new THREE.Mesh(geo, mat); m.frustumCulled = false; m.renderOrder = order; scene.add(m); return m;
+};
+
+/* ---------- the room ---------- */
+const wall = new THREE.CylinderGeometry(26, 26, 34, 128, 1, true);
+add(wall, material(/* glsl */`
+  varying vec3 vW;
+  void main() {
+    float a = atan(vW.z, vW.x);
+    float fin = pow(.5 + .5 * cos(a * 26.), 5.);
+    float up = smoothstep(F, F + 5., vW.y) * (1. - smoothstep(1., 13., vW.y));
+    vec3 c = vec3(.016, .019, .022) + vec3(.020, .026, .030) * up * (.35 + .65 * fin) * lit(.6);
+    gl_FragColor = vec4(c + dither(), 1.);
+  }`, { side: THREE.BackSide }));
+
+const floor = add(new THREE.CircleGeometry(26, 96).rotateX(-Math.PI / 2), material(/* glsl */`
+  varying vec3 vW;
+  void main() {
+    float r = length(vW.xz);
+    float grain = .80 + .28 * noise(vec3(vW.xz * 1.7, 1.)) + .12 * noise(vec3(vW.xz * 9., 4.));
+    // spill around the plinth, with the plinth's own thin shadow at its foot
+    float pool = .20 * exp(-max(r - 1., 0.) * 1.12) * smoothstep(1.0, 1.17, r) * lit(1.06);
+    vec3 c = TINT * pool * grain;
+    // the beam again, mirrored in a floor that is polished but not perfect
+    vec3 V = normalize(vW - cameraPosition);
+    vec3 R = vec3(V.x, -V.y, V.z);
+    float s = -dot(vW.xz, R.xz) / max(dot(R.xz, R.xz), 1e-4);
+    if (s > 0.) {
+      vec3 q = vW + R * s;
+      float t = along(q.y), w = girth(t) * .9 + .045 * (q.y - F) + .05, d = length(q.xz) / w;
+      float seen = smoothstep(P - .05, P + .5, q.y) * (1. - smoothstep(A - .5, A, q.y));
+      float fres = .05 + .95 * pow(1. - clamp(-V.y, 0., 1.), 5.);
+      c += TINT * .62 * exp(-1.5 * d * d) * fall(t) * lit(t) * seen * fres * grain;
+    }
+    vec3 o = develop(c) * (1. - smoothstep(7., 17., r)) + vec3(.016, .019, .022);
+    gl_FragColor = vec4(o + dither(), 1.);
+  }`));
+floor.position.y = FLOOR;
+
+/* ---------- emitter and plinth: turned solids, hard profile edges ---------- */
+const solid = material(/* glsl */`
+  varying vec3 vW, vN;
+  void main() {
+    vec3 N = normalize(vN), V = normalize(cameraPosition - vW);
+    float r = length(vW.xz), e = 0.;
+    // glow just under the aperture, catching the baffles
+    vec3 g = vec3(0., A - .30, 0.) - vW; float gd = dot(g, g);
+    e += .115 * max(dot(N, g) / sqrt(gd), 0.) / (gd + .05) * lit(0.) * uOpen * step(0., vW.y);
+    // where the beam lands
+    float top = smoothstep(.6, .95, N.y) * step(vW.y, P + .05);
+    float k = r / girth(1.);
+    float ring = 1. + .05 * cos(r * 74.) * smoothstep(.1, .5, k);
+    e += top * lit(1.) * (1.15 * section(k) * ring + .13 * exp(-max(r - .62, 0.) * 3.));
+    // floor light returning onto the plinth's flank
+    float low = 1. - smoothstep(F, P + .1, vW.y);
+    e += (1. - abs(N.y)) * low * .035 * lit(1.06) * step(vW.y, 0.);
+    float rim = pow(1. - abs(dot(N, V)), 3.);
+    e += .0045 + .030 * rim * lit(.2);
+    gl_FragColor = vec4(develop(TINT * e) + dither(), 1.);
+  }`, { side: THREE.DoubleSide });
+const turn = profile => {
+  for (let i = 0; i < profile.length - 1; i++) {
+    const seg = [profile[i], profile[i + 1]].map(([r, y]) => new THREE.Vector2(r, y));
+    add(new THREE.LatheGeometry(seg, 144), solid);
+  }
+};
+const up = (y0, pts) => pts.map(([r, y]) => [r, y0 + y]);
+turn(up(APERTURE, [[.40, .10], [.45, .10], [.45, .045], [.55, .045], [.55, -.01], [.66, -.01], [.66, -.065],
+  [.80, -.065], [.835, -.03], [.835, .17], [.80, .205], [.33, .235], [.33, .33], [.30, .36], [.045, .36], [.045, 9]]));
+turn([[1.03, FLOOR], [1.03, FLOOR + .045], [.95, FLOOR + .06], [.95, PLINTH - .025], [.925, PLINTH],
+  [.80, PLINTH], [.80, PLINTH - .03], [.765, PLINTH - .03], [.765, PLINTH], [0, PLINTH]]);
+
+const iris = add(new THREE.CircleGeometry(.42, 96).rotateX(Math.PI / 2), material(/* glsl */`
+  varying vec3 vW;
+  void main() {
+    float r = length(vW.xz), a = atan(vW.z, vW.x) + r * 1.4;
+    float n = 6.2831853 / 9., w = mod(a, n) - n * .5;
+    float poly = r * cos(w), hole = .335 * uOpen;
+    float open = (1. - smoothstep(hole - .012, hole, poly)) * step(.02, uOpen);
+    float seam = 1. - smoothstep(.0, .016, abs(abs(w) - n * .5) * r);
+    vec3 blade = TINT * (.20 + .16 * seam) * uOpen;
+    vec3 c = mix(blade, vec3(.97, 1., 1.), open * uPower);
+    gl_FragColor = vec4(c, 1.);
+  }`, { side: THREE.DoubleSide }));
+iris.position.y = APERTURE + .095;
+
+/* ---------- the beam, marched through hazy air ---------- */
+const BOUND = .76, beamTop = APERTURE + .09;
+const beamGeo = new THREE.CylinderGeometry(BOUND, BOUND, beamTop - PLINTH, 48, 1);
+beamGeo.translate(0, (beamTop + PLINTH) / 2, 0);
+add(beamGeo, material(/* glsl */`
+  varying vec3 vW;
+  void main() {
+    vec3 o = cameraPosition, d = normalize(vW - o);
+    float a = dot(d.xz, d.xz), b = dot(o.xz, d.xz), c = dot(o.xz, o.xz) - ${(BOUND * BOUND).toFixed(4)};
+    float disc = b * b - a * c;
+    if (disc <= 0.) discard;
+    disc = sqrt(disc);
+    float t0 = (-b - disc) / a, t1 = (-b + disc) / a;
+    float y0 = (P - o.y) / (abs(d.y) < 1e-4 ? 1e-4 : d.y), y1 = (${beamTop.toFixed(3)} - o.y) / (abs(d.y) < 1e-4 ? 1e-4 : d.y);
+    t0 = max(max(t0, min(y0, y1)), 0.); t1 = min(t1, max(y0, y1));
+    if (t1 <= t0) discard;
+    const int N = 22;
+    float h = (t1 - t0) / float(N), sum = 0., skin = 0.;
+    vec3 p = o + d * (t0 + h * ign(gl_FragCoord.xy));
+    for (int i = 0; i < N; i++) {
+      float t = along(p.y), k = length(p.xz) / girth(t);
+      float haze = .62 + .76 * noise(vec3(p.x * 2.6, p.y * 1.15 + uTime * .10, p.z * 2.6 + uTime * .05));
+      float e = fall(t) * lit(t) * (1. + 1.9 * exp(-max(t, 0.) * 26.));
+      sum += section(k) * haze * e * h;
+      float q = (k - .93) / .07;
+      skin += exp(-q * q) * e * h;
+      p += d * h;
+    }
+    // the edge of the column disperses a little, as light through real glass does
+    vec3 col = TINT * vec3(.90, .97, 1.) * sum * .86 + vec3(.52, .60, 1.) * skin * .30;
+    col = 1. - exp(-col);
+    gl_FragColor = vec4(max(col + dither(), 0.), 1.);
+  }`, { blend: THREE.AdditiveBlending }), 2);
+
+/* soft bloom at the two places light is brightest */
+const halo = (y, w, h, gain, at) => add(new THREE.PlaneGeometry(1, 1), material(/* glsl */`
+  uniform float uGain, uAt; varying vec2 vUv;
+  void main() {
+    float r = length(vUv - .5) * 2.;
+    float g = exp(-r * 5.2) * (1. - smoothstep(.6, 1., r));
+    gl_FragColor = vec4(max(TINT * g * uGain * lit(uAt) * uOpen + dither() * step(r, .9), 0.), 1.);
+  }`, {
+  blend: THREE.AdditiveBlending, depthTest: false,
+  uniforms: { uGain: { value: gain }, uAt: { value: at }, uC: { value: new THREE.Vector3(0, y, 0) }, uS: { value: new THREE.Vector2(w, h) } },
+  vertex: /* glsl */`
+    uniform vec3 uC; uniform vec2 uS; varying vec2 vUv;
+    void main() { vUv = uv; vec4 c = viewMatrix * vec4(uC, 1.); c.xy += position.xy * uS; gl_Position = projectionMatrix * c; }`,
+}), 3);
+halo(APERTURE - .04, 5.2, 3.6, .34, 0);
+halo(PLINTH + .04, 5.6, 2.2, .24, 1);
+
+/* dust, visible only where the light finds it */
+{
+  const N = 340, seed = new Float32Array(N * 4), pos = new Float32Array(N * 3);
+  for (let i = 0; i < seed.length; i++) seed[i] = Math.random();
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('seed', new THREE.BufferAttribute(seed, 4));
+  const dust = new THREE.Points(g, material(/* glsl */`
+    varying float vB;
+    void main() {
+      float d = length(gl_PointCoord - .5) * 2.;
+      gl_FragColor = vec4(TINT * vB * (1. - smoothstep(.2, 1., d)), 1.);
+    }`, {
+    blend: THREE.AdditiveBlending,
+    vertex: LIGHT.replace(/float dither\(\)[^\n]*\n/, '') + /* glsl */`
+      uniform float uPx; attribute vec4 seed; varying float vB;
+      void main() {
+        float y = A - fract(seed.y + uTime * mix(.002, .007, seed.w)) * (A - P);
+        float a = seed.x * 6.2831853 + uTime * mix(-.06, .06, seed.z) + sin(uTime * .13 + seed.w * 9.) * .3;
+        float r = sqrt(seed.z) * .78;
+        float t = along(y);
+        vec3 p = vec3(cos(a) * r, y, sin(a) * r);
+        float twinkle = .55 + .45 * sin(uTime * mix(.3, 1.1, seed.x) + seed.w * 40.);
+        vB = section(r / girth(t)) * (.22 + .78 * fall(t)) * lit(t) * twinkle * mix(.25, .8, seed.w * seed.w);
+        vec4 m = viewMatrix * vec4(p, 1.);
+        gl_Position = projectionMatrix * m;
+        gl_PointSize = clamp(mix(14., 30., seed.w) * uPx / -m.z, 1., 7. * uPx);
+      }`,
+  }));
+  dust.frustumCulled = false; dust.renderOrder = 4; scene.add(dust);
+}
+
+/* ---------- type: camera-facing, never rolled, lit by the same source ---------- */
+const EM = 72, PAD = 40, FACE = '"Familjen Grotesk", system-ui, sans-serif';
+const maxAniso = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+function drawType(o) {
+  const c = o.canvas, x = c.getContext('2d');
+  const font = `${o.weight} ${EM}px ${FACE}`;
+  x.font = font; if ('letterSpacing' in x) x.letterSpacing = '1.2px';
+  const w = Math.ceil(x.measureText(o.text).width);
+  c.width = w + PAD * 2; c.height = EM + PAD * 2;
+  x.fillStyle = '#000'; x.fillRect(0, 0, c.width, c.height);
+  x.font = font; if ('letterSpacing' in x) x.letterSpacing = '1.2px';
+  const base = c.height / 2 + EM * .27;
+  // green: a soft copy, used as the shade a name leaves in the beam. red: the letters.
+  x.save(); x.shadowColor = '#0f0'; x.shadowBlur = 26; x.shadowOffsetX = 4000; x.fillStyle = '#0f0';
+  x.fillText(o.text, PAD - 4000, base); x.fillText(o.text, PAD - 4000, base); x.restore();
+  x.globalCompositeOperation = 'lighter'; x.fillStyle = '#f00';
+  x.fillText(o.text, PAD, base);
+  x.globalCompositeOperation = 'source-over';
+  o.ratio = w / EM;                          // width of the word, in ems
+  if (o.tex) o.tex.dispose();
+  const t = o.tex = new THREE.CanvasTexture(c);
+  t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = maxAniso;
+  o.u.uMap.value = t;
+  o.u.uSize.value.set(c.width / EM, c.height / EM);
+}
+function makeType(text, weight, order) {
+  const o = { text, weight, canvas: document.createElement('canvas'), u: {
+    uMap: { value: null }, uSize: { value: new THREE.Vector2() }, uAt: { value: new THREE.Vector3() },
+    uShift: { value: 0 }, uEm: { value: .16 }, uT: { value: 0 }, uGain: { value: 1 }, uGlow: { value: 0 },
+  } };
+  const m = material(/* glsl */`
+    uniform sampler2D uMap; uniform float uT, uGain, uGlow; uniform vec2 uSize; varying vec2 vUv;
+    void main() {
+      vec2 dx = dFdx(vUv), dy = dFdy(vUv);
+      vec2 s = texture2D(uMap, vUv + .125 * dx + .375 * dy, -1.).rg + texture2D(uMap, vUv - .125 * dx - .375 * dy, -1.).rg
+             + texture2D(uMap, vUv + .375 * dx - .125 * dy, -1.).rg + texture2D(uMap, vUv - .375 * dx + .125 * dy, -1.).rg;
+      s *= .25;
+      float ink = pow(s.r, .84);
+      float e = .47 + .53 / pow(1. + 2.2 * uT, 1.6);
+      e = mix(e, 1., uGlow);
+      // light arrives from above and from the axis
+      float x = (vUv.x - .5) * uSize.x;
+      e *= mix(.84, 1.04, smoothstep(.30, .68, vUv.y)) * mix(.86, 1., exp(-x * x * .10));
+      float on = min(lit(uT), 1.25);
+      vec3 c = min(vec3(.955, .99, 1.) * e * on * uGain, 1.) * ink;
+      float shade = s.g * .46 * min(on, 1.) * step(.9, uGain);
+      gl_FragColor = vec4(c, max(ink * min(on, 1.), shade));
+    }`, {
+    blend: THREE.CustomBlending, uniforms: o.u,
+    vertex: /* glsl */`
+      uniform vec3 uAt; uniform vec2 uSize; uniform float uEm, uShift; varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        vec4 c = viewMatrix * vec4(uAt, 1.);
+        c.xy += (position.xy * uSize) * uEm; c.x += uShift;
+        gl_Position = projectionMatrix * c;
+      }`,
+  });
+  m.blendSrc = THREE.OneFactor; m.blendDst = THREE.OneMinusSrcAlphaFactor; m.blendEquation = THREE.AddEquation;
+  o.mesh = add(new THREE.PlaneGeometry(1, 1), m, order);
+  drawType(o);
+  return o;
+}
+
+/* rows run from just under the emitter to just above the plinth, easing tighter as the light thins */
+const rowTop = APERTURE - .36, rowEnd = PLINTH + .24;
+const weights = PROJECTS.map((_, i) => mix(1.1, .9, i / (PROJECTS.length - 1)));
+const unit = (rowTop - rowEnd) / weights.reduce((a, b) => a + b);
+let cursor = rowTop;
+const rows = PROJECTS.map((p, i) => {
+  const h = weights[i] * unit, y = cursor - h / 2; cursor -= h;
+  const type = makeType(p.name, 500, p.need ? 8 : 6);
+  type.u.uT.value = (APERTURE - y) / (APERTURE - PLINTH);
+  return { p, y, h, em: h * .82, type, part: 0, near: 0, lift: 0, liftV: 0, sx: 0, sy: 0, hw: 0, hh: 0, slotY: 0 };
+});
+const lifted = rows.filter(r => r.p.need);
+
+const eras = [['This week', 0], ['This month', 8], ['This season', 31], ['Months ago', 90]].map(([text, from]) => {
+  const row = rows.find(r => r.p.days >= from), o = makeType(text, 400, 5);
+  o.u.uAt.value.set(0, row.y, 0); o.u.uEm.value = .135; o.u.uGain.value = .60; o.u.uT.value = row.type.u.uT.value;
+  return o;
+});
+
+/* a thread of light from each empty place to the name that left it */
+const threadGeo = new THREE.BufferGeometry();
+const threadPos = new Float32Array(lifted.length * 6), threadCol = new Float32Array(lifted.length * 6);
+threadGeo.setAttribute('position', new THREE.BufferAttribute(threadPos, 3));
+threadGeo.setAttribute('color', new THREE.BufferAttribute(threadCol, 3));
+const threads = new THREE.LineSegments(threadGeo, new THREE.LineBasicMaterial({
+  vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+threads.frustumCulled = false; threads.renderOrder = 7; scene.add(threads);
+
+const redraw = () => { rows.forEach(r => drawType(r.type)); eras.forEach(drawType); };
+if (document.fonts) {
+  Promise.all([500, 400].map(w => document.fonts.load(`${w} ${EM}px "Familjen Grotesk"`, 'Tidemark')))
+    .then(redraw).catch(() => {});
+}
+
+/* ---------- the viewer ---------- */
+const HOME = { yaw: -.30, pol: 1.462, ty: -.26 };
+let W = 1, H = 1, homeD = 14.4;
+const goal = { ...HOME, d: homeD }, cur = { ...HOME, d: homeD };
+let liftYaw = HOME.yaw, sway = { x: 0, y: 0, gx: 0, gy: 0 };
+let hover = -1, picked = -1, small = false;
+
+function resize() {
+  const was = homeD;
+  W = innerWidth; H = innerHeight; small = W < 600;
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.setSize(W, H, false);
+  L.uPx.value = renderer.getPixelRatio() * H / 900;
+  camera.aspect = W / H; camera.updateProjectionMatrix();
+  homeD = 14.4 * Math.max(1, .44 / camera.aspect);
+  goal.d *= homeD / was; cur.d *= homeD / was;
+}
+addEventListener('resize', resize); resize();
+
+const keep = () => {
+  goal.d = clamp(goal.d, 4.4, Math.min(homeD * 1.35, 22));
+  goal.pol = clamp(goal.pol, .95, 1.68);
+  const room = Math.max(0, 1 - goal.d / homeD) * 4.4;
+  goal.ty = clamp(goal.ty, HOME.ty - room, HOME.ty + room);
+};
+const zoomAt = (factor, clientY) => {
+  const ndc = 1 - 2 * clientY / H, wy = goal.ty + ndc * TAN * goal.d, before = goal.d;
+  goal.d *= factor; keep();
+  goal.ty = wy + (goal.ty - wy) * (goal.d / before); keep();
+};
+const touched = () => hint.classList.add('gone');
+const goHome = () => { picked = -1; Object.assign(goal, { d: homeD, pol: HOME.pol, ty: HOME.ty }); };
+function pick(i) {
+  picked = i; hover = -1; touched();
+  goal.d = Math.min(goal.d, homeD * .58); goal.ty = rows[i].y; keep();
+}
+
+function hit(x, y) {
+  let best = -1, score = 1e9;
+  for (const r of rows) {
+    const pad = small ? 14 : 10, dx = Math.abs(x - r.sx), dy = Math.abs(y - (r.p.need ? r.sy : r.slotY));
+    if (dx > r.hw + pad || dy > r.hh * (r.p.need ? .75 : .62)) continue;
+    const s = dy - (r.p.need ? 100 : 0);
+    if (s < score) { score = s; best = r.p.i; }
+  }
+  return best;
+}
+
+const held = new Map(); let travel = 0, spin = { x: 0, y: 0, t: 0 }, gap = 0, pinched = false;
+canvas.addEventListener('pointerdown', e => {
+  if (e.button > 0) return;
+  canvas.setPointerCapture(e.pointerId);
+  held.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (held.size === 1) { travel = 0; pinched = false; spin = { x: 0, y: 0, t: 0 }; }
+  if (held.size === 2) { const [a, b] = [...held.values()]; gap = Math.hypot(a.x - b.x, a.y - b.y); pinched = true; }
+  canvas.classList.add('held');
+});
+canvas.addEventListener('pointermove', e => {
+  const p = held.get(e.pointerId);
+  if (!p) {
+    if (e.pointerType === 'mouse') {
+      hover = hit(e.clientX, e.clientY); canvas.classList.toggle('over', hover >= 0);
+      if (!calm) { sway.gx = e.clientX / W - .5; sway.gy = e.clientY / H - .5; }
+    }
+    return;
+  }
+  const dx = e.clientX - p.x, dy = e.clientY - p.y;
+  p.x = e.clientX; p.y = e.clientY; travel += Math.abs(dx) + Math.abs(dy);
+  if (held.size === 1 && !pinched) {
+    if (travel > 6) { hover = -1; touched(); }
+    const speed = Math.PI * 1.5 / Math.max(520, Math.min(W, 1100));
+    // close in, a vertical drag travels along the beam; from afar it tilts the view
+    const close = clamp((1 - goal.d / homeD) * 2.2, 0, 1);
+    goal.yaw -= dx * speed; goal.pol -= dy * speed * .7 * (1 - close);
+    goal.ty += dy * (2 * TAN * goal.d / H) * close;
+    spin = { x: dx * speed, y: dy * (2 * TAN * goal.d / H) * close, t: performance.now() };
+    keep();
+  } else if (held.size === 2) {
+    const [a, b] = [...held.values()], g = Math.hypot(a.x - b.x, a.y - b.y);
+    if (gap > 0 && g > 0) zoomAt(gap / g, (a.y + b.y) / 2);
+    goal.ty += dy * .5 * (2 * TAN * goal.d / H); goal.yaw -= dx * .002; keep();
+    gap = g; touched();
+  }
+});
+const release = e => {
+  if (!held.delete(e.pointerId)) return;
+  if (held.size) return;
+  canvas.classList.remove('held');
+  if (e.type === 'pointercancel') return;
+  if (travel <= 6 && !pinched) {
+    const i = hit(e.clientX, e.clientY);
+    if (i >= 0 && i !== picked) pick(i); else goHome();
+  } else if (!calm && performance.now() - spin.t < 60) { goal.yaw -= spin.x * 6; goal.ty += spin.y * 4; keep(); }
+};
+canvas.addEventListener('pointerup', release);
+canvas.addEventListener('pointercancel', release);
+canvas.addEventListener('pointerleave', () => { if (!held.size) { hover = -1; sway.gx = sway.gy = 0; } });
+canvas.addEventListener('wheel', e => {
+  e.preventDefault(); touched();
+  const step = clamp(e.deltaY * (e.deltaMode ? 18 : 1), -160, 160);
+  zoomAt(Math.exp(step * (e.ctrlKey ? .008 : .0013)), e.clientY);
+}, { passive: false });
+addEventListener('keydown', e => {
+  const n = rows.length;
+  if (e.key === 'ArrowDown') pick(Math.min(n - 1, picked + 1));
+  else if (e.key === 'ArrowUp') pick(picked < 0 ? n - 1 : Math.max(0, picked - 1));
+  else if (e.key === 'ArrowLeft') goal.yaw -= .3;
+  else if (e.key === 'ArrowRight') goal.yaw += .3;
+  else if (e.key === 'Escape') goHome();
+  else return;
+  e.preventDefault(); touched();
+});
+$('need').addEventListener('click', () => {
+  const next = lifted.find(r => r.p.i > picked) || lifted[0]; pick(next.p.i);
+});
+
+/* ---------- the note beside a name ---------- */
+let shown = -1;
+function placeNote() {
+  const i = hover >= 0 ? hover : picked;
+  if (i !== shown) {
+    shown = i;
+    note.classList.toggle('on', i >= 0);
+    if (i >= 0) {
+      const p = rows[i].p;
+      note.children[0].textContent = p.line; note.children[1].textContent = ago(p.days);
+      hint.style.visibility = 'hidden';
+    } else hint.style.visibility = '';
+  }
+  if (i < 0) return;
+  // clear of the column and of the three names standing in front of it
+  let x = rows[i].sx + rows[i].hw;
+  for (const r of lifted) if (Math.abs(r.sy - rows[i].sy) < 90) x = Math.max(x, r.sx + r.hw);
+  x += 30;
+  const low = x + 250 > W;
+  note.classList.toggle('low', low);
+  if (!low) note.style.transform = `translate(${Math.round(x)}px, ${Math.round(clamp(rows[i].sy - 11, 16, H - 90))}px)`;
+}
+
+/* ---------- time ---------- */
+const v = new THREE.Vector3(), ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+let last = performance.now(), clock = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = clamp((now - last) / 1000, 0, .05); last = now; clock += dt;
+  const k = rate => 1 - Math.exp(-dt * rate);
+
+  if (calm) { L.uReach.value = 1.4; L.uOpen.value = 1; }
+  else {
+    L.uTime.value = clock;
+    L.uOpen.value = ease(clamp((clock - .15) / .8, 0, 1));
+    L.uReach.value = mix(-.05, 1.4, ease(clamp((clock - .35) / 1.9, 0, 1)));
+    L.uPower.value = 1 + .018 * Math.sin(clock * .7) + .012 * Math.sin(clock * 1.83);
+    L.uPulse.value = -.3 + ((clock + 5) % 13) / 5.2 * 1.6;
+  }
+
+  const c = k(calm ? 60 : 6.5);
+  for (const n of ['yaw', 'pol', 'ty', 'd']) cur[n] += (goal[n] - cur[n]) * c;
+  sway.x += (sway.gx - sway.x) * k(2.2); sway.y += (sway.gy - sway.y) * k(2.2);
+  const yaw = cur.yaw + sway.x * .10, pol = clamp(cur.pol - sway.y * .035, .93, 1.70);
+  camera.position.set(Math.sin(yaw) * Math.sin(pol) * cur.d, cur.ty + Math.cos(pol) * cur.d, Math.cos(yaw) * Math.sin(pol) * cur.d);
+  camera.lookAt(0, cur.ty, 0); camera.updateMatrixWorld();
+
+  // the three trail the viewer a little, then settle in front of them again
+  liftYaw += (yaw - liftYaw) * k(calm ? 60 : 3.4);
+  const fx = Math.sin(liftYaw), fz = Math.cos(liftYaw), flat = Math.max(1, Math.sin(pol) * cur.d);
+  const reach = Math.min(3.5, cur.d * .235), side = small ? .96 : 1.16;
+  const active = hover >= 0 ? hover : picked;
+
+  rows.forEach((r, i) => {
+    const on = i === active;
+    r.near += ((on ? 1 : 0) - r.near) * k(10);
+    const gapTo = active < 0 || on || rows[active].p.need ? 0 : Math.sign(active - i) * .052 * Math.exp(-(Math.abs(active - i) - 1) / 1.5);
+    r.part += (gapTo - r.part) * k(9);
+
+    if (r.p.need) {
+      const go = calm || clock > 2.0 + lifted.indexOf(r) * .22 ? 1 : 0;
+      r.liftV += ((go - r.lift) * 16 - r.liftV * 7.4) * dt; r.lift += r.liftV * dt;
+      if (calm) r.lift = 1;
+    }
+    const bob = r.p.need && !calm ? Math.sin(clock * .55 + i) * .016 * r.lift : 0;
+    const f = r.p.need ? reach * r.lift : r.near * Math.min(.7, cur.d * .06);
+    const s = r.p.need ? side * r.lift : 0;
+    const y0 = r.y + r.part, at = r.type.u.uAt.value;
+    // rise along the line of sight, so each name stays level with the place it left
+    at.set(fx * f + fz * s, mix(y0, camera.position.y, f / flat) + bob, fz * f - fx * s);
+    const em = r.em * (1 + .26 * r.lift * (r.p.need ? 1 : 0) + .16 * r.near);
+    r.type.u.uEm.value = em;
+    r.type.u.uGlow.value = Math.max(r.near, r.p.need ? .34 * r.lift : 0);
+
+    v.copy(at).applyMatrix4(camera.matrixWorldInverse); const depth = Math.max(.1, -v.z);
+    v.copy(at).project(camera);
+    const px = H / (2 * TAN * depth);
+    r.sx = (v.x + 1) * W / 2; r.sy = (1 - v.y) * H / 2;
+    r.hw = r.type.ratio * em * px / 2; r.hh = r.h * px * (r.p.need ? 1.2 : 1);
+    v.set(0, r.y, 0).project(camera); r.slotY = (1 - v.y) * H / 2;
+  });
+
+  const edge = small ? .80 : .98;
+  eras.forEach(o => { o.u.uShift.value = -edge - o.ratio * .135 / 2; });
+
+  const rx = Math.cos(yaw), rz = -Math.sin(yaw), glow = clamp(L.uReach.value, 0, 1);
+  lifted.forEach((r, n) => {
+    const a = r.type.u.uAt.value, back = r.type.ratio * r.type.u.uEm.value / 2 + .07, j = n * 6;
+    threadPos.set([0, r.y, 0, a.x - rx * back, a.y, a.z - rz * back], j);
+    const q = Math.max(0, r.lift) * glow * .16;
+    threadCol.set([q * .9, q, q, q * .16, q * .18, q * .18], j);
+  });
+  threadGeo.attributes.position.needsUpdate = true; threadGeo.attributes.color.needsUpdate = true;
+
+  placeNote();
+  renderer.render(scene, camera);
+}
+requestAnimationFrame(frame);
+
+}
+</script>
+</body>
+</html>

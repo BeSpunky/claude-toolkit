@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4a1620">
+<title>Maya & Jonah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Rosarivo:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#fff1e4;
+  --ivory-soft:#fbd9c6;
+  --rose:#ffab9b;
+  --gold:#ffd08c;
+  --wine:#3d0d18;
+  --ease:cubic-bezier(.22,.8,.24,1);
+  --serif:"Rosarivo","Iowan Old Style",Palatino,Georgia,serif;
+  --sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(ellipse 60% 75% at 50% 42%,#37101a 0%,#1f080f 55%,#14050a 100%);
+  color:var(--ivory);font:500 15px/1.4 var(--sans);
+  -webkit-font-smoothing:antialiased;
+}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:2px solid var(--ivory);outline-offset:4px;border-radius:12px}
+
+.phone{
+  position:relative;width:390px;height:844px;overflow:hidden;border-radius:46px;isolation:isolate;
+  display:flex;flex-direction:column;
+  background:
+    radial-gradient(circle 230px at 42% 14%,rgba(236,110,92,.62),transparent),
+    radial-gradient(circle 230px at 58% 14%,rgba(240,158,92,.5),transparent),
+    linear-gradient(#5c1d27,#702b2d 48%,#4a1620 74%,#22080f);
+}
+@media (max-width:430px){
+  .phone{width:100%;height:100vh;height:100dvh;border-radius:0}
+}
+.phone>canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+
+/* status bar */
+.bar{height:50px;flex:none;padding:17px 30px 0 36px;display:flex;justify-content:space-between;align-items:flex-start;font-weight:600;font-size:15.5px;line-height:20px}
+.bar svg{display:block;height:20px}
+
+/* the pair */
+.pair{flex:none;display:flex;justify-content:center;margin-top:28px}
+.disc{
+  position:relative;width:70px;height:70px;border-radius:50%;
+  transition:transform .9s var(--ease);
+}
+.disc svg{display:block;width:100%;height:100%;border-radius:50%}
+.disc+.disc{margin-left:-13px}
+.disc.felt{transform:scale(1.07)}
+.names{flex:none;text-align:center;margin-top:18px}
+.names h1{font:400 23px/1.25 var(--serif);letter-spacing:.005em}
+.names p{margin-top:3px;font-size:14.5px;color:var(--ivory-soft)}
+
+/* the space between */
+.stage{flex:1;min-height:0;position:relative}
+.view{
+  position:absolute;inset:0;padding:0 30px;display:flex;flex-direction:column;justify-content:center;
+  opacity:0;visibility:hidden;transform:translateY(12px);
+  transition:opacity .35s ease,transform .6s var(--ease),visibility 0s .35s;
+}
+.view.on{opacity:1;visibility:visible;transform:none;transition:opacity .6s ease .16s,transform .8s var(--ease) .16s,visibility 0s}
+
+.word{text-align:center}
+.word blockquote{font:400 29px/1.32 var(--serif);text-wrap:balance;text-shadow:0 0 26px rgba(74,18,28,.55)}
+.word p{margin-top:14px;font-size:14.5px;color:var(--ivory-soft)}
+
+.today{margin-top:36px}
+.today svg{display:block;width:100%;height:auto;overflow:visible}
+.today .cap{display:flex;justify-content:space-between;margin-top:10px;font-size:14px;color:var(--ivory-soft)}
+.today .cap span:last-child{color:var(--ivory)}
+.turn{transform-box:fill-box;transform-origin:center;animation:turn 3.6s ease-in-out infinite}
+@keyframes turn{50%{transform:scale(1.35);opacity:.55}}
+.landed{opacity:0;transform:scale(.2);transform-box:fill-box;transform-origin:center;transition:opacity .5s,transform 1s var(--ease)}
+.last{opacity:.42;transition:opacity 1s}
+.done .turn{animation:none;opacity:0}
+.done .landed{opacity:1;transform:none}
+.done .last{opacity:.9;stroke-dasharray:none}
+
+.view h2{font:400 27px/1.25 var(--serif);text-align:center;margin-bottom:16px}
+.row{
+  display:flex;width:100%;align-items:center;gap:16px;text-align:left;padding:15px 2px;
+  border-top:1px solid rgba(255,214,190,.2);
+}
+.row:first-of-type{border-top:0}
+.row i{flex:none;width:11px;height:11px;border-radius:50%;border:1.6px solid var(--gold);transition:background .4s,box-shadow .6s}
+.row:nth-of-type(odd) i{border-color:var(--rose)}
+.row.sent i{background:var(--ivory);border-color:var(--ivory);box-shadow:0 0 18px 5px rgba(255,190,140,.65)}
+.row b{display:block;font-weight:600;font-size:17px;line-height:1.3}
+.row small{display:block;font-size:14px;line-height:1.4;color:var(--ivory-soft)}
+.row:active b{color:var(--gold)}
+
+/* thumb zone */
+.invite{
+  flex:none;align-self:center;min-height:44px;padding:0 14px;display:flex;align-items:center;gap:9px;
+  font:italic 400 18.5px/1.3 var(--serif);color:var(--ivory);margin-bottom:8px;
+}
+.invite svg{width:17px;height:12px;transition:transform .5s var(--ease)}
+.invite:hover svg{transform:translateX(3px)}
+.invite.back{flex-direction:row-reverse}
+.invite.back svg{transform:scaleX(-1)}
+
+.reach{
+  flex:none;margin:0 24px;height:62px;border-radius:31px;color:var(--wine);
+  background:linear-gradient(96deg,#ffb3a2 4%,#ffc698 52%,#ffd894 98%);
+  font-weight:600;font-size:18.5px;letter-spacing:-.005em;
+  display:flex;align-items:center;justify-content:center;gap:13px;
+  box-shadow:0 6px 44px rgba(255,146,104,.34);
+  transition:transform .35s var(--ease),box-shadow .8s ease,filter .3s;
+}
+.reach:hover{filter:brightness(1.05)}
+.reach:active{transform:scale(.97)}
+.reach.go{box-shadow:0 4px 72px rgba(255,176,120,.7)}
+.reach:focus-visible{border-radius:31px}
+.reach svg{width:40px;height:20px;overflow:visible}
+.reach circle{fill:none;stroke:var(--wine);stroke-width:2.2;transition:transform .8s var(--ease),fill .5s}
+.reach .a{fill:var(--wine)}
+.reach.go .a{transform:translateX(5.5px)}
+.reach.go .b{transform:translateX(-5.5px)}
+.reach span{transition:opacity .22s}
+.reach.swap span{opacity:0}
+
+nav{flex:none;display:grid;grid-template-columns:repeat(3,1fr);padding:0 22px;margin-top:18px}
+nav button{
+  position:relative;height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+  font-size:14.5px;color:var(--ivory-soft);transition:color .3s;
+}
+nav svg{width:38px;height:26px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+nav .lit{fill:var(--gold);stroke:none;transition:transform .7s var(--ease)}
+nav button::before{
+  content:"";position:absolute;inset:-6px 6px;border-radius:50%;z-index:-1;opacity:0;transition:opacity .6s;
+  background:radial-gradient(closest-side,rgba(255,156,108,.42),rgba(255,140,100,.12) 60%,transparent);
+}
+nav button[aria-pressed=true]{color:var(--ivory);font-weight:600}
+nav button[aria-pressed=true]::before{opacity:1}
+nav button:hover{color:var(--ivory)}
+nav .give:hover .lit,nav .give[aria-pressed=true] .lit{transform:translateX(17px)}
+nav .play:hover .lit,nav .play[aria-pressed=true] .lit{transform:translate(8px,2px)}
+.home{flex:none;height:5px;width:136px;border-radius:3px;background:var(--ivory);opacity:.75;margin:16px auto 9px}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+@media (max-width:430px) and (max-height:780px){
+  .pair{margin-top:12px}.names{margin-top:12px}
+  .word blockquote{font-size:25px}.today{margin-top:22px}
+  .row{padding:10px 2px}nav{margin-top:8px}.home{margin-top:6px}
+}
+@media (max-width:430px) and (max-height:690px){.today{display:none}}
+@media (prefers-reduced-motion:reduce){
+  .turn{animation:none}
+  *{transition-duration:.01s!important;transition-delay:0s!important}
+}
+</style>
+</head>
+<body>
+<main class="phone" id="phone">
+  <canvas id="medium" aria-hidden="true"></canvas>
+  <canvas id="motes" aria-hidden="true"></canvas>
+
+  <div class="bar" aria-hidden="true">
+    <span>8:42</span>
+    <svg width="68" height="20" viewBox="0 0 68 20" fill="#fff1e4">
+      <rect x="0" y="11" width="3" height="4" rx="1"/><rect x="4.7" y="9" width="3" height="6" rx="1"/><rect x="9.4" y="6.6" width="3" height="8.4" rx="1"/><rect x="14.1" y="4" width="3" height="11" rx="1"/>
+      <path d="M22.5 8.2a10 10 0 0 1 13 0M25 11a6.2 6.2 0 0 1 8 0" fill="none" stroke="#fff1e4" stroke-width="1.9" stroke-linecap="round"/><circle cx="29" cy="13.9" r="1.5"/>
+      <rect x="41.6" y="4.1" width="22" height="11" rx="3.4" fill="none" stroke="#fff1e4" stroke-opacity=".55" stroke-width="1.1"/><rect x="43.3" y="5.8" width="14.5" height="7.6" rx="1.9"/><path d="M65 7.8v3.6c.9-.3 1.5-1 1.5-1.8S65.900 8.100 65 7.800Z" fill-opacity=".6"/>
+    </svg>
+  </div>
+
+  <div class="pair">
+    <div class="disc" id="maya" role="img" aria-label="Maya">
+      <svg viewBox="0 0 70 70">
+        <defs>
+          <radialGradient id="mb" cx=".74" cy=".24" r=".95"><stop offset="0" stop-color="#ffd2bd"/><stop offset=".42" stop-color="#ee9080"/><stop offset="1" stop-color="#a03a4a"/></radialGradient>
+          <linearGradient id="mh" x1=".9" y1="0" x2=".2" y2="1"><stop offset="0" stop-color="#a5434a"/><stop offset="1" stop-color="#571526"/></linearGradient>
+          <linearGradient id="mf" x1="1" y1=".1" x2="0" y2=".9"><stop offset="0" stop-color="#cf6f62"/><stop offset="1" stop-color="#8a3040"/></linearGradient>
+          <filter id="s1" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.5"/></filter>
+        </defs>
+        <rect width="70" height="70" fill="url(#mb)"/>
+        <g filter="url(#s1)">
+          <path d="M35 10C22 10 16 20 16.500 32 17 43 12 50 9 58L9 76H61V58C58 50 53 43 53.500 32 54 20 48 10 35 10Z" fill="url(#mh)"/>
+          <path d="M9 78C10 60 24 55 35 55S60 60 61 78Z" fill="#7a2537"/>
+          <ellipse cx="35.500" cy="33" rx="13" ry="16" fill="url(#mf)"/>
+        </g>
+        <text x="35" y="41" text-anchor="middle" font-family="Figtree,system-ui,sans-serif" font-weight="600" font-size="20" fill="#fff4ea">M</text>
+        <circle cx="35" cy="35" r="34" fill="none" stroke="#ffe3d3" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="disc" id="jonah" role="img" aria-label="Jonah">
+      <svg viewBox="0 0 70 70">
+        <defs>
+          <radialGradient id="jb" cx=".24" cy=".24" r=".98"><stop offset="0" stop-color="#ffe6bb"/><stop offset=".42" stop-color="#eeac6c"/><stop offset="1" stop-color="#a14f34"/></radialGradient>
+          <linearGradient id="jh" x1=".1" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#8f452e"/><stop offset="1" stop-color="#4b1a1b"/></linearGradient>
+          <linearGradient id="jf" x1="0" y1=".1" x2="1" y2=".9"><stop offset="0" stop-color="#c97a4d"/><stop offset="1" stop-color="#803a2c"/></linearGradient>
+        </defs>
+        <rect width="70" height="70" fill="url(#jb)"/>
+        <g filter="url(#s1)">
+          <path d="M5 78C6 60 21 54 35 54S64 60 65 78Z" fill="#6d2b26"/>
+          <rect x="28.500" y="44" width="13" height="14" fill="#7a3829"/>
+          <ellipse cx="35" cy="33.500" rx="13.500" ry="16" fill="url(#jf)"/>
+          <path d="M20.500 31C19 17 26 11 36 11 46 11 51.500 18 49.500 31 47 23 43 21.500 35 22 27 21.500 23 24 20.500 31Z" fill="url(#jh)"/>
+        </g>
+        <text x="35" y="41.500" text-anchor="middle" font-family="Figtree,system-ui,sans-serif" font-weight="600" font-size="20" fill="#fff4ea">J</text>
+        <circle cx="35" cy="35" r="34" fill="none" stroke="#ffeccd" stroke-width="2"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="names">
+    <h1>Maya &amp; Jonah</h1>
+    <p>Jonah is home, kettle on</p>
+  </div>
+
+  <div class="stage">
+    <section class="view on" data-view="home">
+      <div class="word">
+        <blockquote>Walked past our bakery. It still smells like that first Sunday.</blockquote>
+        <p>Jonah, 20 minutes ago</p>
+      </div>
+      <div class="today" id="today">
+        <svg viewBox="0 0 330 44" aria-hidden="true">
+          <defs>
+            <linearGradient id="tl" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="36"><stop offset="0" stop-color="#ffab9b"/><stop offset="1" stop-color="#ffd08c"/></linearGradient>
+            <radialGradient id="gr"><stop offset="0" stop-color="#ffb09c" stop-opacity=".7"/><stop offset=".45" stop-color="#ff9a84" stop-opacity=".18"/><stop offset="1" stop-color="#ff9a84" stop-opacity="0"/></radialGradient>
+            <radialGradient id="gg"><stop offset="0" stop-color="#ffd699" stop-opacity=".7"/><stop offset=".45" stop-color="#ffbe74" stop-opacity=".18"/><stop offset="1" stop-color="#ffbe74" stop-opacity="0"/></radialGradient>
+          </defs>
+          <g fill="none" stroke="url(#tl)" stroke-width="1.6" stroke-linecap="round">
+            <path opacity=".9" d="M7 8C32 8 32 36 57 36S90 8 122 8 146 36 170 36 200 8 228 8 247 36 268 36"/>
+            <path class="last" stroke-dasharray="1 6" d="M268 36C296 36 296 8 322 8"/>
+          </g>
+          <g fill="url(#gr)"><circle cx="7" cy="8" r="15"/><circle cx="122" cy="8" r="15"/><circle cx="228" cy="8" r="15"/></g>
+          <g fill="url(#gg)"><circle cx="57" cy="36" r="15"/><circle cx="170" cy="36" r="15"/><circle cx="268" cy="36" r="20"/></g>
+          <g fill="#ffd3c6"><circle cx="7" cy="8" r="4"/><circle cx="122" cy="8" r="4"/><circle cx="228" cy="8" r="4"/></g>
+          <g fill="#ffe4b6"><circle cx="57" cy="36" r="4"/><circle cx="170" cy="36" r="4"/><circle cx="268" cy="36" r="5"/></g>
+          <circle class="turn" cx="322" cy="8" r="5.500" fill="none" stroke="#ffc3b4" stroke-width="1.700"/>
+          <g class="landed"><circle cx="322" cy="8" r="22" fill="url(#gr)"/><circle cx="322" cy="8" r="5" fill="#fff1e4"/></g>
+        </svg>
+        <div class="cap"><span id="count">Six hellos today</span><span id="turn">Your turn</span></div>
+      </div>
+    </section>
+
+    <section class="view" data-view="give">
+      <h2>Something for Jonah</h2>
+      <button class="row" data-msg="Jonah has it"><i></i><span><b>A song for the morning</b><small>Plays when the alarm goes off</small></span></button>
+      <button class="row" data-msg="Jonah has it"><i></i><span><b>Your voice, ten seconds</b><small>Last one was on Sunday</small></span></button>
+      <button class="row" data-msg="Jonah has it"><i></i><span><b>A promise for Saturday</b><small>You are both free after four</small></span></button>
+    </section>
+
+    <section class="view" data-view="share">
+      <h2>From your day</h2>
+      <button class="row" data-msg="Jonah can see it"><i></i><span><b>The photo from lunch</b><small>Taken at 1:15, by the canal</small></span></button>
+      <button class="row" data-msg="Jonah can see it"><i></i><span><b>How you are feeling</b><small>Jonah said “tired, but good”</small></span></button>
+      <button class="row" data-msg="Jonah can see it"><i></i><span><b>One line for the diary</b><small>Day 1,284 is still blank</small></span></button>
+    </section>
+
+    <section class="view" data-view="play">
+      <h2>Tonight, together</h2>
+      <button class="row" data-msg="Jonah is invited"><i></i><span><b>Finish my sentence</b><small>Five minutes, no thinking</small></span></button>
+      <button class="row" data-msg="Jonah is invited"><i></i><span><b>Where was this?</b><small>Old photos, closest guess wins</small></span></button>
+      <button class="row" data-msg="Jonah is invited"><i></i><span><b>Two truths, one wish</b><small>Jonah won the last round</small></span></button>
+    </section>
+  </div>
+
+  <button class="invite" id="invite"><span>Tonight: a quick game?</span>
+    <svg viewBox="0 0 17 12" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h14.500M11 1.500 15.500 6 11 10.500"/></svg>
+  </button>
+
+  <button class="reach" id="reach" aria-label="Reach out to Jonah">
+    <svg viewBox="0 0 40 20" aria-hidden="true"><circle class="a" cx="9" cy="10" r="7.400"/><circle class="b" cx="31" cy="10" r="7.400"/></svg>
+    <span id="label">Reach out</span>
+  </button>
+
+  <nav aria-label="Main">
+    <button class="give" data-to="give" aria-pressed="false">
+      <svg viewBox="0 0 38 26" aria-hidden="true"><circle cx="25" cy="13" r="9.500"/><circle class="lit" cx="8" cy="13" r="4"/></svg>Give</button>
+    <button class="share" data-to="share" aria-pressed="false">
+      <svg viewBox="0 0 38 26" aria-hidden="true"><path class="lit" d="M19 5.360A9.500 9.500 0 0 1 19 20.640 9.500 9.500 0 0 1 19 5.360Z"/><circle cx="13.350" cy="13" r="9.500"/><circle cx="24.650" cy="13" r="9.500"/></svg>Share</button>
+    <button class="play" data-to="play" aria-pressed="false">
+      <svg viewBox="0 0 38 26" aria-hidden="true"><circle cx="7" cy="19" r="4.600"/><circle cx="31" cy="19" r="4.600"/><path d="M9 9.500Q19-1.500 29 9.500" stroke-dasharray=".1 4.200"/><circle class="lit" cx="19" cy="4" r="3.600"/></svg>Play</button>
+  </nav>
+  <div class="home" aria-hidden="true"></div>
+  <div class="sr" aria-live="polite" id="live"></div>
+</main>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const phone = $('#phone'), medium = $('#medium'), motesCv = $('#motes');
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+
+  /* ---------- geometry, read from the layout ---------- */
+  let W = 390, H = 844, A, B, R = 35, btn;
+  function measure() {
+    const p = phone.getBoundingClientRect();
+    W = p.width; H = p.height;
+    const at = el => { const r = el.getBoundingClientRect(); return { x: r.left - p.left + r.width / 2, y: r.top - p.top + r.height / 2, w: r.width }; };
+    A = at($('#maya')); B = at($('#jonah')); btn = at($('#reach'));
+    const d = Math.min(devicePixelRatio || 1, 2.5);
+    motesCv.width = W * d; motesCv.height = H * d;
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    medium.width = Math.round(W * .7); medium.height = Math.round(H * .7);
+    if (gl) gl.viewport(0, 0, medium.width, medium.height);
+  }
+
+  /* ---------- the medium ---------- */
+  const gl = medium.getContext('webgl', { antialias: false, alpha: false });
+  const ctx = motesCv.getContext('2d');
+  let U = null;
+  const glow = { pulse: 0, press: 0, tx: 195, ty: 420, touch: 0 };
+  if (gl) {
+    const vs = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+    const fs = `precision highp float;
+    uniform vec2 uRes,uSize,uA,uB,uBtn,uT;uniform float uTime,uPulse,uPress,uTouch;
+    float h(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
+    float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);
+      return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+    float fbm(vec2 p){float s=0.,a=.54;for(int i=0;i<4;i++){s+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.3;a*=.46;}return s;}
+    float fall(vec2 d,float r){return 1./(1.+dot(d,d)/(r*r));}
+    void main(){
+      vec2 p=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)/uRes*uSize;
+      float t=uTime,y=p.y/uSize.y;
+      vec2 q=vec2(fbm(p/250.+vec2(0.,-t*.022)),fbm(p/250.+vec2(5.2,1.3+t*.018)));
+      float f=fbm(p/vec2(190.,300.)+2.1*q+vec2(t*.012,-t*.02));
+      vec3 top=vec3(.36,.105,.135),mid=vec3(.47,.165,.16),low=vec3(.115,.03,.05);
+      vec3 c=mix(top,mid,smoothstep(.12,.46,y));
+      c=mix(c,low,smoothstep(.6,1.,y));
+      c*=.62+.78*f;
+      vec3 rose=vec3(1.,.40,.35),gold=vec3(1.,.60,.29);
+      /* light leaving each person, thinning with distance through the medium */
+      float la=fall(p-uA,78.),lb=fall(p-uB,78.);
+      c+=rose*la*(.20+.36*f);
+      c+=gold*lb*(.18+.34*f)*(1.+uPulse*1.1);
+      /* the two lights weaving down through the space, meeting at the button */
+      float s=clamp((p.y-uA.y)/(uBtn.y-uA.y),0.,1.);
+      float amp=mix(26.,118.,sin(s*3.14159))*(1.-.35*s);
+      float ph=s*6.1+.9+sin(t*.05)*.35;
+      float mx=uSize.x*.5+(q.x-.5)*170.;
+      float d1=p.x-(mx-amp*cos(ph-.9)),d2=p.x-(mx+amp*cos(ph-.9));
+      float along=smoothstep(0.,.14,s)*(1.-smoothstep(.93,1.,s));
+      float w=34.+40.*f;
+      c+=rose*along*.20*(exp(-abs(d1)/w)+.5*exp(-d1*d1/90.)*f);
+      c+=gold*along*.17*(exp(-abs(d2)/w)+.5*exp(-d2*d2/90.)*f);
+      /* fine folds, like light through warm silk */
+      float r=1.-abs(2.*fract(f*2.3+q.y)-1.);
+      c+=vec3(1.,.52,.36)*pow(r,7.)*.075*(1.-smoothstep(.62,.9,y));
+      /* pool around the button, and the touch */
+      vec2 b=p-uBtn;b.x=max(abs(b.x)-130.,0.);
+      c+=vec3(1.,.44,.29)*fall(b,46.)*(.17+.3*uPress);
+      c+=vec3(1.,.52,.34)*fall(p-uT,52.)*uTouch*.34;
+      vec2 e=(p/uSize-.5);c*=1.-.42*smoothstep(.32,.62,abs(e.x))*(.6+.4*y);
+      c=1.-exp(-1.28*c);
+      c+=(h(gl_FragCoord.xy+fract(t))-.5)/160.;
+      gl_FragColor=vec4(c,1.);
+    }`;
+    const mk = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    const pr = gl.createProgram();
+    gl.attachShader(pr, mk(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, mk(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(pr);
+    if (gl.getProgramParameter(pr, gl.LINK_STATUS)) {
+      gl.useProgram(pr);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const a = gl.getAttribLocation(pr, 'a');
+      gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+      U = {}; for (const k of ['uRes', 'uSize', 'uA', 'uB', 'uBtn', 'uT', 'uTime', 'uPulse', 'uPress', 'uTouch']) U[k] = gl.getUniformLocation(pr, k);
+    }
+  }
+  if (!U) medium.style.display = 'none';   /* the CSS gradient underneath takes over */
+
+  function drawMedium(t) {
+    if (!U) return;
+    gl.uniform2f(U.uRes, medium.width, medium.height); gl.uniform2f(U.uSize, W, H);
+    gl.uniform2f(U.uA, A.x, A.y); gl.uniform2f(U.uB, B.x, B.y); gl.uniform2f(U.uBtn, btn.x, btn.y);
+    gl.uniform2f(U.uT, glow.tx, glow.ty);
+    gl.uniform1f(U.uTime, t); gl.uniform1f(U.uPulse, glow.pulse); gl.uniform1f(U.uPress, glow.press); gl.uniform1f(U.uTouch, glow.touch);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  /* ---------- motes: a small bright core and a halo with real falloff ---------- */
+  function sprite(rgb, core, soft) {
+    const S = 128, c = document.createElement('canvas'); c.width = c.height = S;
+    const g = c.getContext('2d'), im = g.createImageData(S, S);
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+      const r = Math.hypot(x - 63.5, y - 63.5) / 63.5, i = (y * S + x) * 4;
+      if (r >= 1) continue;
+      const k = Math.exp(-(r * r) / (core * core));
+      const halo = soft / (1 + 38 * r * r) * (1 - r) * (1 - r);
+      for (let j = 0; j < 3; j++) im.data[i + j] = rgb[j] + (([255, 246, 232])[j] - rgb[j]) * Math.min(1, k * 1.1);
+      im.data[i + 3] = 255 * Math.min(1, k + halo);
+    }
+    g.putImageData(im, 0, 0); return c;
+  }
+  const ROSE = sprite([255, 146, 124], .1, .62), GOLD = sprite([255, 190, 108], .1, .62);
+  const ROSE_FAR = sprite([255, 132, 112], .42, .2), GOLD_FAR = sprite([255, 172, 96], .42, .2);
+
+  const motes = [], flights = [], drift = [];
+  function emit(from, age = 0, push = 1) {
+    const other = from === A ? B : A;
+    let a, x, y, tries = 0;
+    do {
+      a = rnd(0, Math.PI * 2);
+      x = from.x + Math.cos(a) * (R - 2); y = from.y + Math.sin(a) * (R - 2);
+    } while (Math.hypot(x - other.x, y - other.y) < R + 2 && ++tries < 12);
+    const v = rnd(9, 21) * push, near = Math.random();
+    const m = {
+      x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0, life: rnd(8, 15),
+      r: near > .86 ? rnd(19, 27) : rnd(8, 17), a: rnd(.55, 1), s: rnd(0, 99),
+      img: from === A ? ROSE : GOLD
+    };
+    for (let k = 0; k < age; k += .1) step(m, .1);
+    if (m.t < m.life) motes.push(m);
+  }
+  function step(m, dt) {
+    m.t += dt;
+    const fx = 11 * Math.sin(m.y / 58 + m.s * .13) + 6 * Math.sin(m.y / 23 + m.t * .3);
+    const fy = 8 * Math.cos(m.x / 52 + m.s * .11) + 9;
+    const k = 1 - Math.exp(-dt * .24);
+    m.vx += (fx - m.vx) * k; m.vy += (fy - m.vy) * k;
+    m.x += m.vx * dt; m.y += m.vy * dt;
+  }
+  function touchMote(x, y) {
+    motes.push({ x, y, vx: rnd(-9, 9), vy: rnd(-12, 6), t: 0, life: rnd(2.5, 5), r: rnd(7, 15), a: rnd(.4, .8), s: rnd(0, 99), img: Math.random() < .5 ? ROSE : GOLD });
+  }
+  function put(img, x, y, r, a) {
+    if (a <= .004) return;
+    ctx.globalAlpha = Math.min(1, a); ctx.drawImage(img, x - r, y - r, r * 2, r * 2);
+  }
+  let owed = 0, turnOf = 0;
+  function drawMotes(t, dt) {
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+    for (const d of drift) {
+      const y = ((d.y + t * d.v) % 1.1) * H - .05 * H, x = d.x * W + Math.sin(t * .09 + d.s) * 24;
+      put(d.img, x, y, d.r, d.a * (.7 + .3 * Math.sin(t * .4 + d.s)));
+    }
+    owed += dt * 10.5;
+    while (owed > 1) { owed--; emit(turnOf++ % 2 ? A : B); }
+    for (let i = motes.length - 1; i >= 0; i--) {
+      const m = motes[i]; step(m, dt);
+      if (m.t > m.life) { motes.splice(i, 1); continue; }
+      const u = m.t / m.life, env = Math.min(1, m.t / .7) * Math.pow(1 - u, 1.25);
+      put(m.img, m.x, m.y, m.r * (1 + u * .35), m.a * env * (.88 + .12 * Math.sin(m.t * 1.3 + m.s)));
+    }
+    for (let i = flights.length - 1; i >= 0; i--) {
+      const f = flights[i]; f.t += dt;
+      if (f.t < 0) continue;
+      const u = Math.min(1, f.t / f.d), e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2, v = 1 - e;
+      const x = v * v * f.x0 + 2 * v * e * f.cx + e * e * f.x1, y = v * v * f.y0 + 2 * v * e * f.cy + e * e * f.y1;
+      put(f.img, x, y, f.r, Math.min(1, u * 7) * f.a);
+      if (u >= 1) { flights.splice(i, 1); glow.want = Math.min(1, (glow.want || 0) + .06); if (Math.random() < .55) emit(B, 0, 1.7); }
+    }
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  }
+
+  /* ---------- loop ---------- */
+  let last = 0, clock = 40;
+  function frame(now) {
+    const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; clock += dt;
+    glow.want = Math.max(0, (glow.want || 0) - dt * .3);
+    glow.pulse += (glow.want - glow.pulse) * Math.min(1, dt * 4);
+    glow.press = Math.max(0, glow.press - dt * .55);
+    glow.touch = Math.max(0, glow.touch - dt * .8);
+    drawMedium(clock); drawMotes(clock, dt);
+    if (!still) requestAnimationFrame(frame);
+  }
+  measure();
+  for (let i = 0; i < 24; i++) drift.push({ x: Math.random(), y: Math.random() * 1.1, v: rnd(-.004, .004) + .0045, r: i % 3 ? rnd(6, 12) : rnd(16, 34), a: i % 3 ? rnd(.25, .5) : rnd(.07, .15), s: rnd(0, 99), img: i % 3 ? (i % 2 ? ROSE : GOLD) : (i % 2 ? ROSE_FAR : GOLD_FAR) });
+  for (let i = 0; i < 118; i++) emit(i % 2 ? A : B, i / 10.5);
+  if (still) { drawMedium(clock); drawMotes(clock, 0); } else requestAnimationFrame(frame);
+  addEventListener('resize', () => { measure(); if (still) { drawMedium(clock); drawMotes(clock, 0); } });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measure(); if (still) { drawMedium(clock); drawMotes(clock, 0); } });
+
+  /* ---------- reaching out ---------- */
+  const reach = $('#reach'), label = $('#label'), live = $('#live');
+  let timers = [];
+  const later = (f, ms) => timers.push(setTimeout(f, ms));
+  function say(text) {
+    reach.classList.add('swap');
+    later(() => { label.textContent = text; reach.classList.remove('swap'); }, 220);
+  }
+  function send(done, after) {
+    timers.forEach(clearTimeout); timers = [];
+    reach.classList.add('go'); glow.press = 1;
+    if (!still) for (let i = 0; i < 54; i++) {
+      const x0 = btn.x + rnd(-150, 150), side = x0 < btn.x ? -1 : 1;
+      flights.push({
+        x0, y0: btn.y - 26, x1: B.x + rnd(-16, 16), y1: B.y + rnd(-10, 20),
+        cx: btn.x + side * rnd(60, 210), cy: rnd(B.y + 130, btn.y - 130),
+        t: -rnd(0, .9), d: rnd(1.5, 2.3), r: rnd(9, 20), a: rnd(.5, 1), img: x0 < btn.x ? ROSE : GOLD
+      });
+    }
+    say('On its way');
+    later(() => {
+      $('#jonah').classList.add('felt'); say(done); live.textContent = done;
+      if (after) after();
+    }, still ? 500 : 2100);
+    later(() => $('#jonah').classList.remove('felt'), 3300);
+    later(() => { reach.classList.remove('go'); say('Reach out'); }, 5200);
+  }
+  reach.addEventListener('click', () => send('Jonah felt that', () => {
+    $('#today').classList.add('done');
+    $('#count').textContent = 'Seven hellos today'; $('#turn').textContent = 'Just now';
+  }));
+  document.querySelectorAll('.row').forEach(r => r.addEventListener('click', () => { r.classList.add('sent'); send(r.dataset.msg); }));
+
+  /* ---------- give, share, play ---------- */
+  const invite = $('#invite'), tabs = [...document.querySelectorAll('nav button')];
+  let view = 'home';
+  function show(v) {
+    view = v;
+    document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.dataset.view === v));
+    tabs.forEach(b => b.setAttribute('aria-pressed', b.dataset.to === v));
+    invite.classList.toggle('back', v !== 'home');
+    invite.firstElementChild.textContent = v === 'home' ? 'Tonight: a quick game?' : 'Back to the two of you';
+  }
+  tabs.forEach(b => b.addEventListener('click', () => show(view === b.dataset.to ? 'home' : b.dataset.to)));
+  invite.addEventListener('click', () => show(view === 'home' ? 'play' : 'home'));
+
+  /* the medium answers a finger */
+  let lastTouch = 0;
+  phone.addEventListener('pointermove', e => {
+    if (still) return;
+    const p = phone.getBoundingClientRect();
+    glow.tx = e.clientX - p.left; glow.ty = e.clientY - p.top; glow.touch = Math.min(1, glow.touch + .08);
+    if (e.timeStamp - lastTouch > 90 && motes.length < 190) { lastTouch = e.timeStamp; touchMote(glow.tx, glow.ty); }
+  });
+})();
+</script>
+</body>
+</html>

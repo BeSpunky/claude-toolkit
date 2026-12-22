@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fernway: how it ships</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#e3ebf0; --platform:#f5f8f9; --ink:#14293d; --quiet:#4d6275; --line:#9db0bf;
+  --shipped:#5f87ab; --shipped-on:#1f4d78; --waiting:#f5bb3d; --waiting-edge:#dd9f1c;
+  --stop:#bf3b26; --white:#fff;
+  --below:118px; --u:9px; --pitch:28px;
+  --settle:cubic-bezier(.22,.9,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--sky);-webkit-text-size-adjust:100%}
+body{font-family:Barlow,system-ui,sans-serif;color:var(--ink);line-height:1.4;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+ol,ul{list-style:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.cond{font-family:"Barlow Condensed","Arial Narrow",sans-serif}
+
+.product{font-weight:600;font-size:17px}
+h1{font-weight:600;font-size:clamp(46px,4vw,62px);line-height:1.04;letter-spacing:-.022em;margin-top:26px}
+h1 span{display:block}
+h1 .next{transition:color .4s}
+.held h1 .next{color:var(--stop)}
+.regular{font-size:22px;font-weight:500;margin-top:20px;letter-spacing:-.005em}
+.detail h2{display:none}
+.detail p{font-size:16px;color:var(--quiet);line-height:1.5}
+.detail strong{color:var(--ink);font-weight:600}
+
+/* the stack: one bar is one piece of work */
+.stack{display:block;flex:none}
+.fri .stack{--c:var(--shipped)}
+.fri button:hover .stack{--c:#40709b}
+.fri.on .stack{--c:var(--shipped-on)}
+.friday .stack{--c:#edcb83;transition:height .5s var(--settle),width .5s var(--settle),opacity .4s}
+.held .friday .stack{opacity:.28}
+.num{font-weight:600}
+.none b{font-weight:600;display:block}
+.none.failed{color:var(--stop)}
+.none{color:var(--quiet)}
+.last{font-weight:600}
+
+.gap{position:absolute;color:var(--quiet);font-size:14px;font-weight:500;white-space:nowrap}
+
+/* the pile */
+.sign{display:flex;align-items:center;gap:12px}
+.sign .total{font-size:60px;font-weight:600;line-height:.9;letter-spacing:-.03em}
+.sign .what{font-size:18px;font-weight:600;line-height:1.2}
+.sign small{display:block;font-size:14.5px;font-weight:400;color:var(--quiet)}
+.heap{position:relative;height:calc(var(--rows)*var(--pitch));transition:height .45s var(--settle)}
+.slip{position:absolute;width:calc(50% - 2px);height:calc(var(--pitch) - 3px);
+  background:var(--waiting);border-radius:3px;box-shadow:inset 0 -2px 0 var(--waiting-edge);
+  display:flex;align-items:center;gap:6px;padding:0 8px 1px;font-size:14.5px;font-weight:500;line-height:1;
+  translate:var(--j) 0;transition:translate .7s var(--settle),bottom .4s,height .4s;
+  animation:land .65s var(--settle) both;animation-delay:var(--d,0ms)}
+.slip span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.slip i{font-style:normal;color:#6a4a05}
+.held .slip{translate:0 0}
+@keyframes land{from{transform:translateY(var(--from));opacity:0}45%{opacity:1}to{transform:none;opacity:1}}
+
+/* the gate */
+.shaft{position:relative;overflow:hidden}
+.bar{position:absolute;inset:0;border-radius:3px;
+  background:repeating-linear-gradient(-45deg,var(--stop) 0 14px,#fbeeea 14px 24px);
+  border:2px solid var(--stop);transition:transform .75s cubic-bezier(.5,0,.2,1)}
+.held .bar{transform:none!important}
+
+.control{background:var(--ink);color:var(--white);border-radius:8px;padding:16px 18px 18px}
+.hold{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;font-size:18px;font-weight:600;min-height:44px}
+.control :focus-visible{outline-color:var(--waiting)}
+.knob{flex:none;width:60px;height:34px;border-radius:17px;background:#4a6277;position:relative;transition:background .3s}
+.knob::after{content:"";position:absolute;left:4px;top:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .35s var(--settle)}
+.held .knob{background:#e0573f}
+.held .knob::after{transform:translateX(26px)}
+.status{font-size:15px;line-height:1.42;color:#d3dfe8;margin-top:6px}
+.status b{color:#fff;font-weight:600}
+
+/* ───────── laptop: time runs left to right ───────── */
+@media (min-width:1080px){
+  main{position:relative;height:100vh;height:100svh;min-height:700px;padding:32px 48px 0;overflow:hidden}
+  main::before{content:"";position:absolute;inset:auto 0 0;height:var(--below);background:var(--platform)}
+  header,.detail{position:relative;max-width:48vw}
+  .detail{margin-top:8px;max-width:clamp(400px,35vw,520px)}
+  .track{position:absolute;inset:32px 48px 0;pointer-events:none;display:grid;
+    grid-template-columns:minmax(0,696fr) minmax(0,394fr) 16px minmax(0,224fr);grid-template-rows:minmax(0,1fr)}
+  .track button,.heap{pointer-events:auto}
+  .past{grid-column:1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+  .fri,.pile,.after{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:var(--below)}
+  .fri::after,.pile::after,.after::after{content:"";position:absolute;left:0;right:0;top:calc(100% - var(--below));height:3px;background:var(--ink)}
+  .fri.skip::after{background:repeating-linear-gradient(90deg,var(--line) 0 5px,transparent 5px 10px)}
+  .after::after{transition:opacity .4s;right:4%}
+  .held .after::after{background:repeating-linear-gradient(90deg,var(--line) 0 5px,transparent 5px 10px)}
+
+  .fri button{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%}
+  .stack{width:calc(100% - 10px);height:calc(var(--n)*var(--u));margin-bottom:2px;
+    background:repeating-linear-gradient(to top,var(--c) 0 calc(var(--u) - 2px),transparent calc(var(--u) - 2px) var(--u))}
+  .fri .stack{animation:rise .8s var(--settle) both;animation-delay:calc(var(--i)*55ms)}
+  @keyframes rise{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+  .num{font-size:15px;line-height:1.1;margin-bottom:7px}
+  .num b{display:block;font-size:19px;font-weight:600}
+  .last{font-size:15px;line-height:1.1;margin-bottom:7px;color:var(--shipped-on);order:-1}
+  .none{font-size:14.5px;line-height:1.18;padding:0 2px 9px}
+  .none b{margin-bottom:3px}
+  .date,.tick{position:absolute;top:calc(100% - var(--below) + 14px);text-align:center;font-size:15px;line-height:1.2;font-weight:600;white-space:nowrap}
+  .date{left:0;right:0}
+  .date em,.tick em{display:block;font-style:normal;font-weight:500;color:var(--quiet)}
+  .tick{transform:translateX(-50%);font-weight:500}
+  .tick::before{content:"";position:absolute;left:50%;top:-11px;height:7px;width:1.5px;background:var(--line)}
+  .tick.big{font-weight:600}
+  .tick.big::before{display:none}
+
+  .gap{top:calc(100% - var(--below) + 68px);height:20px;display:grid;place-items:center;border:solid var(--line);border-width:0 1px}
+  .gap::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line)}
+  .gap span{position:relative;background:var(--platform);padding:0 5px;line-height:20px}
+  .fri .gap{right:50%;width:calc(var(--g)*100%)}
+  .gap.long{color:var(--ink);font-weight:600}
+  .pile .gap{left:-7.36%;right:-8px}
+  .after .gap{left:-8px;right:26.8%}
+
+  .pile{padding-left:14px;padding-right:5px}
+  .sign{padding:0 0 16px 2px}
+  .heap{margin-bottom:0}
+  .slip{bottom:calc(var(--r)*var(--pitch));right:calc(var(--k)*50%);--from:-150px}
+
+  .gate{position:relative;padding-bottom:var(--below)}
+  .shaft{height:100%;border:solid var(--line);border-width:0 1.5px;background:rgba(255,255,255,.4)}
+  .bar{transform:translateY(-101%)}
+  .now{position:absolute;left:50%;transform:translateX(-50%);top:calc(100% - var(--below) + 7px);
+    background:var(--ink);color:#fff;border-radius:5px;padding:6px 10px 7px;text-align:center;font-size:15px;line-height:1.2;font-weight:500;white-space:nowrap}
+  .now b{display:block;font-weight:600}
+  .control{grid-column:3 / 5;grid-row:1;align-self:start;pointer-events:auto;position:relative;z-index:2}
+  .gate{grid-column:3;grid-row:1}
+  .pile{grid-column:2;grid-row:1}.past{grid-row:1}
+  .after{grid-column:4;grid-row:1}
+  .friday{position:absolute;left:73.2%;bottom:var(--below);width:130px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;text-align:center}
+  .friday .stack{width:48px}
+  .going{font-size:16px;line-height:1.18;font-weight:500;margin-bottom:9px;padding:0 6px}
+  .going b{display:block;font-weight:600;font-size:19px}
+  .friday .fdate{display:none}
+}
+@media (min-width:1080px) and (max-width:1340px){
+  .slip{font-size:13.5px;padding:0 6px 1px;gap:4px}
+  .control{padding:12px 14px 14px}.hold{font-size:16px;gap:8px}.knob{width:52px}.held .knob::after{transform:translateX(18px)}.status{font-size:14px}
+  .sign .total{font-size:50px}.sign .what{font-size:16px}
+}
+
+/* ───────── phone: now at the top, the past below ───────── */
+@media (max-width:1079px){
+  main{display:flex;flex-direction:column;padding:18px 20px 44px;max-width:620px;margin:0 auto}
+  .track,.after{display:contents}
+  h1{font-size:clamp(30px,8.6vw,48px);margin-top:14px}
+  .regular{font-size:18px;margin-top:10px}
+  header{order:0}.friday{order:1}.after .gap{order:2}.control{order:3}.gate{order:4}.pile{order:5}.detail{order:6}.past{order:7}
+  .tick{display:none}
+  .stack{height:24px;width:calc(var(--n)*5px);
+    background:repeating-linear-gradient(to right,var(--c) 0 3.5px,transparent 3.5px 5px)}
+  .friday{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin-top:22px;align-items:center}
+  .friday .fdate{font-weight:600;font-size:18px;grid-column:1;grid-row:1}
+  .going{grid-column:2;grid-row:1;font-size:17px;font-weight:500;text-align:right}
+  .going b{font-weight:600}
+  .friday .stack{grid-column:1 / 3;grid-row:2;max-width:100%}
+  .after .gap{position:relative;padding:4px 0 4px 18px;margin:4px 0;font-size:16px}
+  .after .gap::before{content:"";position:absolute;left:5px;top:0;bottom:0;width:3px;background:var(--ink)}
+  .held .after .gap::before{background:repeating-linear-gradient(var(--line) 0 4px,transparent 4px 8px)}
+  .control{padding:8px 16px 13px;border-radius:8px 8px 0 0}
+  .status{margin-top:0}
+  .gate{display:flex;flex-direction:column}
+  .shaft{height:16px;border:solid var(--line);border-width:0 0 1.5px;background:rgba(255,255,255,.5)}
+  .bar{transform:translateX(-101%)}
+  .now{order:2;font-size:16px;font-weight:500;color:var(--quiet);display:flex;gap:6px;margin-top:8px}
+  .now b{color:var(--ink);font-weight:600}
+  .pile{display:flex;flex-direction:column;margin-top:4px}
+  .sign{padding:4px 0 10px}
+  .sign .total{font-size:48px}
+  .sign .what{font-size:17px}
+  .slip{top:calc(var(--r)*var(--pitch));left:calc(var(--k)*50%);font-size:14px;--from:46px;padding:0 7px 1px}
+  .slip i{display:none}
+  .slip:nth-child(even){margin-left:2px}
+  .pile .gap{position:relative;padding-top:10px;font-size:16px}
+  .detail{margin-top:30px;padding-top:20px;border-top:3px solid var(--ink)}
+  .detail h2{display:block;font-size:22px;font-weight:600;letter-spacing:-.01em;margin-bottom:6px}
+  .detail p{min-height:72px}
+  .past{display:flex;flex-direction:column-reverse;margin-top:12px}
+  .fri{position:relative;height:48px}
+  .fri button{display:flex;align-items:center;gap:8px;width:100%;height:100%;padding-left:58px}
+  .date{width:50px;flex:none;font-size:16px;line-height:1.1;font-weight:600;order:-2}
+  .date em{display:block;font-style:normal;font-weight:500;color:var(--quiet);font-size:15px}
+  .num{font-size:15.5px;order:2;white-space:nowrap}
+  .num b{font-weight:600}
+  .last{font-size:15.5px;order:3;color:var(--shipped-on);white-space:nowrap}
+  .none{font-size:15.5px;line-height:1.2}
+  .fri .gap{left:0;top:50%;height:calc(var(--g)*100%);width:50px;display:flex;align-items:center;pointer-events:none;border:solid var(--line);border-width:1px 0 0 0;border-image:linear-gradient(90deg,var(--line) 9px,transparent 9px) 1}
+  .fri .gap::before{content:"";position:absolute;left:4px;top:0;bottom:0;width:1px;background:var(--line)}
+  .fri .gap span{position:relative;padding-left:11px;font-size:14px}
+  .gap.long{color:var(--ink);font-weight:600}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<main id="view">
+  <header>
+    <p class="product">Fernway</p>
+    <h1><span>Shipped 5 days ago.</span><span class="next" id="next">Ships again in 2 days.</span></h1>
+    <p class="regular">10 of the last 12 Fridays had a release.</p>
+  </header>
+
+  <section class="detail">
+    <h2>The last 12 Fridays</h2>
+    <p id="detail"></p>
+  </section>
+
+  <div class="track">
+    <ol class="past cond" id="past" aria-label="The last 12 Fridays, oldest first"></ol>
+
+    <section class="pile" aria-label="Work waiting to go out">
+      <div class="sign">
+        <div class="total" id="total">23</div>
+        <div class="what">pieces of work waiting<small id="since">Landed since the last release</small></div>
+      </div>
+      <ul class="heap cond" id="heap"></ul>
+      <div class="tick cond" style="left:14.5%">Sat<em>10 Oct</em></div>
+      <div class="tick cond" style="left:36.3%">Sun<em>11 Oct</em></div>
+      <div class="tick cond" style="left:58.1%">Mon<em>12 Oct</em></div>
+      <div class="tick cond" style="left:79.5%">Tue<em>13 Oct</em></div>
+      <div class="gap cond"><span>5 days since the last release</span></div>
+    </section>
+
+    <div class="gate">
+      <div class="shaft"><div class="bar"></div></div>
+      <div class="now cond"><b>Now</b>Wed 14 Oct</div>
+    </div>
+
+    <section class="after" aria-label="Next release">
+      <div class="friday cond">
+        <div class="fdate">Fri 16 Oct, 16:00</div>
+        <div class="going" id="going"></div>
+        <span class="stack" id="ghost" style="--n:23"></span>
+      </div>
+      <div class="tick cond" style="left:36.5%">Thu<em>15 Oct</em></div>
+      <div class="tick big cond" style="left:73.2%">Fri<em>16 Oct</em></div>
+      <div class="gap cond"><span>2 days to go</span></div>
+    </section>
+
+    <div class="control">
+      <button class="hold" id="hold" role="switch" aria-checked="false"><span>Hold the release</span><span class="knob"></span></button>
+      <p class="status" id="status" aria-live="polite"></p>
+    </div>
+  </div>
+</main>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var view = $('view'), heap = $('heap');
+
+  // g: weeks since the release before this one
+  var fridays = [
+    {d:'24 Jul', full:'Friday 24 July', t:'16:02', n:14, w:['Trip cover photos','Shorter sign-up']},
+    {d:'31 Jul', full:'Friday 31 July', t:'16:05', n:17, g:1, w:['Shared budgets','Stop reordering']},
+    {d:'7 Aug',  full:'Friday 7 August', t:'16:01', n:9, g:1, w:['Bus routes in Lisbon','Fix blank receipts']},
+    {d:'14 Aug', full:'Friday 14 August', skip:'Nothing landed', more:'Nothing landed that week, so there was nothing to send.'},
+    {d:'21 Aug', full:'Friday 21 August', t:'16:03', n:12, g:2, w:['Flight delay alerts','Bigger map labels']},
+    {d:'28 Aug', full:'Friday 28 August', t:'16:02', n:18, g:1, w:['Trip copies','Fix lost bookmarks']},
+    {d:'4 Sep',  full:'Friday 4 September', t:'16:08', n:16, g:1, w:['Museum opening hours','Quicker first load']},
+    {d:'11 Sep', full:'Friday 11 September', t:'16:01', n:21, g:1, w:['Guest travellers','Walking times']},
+    {d:'18 Sep', full:'Friday 18 September', skip:'Couldn’t go out: checks failed', bad:true, more:'Couldn’t go out: checks failed. The work went out a week later, on 25 September.'},
+    {d:'25 Sep', full:'Friday 25 September', t:'16:04', n:31, g:2, w:['Expense splitting','Faster day view']},
+    {d:'2 Oct',  full:'Friday 2 October', t:'16:02', n:15, g:1, w:['Night train search','Fix repeated alerts']},
+    {d:'9 Oct',  full:'Friday 9 October', t:'16:03', n:19, g:1, w:['Trip timeline','Saved places']}
+  ];
+
+  var waiting = [
+    ['Faster trip search','Sat'],['Share a trip by link','Sat'],['Currency picker','Sun'],
+    ['Fix double booking email','Mon'],['Dark mode for maps','Mon'],['Ferry times in day view','Mon'],
+    ['Undo for deleted stops','Mon'],['Fix flight time zones','Mon'],['Photo notes on stops','Mon'],
+    ['Packing list templates','Mon'],['Smaller app download','Mon'],
+    ['Fix map pin overlap','Tue'],['Weather on each day','Tue'],['Calendar sync retry','Tue'],
+    ['Clearer budget totals','Tue'],['Drag stops between days','Tue'],['Fix login on old phones','Tue'],
+    ['Train seat reminders','Tue'],['Print a day plan','Tue'],
+    ['Hotel check-in times','Wed'],['Fix slow photo upload','Wed'],['Group chat mentions','Wed'],
+    ['Better address lookup','Wed']
+  ];
+  var arriving = ['Passport expiry nudge','Fix cut-off captions','Tram stops on maps','Trip archive',
+    'Rename a shared trip','Fix wrong tax total','Car hire details','Quieter alerts at night',
+    'Sort places by distance','Fix stuck refresh','Travel time warnings','Emoji on day titles',
+    'Export costs to a sheet','Fix missing gate info','Larger tap targets','Trip countdown',
+    'Restaurant bookings','Fix swapped addresses'];
+
+  /* past */
+  var pinned = fridays.length - 1, items = [];
+  function show(i){
+    var f = fridays[i];
+    $('detail').innerHTML = '<strong>' + f.full + (f.skip ? '. No release.</strong> ' + f.more
+      : ', ' + f.t + '.</strong> ' + f.n + ' pieces of work went out, including “' + f.w[0] + '” and “' + f.w[1] + '”.');
+    items.forEach(function(li, k){ li.classList.toggle('on', k === i); });
+  }
+  fridays.forEach(function(f, i){
+    var li = document.createElement('li');
+    li.className = 'fri' + (f.skip ? ' skip' : '');
+    li.style.setProperty('--i', i);
+    var h = '<button type="button">';
+    if (f.skip) h += '<span class="none' + (f.bad ? ' failed' : '') + '"><b>No release</b>' + f.skip + '</span>';
+    else {
+      if (i === fridays.length - 1) h += '<span class="last">Last release</span>';
+      h += '<span class="num"><b>' + f.n + '</b> pieces</span><span class="stack" style="--n:' + f.n + '"></span>';
+    }
+    h += '<span class="date">Fri<em>' + f.d + '</em></span></button>';
+    if (f.g) h += '<div class="gap' + (f.g > 1 ? ' long' : '') + '" style="--g:' + f.g + '"><span>' + f.g * 7 + ' days</span></div>';
+    li.innerHTML = h;
+    var b = li.firstChild;
+    b.addEventListener('pointerenter', function(e){ if (e.pointerType === 'mouse') show(i); });
+    b.addEventListener('pointerleave', function(){ show(pinned); });
+    b.addEventListener('focus', function(){ pinned = i; show(i); });
+    b.addEventListener('click', function(){ pinned = i; show(i); });
+    $('past').appendChild(li);
+    items.push(li);
+  });
+  show(pinned);
+
+  /* pile */
+  var count = 0, held = false, timer = null;
+  function add(title, day, delay){
+    var li = document.createElement('li');
+    li.className = 'slip';
+    li.title = title + ', landed ' + day;
+    li.style.setProperty('--r', Math.floor(count / 2));
+    li.style.setProperty('--k', count % 2);
+    li.style.setProperty('--j', (-((count * 7) % 5)) + 'px');
+    li.style.setProperty('--d', delay + 'ms');
+    li.innerHTML = '<span>' + title + '</span><i>' + day + '</i>';
+    heap.appendChild(li);
+    count++;
+  }
+  function measure(){
+    var rows = Math.ceil(count / 2), root = document.documentElement.style;
+    heap.style.setProperty('--rows', rows);
+    if (window.innerWidth >= 1080){
+      var ground = Math.max(700, window.innerHeight) - 118;
+      root.setProperty('--pitch', Math.min(28, Math.floor((ground - 120) / rows)) + 'px');
+      root.setProperty('--u', Math.max(6, Math.min(10, Math.floor((ground - 330) / 41))) + 'px');
+    } else root.setProperty('--pitch', '28px');
+  }
+  function say(){
+    $('total').textContent = count;
+    $('ghost').style.setProperty('--n', count);
+    $('next').textContent = held ? 'Next one is on hold.' : 'Ships again in 2 days.';
+    $('going').innerHTML = held ? '<b>No release</b> while shut' : '<b>' + count + ' pieces</b> go out at 16:00';
+    $('since').textContent = held
+      ? (arriving.length ? 'Still landing (shown sped up)' : 'Held behind the gate')
+      : 'Landed since the last release';
+    var s = held ? '<b>The gate is shut.</b> Work keeps landing, but nothing goes out until you lift the hold.'
+      : '<b>The gate is open.</b> ' + count + ' pieces go out this Friday, 16 October, at 16:00.';
+    if ($('status').innerHTML !== s) $('status').innerHTML = s;
+  }
+  waiting.forEach(function(p, i){ add(p[0], p[1], 500 + i * 45); });
+  measure(); say();
+  window.addEventListener('resize', measure);
+
+  function arrive(){
+    if (!held || !arriving.length) return;
+    add(arriving.shift(), 'Wed', 0);
+    measure(); say();
+    timer = setTimeout(arrive, 2300);
+  }
+  $('hold').addEventListener('click', function(){
+    held = !held;
+    view.classList.toggle('held', held);
+    this.setAttribute('aria-checked', held);
+    clearTimeout(timer);
+    say();
+    if (held) timer = setTimeout(arrive, 1300);
+  });
+})();
+</script>
+</body>
+</html>

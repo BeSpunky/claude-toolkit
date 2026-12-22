@@ -1,0 +1,118 @@
+{
+ "unknownPicks": 0,
+ "invalidPicks": 0,
+ "overall": {
+  "pairs": 21,
+  "judged": 21,
+  "win": 14,
+  "tie": 1,
+  "loss": 6,
+  "unjudged": 0,
+  "winRate": 0.7,
+  "ci95": [
+   0.48,
+   0.85
+  ],
+  "verdict": "inconclusive"
+ },
+ "tasks": {
+  "v-cloud-plane": {
+   "pairs": 3,
+   "judged": 3,
+   "win": 3,
+   "tie": 0,
+   "loss": 0,
+   "unjudged": 0,
+   "winRate": 1,
+   "ci95": [
+    0.44,
+    1
+   ],
+   "verdict": "inconclusive"
+  },
+  "v-coupon-drag": {
+   "pairs": 3,
+   "judged": 3,
+   "win": 0,
+   "tie": 0,
+   "loss": 3,
+   "unjudged": 0,
+   "winRate": 0,
+   "ci95": [
+    0,
+    0.56
+   ],
+   "verdict": "inconclusive"
+  },
+  "v-crane-icon": {
+   "pairs": 3,
+   "judged": 3,
+   "win": 2,
+   "tie": 0,
+   "loss": 1,
+   "unjudged": 0,
+   "winRate": 0.67,
+   "ci95": [
+    0.21,
+    0.94
+   ],
+   "verdict": "inconclusive"
+  },
+  "v-light-axis": {
+   "pairs": 3,
+   "judged": 3,
+   "win": 1,
+   "tie": 0,
+   "loss": 2,
+   "unjudged": 0,
+   "winRate": 0.33,
+   "ci95": [
+    0.06,
+    0.79
+   ],
+   "verdict": "inconclusive"
+  },
+  "v-rose-home": {
+   "pairs": 3,
+   "judged": 3,
+   "win": 3,
+   "tie": 0,
+   "loss": 0,
+   "unjudged": 0,
+   "winRate": 1,
+   "ci95": [
+    0.44,
+    1
+   ],
+   "verdict": "inconclusive"
+  },
+  "v-ship-rhythm": {
+   "pairs": 3,
+   "judged": 3,
+   "win": 3,
+   "tie": 0,
+   "loss": 0,
+   "unjudged": 0,
+   "winRate": 1,
+   "ci95": [
+    0.44,
+    1
+   ],
+   "verdict": "inconclusive"
+  },
+  "v-soft-light": {
+   "pairs": 3,
+   "judged": 3,
+   "win": 2,
+   "tie": 1,
+   "loss": 0,
+   "unjudged": 0,
+   "winRate": 1,
+   "ci95": [
+    0.34,
+    1
+   ],
+   "verdict": "inconclusive"
+  }
+ }
+}

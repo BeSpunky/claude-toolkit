@@ -36,3 +36,7 @@ Told that fresh Opus 5.5 mocks are impossible, the user answered: "New versus ol
 - A headless render of the new mocks is running; its facts go beside the picks.
 - Next: when the user says the picks are done, `db_list` picks → `picks.jsonl` → `challenge-report.mjs`, then one routing proposal covering both tests.
 - Headless render of the 21 new mocks done (`bench/craft-mocks.json`): no errors, blank pages, failed loads or phone overflow. Frame rates are software rendering; the user is not told them before picking.
+
+## Picks in, proposal drafted (2026-12-22)
+
+The user: "Picks are done". 14 wins, 6 losses, 1 tie for Opus 5.6 (`bench/RESULTS-mocks.md`). The update to the `model-routing` skill is drafted on this branch: the mapping moves to 5.6, no kind changes tier or effort, and the open question is harder reviews on Sonnet. It waits for the user's approval, then the bump and landing. The runbook now covers a moved alias.
