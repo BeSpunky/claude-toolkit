@@ -196,3 +196,13 @@ The dogfood (~45 min each) and integration are mine, not counted as agents.
 2. **Item 6a:** the manifest route (a change to Zanshin's safeguard design) or the script rewrite?
 3. **Item 2:** projects with no firewall get one on their next upgrade, and their lint may go red: fine as the default?
 4. **Item 5:** confirm the gate: if the container's git is older than 2.48, item 5 waits for R2's pinned git.
+
+## Answers so far
+
+- **Q2 (6a), the coordinator's call 72 (2026-12-22):** the manifest. "It is the same 'declare, don't parse' rule as item 3."
+  Zanshin's safeguard-recognition design will read `.devcontainer/house.runs.json` for the house-generated scripts; the
+  coordinator records that change on Zanshin's side.
+- **Q4 (5), call 72:** the gate stands. Zanshin's container runs git 2.56 and its host 2.53, so item 5 is not held for Zanshin.
+  The gate stays for other consumers.
+- **Pending with Shy, through the coordinator:** the budget, Q1 (updater off for every project) and Q3 (firewall by default).
+  All code held until relayed.
