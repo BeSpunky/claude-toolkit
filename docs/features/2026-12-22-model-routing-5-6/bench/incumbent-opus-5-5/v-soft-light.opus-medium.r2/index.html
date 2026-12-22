@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zanshin · presence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2d2620; --ink-soft:#7a6d60; --card:rgba(255,250,241,.74); --card-line:rgba(70,50,30,.10);
+    --pressed:rgba(255,255,255,.92); --shadow:0 14px 34px -16px rgba(70,46,20,.32), 0 2px 6px -2px rgba(70,46,20,.10);
+    --paper:#efe5d3;
+  }
+  html.dusk{
+    --ink:#f1ebf4; --ink-soft:#b2a9c2; --card:rgba(38,35,54,.66); --card-line:rgba(255,255,255,.08);
+    --pressed:rgba(255,255,255,.13); --shadow:0 14px 34px -16px rgba(0,0,0,.6), 0 2px 6px -2px rgba(0,0,0,.3);
+    --paper:#2b2939;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);transition:background-color 1.2s ease}
+  body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;transition:color .8s ease}
+  #scene{position:fixed;inset:0;width:100%;height:100%;display:block}
+  #scene .ls{mix-blend-mode:screen}
+  #scene .ll{mix-blend-mode:soft-light}
+  .grain{position:fixed;inset:0;pointer-events:none;opacity:.11;mix-blend-mode:multiply;background-size:220px 220px;transition:opacity 1.2s}
+  html.dusk .grain{opacity:.16;mix-blend-mode:soft-light}
+  .vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 95% at 50% 44%,transparent 52%,rgba(96,68,38,.16) 100%);transition:opacity 1.2s}
+  .vignette.night{background:radial-gradient(120% 95% at 50% 44%,transparent 40%,rgba(12,10,26,.55) 100%);opacity:0}
+  html.dusk .vignette.night{opacity:1}
+  html.dusk .vignette.day{opacity:0}
+
+  .brand{position:fixed;top:30px;left:34px;pointer-events:none}
+  .brand h1{margin:0;font-family:Fraunces,Georgia,serif;font-weight:500;font-size:27px;letter-spacing:.005em;line-height:1}
+  .brand p{margin:7px 0 0;font-size:13px;color:var(--ink-soft);letter-spacing:.01em}
+
+  .mode{position:fixed;top:26px;right:30px;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;
+        background:var(--card);border:1px solid var(--card-line);box-shadow:var(--shadow);
+        -webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15)}
+  .mode button{appearance:none;border:0;background:transparent;color:var(--ink-soft);font:500 13px Inter,sans-serif;
+        display:flex;align-items:center;gap:7px;padding:7px 13px 7px 10px;border-radius:999px;cursor:pointer;transition:background .4s,color .4s}
+  .mode button svg{width:15px;height:15px}
+  .mode button[aria-pressed="true"]{background:var(--pressed);color:var(--ink)}
+
+  .dock{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:14px}
+  .caption{font-size:14px;color:var(--ink-soft);text-align:center;min-height:20px;transition:opacity .35s ease;max-width:520px;line-height:1.4}
+  .caption b{font-weight:500;color:var(--ink)}
+  .states{display:flex;gap:3px;padding:5px;border-radius:999px;background:var(--card);border:1px solid var(--card-line);box-shadow:var(--shadow);
+        -webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15)}
+  .states button{appearance:none;border:0;background:transparent;color:var(--ink-soft);font:500 14px Inter,sans-serif;white-space:nowrap;
+        display:flex;align-items:center;gap:9px;padding:11px 19px 11px 15px;border-radius:999px;cursor:pointer;transition:background .45s,color .45s,box-shadow .45s}
+  .states button:hover{color:var(--ink)}
+  .states button:focus-visible,.mode button:focus-visible{outline:2px solid color-mix(in srgb,var(--ink) 40%,transparent);outline-offset:2px}
+  .states .dot{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent);flex:none}
+  .states button[aria-pressed="true"]{background:var(--pressed);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 14px -8px rgba(60,40,20,.35)}
+
+  .chip{position:fixed;right:30px;bottom:30px;display:flex;align-items:center;gap:11px;padding:7px 16px 7px 7px;border-radius:18px;
+        background:var(--card);border:1px solid var(--card-line);box-shadow:var(--shadow);
+        -webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15)}
+  .chip svg{width:40px;height:40px;display:block;overflow:visible}
+  .chip .t1{font-size:13px;font-weight:600;line-height:1.2}
+  .chip .t2{font-size:12px;color:var(--ink-soft);line-height:1.3;margin-top:1px;transition:opacity .35s}
+
+  @media (max-width:720px){
+    .brand{top:20px;left:20px}
+    .brand h1{font-size:23px}
+    .brand p{font-size:12px;margin-top:6px}
+    .mode{top:16px;right:16px}
+    .mode button span{display:none}
+    .mode button{padding:8px 10px}
+    .chip{right:16px;top:66px;bottom:auto;padding:6px 13px 6px 6px;border-radius:16px}
+    .dock{left:14px;right:14px;transform:none;bottom:max(16px,env(safe-area-inset-bottom));gap:12px}
+    .caption{font-size:13px;padding:0 8px}
+    .states{display:grid;grid-template-columns:1fr 1fr;border-radius:22px;width:100%}
+    .states button{justify-content:center;border-radius:17px;padding:12px 10px}
+  }
+  @media (prefers-reduced-motion:reduce){ .caption,.chip .t2{transition:none} }
+</style>
+</head>
+<body>
+<svg id="scene" xmlns="http://www.w3.org/2000/svg" aria-label="A miniature town on paper with Zanshin's light floating above the central lawn" role="img"></svg>
+<div class="grain" id="grain"></div>
+<div class="vignette day"></div>
+<div class="vignette night"></div>
+
+<header class="brand">
+  <h1>Zanshin</h1>
+  <p>Still working, after you leave.</p>
+</header>
+
+<div class="mode" role="group" aria-label="Time of day">
+  <button type="button" id="dayBtn" aria-pressed="true" aria-label="Day">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg><span>Day</span>
+  </button>
+  <button type="button" id="duskBtn" aria-pressed="false" aria-label="Dusk">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M13.2 10.1A5.6 5.6 0 0 1 5.9 2.8a5.6 5.6 0 1 0 7.3 7.3Z"/></svg><span>Dusk</span>
+  </button>
+</div>
+
+<div class="chip" aria-live="polite">
+  <svg id="chipLight" viewBox="-20 -20 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+  <div><div class="t1">Zanshin</div><div class="t2" id="chipText">All quiet</div></div>
+</div>
+
+<div class="dock">
+  <div class="caption" id="caption"></div>
+  <div class="states" role="group" aria-label="Zanshin state">
+    <button type="button" data-state="calm" aria-pressed="true" style="--c:#efcf9b"><i class="dot"></i>Calm</button>
+    <button type="button" data-state="work" aria-pressed="false" style="--c:#eba04a"><i class="dot"></i>At work</button>
+    <button type="button" data-state="needs" aria-pressed="false" style="--c:#ec8b72"><i class="dot"></i>Needs you</button>
+    <button type="button" data-state="offline" aria-pressed="false" style="--c:#98a8ba"><i class="dot"></i>Can't reach</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const NS = "http://www.w3.org/2000/svg";
+  const E = (tag, attrs, parent) => {
+    const e = document.createElementNS(NS, tag);
+    if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  };
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- small maths ---------- */
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const mix = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
+  const mul = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const rgb = c => `rgb(${clamp(c[0], 0, 255) | 0},${clamp(c[1], 0, 255) | 0},${clamp(c[2], 0, 255) | 0})`;
+  const norm = v => { const l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; };
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  function seeded(seed) {
+    return () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  const rnd = seeded(20261214);
+  const rr = (a, b) => a + (b - a) * rnd();
+  const pick = arr => arr[Math.floor(rnd() * arr.length)];
+
+  /* ---------- projection: a slightly-from-above axonometric ---------- */
+  const ROT = -28 * Math.PI / 180, cR = Math.cos(ROT), sR = Math.sin(ROT);
+  const T = 0.56, H = 0.83;
+  const P = (x, y, z) => { const xr = x * cR - z * sR, zr = x * sR + z * cR; return [xr, zr * T - y * H, zr]; };
+  const facing = n => n[1] * T + (n[0] * sR + n[2] * cR) * H;
+  const ptsStr = a => a.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+  function hull(points) {
+    const p = points.map(q => [q[0], q[1]]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lo = [], up = [];
+    for (const q of p) { while (lo.length >= 2 && cross(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
+    for (let i = p.length - 1; i >= 0; i--) { const q = p[i]; while (up.length >= 2 && cross(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
+    up.pop(); lo.pop(); return lo.concat(up);
+  }
+
+  const SUN = norm([-0.55, 0.8, -0.35]);
+  const LP = [0, 150, 0];                 // where the light floats
+  const LS = P(LP[0], LP[1], LP[2]);      // ... on screen
+  const lambert = (c, n) => {
+    const d = norm([LP[0] - c[0], LP[1] - c[1], LP[2] - c[2]]);
+    return Math.max(0, (dot(n, d) + 0.3) / 1.3);
+  };
+
+  /* ---------- palettes: day and dusk, everything lerped between ---------- */
+  const DUSK_TINT = [62, 58, 92];
+  const duskOf = (c, a = 0.6) => mul(mix(c, DUSK_TINT, a), 0.92);
+  const shadeDay = n => 0.74 + 0.3 * Math.max(0, dot(n, SUN));
+  const shadeDusk = n => 0.84 + 0.14 * Math.max(0, dot(n, SUN));
+  const COL = {
+    paper: [[239, 229, 211], [43, 41, 57]],
+    road: [[226, 214, 192], [72, 68, 92]],
+    roadLine: [[240, 232, 216], [92, 88, 114]],
+    lot: [[236, 226, 207], [84, 80, 104]],
+    edge: [[214, 198, 170], [56, 53, 74]],
+    lawn: [[183, 196, 148], [76, 90, 84]],
+    lawn2: [[175, 190, 140], [72, 86, 80]],
+    path: [[240, 231, 212], [96, 92, 116]],
+    shade: [[96, 72, 48], [16, 14, 30]],
+    tree: [[128, 154, 100], [62, 80, 76]],
+    treeHi: [[156, 180, 118], [76, 96, 88]],
+    trunk: [[132, 104, 78], [58, 52, 66]],
+  };
+  const HOUSES = [[242, 232, 214], [228, 186, 158], [206, 214, 186], [204, 212, 218], [236, 214, 172], [232, 200, 190], [246, 238, 224], [218, 204, 186]];
+
+  const paintables = [];
+  const paint = (el, attr, day, dusk) => { paintables.push({ el, attr, day, dusk }); };
+
+  /* ---------- the scene svg ---------- */
+  const svg = document.getElementById("scene");
+  const defs = E("defs", null, svg);
+
+  // light gradients: stop opacities are rewritten every frame (cheap: tens of stops, not hundreds of shapes)
+  const gradStops = {};
+  function lightGradient(id, attrs, n, fn) {
+    const g = E("radialGradient", Object.assign({ id }, attrs), defs);
+    const stops = [];
+    for (let i = 0; i <= n; i++) {
+      const f = i / n;
+      const s = E("stop", { offset: f.toFixed(4), "stop-color": "currentColor", "stop-opacity": 0 }, g);
+      stops.push({ el: s, v: fn(f), last: -1 });
+    }
+    gradStops[id] = stops;
+  }
+  const taper = f => (1 - f * f) * (1 - f * f);
+  // light reaching faces: screen-space falloff (squashed like the ground), lambert is per face
+  const FR = 980;
+  const faceFall = f => taper(f) / (1 + Math.pow(f * FR / 250, 2));
+  const faceAttrs = { gradientUnits: "userSpaceOnUse", cx: 0, cy: -30, r: FR, gradientTransform: `translate(0 -30) scale(1 0.66) translate(0 30)` };
+  lightGradient("faceS", faceAttrs, 16, faceFall);
+  lightGradient("faceL", faceAttrs, 16, faceFall);
+  // light on the ground: a point light 150 above, inverse-square with cosine, plus a broad bounce
+  const PR = 920;
+  const poolFall = f => { const r = f * PR; return taper(f) * (0.62 * Math.pow(1 + (r / 150) ** 2, -1.5) + 0.38 / (1 + (r / 330) ** 2)); };
+  lightGradient("poolS", {}, 18, poolFall);
+  lightGradient("poolL", {}, 18, poolFall);
+
+  // static gradients for the light itself
+  function staticGrad(id, stops, attrs) {
+    const g = E("radialGradient", Object.assign({ id }, attrs || {}), defs);
+    for (const [o, op, col] of stops) E("stop", { offset: o, "stop-color": col || "currentColor", "stop-opacity": op }, g);
+    return g;
+  }
+  // a soft, even falloff, brightest hugging the tile, so the tile reads as a dark heart inside light
+  const AURA_STOPS = [[0, 1], [0.15, 0.94], [0.2, 0.78], [0.27, 0.55], [0.36, 0.33], [0.48, 0.17], [0.62, 0.075], [0.8, 0.022], [1, 0]];
+  staticGrad("aura", AURA_STOPS);
+  staticGrad("lobe", [[0, 0.75], [0.45, 0.3], [1, 0]]);
+  staticGrad("inner", [[0, 0.6], [0.45, 0.22], [1, 0]]);
+  const tileGrad = E("linearGradient", { id: "tileGrad", x1: 0, y1: 0, x2: 0.3, y2: 1 }, defs);
+  E("stop", { offset: 0, "stop-color": "#2c2723" }, tileGrad);
+  E("stop", { offset: 1, "stop-color": "#151311" }, tileGrad);
+  const bloom = E("filter", { id: "bloom", x: "-60%", y: "-60%", width: "220%", height: "220%" }, defs);
+  E("feGaussianBlur", { stdDeviation: 5 }, bloom);
+
+  // the mask that takes the light away where buildings stand in its way
+  const lightMask = E("mask", { id: "lightMask", maskUnits: "userSpaceOnUse", x: -4000, y: -4000, width: 8000, height: 8000 }, defs);
+  E("rect", { x: -4000, y: -4000, width: 8000, height: 8000, fill: "#fff" }, lightMask);
+  const gLsh = E("g", { fill: "#000" }, lightMask);
+
+  // blotchy noise, used only when the signal breaks up
+  function noiseURL(seed) {
+    const r = seeded(seed), N = 14, S = 96;
+    const grid = Array.from({ length: (N + 1) * (N + 1) }, r);
+    const c = document.createElement("canvas"); c.width = c.height = S;
+    const ctx = c.getContext("2d"), img = ctx.createImageData(S, S);
+    const sm = t => t * t * (3 - 2 * t);
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+      const gx = x / S * N, gy = y / S * N, ix = gx | 0, iy = gy | 0, fx = sm(gx - ix), fy = sm(gy - iy);
+      const g = (i, j) => grid[j * (N + 1) + i];
+      let v = lerp(lerp(g(ix, iy), g(ix + 1, iy), fx), lerp(g(ix, iy + 1), g(ix + 1, iy + 1), fx), fy);
+      v = clamp((v - 0.36) / 0.3, 0, 1); v = v * v * (3 - 2 * v);
+      const k = (y * S + x) * 4; img.data[k] = img.data[k + 1] = img.data[k + 2] = v * 255; img.data[k + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0); return c.toDataURL();
+  }
+  const NOISE = [noiseURL(11), noiseURL(29), noiseURL(53), noiseURL(71)];
+  const noiseMask = E("mask", { id: "noiseMask", maskUnits: "userSpaceOnUse", x: LS[0] - 500, y: LS[1] - 500, width: 1000, height: 1000 }, defs);
+  const noiseImg = E("image", { href: NOISE[0], x: LS[0] - 500, y: LS[1] - 500, width: 1000, height: 1000, preserveAspectRatio: "none" }, noiseMask);
+
+  /* ---------- layers, back to front ---------- */
+  const gBg = E("g", null, svg);
+  const gGround = E("g", null, svg);
+  const gSunSh = E("g", { opacity: 0.14 }, svg);
+  const gPoolL = E("g", { mask: "url(#lightMask)", style: "mix-blend-mode:soft-light" }, svg);
+  const gPoolS = E("g", { mask: "url(#lightMask)", style: "mix-blend-mode:screen" }, svg);
+  const gObj = E("g", null, svg);
+  const gLight = E("g", null, svg);
+
+  const bg = E("rect", { x: -6000, y: -6000, width: 12000, height: 12000 }, gBg);
+  paint(bg, "fill", COL.paper[0], COL.paper[1]);
+
+  /* ---------- the board (a diorama on paper) ---------- */
+  const SP = 330, LOT = 128, B = 2 * SP + LOT + 42, TH = 30;
+  const boardCorners = [[-B, -B], [B, -B], [B, B], [-B, B]];
+  {
+    // its shadow on the paper
+    const sh = boardCorners.map(([x, z]) => { const p = P(x, -TH, z); return [p[0] + 26, p[1] + 34]; });
+    const e = E("polygon", { points: ptsStr(hull(sh)), opacity: 0.1 }, gBg);
+    paint(e, "fill", COL.shade[0], COL.shade[1]);
+    const edges = [[0, 1, [0, 0, -1]], [1, 2, [1, 0, 0]], [2, 3, [0, 0, 1]], [3, 0, [-1, 0, 0]]];
+    for (const [i, j, n] of edges) {
+      if (facing(n) <= 0) continue;
+      const a = boardCorners[i], b = boardCorners[j];
+      const q = [P(a[0], 0, a[1]), P(b[0], 0, b[1]), P(b[0], -TH, b[1]), P(a[0], -TH, a[1])];
+      const f = E("polygon", { points: ptsStr(q), "stroke-width": 0.6 }, gBg);
+      const k = 0.86 + 0.2 * Math.max(0, dot(n, SUN));
+      paint(f, "fill", mul(COL.edge[0], k), mul(COL.edge[1], k)); paint(f, "stroke", mul(COL.edge[0], k), mul(COL.edge[1], k));
+    }
+    const top = E("polygon", { points: ptsStr(boardCorners.map(([x, z]) => P(x, 0, z))) }, gGround);
+    paint(top, "fill", COL.road[0], COL.road[1]);
+  }
+  const groundQuad = (x0, z0, x1, z1, col) => {
+    const e = E("polygon", { points: ptsStr([P(x0, 0, z0), P(x1, 0, z0), P(x1, 0, z1), P(x0, 0, z1)]), "stroke-width": 0.5 }, gGround);
+    paint(e, "fill", col[0], col[1]); paint(e, "stroke", col[0], col[1]);
+    return e;
+  };
+  // road centre dashes
+  for (const k of [-1.5, -0.5, 0.5, 1.5]) {
+    const v = k * SP;
+    for (const [a, b] of [[P(v, 0, -B + 20), P(v, 0, B - 20)], [P(-B + 20, 0, v), P(B - 20, 0, v)]]) {
+      const l = E("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], "stroke-width": 1.6, "stroke-dasharray": "10 14", "stroke-linecap": "round" }, gGround);
+      paint(l, "stroke", COL.roadLine[0], COL.roadLine[1]);
+    }
+  }
+
+  /* ---------- objects (painter-sorted) ---------- */
+  const objects = [];
+  const LOFF = [[0, 0], [-14, 9], [13, -10], [6, 14]];
+  function lightShadow(points3, base3) {
+    // soft-edged shadow of the light: a few nearby light positions, each a third of the darkness
+    for (const [ox, oz] of LOFF) {
+      const L = [LP[0] + ox, LP[1], LP[2] + oz];
+      const q = base3.map(p => P(p[0], 0, p[2]));
+      for (const p of points3) {
+        const k = Math.min(9, L[1] / Math.max(1, L[1] - p[1]));
+        q.push(P(L[0] + (p[0] - L[0]) * k, 0, L[2] + (p[2] - L[2]) * k));
+      }
+      E("polygon", { points: ptsStr(hull(q)), "fill-opacity": 0.24 }, gLsh);
+    }
+  }
+  function sunShadow(points3, base3) {
+    const q = base3.map(p => P(p[0], 0, p[2]));
+    for (const p of points3) q.push(P(p[0] - SUN[0] * p[1] / SUN[1], 0, p[2] - SUN[2] * p[1] / SUN[1]));
+    const e = E("polygon", { points: ptsStr(hull(q)) }, gSunSh);
+    paint(e, "fill", COL.shade[0], COL.shade[1]);
+  }
+
+  function lightOverlays(points, n, c, parent) {
+    const lam = lambert(c, n);
+    if (lam < 0.04 || Math.hypot(c[0], c[2]) > 1000) return;
+    E("polygon", { points, fill: "url(#faceS)", class: "ls", opacity: lam.toFixed(3) }, parent);
+    E("polygon", { points, fill: "url(#faceL)", class: "ll", opacity: lam.toFixed(3) }, parent);
+  }
+
+  function drawBox(o, parent) {
+    const { x, z, w, d, h, col } = o;
+    const x0 = x - w / 2, x1 = x + w / 2, z0 = z - d / 2, z1 = z + d / 2;
+    const sides = [
+      { n: [0, 0, -1], a: [x0, z0], b: [x1, z0] }, { n: [1, 0, 0], a: [x1, z0], b: [x1, z1] },
+      { n: [0, 0, 1], a: [x1, z1], b: [x0, z1] }, { n: [-1, 0, 0], a: [x0, z1], b: [x0, z0] },
+    ];
+    for (const s of sides) {
+      if (facing(s.n) <= 0) continue;
+      const q3 = [[s.a[0], 0, s.a[1]], [s.b[0], 0, s.b[1]], [s.b[0], h, s.b[1]], [s.a[0], h, s.a[1]]];
+      const pts = ptsStr(q3.map(p => P(p[0], p[1], p[2])));
+      const day = mul(col, shadeDay(s.n)), dusk = mul(duskOf(col), shadeDusk(s.n));
+      const f = E("polygon", { points: pts, "stroke-width": 0.7, "stroke-linejoin": "round" }, parent);
+      paint(f, "fill", day, dusk); paint(f, "stroke", day, dusk);
+      // windows
+      const len = Math.hypot(s.b[0] - s.a[0], s.b[1] - s.a[1]);
+      if (!o.blank && len >= 48 && h >= 34) {
+        const cols = Math.min(5, Math.floor((len - 14) / 24)), rows = Math.min(4, Math.floor((h - 12) / 22));
+        for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+          const u = (c + 0.5) / cols, v = 10 + (r + 0.5) * ((h - 14) / rows);
+          const px = lerp(s.a[0], s.b[0], u), pz = lerp(s.a[1], s.b[1], u);
+          const ux = (s.b[0] - s.a[0]) / len, uz = (s.b[1] - s.a[1]) / len;
+          const ww = 4.6, wh = 5.8;
+          const wq = [P(px - ux * ww, v - wh, pz - uz * ww), P(px + ux * ww, v - wh, pz + uz * ww), P(px + ux * ww, v + wh, pz + uz * ww), P(px - ux * ww, v + wh, pz - uz * ww)];
+          const we = E("polygon", { points: ptsStr(wq) }, parent);
+          const lit = rnd() < 0.42;
+          paint(we, "fill", mix(day, [92, 82, 78], 0.4), lit ? [255, 212, 148] : mix(dusk, [28, 26, 44], 0.45));
+        }
+      }
+      const c = [(s.a[0] + s.b[0]) / 2, h / 2, (s.a[1] + s.b[1]) / 2];
+      lightOverlays(pts, s.n, c, parent);
+    }
+    const top = ptsStr([P(x0, h, z0), P(x1, h, z0), P(x1, h, z1), P(x0, h, z1)]);
+    const n = [0, 1, 0];
+    const tday = mul(col, shadeDay(n) * 1.02), tdusk = mul(duskOf(col), shadeDusk(n) * 1.04);
+    const tf = E("polygon", { points: top, "stroke-width": 0.7, "stroke-linejoin": "round" }, parent);
+    paint(tf, "fill", tday, tdusk); paint(tf, "stroke", tday, tdusk);
+    lightOverlays(top, n, [x, h, z], parent);
+  }
+
+  function addBox(o) {
+    const { x, z, w, d, h } = o;
+    const x0 = x - w / 2, x1 = x + w / 2, z0 = z - d / 2, z1 = z + d / 2;
+    const base = [[x0, 0, z0], [x1, 0, z0], [x1, 0, z1], [x0, 0, z1]];
+    const top = base.map(p => [p[0], h, p[2]]);
+    sunShadow(top, base);
+    if (Math.hypot(x, z) < 820) lightShadow(top, base);
+    const roof = (h > 58 && rnd() < 0.4) ? {
+      x: x + rr(-w * 0.2, w * 0.2), z: z + rr(-d * 0.2, d * 0.2), w: rr(18, 30), d: rr(16, 26), h: h + rr(9, 15), col: mix(o.col, [190, 176, 160], 0.3), blank: true,
+    } : null;
+    objects.push({ key: P(x, 0, z)[2], draw: p => { drawBox(o, p); if (roof) drawBox(roof, p); } });
+  }
+
+  function addTree(x, z, s) {
+    const rc = 13 * s, th = 9 * s, cy = th + rc * 0.85;
+    const c3 = [x, cy, z];
+    // sun shadow: a soft disc
+    const g = P(x - SUN[0] * cy / SUN[1], 0, z - SUN[2] * cy / SUN[1]);
+    const se = E("ellipse", { cx: g[0], cy: g[1], rx: rc * 1.05, ry: rc * T * 1.15 }, gSunSh);
+    paint(se, "fill", COL.shade[0], COL.shade[1]);
+    // the light's shadow
+    if (Math.hypot(x, z) < 820) {
+      const k = LP[1] / (LP[1] - cy), gp = P(LP[0] + (x - LP[0]) * k, 0, LP[2] + (z - LP[2]) * k);
+      E("ellipse", { cx: gp[0], cy: gp[1], rx: rc * k * 0.95, ry: rc * k * T * 0.95, "fill-opacity": 0.55 }, gLsh);
+    }
+    objects.push({
+      key: P(x, 0, z)[2] + 0.5, draw: p => {
+        const b = P(x, 0, z), t = P(x, th + 3, z), cc = P(x, cy, z);
+        const tr = E("line", { x1: b[0], y1: b[1], x2: t[0], y2: t[1], "stroke-width": 2.6 * Math.min(1.3, s), "stroke-linecap": "round" }, p);
+        paint(tr, "stroke", COL.trunk[0], COL.trunk[1]);
+        const cn = E("circle", { cx: cc[0], cy: cc[1], r: rc }, p);
+        paint(cn, "fill", COL.tree[0], COL.tree[1]);
+        const hi = E("circle", { cx: cc[0] - rc * 0.24, cy: cc[1] - rc * 0.28, r: rc * 0.66 }, p);
+        paint(hi, "fill", COL.treeHi[0], COL.treeHi[1]);
+        // the side facing the light
+        const dx = LS[0] - cc[0], dy = LS[1] - cc[1], dl = Math.hypot(dx, dy) || 1;
+        const lx = cc[0] + dx / dl * rc * 0.24, ly = cc[1] + dy / dl * rc * 0.24;
+        E("circle", { cx: lx, cy: ly, r: rc * 0.76, fill: "url(#faceS)", class: "ls", opacity: 0.95 }, p);
+        E("circle", { cx: lx, cy: ly, r: rc * 0.76, fill: "url(#faceL)", class: "ll", opacity: 0.9 }, p);
+      },
+    });
+  }
+
+  /* ---------- the town plan ---------- */
+  const parks = new Set(["-2,1", "1,-2", "2,2"]);
+  for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) {
+    const cx = i * SP, cz = j * SP;
+    if (i === 0 && j === 0) {
+      // the green under the light
+      const n = 8, step = 2 * LOT / n;
+      for (let k = 0; k < n; k++) groundQuad(-LOT + k * step, -LOT, -LOT + (k + 1) * step, LOT, k % 2 ? COL.lawn2 : COL.lawn);
+      groundQuad(-13, -LOT, 13, LOT, COL.path);
+      groundQuad(-LOT, -13, LOT, 13, COL.path);
+      const pl = P(0, 0, 0);
+      const plaza = E("ellipse", { cx: pl[0], cy: pl[1], rx: 50, ry: 50 * T }, gGround);
+      paint(plaza, "fill", COL.path[0], COL.path[1]);
+      for (const a of [32, 62, 118, 152, 208, 241, 298, 332]) {
+        const r = rr(88, 108), t = a * Math.PI / 180;
+        addTree(Math.cos(t) * r, Math.sin(t) * r, rr(0.95, 1.3));
+      }
+      continue;
+    }
+    const near = Math.max(Math.abs(i), Math.abs(j)) === 1;
+    if (parks.has(i + "," + j)) {
+      groundQuad(cx - LOT, cz - LOT, cx + LOT, cz + LOT, COL.lawn);
+      const count = 7 + Math.floor(rnd() * 4);
+      for (let k = 0; k < count; k++) addTree(cx + rr(-100, 100), cz + rr(-100, 100), rr(0.9, 1.45));
+      continue;
+    }
+    groundQuad(cx - LOT, cz - LOT, cx + LOT, cz + LOT, COL.lot);
+    const hMin = near ? 30 : 40, hMax = near ? 78 : 118;
+    const col = () => pick(HOUSES);
+    const pattern = pick(["one", "two", "two", "four", "three", "three"]);
+    if (pattern === "one") {
+      const w = rr(140, 186), d = rr(124, 176);
+      addBox({ x: cx + rr(-8, 8), z: cz + rr(-8, 8), w, d, h: rr(hMin, hMax), col: col() });
+    } else if (pattern === "two") {
+      const alongX = rnd() < 0.5;
+      for (const sgn of [-1, 1]) {
+        const a = rr(76, 90), b = rr(130, 190);
+        const w = alongX ? a : b, d = alongX ? b : a;
+        addBox({ x: cx + (alongX ? sgn * 52 : rr(-6, 6)), z: cz + (alongX ? rr(-6, 6) : sgn * 52), w, d, h: rr(hMin, hMax), col: col() });
+      }
+    } else if (pattern === "four") {
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+        if (rnd() < 0.18) { addTree(cx + sx * 52, cz + sz * 52, rr(1.1, 1.5)); continue; }
+        addBox({ x: cx + sx * 52, z: cz + sz * 52, w: rr(72, 86), d: rr(72, 86), h: rr(hMin * 0.8, hMax * 0.75), col: col() });
+      }
+    } else {
+      addBox({ x: cx, z: cz - 52, w: rr(170, 196), d: rr(76, 88), h: rr(hMin, hMax), col: col() });
+      addBox({ x: cx - 52, z: cz + 52, w: rr(72, 86), d: rr(72, 84), h: rr(hMin * 0.8, hMax * 0.7), col: col() });
+      if (rnd() < 0.5) addBox({ x: cx + 52, z: cz + 52, w: rr(72, 86), d: rr(72, 84), h: rr(hMin * 0.8, hMax * 0.7), col: col() });
+      else addTree(cx + 52, cz + 52, rr(1.1, 1.5));
+    }
+    // street trees at lot corners
+    for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) if (rnd() < 0.3) addTree(cx + sx * 116, cz + sz * 116, rr(0.7, 0.9));
+  }
+  objects.sort((a, b) => a.key - b.key).forEach(o => o.draw(gObj));
+
+  // pools of light on the ground (masked by the shadows above)
+  const pc = P(0, 0, 0);
+  E("ellipse", { cx: pc[0], cy: pc[1], rx: PR, ry: PR * T, fill: "url(#poolL)" }, gPoolL);
+  E("ellipse", { cx: pc[0], cy: pc[1], rx: PR, ry: PR * T, fill: "url(#poolS)" }, gPoolS);
+
+  /* ---------- the bird mark (origami) ---------- */
+  const BIRD = [
+    { p: [[-8, 4], [6, 3], [-24, -26]], t: 3 },
+    { p: [[-38, 13], [16, 6], [0, 17]], t: 2 },
+    { p: [[-38, 13], [-6, 3], [16, 6]], t: 1 },
+    { p: [[8, 5], [17, 6], [25, -17]], t: 2 },
+    { p: [[21, -13], [29, -21], [38, -15]], t: 0 },
+    { p: [[-6, 4], [12, 4], [4, -38]], t: 0 },
+    { p: [[-6, 4], [3, -1], [4, -38]], t: 1 },
+  ];
+  const PALE = [[253, 249, 241], [239, 231, 217], [224, 213, 196], [203, 190, 171]];
+  const DARK = [[74, 80, 90], [63, 68, 78], [54, 58, 67], [45, 49, 57]];
+  const birdPts = (cx, cy, s) => BIRD.map(f => f.p.map(([x, y]) => (cx + x * s).toFixed(2) + "," + (cy + (y + 10.5) * s).toFixed(2)).join(" "));
+
+  /* ---------- one light, two sizes ---------- */
+  function buildLight(root, cx, cy, S, AR, big) {
+    const L = { root, S, AR, big, auras: [], facets: [] };
+    if (big) {
+      L.auraL = E("circle", { cx, cy, r: AR, fill: "url(#aura)", class: "ll" }, root);
+      L.auraS = E("circle", { cx, cy, r: AR, fill: "url(#aura)", class: "ls" }, root);
+      // the slow turning light inside the glow (at work)
+      L.lobes = E("g", { style: "mix-blend-mode:screen", opacity: 0 }, root);
+      E("ellipse", { cx: cx + 62, cy, rx: 150, ry: 66, fill: "url(#lobe)" }, L.lobes);
+      E("ellipse", { cx: cx - 58, cy, rx: 128, ry: 56, fill: "url(#lobe)", opacity: 0.75 }, L.lobes);
+      E("ellipse", { cx, cy: cy + 44, rx: 70, ry: 104, fill: "url(#lobe)", opacity: 0.45 }, L.lobes);
+      // the broken-up glow (can't reach)
+      L.broken = E("g", { mask: "url(#noiseMask)", style: "mix-blend-mode:screen", opacity: 0 }, root);
+      L.brokenC = E("circle", { cx, cy, r: AR * 0.92, fill: "url(#aura)" }, L.broken);
+    } else {
+      L.auraS = E("circle", { cx, cy, r: AR, fill: "url(#c-aura)" }, root);
+    }
+    const r = S * 0.24, x = cx - S / 2, y = cy - S / 2;
+    // a hint of thickness under the tile
+    E("rect", { x, y: y + S * 0.05, width: S, height: S, rx: r, fill: "#0e0c0b", opacity: 0.55 }, root);
+    E("rect", { x, y, width: S, height: S, rx: r, fill: big ? "url(#tileGrad)" : "url(#c-tileGrad)" }, root);
+    const clipId = (big ? "" : "c-") + "tileClip";
+    const clip = E("clipPath", { id: clipId }, root);
+    E("rect", { x, y, width: S, height: S, rx: r }, clip);
+    L.inner = E("circle", { cx, cy: cy - S * 0.04, r: S * 0.62, fill: big ? "url(#inner)" : "url(#c-inner)", "clip-path": `url(#${clipId})` }, root);
+    L.rim = E("rect", { x: x + 0.6, y: y + 0.6, width: S - 1.2, height: S - 1.2, rx: r - 0.5, fill: "none", stroke: "currentColor", "stroke-width": big ? 1.2 : 0.5 }, root);
+    const s = S * 0.0088 * (big ? 1 : 1.04);
+    const pts = birdPts(cx, cy, s);
+    L.bloom = E("g", { filter: big ? "url(#bloom)" : "url(#c-bloom)", fill: "currentColor" }, root);
+    pts.forEach(p => E("polygon", { points: p }, L.bloom));
+    pts.forEach((p, i) => L.facets.push({ el: E("polygon", { points: p, "stroke-width": big ? 0.5 : 0.15, "stroke-linejoin": "round" }, root), t: BIRD[i].t }));
+    return L;
+  }
+  const main = buildLight(gLight, LS[0], LS[1], 88, 340, true);
+
+  // chip instance
+  const chip = document.getElementById("chipLight");
+  {
+    const cd = E("defs", null, chip);
+    const g = E("radialGradient", { id: "c-aura" }, cd);
+    for (const [o, op] of [[0, 1], [0.3, 0.9], [0.42, 0.6], [0.58, 0.3], [0.76, 0.1], [1, 0]]) E("stop", { offset: o, "stop-color": "currentColor", "stop-opacity": op }, g);
+    const ig = E("radialGradient", { id: "c-inner" }, cd);
+    for (const [o, op] of [[0, 0.7], [0.5, 0.25], [1, 0]]) E("stop", { offset: o, "stop-color": "currentColor", "stop-opacity": op }, ig);
+    const tg = E("linearGradient", { id: "c-tileGrad", x1: 0, y1: 0, x2: 0.3, y2: 1 }, cd);
+    E("stop", { offset: 0, "stop-color": "#2e2925" }, tg); E("stop", { offset: 1, "stop-color": "#161412" }, tg);
+    const f = E("filter", { id: "c-bloom", x: "-60%", y: "-60%", width: "220%", height: "220%" }, cd);
+    E("feGaussianBlur", { stdDeviation: 1.1 }, f);
+  }
+  const mini = buildLight(chip, 0, 0, 17, 21, false);
+
+  /* ---------- grain ---------- */
+  {
+    const c = document.createElement("canvas"); c.width = c.height = 220;
+    const ctx = c.getContext("2d"), img = ctx.createImageData(220, 220), r = seeded(5);
+    for (let k = 0; k < img.data.length; k += 4) { const v = 150 + r() * 105; img.data[k] = v; img.data[k + 1] = v * 0.98; img.data[k + 2] = v * 0.94; img.data[k + 3] = 255; }
+    ctx.putImageData(img, 0, 0);
+    document.getElementById("grain").style.backgroundImage = `url(${c.toDataURL()})`;
+  }
+
+  /* ---------- fit the view ---------- */
+  function fit() {
+    const w = innerWidth, h = innerHeight;
+    const z = clamp(Math.min(w / 1300, h / 830), 0.56, 1.12);
+    const vw = w / z, vh = h / z, cy = w < 720 ? -96 : -58;
+    svg.setAttribute("viewBox", `${(-vw / 2).toFixed(1)} ${(cy - vh / 2).toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`);
+  }
+  addEventListener("resize", fit); fit();
+
+  /* ---------- states ---------- */
+  const STATES = {
+    calm:    { color: [255, 219, 168], power: 1.0,  aura: 1.0,  work: 0, needs: 0, offline: 0, bird: 1,
+               cap: "Resting. <b>Nothing needs you.</b>", chip: "All quiet" },
+    work:    { color: [255, 184, 98],  power: 1.32, aura: 1.14, work: 1, needs: 0, offline: 0, bird: 1,
+               cap: "At work on <b>Harbor site</b> · 3 tasks moving", chip: "3 tasks moving" },
+    needs:   { color: [255, 146, 116], power: 1.24, aura: 1.1,  work: 0, needs: 1, offline: 0, bird: 1,
+               cap: "<b>One question</b> about the launch copy is waiting for you.", chip: "1 question for you" },
+    offline: { color: [148, 170, 198], power: 0.34, aura: 0.62, work: 0, needs: 0, offline: 1, bird: 0,
+               cap: "Can't reach Zanshin · <b>last heard 14 min ago</b>", chip: "Reconnecting…" },
+  };
+  const KEYS = ["power", "aura", "work", "needs", "offline", "bird"];
+  const cur = { color: STATES.calm.color.slice() }; KEYS.forEach(k => cur[k] = STATES.calm[k]);
+  let tgt = STATES.calm;
+
+  const caption = document.getElementById("caption"), chipText = document.getElementById("chipText");
+  const btns = [...document.querySelectorAll(".states button")];
+  let capTimer;
+  function setState(id) {
+    if (!STATES[id]) return;
+    tgt = STATES[id];
+    btns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.state === id)));
+    clearTimeout(capTimer);
+    caption.style.opacity = 0; chipText.style.opacity = 0;
+    capTimer = setTimeout(() => { caption.innerHTML = tgt.cap; chipText.textContent = tgt.chip; caption.style.opacity = 1; chipText.style.opacity = 1; }, reduceMotion ? 0 : 240);
+  }
+  btns.forEach(b => b.addEventListener("click", () => setState(b.dataset.state)));
+  caption.innerHTML = STATES.calm.cap;
+
+  // day / dusk
+  let m = 0, mTgt = 0, painted = -1;
+  const dayBtn = document.getElementById("dayBtn"), duskBtn = document.getElementById("duskBtn");
+  function setMode(dusk) {
+    mTgt = dusk ? 1 : 0;
+    document.documentElement.classList.toggle("dusk", dusk);
+    dayBtn.setAttribute("aria-pressed", String(!dusk)); duskBtn.setAttribute("aria-pressed", String(dusk));
+  }
+  dayBtn.addEventListener("click", () => setMode(false));
+  duskBtn.addEventListener("click", () => setMode(true));
+  addEventListener("keydown", e => {
+    if (e.target.closest && e.target.closest("input,textarea")) return;
+    const map = { "1": "calm", "2": "work", "3": "needs", "4": "offline" };
+    if (map[e.key]) setState(map[e.key]);
+    if (e.key === "d" || e.key === "D") setMode(mTgt === 0);
+  });
+
+  function repaint() {
+    for (const p of paintables) p.el.setAttribute(p.attr, rgb(mix(p.day, p.dusk, m)));
+    gSunSh.setAttribute("opacity", lerp(0.15, 0.07, m).toFixed(3));
+  }
+
+  /* ---------- the signal breaking up (only while offline) ---------- */
+  const drop = { next: 1.2, start: -9, dur: 0.6, depth: 0.6, swapped: true };
+  function dropout(t) {
+    if (t > drop.next) {
+      drop.start = t; drop.dur = 0.4 + Math.random() * 0.6; drop.depth = 0.4 + Math.random() * 0.45;
+      drop.next = t + drop.dur + 1.5 + Math.random() * 2.8; drop.swapped = false;
+    }
+    const u = (t - drop.start) / drop.dur;
+    let d = 0;
+    if (u >= 0 && u <= 1) {
+      d = drop.depth * Math.pow(Math.sin(Math.PI * u), 2);
+      if (!drop.swapped && u > 0.5) {
+        drop.swapped = true;
+        noiseImg.setAttribute("href", NOISE[(Math.random() * NOISE.length) | 0]);
+        const ox = (Math.random() - 0.5) * 60, oy = (Math.random() - 0.5) * 60;
+        noiseImg.setAttribute("x", (LS[0] - 500 + ox).toFixed(1)); noiseImg.setAttribute("y", (LS[1] - 500 + oy).toFixed(1));
+      }
+    }
+    const wobble = 0.07 * (Math.sin(t * 1.3) * 0.5 + Math.sin(t * 2.3 + 1.7) * 0.5);
+    return clamp(d + wobble + 0.05, 0, 0.95);
+  }
+
+  function setStops(id, g) {
+    for (const s of gradStops[id]) {
+      const v = Math.min(1, s.v * g);
+      if (Math.abs(v - s.last) > 0.002) { s.el.setAttribute("stop-opacity", v.toFixed(3)); s.last = v; }
+    }
+  }
+  const setOp = (el, v) => el.setAttribute("opacity", clamp(v, 0, 1).toFixed(3));
+
+  function applyLight(L, I, k, t, off) {
+    const col = rgb(cur.color);
+    L.root.style.color = col;
+    const breath = 1 + (cur.needs * 0.06 + 0.012) * Math.sin(t * 2 * Math.PI / (cur.needs > 0.5 ? 3.6 : 8));
+    if (L.big) {
+      setOp(L.auraS, I * cur.aura * k.auraS * (1 - 0.8 * cur.offline));
+      setOp(L.auraL, I * cur.aura * k.auraL * (1 - 0.8 * cur.offline));
+      L.auraS.setAttribute("r", (L.AR * cur.aura * breath).toFixed(1));
+      L.auraL.setAttribute("r", (L.AR * cur.aura * breath).toFixed(1));
+      setOp(L.lobes, cur.work * 0.62 * Math.min(1.2, I));
+      L.lobes.setAttribute("transform", `rotate(${((t * (reduceMotion ? 3 : 11)) % 360).toFixed(2)} ${LS[0]} ${LS[1]})`);
+      setOp(L.broken, cur.offline * (1 - off * 0.85) * lerp(0.85, 0.62, m));
+    } else {
+      setOp(L.auraS, Math.min(1, 0.25 + I * 0.75) * (0.82 + 0.18 * cur.aura));
+      L.auraS.setAttribute("r", (L.AR * (0.84 + 0.16 * cur.aura) * breath).toFixed(2));
+    }
+    setOp(L.inner, cur.bird * Math.min(1, I) * 0.95 + 0.05);
+    setOp(L.rim, 0.12 + 0.3 * Math.min(1, I) * cur.bird + 0.1 * cur.offline);
+    setOp(L.bloom, cur.bird * Math.min(1, 0.55 + I * 0.45) * 0.9);
+    for (const f of L.facets) { const c = rgb(mix(DARK[f.t], PALE[f.t], cur.bird)); f.el.setAttribute("fill", c); f.el.setAttribute("stroke", c); }
+  }
+
+  let last = performance.now(), t = 0;
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt;
+    const a = 1 - Math.exp(-dt / 0.55);
+    cur.color = mix(cur.color, tgt.color, a);
+    for (const k of KEYS) cur[k] = lerp(cur[k], tgt[k], k === "bird" ? 1 - Math.exp(-dt / 0.8) : a);
+    m = lerp(m, mTgt, 1 - Math.exp(-dt / 0.5));
+    if (Math.abs(m - mTgt) < 0.001) m = mTgt;
+    if (m !== painted) { repaint(); painted = m; }
+
+    const off = cur.offline > 0.01 ? dropout(t) * cur.offline : 0;
+    const breathe = reduceMotion ? 0 : cur.needs * 0.16 * Math.sin(t * 2 * Math.PI / 3.6) + 0.02 * Math.sin(t * 2 * Math.PI / 8);
+    const I = cur.power * (1 + breathe) * (1 - off);
+
+    // how strongly the light shows on this palette (light reads more at dusk)
+    const k = {
+      faceS: lerp(0.7, 1.45, m), faceL: lerp(1.15, 0.55, m),
+      poolS: lerp(0.62, 1.05, m), poolL: lerp(0.95, 0.45, m),
+      auraS: lerp(0.78, 0.95, m), auraL: lerp(0.7, 0.3, m),
+    };
+    svg.style.color = rgb(cur.color);
+    setStops("faceS", I * k.faceS); setStops("faceL", I * k.faceL);
+    setStops("poolS", I * k.poolS); setStops("poolL", I * k.poolL);
+    applyLight(main, I, k, t, off);
+    applyLight(mini, I, k, t, off);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

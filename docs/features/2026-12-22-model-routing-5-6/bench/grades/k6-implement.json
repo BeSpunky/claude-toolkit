@@ -1,0 +1,14 @@
+{
+"A01":{"score":7.5,"why":"Careful, general behaviour (nested emphasis, globs and list continuations handled, bounded input), but far larger than needed and it reshapes the tags branch."},
+"A02":{"score":7,"why":"Relatively compact and general, with nested YAML guarded, but it strips <placeholder> text as HTML, parses DECISION.md twice and returns part of a multi-line setext heading."},
+"A03":{"score":7,"why":"Robust prose detection and sensible metadata rules, but heavy with regex constants, restructures tags parsing, and strips asterisks from bare globs."},
+"A04":{"score":7.5,"why":"Correct and general, with the best balanced metadata rule and good table, setext and list handling, though long and with an unrequested change to wrapped tags."},
+"A05":{"score":7,"why":"Clean block-based walk that leaves tags alone and bounds input, but over-built, with a dense sentence regex and a fixed keyword list for metadata."},
+"A06":{"score":6,"why":"Smallest and readable, but a wrapped '**Goal:** ...' line without end punctuation is dropped as metadata, leaving a mid-sentence fragment, and sentences run on before a lowercase word."},
+"A07":{"score":6.5,"why":"Handles the specified cases, but its string-state block machine is hard to follow and an underlined subheading is returned as prose."},
+"A08":{"score":7.5,"why":"General and fairly compact, minimal frontmatter change with tags untouched and good list and setext handling; small flaws are bare-glob stripping and an unrequested BOM strip."},
+"A09":{"score":7,"why":"Solid general behaviour and a minimal frontmatter change, but its keyword metadata regex can skip real prose such as 'Status quo costs us: ...' and it adds many constants."},
+"A10":{"score":7,"why":"Careful inline stripping and tight metadata labels with bounded input, but it returns underlined subheadings and indented code as prose, and its closure-based state is over-clever."},
+"A11":{"score":6.5,"why":"Small frontmatter change and good block skipping, but a sentence end before a lowercase word is ignored against the spec, and the thunk list of sources is needless."},
+"A12":{"score":6.5,"why":"Thorough edge-case handling and lazy brief reading, but the largest diff, with a rewritten tags path, comment handling nobody asked for and an intricate metadata regex."}
+}

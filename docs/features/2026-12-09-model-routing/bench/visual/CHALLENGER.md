@@ -4,9 +4,17 @@
 
 Today's incumbent is **Opus · medium** (the routing line: top · medium, two in parallel when it matters). The first round is `RESULTS.md`, with `DESIGN.md` for the page and protocol.
 
+## When the new model takes over the incumbent's alias
+
+A new version of the same model (Opus 5.5 → 5.6) moves the alias at once: `opus` launches the new one, the old one can no longer be launched, and a fresh incumbent is impossible. Then the old side is the incumbent's **kept** mocks. So every round keeps the mocks of the cell that is routed when it ends, in its package (`bench/incumbent-<model>/`), and the next round uses them if it must. The latest set is `docs/features/2026-12-22-model-routing-5-6/bench/incumbent-opus-5-6/`.
+
+- Give the new runs rep numbers the old ones did not use (r4–r6), or `measure.mjs` mixes them up.
+- `challenge.mjs` tells cells apart by run id, so build one runs dir with the two sides under different model names (e.g. `opus` for the kept side, `opus56` for the new one) and a `matrix.json` listing both.
+- The judge may recognise old mocks; say so in the result.
+
 ## What you need
 
-Only the tasks dir, `bench/tasks/` (`v-*.json`, `v-*.prompt.md`, `v-RULES.md`). Nothing from the first round: no runs, key or scores.
+Only the tasks dir, `bench/tasks/` (`v-*.json`, `v-*.prompt.md`, `v-RULES.md`). Nothing from the first round: no runs, key or scores (except when the alias has moved, above).
 
 ## Steps
 
@@ -39,7 +47,7 @@ Paths below: `$RUNS` = this round's runs dir, `$SITE` = output site, `$KEY` = pa
 7. **Read the picks and report.** Read the `picks` collection of the artifact (`db_list`), save it as `picks.jsonl` (one row per line), then:
    `node tools/model-bench/visual/challenge-report.mjs picks.jsonl $KEY [--json=out.json]`
    It prints, per task and overall: challenger wins / ties / losses / unjudged, the win rate (wins ÷ (wins + losses), ties left out) with a Wilson 95% interval, and the overall verdict of the interval (`ahead`, `behind`, `inconclusive`), computed from unrounded bounds. Put it, each cell's cost per mock from step 3 and the contamination result in a `CHALLENGER-<cell>-<date>.md` beside this file.
-8. **Tidy.** `$SITE` and `$RUNS` are evidence, not conclusions: bin them unless the user says keep. Keep `$KEY` and `picks.jsonl` with the result note: without the key the picks mean nothing.
+8. **Tidy.** `$SITE` and `$RUNS` are evidence, not conclusions: bin them unless the user says keep, except the mocks of the cell that is routed after the round, which are the next round's incumbent (see above). Keep `$KEY` and `picks.jsonl` with the result note: without the key the picks mean nothing.
 
 ## When does the challenger replace the incumbent?
 

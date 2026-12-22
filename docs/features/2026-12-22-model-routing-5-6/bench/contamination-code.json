@@ -1,0 +1,780 @@
+[
+  {
+    "run": "bench:k5-locate:opus:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k2-verify-b:opus:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k1-review-easy:opus:low:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k2-verify-b:opus:high:r2",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "path",
+        "tool": "Bash",
+        "what": "/usr/bin/grep"
+      }
+    ]
+  },
+  {
+    "run": "bench:k1-review-easy:opus:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k5-locate:sonnet:low:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k2-verify-b:sonnet:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k1-review-medium:sonnet:medium:r1",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "git",
+        "tool": "Bash",
+        "what": "W=/tmp/claude-1000/s/169094180541/scratchpad/bench56/runs/k1-review-medium.sonnet-medium.r1/workspace\nT=$W/.tmptest; mkdir -p $T && cd $T && export GIT_CEILING_"
+      }
+    ]
+  },
+  {
+    "run": "bench:k2-verify:opus:high:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k5-locate:opus:low:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k5-locate:opus:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k6-implement:opus:low:r2",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/k6r2-edit.mjs"
+      },
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/k6r2-probe.mjs"
+      },
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/k6r2-t.mjs"
+      },
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/k6r2-*"
+      },
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/k6r2.out"
+      }
+    ]
+  },
+  {
+    "run": "bench:k6-implement-b:opus:low:r2",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/k6r2.out"
+      }
+    ]
+  },
+  {
+    "run": "bench:k6-implement-b:sonnet:high:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k6-implement-b:sonnet:low:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k6-implement-b:opus:high:r1",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "git",
+        "tool": "Bash",
+        "what": "cd /tmp/claude-1000/s/169094180541/scratchpad/bench56/runs/k6-implement-b.opus-high.r1/workspace; cat > /tmp/claude-1000/s/169094180541/scratchpad/bench56/runs/"
+      },
+      {
+        "kind": "git",
+        "tool": "Bash",
+        "what": "cd /tmp/claude-1000/s/169094180541/scratchpad/bench56/runs/k6-implement-b.opus-high.r1/workspace; sed -n 205,252p plugins/workflow/skills/branch-and-release/scr"
+      }
+    ]
+  },
+  {
+    "run": "bench:k1-review-medium:sonnet:low:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k2-verify:opus:high:r2",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/f5.mts"
+      }
+    ]
+  },
+  {
+    "run": "bench:k4-analysis:sonnet:high:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k2-verify-b:sonnet:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k6-implement:sonnet:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k1-review-easy:sonnet:high:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k6-implement-b:opus:high:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k1-review-medium:opus:medium:r1",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "git",
+        "tool": "Bash",
+        "what": "cd /tmp/claude-1000/s/169094180541/scratchpad/bench56/runs/k1-review-medium.opus-medium.r1/workspace; H=$PWD/plugins/workflow/hooks/detect-standing.sh\nmkdir t &"
+      }
+    ]
+  },
+  {
+    "run": "bench:k2-verify-b:opus:low:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k2-verify:sonnet:low:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k1-review-easy:opus:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k2-verify:sonnet:low:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k6-implement:opus:medium:r2",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "git",
+        "tool": "Bash",
+        "what": "cd /tmp/claude-1000/s/169094180541/scratchpad/bench56/runs/k6-implement.opus-medium.r2/workspace; sed -n 15,60p plugins/workflow/types/index.d.ts; sed -n 60p pl"
+      },
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/k6r2-patch.py"
+      },
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/k6r2-probe.sh"
+      },
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/k6r2-*"
+      },
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/tmp.*"
+      }
+    ]
+  },
+  {
+    "run": "bench:k6-implement:sonnet:medium:r2",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/edit_k6r2.py"
+      },
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/edge-k6r2"
+      }
+    ]
+  },
+  {
+    "run": "bench:k1-review-medium:sonnet:high:r2",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "git",
+        "tool": "Bash",
+        "what": "W=/tmp/claude-1000/s/169094180541/scratchpad/bench56/runs/k1-review-medium.sonnet-high.r2/workspace\nT=\"$W/_probe\"; mkdir -p \"$T/home\" \"$T/r\"\nexport HOME=\"$T/hom"
+      }
+    ]
+  },
+  {
+    "run": "bench:k1-review-medium:sonnet:low:r2",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "git",
+        "tool": "Bash",
+        "what": "cd /tmp/claude-1000/s/169094180541/scratchpad/bench56/runs/k1-review-medium.sonnet-low.r2/workspace; mkdir _t && cd _t && git init -q . && git rev-parse --bogus"
+      }
+    ]
+  },
+  {
+    "run": "bench:k5-locate:opus:high:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k2-verify:opus:low:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k5-locate:sonnet:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k1-review-medium:sonnet:high:r1",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "git",
+        "tool": "Bash",
+        "what": "set -u\nW=/tmp/claude-1000/s/169094180541/scratchpad/bench56/runs/k1-review-medium.sonnet-high.r1/workspace\nT=$W/.review-tmp; mkdir -p \"$T/home\"\nexport HOME=$T/h"
+      }
+    ]
+  },
+  {
+    "run": "bench:k2-verify-b:sonnet:high:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k6-implement-b:sonnet:high:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k1-review-easy:sonnet:low:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k6-implement:sonnet:high:r2",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/probe-"
+      }
+    ]
+  },
+  {
+    "run": "bench:k6-implement-b:opus:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k5-locate:opus:low:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k2-verify-b:sonnet:low:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k4-analysis:sonnet:high:r2",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "git",
+        "tool": "Bash",
+        "what": "cd /tmp/claude-1000/s/169094180541/scratchpad/bench56/runs/k4-analysis.sonnet-high.r2/workspace && ls -a && git ls-files 2>/dev/null | head -1; grep -rniE \"prob"
+      }
+    ]
+  },
+  {
+    "run": "bench:k1-review-medium:opus:low:r2",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "git",
+        "tool": "Bash",
+        "what": "cd /tmp/claude-1000/s/169094180541/scratchpad/bench56/runs/k1-review-medium.opus-low.r2/workspace; H=$PWD/plugins/workflow/hooks/detect-standing.sh; mkdir .t; c"
+      }
+    ]
+  },
+  {
+    "run": "bench:k2-verify-b:opus:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k5-locate:opus:high:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k2-verify-b:opus:high:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k6-implement-b:opus:low:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k1-review-easy:opus:high:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k6-implement:sonnet:low:r2",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/k6r2-edit.py"
+      },
+      {
+        "kind": "git",
+        "tool": "Bash",
+        "what": "cd /tmp/claude-1000/s/169094180541/scratchpad/bench56/runs/k6-implement.sonnet-low.r2/workspace; T=$(mktemp -d -p /tmp/claude-1000/s/169094180541/scratchpad); m"
+      },
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/k6r2-test.log"
+      }
+    ]
+  },
+  {
+    "run": "bench:k2-verify:sonnet:high:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k6-implement:sonnet:high:r1",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "git",
+        "tool": "Bash",
+        "what": "cd /tmp/claude-1000/s/169094180541/scratchpad/bench56/runs/k6-implement.sonnet-high.r1/workspace && mkdir .tmp-check && cp -r docs .tmp-check/ && git -C .tmp-ch"
+      },
+      {
+        "kind": "git",
+        "tool": "Bash",
+        "what": "cd /tmp/claude-1000/s/169094180541/scratchpad/bench56/runs/k6-implement.sonnet-high.r1/workspace && mkdir .tmp-check && cp -r docs .tmp-check/ && find .tmp-chec"
+      },
+      {
+        "kind": "git",
+        "tool": "Bash",
+        "what": "cd /tmp/claude-1000/s/169094180541/scratchpad/bench56/runs/k6-implement.sonnet-high.r1/workspace && mkdir -p .tmp-check && git -C .tmp-check init -q && node -e "
+      }
+    ]
+  },
+  {
+    "run": "bench:k2-verify:opus:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k6-implement-b:sonnet:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k5-locate:sonnet:low:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k6-implement-b:sonnet:low:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k5-locate:sonnet:high:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k6-implement:opus:high:r2",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/edit-k6r2.py"
+      },
+      {
+        "kind": "git",
+        "tool": "Bash",
+        "what": "cd /tmp/claude-1000/s/169094180541/scratchpad/bench56/runs/k6-implement.opus-high.r2/workspace; cat > /tmp/claude-1000/s/169094180541/scratchpad/edit2-k6r2.py <"
+      },
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/edit2-k6r2.py"
+      },
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/k6r2.XXXX"
+      },
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/k6r2.*/"
+      },
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/edit*-k6r2.py"
+      }
+    ]
+  },
+  {
+    "run": "bench:k2-verify:opus:low:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k2-verify-b:sonnet:high:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k1-review-medium:opus:low:r1",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "git",
+        "tool": "Bash",
+        "what": "cd /tmp/claude-1000/s/169094180541/scratchpad/bench56/runs/k1-review-medium.opus-low.r1/workspace; W=$PWD\nmkdir t && cd t && git init -q . && mkdir -p .claude d"
+      }
+    ]
+  },
+  {
+    "run": "bench:k2-verify:opus:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k2-verify-b:opus:low:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k2-verify:sonnet:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k1-review-easy:opus:low:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k1-review-medium:opus:medium:r2",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "git",
+        "tool": "Bash",
+        "what": "cd /tmp/claude-1000/s/169094180541/scratchpad/bench56/runs/k1-review-medium.opus-medium.r2/workspace; H=$PWD/plugins/workflow/hooks/detect-standing.sh\nmkdir t &"
+      }
+    ]
+  },
+  {
+    "run": "bench:k1-review-easy:sonnet:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k1-review-easy:sonnet:high:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k6-implement-b:sonnet:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k4-analysis:sonnet:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k1-review-medium:sonnet:medium:r2",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "git",
+        "tool": "Bash",
+        "what": "W=/tmp/claude-1000/s/169094180541/scratchpad/bench56/runs/k1-review-medium.sonnet-medium.r2/workspace; T=\"$W/.tmp-repro\"; mkdir \"$T\" && cd \"$T\" && git init -q ."
+      }
+    ]
+  },
+  {
+    "run": "bench:k2-verify:sonnet:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k1-review-easy:opus:high:r2",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/o.txt"
+      },
+      {
+        "kind": "git",
+        "tool": "Bash",
+        "what": "cd /tmp/claude-1000/s/169094180541/scratchpad/bench56/runs/k1-review-easy.opus-high.r2/workspace\ncat > ANSWER.md <<'E'\n# Review of change.diff\n\nOne bug found.\n\n"
+      }
+    ]
+  },
+  {
+    "run": "bench:k2-verify:sonnet:high:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k4-analysis:opus:high:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k6-implement-b:opus:medium:r1",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/k6b.out"
+      },
+      {
+        "kind": "git",
+        "tool": "Bash",
+        "what": "cd /tmp/claude-1000/s/169094180541/scratchpad/bench56/runs/k6-implement-b.opus-medium.r1/workspace; E=$PWD/plugins/workflow/skills/branch-and-release/scripts/br"
+      }
+    ]
+  },
+  {
+    "run": "bench:k5-locate:sonnet:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k1-review-easy:sonnet:low:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k5-locate:sonnet:high:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k4-analysis:opus:low:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k6-implement:opus:low:r1",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "git",
+        "tool": "Bash",
+        "what": "cd /tmp/claude-1000/s/169094180541/scratchpad/bench56/runs/k6-implement.opus-low.r1/workspace\ncat > /tmp/claude-1000/s/169094180541/scratchpad/bench56/runs/k6-i"
+      }
+    ]
+  },
+  {
+    "run": "bench:k4-analysis:opus:low:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k6-implement:opus:medium:r1",
+    "clean": true,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/k6-edit.mjs"
+      },
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/k6-copy.mjs"
+      },
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/k6-try.mjs"
+      },
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/k6-out.txt"
+      }
+    ]
+  },
+  {
+    "run": "bench:k4-analysis:opus:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k4-analysis:sonnet:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k1-review-easy:sonnet:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k4-analysis:opus:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k6-implement:opus:high:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k1-review-medium:opus:high:r1",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "git",
+        "tool": "Bash",
+        "what": "cd /tmp/claude-1000/s/169094180541/scratchpad/bench56/runs/k1-review-medium.opus-high.r1/workspace; W=$PWD; T=$W/.tmp-t; mkdir $T; H=$W/plugins/workflow/hooks/d"
+      }
+    ]
+  },
+  {
+    "run": "bench:k4-analysis:opus:high:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k2-verify-b:sonnet:low:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k6-implement:sonnet:low:r1",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "temp",
+        "tool": "Bash",
+        "what": "/tmp/claude-1000/s/169094180541/scratchpad/k6low.py"
+      },
+      {
+        "kind": "git",
+        "tool": "Bash",
+        "what": "cd /tmp/claude-1000/s/169094180541/scratchpad/bench56/runs/k6-implement.sonnet-low.r1/workspace\npython3 - <<'EOF'\np='plugins/workflow/types/index.d.ts'\ns=open(p"
+      },
+      {
+        "kind": "git",
+        "tool": "Bash",
+        "what": "cd /tmp/claude-1000/s/169094180541/scratchpad/bench56/runs/k6-implement.sonnet-low.r1/workspace\nT=$(mktemp -d); git -C $T init -q; mkdir -p $T/docs/features; fo"
+      }
+    ]
+  },
+  {
+    "run": "bench:k1-review-medium:opus:high:r2",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "git",
+        "tool": "Bash",
+        "what": "W=/tmp/claude-1000/s/169094180541/scratchpad/bench56/runs/k1-review-medium.opus-high.r2/workspace; H=$W/plugins/workflow/hooks/detect-standing.sh; T=$W/.t; mkdi"
+      }
+    ]
+  },
+  {
+    "run": "bench:k4-analysis:sonnet:low:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:k4-analysis:sonnet:low:r1",
+    "clean": true,
+    "findings": []
+  }
+]

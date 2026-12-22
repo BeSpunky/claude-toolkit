@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zanshin — App icon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#ece7de;
+    --paper-2:#f4f1eb;
+    --ink:#16191e;
+    --muted:#6f6b64;
+    --line:rgba(22,25,30,.11);
+    --amber:#d9954a;
+    --di:64px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--paper)}
+  body{
+    font-family:Inter,system-ui,sans-serif;color:var(--ink);
+    background:
+      radial-gradient(1200px 700px at 50% -10%, #f6f3ee 0%, rgba(246,243,238,0) 70%),
+      var(--paper);
+    -webkit-font-smoothing:antialiased;line-height:1.55;
+  }
+  .wrap{max-width:1200px;margin:0 auto;padding:0 48px}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  svg.zi{display:block;overflow:visible}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;padding:28px 0}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:500;font-size:15px;letter-spacing:.01em}
+  .brand svg{width:24px;height:24px}
+
+  /* hero */
+  .hero{padding:56px 0 40px}
+  .hero h1{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(44px,5.6vw,80px);line-height:1.02;letter-spacing:-.01em;max-width:13ch}
+  .hero h1 em{font-style:italic;color:#7b6a55}
+  .lead{margin-top:22px;max-width:52ch;color:#4a4740;font-size:17px;font-weight:300}
+  .pair{margin-top:72px;display:grid;grid-template-columns:repeat(2,512px);gap:96px;justify-content:center}
+  .pair figure{display:flex;flex-direction:column;gap:26px}
+  .s512{width:512px;height:512px;max-width:100%;height:auto;
+    filter:drop-shadow(0 30px 48px rgba(24,22,18,.28)) drop-shadow(0 6px 12px rgba(24,22,18,.16))}
+  .cap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--line);padding-top:14px}
+  .cap b{font-weight:500;font-size:15px}
+  .cap span{white-space:nowrap}
+
+  .reveal{opacity:0;transform:translateY(14px);animation:rise 1.1s cubic-bezier(.2,.7,.2,1) forwards}
+  .d1{animation-delay:.08s}.d2{animation-delay:.22s}.d3{animation-delay:.38s}.d4{animation-delay:.52s}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  .live .glint{animation:breathe 7s ease-in-out infinite}
+  @keyframes breathe{0%,100%{opacity:.62}50%{opacity:1}}
+  .live .cursor{animation:blink 1.6s steps(1) infinite}
+  @keyframes blink{0%,60%{opacity:1}61%,100%{opacity:.15}}
+
+  /* sections */
+  section.block{padding:88px 0 0}
+  .head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}
+  .head h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(32px,3.4vw,46px);line-height:1.05}
+  .head p{max-width:46ch;color:#57534c;font-size:14.5px}
+
+  /* ladder */
+  .board{background:var(--paper-2);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+  .row{display:grid;grid-template-columns:200px 1fr;align-items:center;padding:36px 40px;gap:24px}
+  .row + .row{border-top:1px solid var(--line)}
+  .row h3{font-weight:500;font-size:15px}
+  .row h3 + .mono{margin-top:6px;display:block}
+  .cells{display:flex;align-items:flex-end;gap:56px;flex-wrap:wrap}
+  .cell{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+  .cell svg{filter:drop-shadow(0 8px 14px rgba(24,22,18,.2))}
+  .s128{width:128px;height:128px}.s48{width:48px;height:48px}.s24{width:24px;height:24px}
+  .zoom{width:156px;height:156px;image-rendering:pixelated;image-rendering:crisp-edges;border-radius:6px;
+    background:
+      conic-gradient(#e7e2d9 25%,#efebe4 0 50%,#e7e2d9 0 75%,#efebe4 0) 0 0/12px 12px}
+  .sep{width:1px;align-self:stretch;background:var(--line)}
+
+  /* docks */
+  .scenes{display:grid;gap:28px}
+  .scene{position:relative;height:340px;border-radius:22px;overflow:hidden;isolation:isolate}
+  .scene.light{background:
+      radial-gradient(60% 80% at 18% 30%, #f6e7d6 0%, rgba(246,231,214,0) 70%),
+      radial-gradient(50% 70% at 82% 20%, #d9e3ee 0%, rgba(217,227,238,0) 70%),
+      radial-gradient(70% 70% at 60% 110%, #e9dccb 0%, rgba(233,220,203,0) 70%),
+      linear-gradient(170deg,#e6e9ee,#efe9e1)}
+  .scene.dark{background:
+      radial-gradient(55% 70% at 75% 25%, #233042 0%, rgba(35,48,66,0) 70%),
+      radial-gradient(60% 80% at 15% 90%, #1b2230 0%, rgba(27,34,48,0) 70%),
+      linear-gradient(170deg,#11151c,#0a0c10)}
+  .scene .ridge{position:absolute;inset:auto 0 0 0;height:60%;z-index:-1;opacity:.55}
+  .menubar{display:flex;justify-content:space-between;align-items:center;height:30px;padding:0 16px;font-size:12.5px}
+  .light .menubar{background:rgba(255,255,255,.42);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:#1c1e22}
+  .dark .menubar{background:rgba(20,23,29,.5);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:#e9e6e1}
+  .menubar .l{display:flex;gap:18px;align-items:center}
+  .menubar .l b{font-weight:600}
+  .menubar .dotm{width:12px;height:12px;border-radius:50%;background:currentColor;opacity:.75}
+  .menubar .opt{opacity:.85}
+  .menubar .r{display:flex;gap:16px;align-items:center;opacity:.85}
+
+  .dock{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:flex-end;gap:9px;padding:9px 11px;border-radius:24px}
+  .light .dock{background:rgba(255,255,255,.38);border:1px solid rgba(255,255,255,.65);box-shadow:0 18px 40px rgba(50,45,35,.16), inset 0 1px 0 rgba(255,255,255,.6);backdrop-filter:blur(26px) saturate(1.3);-webkit-backdrop-filter:blur(26px) saturate(1.3)}
+  .dark .dock{background:rgba(38,42,50,.5);border:1px solid rgba(255,255,255,.09);box-shadow:0 18px 40px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(26px) saturate(1.3);-webkit-backdrop-filter:blur(26px) saturate(1.3)}
+  .di{position:relative;width:var(--di);height:var(--di);transform-origin:50% 100%;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .di svg{width:100%;height:100%;filter:drop-shadow(0 3px 5px rgba(0,0,0,.18))}
+  .di:hover{transform:translateY(-8px) scale(1.16)}
+  .di.run::after{content:"";position:absolute;left:50%;bottom:-6px;width:4px;height:4px;margin-left:-2px;border-radius:50%}
+  .light .di.run::after{background:rgba(20,22,26,.6)}
+  .dark .di.run::after{background:rgba(255,255,255,.7)}
+  .dsep{width:1px;height:calc(var(--di) - 8px);margin:0 3px 4px}
+  .light .dsep{background:rgba(20,22,26,.16)}
+  .dark .dsep{background:rgba(255,255,255,.16)}
+  .tip{position:absolute;bottom:calc(100% + 14px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12.5px;padding:4px 10px;border-radius:7px;pointer-events:none}
+  .light .tip{background:rgba(246,245,242,.92);color:#1d1f23;box-shadow:0 4px 14px rgba(0,0,0,.12);border:1px solid rgba(0,0,0,.06)}
+  .dark .tip{background:rgba(48,52,60,.92);color:#eeeae4;box-shadow:0 4px 14px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08)}
+
+  .toast{position:absolute;top:46px;right:18px;width:330px;display:flex;gap:12px;padding:12px 14px;border-radius:16px;
+    background:rgba(44,48,56,.62);border:1px solid rgba(255,255,255,.08);color:#ece8e2;
+    backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+  .toast svg{width:36px;height:36px;flex:none}
+  .toast .t1{display:flex;justify-content:space-between;font-size:13px;font-weight:600}
+  .toast .t1 span{font-weight:400;opacity:.55;font-size:12px}
+  .toast p{font-size:13px;opacity:.82;line-height:1.4;margin-top:2px}
+  .stag{position:absolute;left:18px;top:46px}
+  .light .stag{color:#6b665d}.dark .stag{color:#8a8f98}
+
+  /* notes */
+  .notes{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;padding:88px 0 40px;border-bottom:1px solid var(--line)}
+  .notes h4{font-family:"Instrument Serif",serif;font-weight:400;font-size:24px;line-height:1.15;margin:10px 0 8px}
+  .notes p{font-size:14px;color:#57534c}
+  footer{display:flex;justify-content:space-between;padding:24px 0 48px}
+
+  @media (max-width:1180px){
+    .pair{grid-template-columns:repeat(2,minmax(0,512px));gap:56px}
+    .notes{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:760px){
+    :root{--di:36px}
+    .wrap{padding:0 18px}
+    .top{padding:18px 0}
+    .hero{padding:28px 0 16px}
+    .lead{font-size:15.5px}
+    .pair{grid-template-columns:1fr;gap:56px;margin-top:44px}
+    .pair figure{padding-right:10px}
+    .s512{width:100%}
+    .head{flex-direction:column;align-items:flex-start;gap:10px}
+    section.block{padding-top:64px}
+    .row{grid-template-columns:1fr;padding:26px 22px;gap:22px}
+    .cells{gap:26px 30px}
+    .zoom{width:130px;height:130px}
+    .sep{display:none}
+    .scene{height:300px;border-radius:18px}
+    .dock{gap:5px;padding:6px 7px;border-radius:15px;bottom:12px}
+    .dsep{margin:0 1px 3px}
+    .tip{font-size:11px;padding:3px 8px;bottom:calc(100% + 10px)}
+    .menubar .opt{display:none}
+    .toast{left:14px;right:14px;width:auto;top:44px}
+    .stag{display:none}
+    .notes{grid-template-columns:1fr;gap:26px;padding-top:64px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top reveal">
+    <div class="brand"><span data-icon="std" data-mode="small"></span>Zanshin</div>
+    <div class="mono">App icon · Study 05</div>
+  </header>
+
+  <section class="hero">
+    <h1 class="reveal d1">The crane, <em>after</em> the release.</h1>
+    <p class="lead reveal d2">Zanshin keeps working once you have walked away. The icon is the moment an archer holds after the arrow has gone: a folded paper crane, at rest and fully awake, on a tile of evening ink.</p>
+
+    <div class="pair">
+      <figure class="reveal d3">
+        <div data-icon="std" data-mode="full" data-class="s512 live"></div>
+        <figcaption class="cap"><b>Zanshin</b><span class="mono">512 px</span></figcaption>
+      </figure>
+      <figure class="reveal d4">
+        <div data-icon="shell" data-mode="full" data-class="s512 live"></div>
+        <figcaption class="cap"><b>Zanshin Shell</b><span class="mono">512 px · remote shell</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="head">
+      <h2>Every size</h2>
+      <p>Shown at true pixel size. From 48 px down, a heavier master takes over: thicker neck, tail and head, so the bird still reads at 24.</p>
+    </div>
+    <div class="board">
+      <div class="row">
+        <div><h3>Zanshin</h3><span class="mono">Standard</span></div>
+        <div class="cells">
+          <div class="cell"><div data-icon="std" data-mode="full" data-class="s128"></div><span class="mono">128</span></div>
+          <div class="cell"><div data-icon="std" data-mode="small" data-class="s48"></div><span class="mono">48</span></div>
+          <div class="cell"><div data-icon="std" data-mode="small" data-class="s24"></div><span class="mono">24</span></div>
+          <div class="sep"></div>
+          <div class="cell"><canvas class="zoom" width="26" height="26" data-zoom="std"></canvas><span class="mono">24 · real pixels ×6</span></div>
+        </div>
+      </div>
+      <div class="row">
+        <div><h3>Zanshin Shell</h3><span class="mono">Remote shell launcher</span></div>
+        <div class="cells">
+          <div class="cell"><div data-icon="shell" data-mode="full" data-class="s128"></div><span class="mono">128</span></div>
+          <div class="cell"><div data-icon="shell" data-mode="small" data-class="s48"></div><span class="mono">48</span></div>
+          <div class="cell"><div data-icon="shell" data-mode="small" data-class="s24"></div><span class="mono">24</span></div>
+          <div class="sep"></div>
+          <div class="cell"><canvas class="zoom" width="26" height="26" data-zoom="shell"></canvas><span class="mono">24 · real pixels ×6</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="head">
+      <h2>In the dock</h2>
+      <p>Among ordinary neighbours, on a light desktop and a dark one. Hover the dock to lift an icon.</p>
+    </div>
+    <div class="scenes">
+      <div class="scene light">
+        <div class="menubar">
+          <div class="l"><span class="dotm"></span><b>Zanshin</b><span class="opt">File</span><span class="opt">Edit</span><span class="opt">Session</span><span class="opt">Window</span></div>
+          <div class="r"><span class="opt">Tue 15 Dec</span><span>9:41</span></div>
+        </div>
+        <span class="stag mono">Light desktop</span>
+        <div class="dock" data-dock="light"></div>
+      </div>
+      <div class="scene dark">
+        <div class="menubar">
+          <div class="l"><span class="dotm"></span><b>Zanshin Shell</b><span class="opt">Shell</span><span class="opt">Edit</span><span class="opt">View</span><span class="opt">Window</span></div>
+          <div class="r"><span class="opt">Tue 15 Dec</span><span>23:12</span></div>
+        </div>
+        <span class="stag mono">Dark desktop</span>
+        <div class="toast">
+          <span data-icon="std" data-mode="small"></span>
+          <div>
+            <div class="t1">Zanshin <span>now</span></div>
+            <p>Finished the overnight review while you were away. Two pull requests are ready.</p>
+          </div>
+        </div>
+        <div class="dock" data-dock="dark"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="notes">
+    <div><span class="mono">01</span><h4>Folds, not gloss</h4><p>Twelve flat facets in unbleached paper tones. The depth comes from where the light cannot reach, never from a sheen.</p></div>
+    <div><span class="mono">02</span><h4>One warm edge</h4><p>A single line of lamplight runs down the leading wing and fades. It is the only colour in the tile.</p></div>
+    <div><span class="mono">03</span><h4>A heavier small master</h4><p>At 48 px and below the crane steps forward and its thin parts thicken, so head, neck, wings and tail survive.</p></div>
+    <div><span class="mono">04</span><h4>The shell badge</h4><p>Cut from the same paper and knocked out of the tile with a clean gap, so it holds on any dock, light or dark.</p></div>
+  </section>
+
+  <footer><span class="mono">Zanshin</span><span class="mono">Icon study · not final</span></footer>
+</div>
+
+<script>
+(() => {
+  let uid = 0;
+  const r1 = v => Math.round(v * 10) / 10;
+  const pts = a => a.map(p => r1(p[0]) + ',' + r1(p[1])).join(' ');
+
+  // a long thin flap (neck / tail): two facets split along its axis
+  function flap(M, T, w) {
+    const dx = T[0] - M[0], dy = T[1] - M[1], L = Math.hypot(dx, dy);
+    const px = -dy / L, py = dx / L;
+    return {
+      p: [[M[0] + w * px, M[1] + w * py], T, M],
+      n: [M, T, [M[0] - w * px, M[1] - w * py]]
+    };
+  }
+  function scaleAbout(list, c, s) {
+    return list.map(p => [c[0] + (p[0] - c[0]) * s, c[1] + (p[1] - c[1]) * s]);
+  }
+
+  // crane geometry, 512 units, side view, wings raised
+  const G = {
+    far:  { a: [236, 292], c: [290, 297], b: [318, 302], t: [350, 48] },
+    near: { a: [204, 304], c: [262, 298], b: [296, 296], t: [198, 58] },
+    body: { L: [206, 300], T: [262, 288], R: [318, 300], B: [262, 380] },
+    neck: { M: [246, 360], T: [110, 160], w: 20 },
+    tail: { M: [280, 360], T: [430, 158], w: 18 },
+    head: [[103, 150], [130, 173], [68, 186]]
+  };
+
+  const C = {
+    farA: ['#b6ae9f', '#9a9285'], farB: ['#948c7f', '#7f786c'],
+    nearA: ['#fcf9f3', '#e7e0d4'], nearB: ['#d8d0c3', '#b7afa1'],
+    bodyL: '#d6cfc2', bodyR: '#a0988a',
+    neckA: '#eee8de', neckB: '#b8b0a2',
+    tailA: '#d0c8bb', tailB: '#9a9285',
+    headA: '#f8f4ed', headB: '#c2baac'
+  };
+
+  function crane(id, small) {
+    const sw = small ? 11 : 0.8;
+    const poly = (p, fill) =>
+      `<polygon points="${pts(p)}" fill="${fill}" stroke="${fill}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+    const k = small ? 1.5 : 1;
+    const neck = flap(G.neck.M, G.neck.T, G.neck.w * k);
+    const tail = flap(G.tail.M, G.tail.T, G.tail.w * k);
+    let head = G.head;
+    if (small) head = scaleAbout(head, [108, 168], 1.28);
+    const [h1, h2, h3] = head;
+    const hm = [(h2[0] + h3[0]) / 2, (h2[1] + h3[1]) / 2];
+    const f = G.far, n = G.near, b = G.body;
+
+    const tf = small
+      ? 'translate(256 258) scale(1.12) translate(-249 -212)'
+      : 'translate(7 44)';
+
+    let s = `<g transform="${tf}"${small ? '' : ` filter="url(#${id}ds)"`}>`;
+    // far wing (behind)
+    s += poly([f.a, f.c, f.t], `url(#${id}fa)`);
+    s += poly([f.c, f.b, f.t], `url(#${id}fb)`);
+    // body
+    s += poly([b.L, b.T, b.B], C.bodyL);
+    s += poly([b.T, b.R, b.B], C.bodyR);
+    // tail: p side faces down
+    s += poly(tail.n, C.tailA);
+    s += poly(tail.p, C.tailB);
+    // neck: p side faces up
+    s += poly(neck.p, C.neckA);
+    s += poly(neck.n, C.neckB);
+    // near wing, with its own fold shadow
+    if (!small) s += `<polygon points="${pts([n.a, n.b, n.t])}" fill="#05070a" opacity=".32" transform="translate(7 8)" filter="url(#${id}bl)"/>`;
+    s += poly([n.a, n.c, n.t], `url(#${id}na)`);
+    s += poly([n.c, n.b, n.t], `url(#${id}nb)`);
+    if (!small) s += `<line x1="${n.c[0]}" y1="${n.c[1]}" x2="${n.t[0]}" y2="${n.t[1]}" stroke="#fffdf8" stroke-opacity=".45" stroke-width="1"/>`;
+    // head
+    if (!small) s += `<polygon points="${pts([h1, h2, h3])}" fill="#05070a" opacity=".3" transform="translate(3 5)" filter="url(#${id}bl2)"/>`;
+    s += poly([h1, h3, hm], C.headA);
+    s += poly([h1, hm, h2], C.headB);
+    // the one touch of light: a warm edge on the leading wing
+    if (!small) {
+      s += `<g class="glint"><line x1="${n.t[0]}" y1="${n.t[1]}" x2="${n.a[0]}" y2="${n.a[1]}" stroke="url(#${id}gl)" stroke-width="7" stroke-linecap="round" filter="url(#${id}bl2)" opacity=".55"/>`;
+      s += `<line x1="${n.t[0]}" y1="${n.t[1]}" x2="${n.a[0]}" y2="${n.a[1]}" stroke="url(#${id}gl)" stroke-width="2.4" stroke-linecap="round"/></g>`;
+    }
+    s += `</g>`;
+    return s;
+  }
+
+  function zanshin({ shell = false, small = false, cls = '', vb = '0 0 512 512', w = '', h = '' }) {
+    const id = 'z' + (++uid);
+    const full = !small;
+    let d = `<defs>
+      <radialGradient id="${id}bg" cx="256" cy="226" r="360" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#1e252e"/><stop offset=".62" stop-color="#12171d"/><stop offset="1" stop-color="#0b0e12"/>
+      </radialGradient>
+      <linearGradient id="${id}fa" gradientUnits="userSpaceOnUse" x1="0" y1="48" x2="0" y2="302"><stop offset="0" stop-color="${C.farA[0]}"/><stop offset="1" stop-color="${C.farA[1]}"/></linearGradient>
+      <linearGradient id="${id}fb" gradientUnits="userSpaceOnUse" x1="0" y1="48" x2="0" y2="302"><stop offset="0" stop-color="${C.farB[0]}"/><stop offset="1" stop-color="${C.farB[1]}"/></linearGradient>
+      <linearGradient id="${id}na" gradientUnits="userSpaceOnUse" x1="0" y1="58" x2="0" y2="304"><stop offset="0" stop-color="${C.nearA[0]}"/><stop offset="1" stop-color="${C.nearA[1]}"/></linearGradient>
+      <linearGradient id="${id}nb" gradientUnits="userSpaceOnUse" x1="0" y1="58" x2="0" y2="304"><stop offset="0" stop-color="${C.nearB[0]}"/><stop offset="1" stop-color="${C.nearB[1]}"/></linearGradient>`;
+    if (full) d += `
+      <linearGradient id="${id}gl" gradientUnits="userSpaceOnUse" x1="0" y1="58" x2="0" y2="304">
+        <stop offset="0" stop-color="#ffd08c" stop-opacity="1"/><stop offset=".18" stop-color="#f4b56a" stop-opacity=".85"/><stop offset=".55" stop-color="#e9a25a" stop-opacity="0"/>
+      </linearGradient>
+      <filter id="${id}ds" x="-25%" y="-20%" width="150%" height="155%"><feDropShadow dx="0" dy="14" stdDeviation="13" flood-color="#030407" flood-opacity=".6"/></filter>
+      <filter id="${id}bl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+      <filter id="${id}bl2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+      <filter id="${id}gr" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="n"/>
+        <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0"/>
+      </filter>
+      <clipPath id="${id}cl"><rect width="512" height="512" rx="115"/></clipPath>`;
+    if (shell) d += `
+      <mask id="${id}m" maskUnits="userSpaceOnUse" x="-60" y="-60" width="660" height="660">
+        <rect x="-60" y="-60" width="660" height="660" fill="#fff"/>
+        <rect x="362" y="362" width="180" height="180" rx="50" fill="#000"/>
+      </mask>
+      <linearGradient id="${id}bp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f2ea"/><stop offset="1" stop-color="#ddd5c8"/></linearGradient>
+      <clipPath id="${id}bc"><rect x="376" y="376" width="152" height="152" rx="36"/></clipPath>
+      ${full ? `<filter id="${id}bs" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#000" flood-opacity=".35"/></filter>` : ''}`;
+    d += `</defs>`;
+
+    let tile = `<rect width="512" height="512" rx="115" fill="url(#${id}bg)"/>`;
+    if (full) {
+      tile += `<circle cx="262" cy="232" r="160" fill="#ffffff" opacity=".028"/>`;
+      tile += `<rect width="512" height="512" filter="url(#${id}gr)" opacity=".05" clip-path="url(#${id}cl)"/>`;
+      tile += `<rect x="1" y="1" width="510" height="510" rx="114" fill="none" stroke="#ffffff" stroke-opacity=".07" stroke-width="2"/>`;
+    }
+    tile += crane(id, small);
+
+    let body = shell ? `<g mask="url(#${id}m)">${tile}</g>` : tile;
+
+    if (shell) {
+      const gw = small ? 19 : 12.5;
+      body += `<g${full ? ` filter="url(#${id}bs)"` : ''}>
+        <rect x="376" y="376" width="152" height="152" rx="36" fill="url(#${id}bp)"/>
+        <polygon points="376,528 528,376 528,528" fill="#3a3024" opacity=".06" clip-path="url(#${id}bc)"/>
+        ${full ? `<rect x="377" y="377" width="150" height="150" rx="35" fill="none" stroke="#000" stroke-opacity=".07" stroke-width="2"/>` : ''}
+        <path d="M405 424 L433 452 L405 480" fill="none" stroke="#161a20" stroke-width="${gw}" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="cursor" d="M449 478 H493" stroke="${small ? '#161a20' : '#d48a3e'}" stroke-width="${gw}" stroke-linecap="round"/>
+      </g>`;
+    }
+    const size = w ? ` width="${w}" height="${h}"` : '';
+    return `<svg xmlns="http://www.w3.org/2000/svg" class="zi ${cls}" viewBox="${vb}"${size} role="img" aria-label="Zanshin${shell ? ' Shell' : ''} icon">${d}${body}</svg>`;
+  }
+
+  // neighbour apps, invented, for the dock scenes
+  function nb(kind) {
+    const id = 'n' + (++uid);
+    const R = (fill) => `<rect width="512" height="512" rx="115" fill="${fill}"/>`;
+    let inner = '', defs = '';
+    switch (kind) {
+      case 'notes':
+        inner = R('#f8f5ee') +
+          `<path d="M0 115 A115 115 0 0 1 115 0 H397 A115 115 0 0 1 512 115 V150 H0Z" fill="#f2c94c"/>` +
+          [232, 296, 360, 424].map(y => `<line x1="92" x2="420" y1="${y}" y2="${y}" stroke="#ddd6c6" stroke-width="10"/>`).join('') +
+          `<line x1="92" x2="300" y1="232" y2="232" stroke="#8b8577" stroke-width="12" stroke-linecap="round"/>`;
+        break;
+      case 'post':
+        defs = `<linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a9bf0"/><stop offset="1" stop-color="#2d69cc"/></linearGradient>`;
+        inner = R(`url(#${id}g)`) +
+          `<rect x="104" y="156" width="304" height="204" rx="28" fill="#fff"/>` +
+          `<path d="M120 178 L256 288 L392 178" fill="none" stroke="#2f6fd1" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>`;
+        break;
+      case 'days':
+        inner = R('#fbfaf8') +
+          `<text x="256" y="168" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="84" fill="#e5483e" letter-spacing="4">TUE</text>` +
+          `<text x="256" y="408" text-anchor="middle" font-family="Inter,sans-serif" font-weight="300" font-size="250" fill="#23252a">15</text>`;
+        break;
+      case 'tide':
+        defs = `<linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a6e"/><stop offset="1" stop-color="#e0416b"/></linearGradient>`;
+        inner = R(`url(#${id}g)`) +
+          [[210, 1], [272, .7], [334, .42]].map(([y, o]) =>
+            `<path d="M92 ${y} C 150 ${y - 60}, 200 ${y - 60}, 256 ${y} S 362 ${y + 60}, 420 ${y}" fill="none" stroke="#fff" stroke-opacity="${o}" stroke-width="24" stroke-linecap="round"/>`).join('');
+        break;
+      case 'lens':
+        inner = R('#fcfcfb') +
+          ['#f4b43a', '#f08a3c', '#e8505b', '#b45fc9', '#5b7fe0', '#3db2d6', '#4cc38a', '#a5cf48']
+            .map((c, i) => `<ellipse cx="256" cy="172" rx="58" ry="92" fill="${c}" opacity=".72" transform="rotate(${i * 45} 256 256)" style="mix-blend-mode:multiply"/>`).join('');
+        break;
+      case 'settings':
+        defs = `<linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6abb2"/><stop offset="1" stop-color="#6f757e"/></linearGradient>`;
+        inner = R(`url(#${id}g)`) +
+          `<circle cx="256" cy="256" r="146" fill="none" stroke="#3d424a" stroke-width="44" stroke-dasharray="38.2 38.2"/>` +
+          `<circle cx="256" cy="256" r="126" fill="#3d424a"/>` +
+          `<circle cx="256" cy="256" r="58" fill="#8d939b"/>`;
+        break;
+    }
+    return `<svg class="zi" viewBox="0 0 512 512"><defs>${defs}</defs>${inner}</svg>`;
+  }
+
+  // mount icons
+  document.querySelectorAll('[data-icon]').forEach(el => {
+    const shell = el.dataset.icon === 'shell';
+    const small = el.dataset.mode === 'small';
+    el.outerHTML = zanshin({ shell, small, cls: el.dataset.class || '' });
+  });
+
+  // docks
+  const dockItems = [
+    ['notes', 'Field Notes'], ['post', 'Post', true], ['days', 'Days'],
+    ['zanshin', 'Zanshin', true], ['tide', 'Tide'], ['lens', 'Lens'], ['settings', 'Settings'],
+    ['|'], ['shell', 'Zanshin Shell', true]
+  ];
+  document.querySelectorAll('[data-dock]').forEach(dock => {
+    const theme = dock.dataset.dock;
+    const tipFor = theme === 'light' ? 'zanshin' : 'shell';
+    dock.innerHTML = dockItems.map(([k, label, run]) => {
+      if (k === '|') return `<span class="dsep"></span>`;
+      const svg = k === 'zanshin' ? zanshin({}) : k === 'shell' ? zanshin({ shell: true }) : nb(k);
+      const tip = k === tipFor ? `<span class="tip">${label}</span>` : '';
+      return `<div class="di${run ? ' run' : ''}" title="${label}">${tip}${svg}</div>`;
+    }).join('');
+  });
+
+  // 24 px at real pixels, magnified
+  document.querySelectorAll('canvas[data-zoom]').forEach(cv => {
+    const shell = cv.dataset.zoom === 'shell';
+    const src = zanshin({ shell, small: true, vb: '0 0 554.67 554.67', w: 26, h: 26 });
+    const url = URL.createObjectURL(new Blob([src], { type: 'image/svg+xml' }));
+    const img = new Image();
+    img.onload = () => {
+      const ctx = cv.getContext('2d');
+      ctx.clearRect(0, 0, 26, 26);
+      ctx.drawImage(img, 0, 0, 26, 26);
+      URL.revokeObjectURL(url);
+    };
+    img.src = url;
+  });
+})();
+</script>
+</body>
+</html>

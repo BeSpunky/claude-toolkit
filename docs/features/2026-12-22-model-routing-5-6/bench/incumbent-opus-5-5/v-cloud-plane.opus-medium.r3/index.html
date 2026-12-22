@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meridian · City view</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#17202e; --ink-2:#4a5566; --glass:rgba(255,253,247,.84);
+    --line:rgba(255,255,255,.75); --warn:#ef6a4c; --ok:#2fb47a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:#a8cc70;color:var(--ink);
+    font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+  #stage{position:fixed;inset:0;overflow:hidden;
+    background:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .18  0 0 0 0 .32  0 0 0 0 .08  0 0 0 .9 -.25'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.55'/></svg>"),
+      radial-gradient(90% 70% at 30% 30%, #b3d67a 0%, transparent 70%),
+      radial-gradient(80% 80% at 80% 80%, #9cc466 0%, transparent 70%),
+      #a6cb6d;}
+  #stage > *{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #city{overflow:visible}
+  #light{pointer-events:none;
+    background:
+      radial-gradient(120% 90% at 8% -5%, rgba(255,238,196,.34), transparent 55%),
+      radial-gradient(150% 130% at 55% 50%, transparent 58%, rgba(36,62,22,.28));}
+  canvas{pointer-events:none}
+  #air{pointer-events:none;overflow:visible}
+  #pHit{pointer-events:visible;cursor:pointer}
+  #bTextF,#bTextR{transition:opacity .45s ease}
+  #air.gone{visibility:hidden}
+
+  /* beacon on the HQ mast */
+  #beacon{fill:#47cf86;transition:fill .8s}
+  #beaconHalo{fill:#47cf86;transform-box:fill-box;transform-origin:center;animation:halo 3.2s ease-out infinite}
+  body.down #beacon{fill:#ff5a43}
+  body.down #beaconHalo{fill:#ff5a43;animation-duration:1.4s}
+  @keyframes halo{0%{transform:scale(.5);opacity:.75}100%{transform:scale(2.6);opacity:0}}
+
+  /* ---------- chrome ---------- */
+  .bar{position:fixed;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
+    padding:max(16px,env(safe-area-inset-top)) 18px 0;pointer-events:none;z-index:5}
+  .card{pointer-events:auto;background:var(--glass);border:1px solid var(--line);
+    backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2);
+    box-shadow:0 10px 30px -8px rgba(28,48,18,.28),0 1px 0 rgba(255,255,255,.6) inset;border-radius:16px}
+  .brand{display:flex;align-items:center;gap:11px;padding:9px 14px 9px 10px}
+  .brand .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,#3d82ea,#1f4fb0);
+    display:grid;place-items:center;box-shadow:0 4px 10px -3px rgba(31,79,176,.6)}
+  .brand b{display:block;font-size:15px;letter-spacing:-.01em}
+  .brand small{display:block;font-size:12px;color:var(--ink-2);margin-top:1px}
+  .switchcard{display:flex;align-items:center;gap:14px;padding:10px 12px 10px 16px;cursor:pointer;user-select:none}
+  .switchcard .lbl{font-size:14px;font-weight:600}
+  .switchcard .lbl small{display:block;font-weight:400;font-size:12px;color:var(--ink-2);margin-top:1px}
+  .sw{position:relative;width:48px;height:28px;border-radius:99px;border:0;padding:0;cursor:pointer;
+    background:#c8ccc4;box-shadow:inset 0 1px 3px rgba(0,0,0,.18);transition:background .35s}
+  .sw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;
+    box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+  .sw[aria-checked="true"]{background:var(--warn)}
+  .sw[aria-checked="true"] i{transform:translateX(20px)}
+  .sw:focus-visible{outline:3px solid rgba(61,130,234,.55);outline-offset:2px}
+
+  .status{position:fixed;left:18px;bottom:max(18px,env(safe-area-inset-bottom));z-index:5;
+    display:flex;align-items:center;gap:9px;padding:9px 14px;font-size:13px;font-weight:500;border-radius:99px}
+  .status i{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(47,180,122,.18);transition:background .5s, box-shadow .5s}
+  body.down .status i{background:var(--warn);box-shadow:0 0 0 4px rgba(239,106,76,.2);animation:blink 1.6s ease-in-out infinite}
+  .status span.muted{color:var(--ink-2);font-weight:400}
+  @keyframes blink{50%{opacity:.45}}
+
+  /* tooltip */
+  #tip{position:fixed;left:0;top:0;z-index:6;pointer-events:none;white-space:nowrap;
+    padding:7px 11px;border-radius:10px;font-size:12.5px;font-weight:500;color:#fff;
+    background:rgba(20,28,42,.88);box-shadow:0 8px 20px -6px rgba(0,0,0,.4);
+    opacity:0;transform:translate(-50%,-100%) translateY(6px);transition:opacity .2s}
+  #tip.on{opacity:1}
+  #tip:after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:rgba(20,28,42,.88)}
+  #tip b{color:#ffd27a;font-weight:600}
+
+  /* panel */
+  #panel{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));z-index:7;width:min(372px,calc(100% - 24px));
+    padding:16px 16px 14px;transform:translate(-50%,24px) scale(.97);opacity:0;pointer-events:none;
+    transition:transform .45s cubic-bezier(.2,1.2,.4,1),opacity .25s}
+  #panel.open{transform:translate(-50%,0) scale(1);opacity:1;pointer-events:auto}
+  .ph{display:flex;align-items:center;gap:10px}
+  .ph .ic{width:30px;height:30px;border-radius:9px;background:#fde6df;display:grid;place-items:center;flex:none}
+  .ph b{font-size:15px}
+  .ph small{display:block;color:var(--ink-2);font-size:12.5px;margin-top:1px}
+  .x{margin-left:auto;width:30px;height:30px;border-radius:9px;border:0;background:transparent;cursor:pointer;color:var(--ink-2);font-size:18px;line-height:1}
+  .x:hover{background:rgba(0,0,0,.06)}
+  .prow{display:flex;align-items:center;gap:13px;margin:14px 0 14px;padding:11px 12px;border-radius:12px;background:rgba(23,32,46,.05)}
+  .ring{position:relative;width:42px;height:42px;flex:none}
+  .ring svg{transform:rotate(-90deg)}
+  .ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+  .prow p{margin:0;font-size:13px;line-height:1.4;color:var(--ink-2)}
+  .prow p b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .acts{display:flex;gap:8px}
+  .btn{flex:1;height:42px;border-radius:12px;border:0;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s, background .2s}
+  .btn:active{transform:scale(.97)}
+  .btn.pri{background:linear-gradient(180deg,#3d82ea,#2763cf);color:#fff;box-shadow:0 6px 14px -6px rgba(39,99,207,.8)}
+  .btn.pri[disabled]{background:#7e9fd6;cursor:default}
+  .btn.sec{flex:0 0 auto;padding:0 14px;background:rgba(23,32,46,.06);color:var(--ink)}
+  .spin{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;animation:sp .8s linear infinite;display:none}
+  .btn.busy .spin{display:block}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .note{margin:10px 2px 0;font-size:12px;color:var(--ink-2);min-height:16px;transition:opacity .3s}
+
+  @media (max-width:640px){
+    .bar{padding:max(12px,env(safe-area-inset-top)) 12px 0;gap:8px}
+    .brand{padding:7px 10px 7px 8px;gap:9px}
+    .brand .mark{width:30px;height:30px;border-radius:9px}
+    .brand b{font-size:14px}
+    .brand small{font-size:11px}
+    .switchcard{padding:8px 9px 8px 12px;gap:10px}
+    .switchcard .lbl{font-size:13px;max-width:96px;line-height:1.2}
+    .switchcard .lbl small{display:none}
+    .status{left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;bottom:max(14px,env(safe-area-inset-bottom))}
+    body.panel-open .status{opacity:0}
+    #panel{bottom:max(12px,env(safe-area-inset-bottom))}
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="city" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"></svg>
+  <div id="light"></div>
+  <canvas id="shadowCv"></canvas>
+  <svg id="air" class="gone" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.6"/></filter>
+      <linearGradient id="fuseG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#7cb2fb"/><stop offset=".42" stop-color="#3473dc"/><stop offset="1" stop-color="#1b4596"/>
+      </linearGradient>
+      <linearGradient id="canopyG" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#d2ecff"/><stop offset=".35" stop-color="#4f78a6"/><stop offset="1" stop-color="#0f2238"/>
+      </linearGradient>
+    </defs>
+    <g id="shadows" filter="url(#soft)" opacity=".3">
+      <path id="bShadow" fill="#1c3312"/>
+      <line id="rShadow" stroke="#1c3312" stroke-width="1.2"/>
+      <g id="pShadow" fill="#1c3312">
+        <g id="pShadowWings">
+          <path d="M-7,-27 Q-7,-30 -4,-30 L6,-30 Q9,-30 9,-27 L9,27 Q9,30 6,30 L-4,30 Q-7,30 -7,27Z"/>
+          <path d="M-30,-11 L-24,-11 Q-23,-11 -23,-9 L-23,9 Q-23,11 -24,11 L-30,11 Q-31,11 -31,9 L-31,-9 Q-31,-11 -30,-11Z"/>
+        </g>
+        <path d="M23,0 C23,-4.6 19,-6.4 12,-6.4 L-2,-6 L-24,-2.6 L-32,-1.4 L-32,1.4 L-24,2.6 L-2,6 L12,6.4 C19,6.4 23,4.6 23,0Z"/>
+      </g>
+    </g>
+    <g id="tow" fill="none" stroke="#2a2d33" stroke-linecap="round">
+      <line id="rope" stroke-width="1.1"/>
+      <path id="bridle" stroke-width=".8" opacity=".85"/>
+    </g>
+    <g id="banner">
+      <g id="bSegs"></g>
+      <path id="bEdgeT" fill="none" stroke="#dd4b36" stroke-width="1.6" stroke-linejoin="round"/>
+      <path id="bEdgeB" fill="none" stroke="#dd4b36" stroke-width="1.6" stroke-linejoin="round"/>
+      <path id="bPathF" fill="none"/>
+      <path id="bPathR" fill="none"/>
+      <text id="bTextF" fill="#1b2a4a" font-family="'Barlow Condensed',Inter,sans-serif" font-weight="700" letter-spacing=".6" dominant-baseline="central"><textPath href="#bPathF" startOffset="50%" text-anchor="middle" class="bt"></textPath></text>
+      <text id="bTextR" fill="#1b2a4a" font-family="'Barlow Condensed',Inter,sans-serif" font-weight="700" letter-spacing=".6" dominant-baseline="central" opacity="0"><textPath href="#bPathR" startOffset="50%" text-anchor="middle" class="bt"></textPath></text>
+      <line id="pole" stroke="#3a3f47" stroke-width="2.2" stroke-linecap="round"/>
+      <text id="measure" font-family="'Barlow Condensed',Inter,sans-serif" font-weight="700" letter-spacing=".6" opacity="0" x="-9999" y="-9999"></text>
+    </g>
+    <g id="plane">
+      <g id="pWings">
+        <path id="wingL" d="M-7,-2 L-7,-27 Q-7,-30 -4,-30 L6,-30 Q9,-30 9,-27 L9,-2Z"/>
+        <path id="wingR" d="M-7,2 L-7,27 Q-7,30 -4,30 L6,30 Q9,30 9,27 L9,2Z"/>
+        <path d="M-7,-25 L-7,-27 Q-7,-30 -4,-30 L6,-30 Q9,-30 9,-27 L9,-25Z M-7,25 L-7,27 Q-7,30 -4,30 L6,30 Q9,30 9,27 L9,25Z" fill="#f4f7fb"/>
+        <path d="M-7,-23.5 L9,-23.5 M-7,23.5 L9,23.5" stroke="#ffd24a" stroke-width="1.6"/>
+        <path d="M-4.2,-22 L-4.2,-11 M-4.2,11 L-4.2,22" stroke="rgba(10,30,70,.35)" stroke-width=".7"/>
+        <path d="M8,-24 L8,-4 M8,4 L8,24" stroke="rgba(255,255,255,.35)" stroke-width="1"/>
+        <path id="stab" d="M-30,-11 L-24,-11 Q-23,-11 -23,-9 L-23,9 Q-23,11 -24,11 L-30,11 Q-31,11 -31,9 L-31,-9 Q-31,-11 -30,-11Z" fill="#3a78dd"/>
+        <path d="M-31,-9.5 L-31,9.5" stroke="#ffd24a" stroke-width="1.2"/>
+      </g>
+      <path d="M23,0 C23,-4.6 19,-6.4 12,-6.4 L-2,-6 L-24,-2.6 L-32,-1.4 L-32,1.4 L-24,2.6 L-2,6 L12,6.4 C19,6.4 23,4.6 23,0Z" fill="url(#fuseG)"/>
+      <path d="M18,-3.4 C10,-4.8 -4,-4.3 -25,-1.5" stroke="rgba(255,255,255,.5)" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+      <path d="M-6,.2 L-30,.2" stroke="#fff" stroke-width=".9" opacity=".7"/>
+      <path d="M-33,-.9 L-21,-1.2 L-21,1.2 L-33,.9Z" fill="#183f8a"/>
+      <path d="M-32.5,-.5 L-22,-.6" stroke="rgba(255,255,255,.55)" stroke-width=".6"/>
+      <ellipse cx="3" cy="0" rx="8" ry="4.6" fill="url(#canopyG)"/>
+      <ellipse cx="5.2" cy="-1.7" rx="3.4" ry="1.05" fill="#fff" opacity=".6"/>
+      <path d="M23,0 C23,-3.5 21,-5.1 17.6,-5.5 L17.6,5.5 C21,5.1 23,3.5 23,0Z" fill="#eef2f8"/>
+      <circle cx="24.4" cy="0" r="2.1" fill="#e2453a"/>
+      <g transform="translate(25.4,0)">
+        <ellipse rx="1.5" ry="12.5" fill="rgba(28,32,42,.17)"/>
+        <g id="propBlade">
+          <rect x="-.9" y="-12.5" width="1.8" height="25" rx=".9" fill="#2a2f38"/>
+          <rect x="-.9" y="-12.5" width="1.8" height="2.6" rx=".9" fill="#ffd24a"/>
+          <rect x="-.9" y="9.9" width="1.8" height="2.6" rx=".9" fill="#ffd24a"/>
+        </g>
+      </g>
+      <circle id="pHit" r="36" fill="transparent"/>
+    </g>
+  </svg>
+  <canvas id="cloudCv"></canvas>
+</div>
+
+<header class="bar">
+  <div class="card brand">
+    <div class="mark"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 14 L6 5 L9 10 L12 4 L16 14" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+    <div><b>Meridian</b><small>Your workspace · live map</small></div>
+  </div>
+  <div class="card switchcard" id="swCard">
+    <div class="lbl">Service unreachable<small>Simulate an outage</small></div>
+    <button class="sw" id="sw" role="switch" aria-checked="false" aria-label="Service unreachable"><i></i></button>
+  </div>
+</header>
+
+<div class="card status" id="status"><i></i><span id="statusText">All systems normal</span><span class="muted" id="statusSub">· synced 10:41</span></div>
+
+<div id="tip"></div>
+
+<div class="card" id="panel" role="dialog" aria-label="Connection status">
+  <div class="ph">
+    <div class="ic"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 6.2a9 9 0 0 1 12 0M4.3 8.6a5.6 5.6 0 0 1 7.4 0M6.6 11a2.2 2.2 0 0 1 2.8 0" fill="none" stroke="#e0533d" stroke-width="1.6" stroke-linecap="round"/><path d="M2.5 2.5l11 11" stroke="#e0533d" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+    <div><b>Can't reach the server</b><small id="pSince">Since 10:42 · 6 attempts so far</small></div>
+    <button class="x" id="pClose" aria-label="Close">×</button>
+  </div>
+  <div class="prow">
+    <div class="ring">
+      <svg width="42" height="42" viewBox="0 0 42 42"><circle cx="21" cy="21" r="17" fill="none" stroke="rgba(23,32,46,.1)" stroke-width="4"/><circle id="ringArc" cx="21" cy="21" r="17" fill="none" stroke="#3d82ea" stroke-width="4" stroke-linecap="round" stroke-dasharray="106.8" stroke-dashoffset="0"/></svg>
+      <span id="ringNum">20</span>
+    </div>
+    <p id="pLine">Next automatic try in <b>20 s</b>.<br>Your edits are kept on this device until we're back.</p>
+  </div>
+  <div class="acts">
+    <button class="btn pri" id="tryNow"><span class="spin"></span><span id="tryLbl">Try now</span></button>
+    <button class="btn sec" id="pDismiss">Dismiss</button>
+  </div>
+  <p class="note" id="pNote"></p>
+</div>
+
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const f1 = n => (Math.round(n * 10) / 10).toString();
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const ss = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+/* =====================================================================
+   CITY — oblique top-down miniature, drawn once
+   ===================================================================== */
+const TT = 0.42;                      // how much of a building's height shows as facade
+const STREET_Y = 328, STREET_X = [358, 718], ROAD = 28, WALK = 38;
+const B = [
+  { id: 'tower', x: 150, y: 150, w: 120, d: 100, h: 170, wall: '#8db4da', roof: '#e6e3dc' },
+  { id: 'apts',  x: 410, y: 172, w: 220, d: 88,  h: 92,  wall: '#ecc89c', roof: '#dcae80' },
+  { id: 'hq',    x: 775, y: 168, w: 180, d: 102, h: 58,  wall: '#d3d9df', roof: '#f2f0ea' },
+  { id: 'house', x: 150, y: 432, w: 112, d: 80,  h: 44,  wall: '#f4e6cb', roof: '#d4734f' },
+  { id: 'cafe',  x: 420, y: 445, w: 150, d: 72,  h: 46,  wall: '#fbefdc', roof: '#ece0c9' },
+  { id: 'mid',   x: 790, y: 420, w: 140, d: 126, h: 118, wall: '#e4d0b1', roof: '#cbd3db' },
+];
+const FIELDS = [[-760,-720,560,420,-4],[420,-760,240,330,0],[800,-700,560,420,3],[-120,-650,400,300,2],
+                [-700,780,600,380,2],[420,800,230,360,0],[800,760,560,420,-3]];
+
+function buildCity() {
+  const r = rng(42);
+  let s = `<defs>
+    <linearGradient id="facShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".2"/><stop offset=".35" stop-color="#000" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".1"/></linearGradient>
+    <linearGradient id="glassG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9cdee"/><stop offset=".55" stop-color="#6f97c4"/><stop offset="1" stop-color="#557ba6"/></linearGradient>
+    <linearGradient id="roofSheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".06"/></linearGradient>
+    <radialGradient id="treeG" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#9ccf6c"/><stop offset=".55" stop-color="#5f9d41"/><stop offset="1" stop-color="#3b7128"/></radialGradient>
+    <radialGradient id="treeG2" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#b6d66e"/><stop offset=".55" stop-color="#78a648"/><stop offset="1" stop-color="#4d7c2e"/></radialGradient>
+    <radialGradient id="pondG" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#a6def0"/><stop offset=".7" stop-color="#5fb0d2"/><stop offset="1" stop-color="#3f8fb6"/></radialGradient>
+    <pattern id="crop" patternUnits="userSpaceOnUse" width="12" height="12"><rect width="12" height="12" fill="#bccf72"/><rect width="12" height="5" fill="#abc463"/></pattern>
+    <pattern id="crop2" patternUnits="userSpaceOnUse" width="10" height="10"><rect width="10" height="10" fill="#d4cf86"/><rect width="10" height="4" fill="#c7c277"/></pattern>
+    <pattern id="paving" patternUnits="userSpaceOnUse" width="14" height="14"><rect width="14" height="14" fill="#e4ddcd"/><path d="M0 .5H14M.5 0V14" stroke="#d6cebc" stroke-width="1"/></pattern>
+  </defs>`;
+
+  // soft grass patches
+  for (let i = 0; i < 46; i++) {
+    const x = -900 + r() * 2900, y = -1100 + r() * 2700, rx = 60 + r() * 220, ry = rx * (0.5 + r() * 0.5);
+    s += `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(rx)}" ry="${f1(ry)}" fill="${r() < .5 ? '#bcdc83' : '#94bf5e'}" opacity=".35"/>`;
+  }
+  // fields on the outskirts
+  FIELDS.forEach(([x, y, w, h, a], i) => {
+    s += `<g transform="rotate(${a} ${x + w / 2} ${y + h / 2})"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="url(#${i % 2 ? 'crop2' : 'crop'})" opacity=".9"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="none" stroke="#8fb35a" stroke-width="3" opacity=".6"/></g>`;
+  });
+
+  // plaza around the tower, parking by the mid-rise, park block
+  s += `<rect x="112" y="60" width="196" height="222" rx="8" fill="url(#paving)"/>`;
+  s += `<rect x="770" y="562" width="190" height="78" rx="6" fill="#b9bcbf"/>`;
+  for (let i = 0; i < 9; i++) s += `<path d="M${782 + i * 20} 566V588M${782 + i * 20} 614V636" stroke="#f2efe6" stroke-width="1.4"/>`;
+  s += `<path d="M406 600 C470 590 520 640 600 610 S650 520 676 500" fill="none" stroke="#e8dcbc" stroke-width="9" stroke-linecap="round"/>`;
+  s += `<ellipse cx="630" cy="566" rx="36" ry="50" fill="#4f8fae" opacity=".35" transform="translate(4 5)"/>`;
+  s += `<ellipse cx="630" cy="566" rx="36" ry="50" fill="url(#pondG)" stroke="#e8f4f2" stroke-width="2.5"/>`;
+  s += `<ellipse cx="620" cy="548" rx="12" ry="5" fill="#fff" opacity=".35"/>`;
+  s += `<g fill="#9a7353"><rect x="596" y="508" width="14" height="4" rx="1"/><rect x="646" y="618" width="14" height="4" rx="1"/></g>`;
+
+  // streets: sidewalks, roads, markings, crossings
+  const BIG = 5000;
+  s += `<rect x="${-BIG}" y="${STREET_Y - WALK}" width="${BIG * 2}" height="${WALK * 2}" fill="#dcd5c4"/>`;
+  STREET_X.forEach(x => s += `<rect x="${x - WALK}" y="${-BIG}" width="${WALK * 2}" height="${BIG * 2}" fill="#dcd5c4"/>`);
+  s += `<rect x="${-BIG}" y="${STREET_Y - ROAD}" width="${BIG * 2}" height="${ROAD * 2}" fill="#959ba1"/>`;
+  STREET_X.forEach(x => s += `<rect x="${x - ROAD}" y="${-BIG}" width="${ROAD * 2}" height="${BIG * 2}" fill="#959ba1"/>`);
+  s += `<path d="M${-BIG} ${STREET_Y - ROAD}H${BIG}M${-BIG} ${STREET_Y + ROAD}H${BIG}" stroke="#7f858b" stroke-width="1.5"/>`;
+  STREET_X.forEach(x => s += `<path d="M${x - ROAD} ${-BIG}V${BIG}M${x + ROAD} ${-BIG}V${BIG}" stroke="#7f858b" stroke-width="1.5"/>`);
+  s += `<path d="M${-BIG} ${STREET_Y}H${BIG}" stroke="#f3ecd6" stroke-width="1.6" stroke-dasharray="12 11"/>`;
+  STREET_X.forEach(x => s += `<path d="M${x} ${-BIG}V${BIG}" stroke="#f3ecd6" stroke-width="1.6" stroke-dasharray="12 11"/>`);
+  STREET_X.forEach(x => {
+    s += `<rect x="${x - ROAD}" y="${STREET_Y - ROAD}" width="${ROAD * 2}" height="${ROAD * 2}" fill="#959ba1"/>`;
+    for (let k = -ROAD + 4; k < ROAD - 2; k += 7) {
+      s += `<rect x="${x + k}" y="${STREET_Y - ROAD - 12}" width="4" height="10" fill="#f6f3ea" opacity=".9"/>`;
+      s += `<rect x="${x + k}" y="${STREET_Y + ROAD + 2}" width="4" height="10" fill="#f6f3ea" opacity=".9"/>`;
+      s += `<rect x="${x - ROAD - 12}" y="${STREET_Y + k}" width="10" height="4" fill="#f6f3ea" opacity=".9"/>`;
+      s += `<rect x="${x + ROAD + 2}" y="${STREET_Y + k}" width="10" height="4" fill="#f6f3ea" opacity=".9"/>`;
+    }
+  });
+
+  // moving cars
+  const cars = [
+    [`M-700 ${STREET_Y + 13}H1800`, 46, 0, '#e2533f'], [`M1800 ${STREET_Y - 13}H-700`, 52, -20, '#f2c14e'],
+    [`M-700 ${STREET_Y + 13}H1800`, 46, -25, '#f5f5f2'], [`M${STREET_X[0] + 13} -1000V1700`, 48, -8, '#3f7fd8'],
+    [`M${STREET_X[0] - 13} 1700V-1000`, 55, -30, '#5d6a77'], [`M${STREET_X[1] + 13} -1000V1700`, 50, -38, '#f5f5f2'],
+    [`M${STREET_X[1] - 13} 1700V-1000`, 44, -15, '#2fa476'],
+  ];
+  cars.forEach(([p, dur, begin, col]) => {
+    s += `<g><g transform="translate(3 3)"><rect x="-10" y="-5" width="20" height="10" rx="3.5" fill="#1d2a14" opacity=".22"/></g>
+      <rect x="-10" y="-5" width="20" height="10" rx="3.5" fill="${col}"/><rect x="-4" y="-4" width="9" height="8" rx="2" fill="#000" opacity=".12"/>
+      <rect x="-3.4" y="-3.6" width="7.6" height="7.2" rx="1.6" fill="${col}"/><rect x="4" y="-3.6" width="2.4" height="7.2" rx=".8" fill="#24344a" opacity=".75"/>
+      <rect x="-6.4" y="-3.6" width="2" height="7.2" rx=".8" fill="#24344a" opacity=".55"/>
+      <animateMotion dur="${dur}s" begin="${begin}s" repeatCount="indefinite" rotate="auto" path="${p}"/></g>`;
+  });
+
+  // collect objects (buildings + trees) for painter ordering
+  const objs = [];
+  let shadowsSvg = '';
+  const blockers = [];
+  B.forEach(b => {
+    const fh = b.h * TT;
+    blockers.push([b.x - 8, b.y - fh - 8, b.x + b.w + 8, b.y + b.d + 8]);
+    const sx = b.h * 0.42, sy = b.h * 0.2, { x, y, w, d } = b;
+    shadowsSvg += `<path d="M${x} ${y}L${x + w} ${y}L${x + w + sx} ${y + sy}L${x + w + sx} ${y + d + sy}L${x + sx} ${y + d + sy}L${x} ${y + d}Z" fill="#23401a" opacity=".27"/>`;
+    objs.push({ y: y + d, svg: building(b, r) });
+  });
+  blockers.push([112, 60, 308, 282], [770, 560, 960, 640], [590, 512, 672, 620], [412, 515, 580, 548]);
+  FIELDS.forEach(([x, y, w, h]) => blockers.push([x - 6, y - 6, x + w + 6, y + h + 6]));
+
+  const inBlock = (x, y, rr) => blockers.some(q => x > q[0] - rr && x < q[2] + rr && y > q[1] - rr * .3 && y < q[3] + rr * 1.5);
+  const onStreet = (x, y, rr) => Math.abs(y - STREET_Y) < WALK + rr * .7 || STREET_X.some(sx => Math.abs(x - sx) < WALK + rr * .7);
+  const trees = [];
+  const addTree = (x, y, rr, alt) => {
+    trees.push([x, y, rr]);
+    shadowsSvg += `<ellipse cx="${f1(x + rr * .75)}" cy="${f1(y + rr * .15)}" rx="${f1(rr * 1.1)}" ry="${f1(rr * .75)}" fill="#23401a" opacity=".26"/>`;
+    objs.push({ y, svg: `<circle cx="${f1(x)}" cy="${f1(y - rr * .55)}" r="${f1(rr)}" fill="url(#${alt ? 'treeG2' : 'treeG'})"/><circle cx="${f1(x - rr * .3)}" cy="${f1(y - rr * .85)}" r="${f1(rr * .38)}" fill="#fff" opacity=".12"/>` });
+  };
+  // street trees
+  for (let x = -900; x < 2000; x += 46) {
+    for (const y of [STREET_Y - WALK - 9, STREET_Y + WALK + 9]) {
+      if (STREET_X.some(sx => Math.abs(x - sx) < WALK + 16)) continue;
+      if (inBlock(x, y, 10)) continue;
+      addTree(x + (r() - .5) * 6, y, 9 + r() * 3, r() < .3);
+    }
+  }
+  // groves
+  let n = 0;
+  for (let i = 0; i < 2600 && n < 420; i++) {
+    const x = -1100 + r() * 3300, y = -1250 + r() * 3000;
+    const g = Math.sin(x * .011) + Math.cos(y * .013) + Math.sin((x + y) * .0067) + Math.cos((x - y) * .004);
+    const inCity = x > 60 && x < 990 && y > 40 && y < 660;
+    if (g < (inCity ? 0.2 : -0.35)) continue;
+    const rr = 9 + r() * 9;
+    if (onStreet(x, y, rr) || inBlock(x, y, rr)) continue;
+    if (trees.some(t => Math.hypot(t[0] - x, t[1] - y) < (t[2] + rr) * .85)) continue;
+    addTree(x, y, rr, r() < .35); n++;
+  }
+  objs.sort((a, b) => a.y - b.y);
+  s += shadowsSvg + objs.map(o => o.svg).join('');
+  $('city').innerHTML = s;
+}
+
+function windows(x0, y0, w, h, o, r) {
+  const fh = o.fh || 8.5, cw = o.cw || 12, ww = o.ww || 6.5, wh = o.wh || 4.2, lit = o.lit ?? .14, glass = o.glass || '#b9d3ea';
+  const rows = Math.max(1, Math.floor((h - 3) / fh)), cols = Math.max(1, Math.floor((w - 6) / cw));
+  const ox = x0 + (w - cols * cw) / 2 + (cw - ww) / 2;
+  let s = '';
+  for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) {
+    const lx = ox + j * cw, ly = y0 + 3 + i * fh;
+    s += `<rect x="${f1(lx)}" y="${f1(ly)}" width="${ww}" height="${wh}" rx=".7" fill="${r() < lit ? '#fde3a0' : glass}"/>`;
+    if (o.sill) s += `<rect x="${f1(lx - .6)}" y="${f1(ly + wh)}" width="${ww + 1.2}" height=".9" fill="#fff" opacity=".55"/>`;
+  }
+  return s;
+}
+
+function building(b, r) {
+  const { x, y, w, d, h } = b, fh = h * TT, ry = y - fh, fy = y + d - fh;
+  let s = `<g>`;
+  // facade
+  s += `<rect x="${x}" y="${f1(fy)}" width="${w}" height="${f1(fh)}" fill="${b.id === 'tower' ? 'url(#glassG)' : b.wall}"/>`;
+  if (b.id === 'tower') {
+    for (let xx = x + 6; xx < x + w; xx += 8) s += `<path d="M${xx} ${f1(fy)}V${y + d}" stroke="#fff" stroke-opacity=".3" stroke-width=".7"/>`;
+    for (let yy = fy + 5; yy < y + d; yy += 6) s += `<path d="M${x} ${f1(yy)}H${x + w}" stroke="#1d3a62" stroke-opacity=".25" stroke-width=".9"/>`;
+    s += `<path d="M${x + 14} ${y + d}L${x + 48} ${f1(fy)}L${x + 66} ${f1(fy)}L${x + 32} ${y + d}Z" fill="#fff" opacity=".14"/>`;
+    s += `<rect x="${x + w / 2 - 9}" y="${y + d - 8}" width="18" height="8" fill="#26405f"/>`;
+  } else if (b.id === 'hq') {
+    for (let yy = fy + 3; yy < y + d - 9; yy += 3.2) s += `<path d="M${x + 4} ${f1(yy)}H${x + w - 4}" stroke="#8d97a2" stroke-width=".9" opacity=".7"/>`;
+    s += `<rect x="${x + w / 2 - 40}" y="${f1(fy + 3)}" width="80" height="9" rx="1.5" fill="#f7f8f9"/>`;
+    s += `<text x="${x + w / 2}" y="${f1(fy + 9.9)}" text-anchor="middle" font-family="Inter,sans-serif" font-size="6.6" font-weight="700" letter-spacing="2.2" fill="#2d5fb9">MERIDIAN</text>`;
+    s += `<rect x="${x + w / 2 - 12}" y="${y + d - 9}" width="24" height="9" fill="#4d6f93"/><path d="M${x + w / 2} ${y + d - 9}V${y + d}" stroke="#cfe0ee" stroke-width=".8"/>`;
+  } else if (b.id === 'house') {
+    s += `<rect x="${x + 14}" y="${f1(fy + 4)}" width="14" height="8" rx="1" fill="#b9d3ea" stroke="#fff" stroke-width="1"/>`;
+    s += `<rect x="${x + w - 28}" y="${f1(fy + 4)}" width="14" height="8" rx="1" fill="#fde3a0" stroke="#fff" stroke-width="1"/>`;
+    s += `<rect x="${x + w / 2 - 4.5}" y="${f1(fy + 5)}" width="9" height="${f1(fh - 5)}" rx="1" fill="#8a5236"/>`;
+  } else if (b.id === 'cafe') {
+    s += `<rect x="${x + 10}" y="${f1(fy + 3)}" width="${w - 20}" height="6" rx="1" fill="#2f3b33"/>`;
+    s += `<text x="${x + w / 2}" y="${f1(fy + 7.6)}" text-anchor="middle" font-family="Inter,sans-serif" font-size="4.6" font-weight="700" letter-spacing="1.6" fill="#f6e7c8">CAFÉ LUMEN</text>`;
+    s += `<rect x="${x + 8}" y="${f1(fy + 10)}" width="${w - 16}" height="${f1(fh - 11)}" fill="#c4dbe9"/>`;
+    for (let xx = x + 8; xx <= x + w - 8; xx += 22) s += `<path d="M${xx} ${f1(fy + 10)}V${y + d}" stroke="${b.wall}" stroke-width="2"/>`;
+  } else {
+    s += windows(x, fy, w, fh, b.id === 'mid' ? { fh: 8, cw: 11.5, sill: true, lit: .12 } : { fh: 8.4, cw: 12.5, lit: .18, glass: '#c3d8ea', sill: true }, r);
+    s += `<rect x="${x + w / 2 - 8}" y="${y + d - 8}" width="16" height="8" fill="#5a4636" opacity=".85"/>`;
+  }
+  s += `<rect x="${x}" y="${f1(fy)}" width="${w}" height="${f1(fh)}" fill="url(#facShade)"/>`;
+  s += `<rect x="${x}" y="${y + d - 1.5}" width="${w}" height="1.5" fill="#000" opacity=".18"/>`;
+
+  // roof
+  if (b.id === 'house') {
+    const mid = ry + d / 2;
+    s += `<rect x="${x - 4}" y="${f1(ry - 3)}" width="${w + 8}" height="${f1(d / 2 + 3)}" fill="#e08a62"/>`;
+    s += `<rect x="${x - 4}" y="${f1(mid)}" width="${w + 8}" height="${f1(d / 2 + 2)}" fill="#b45c3e"/>`;
+    for (let yy = ry + 2; yy < ry + d; yy += 5) s += `<path d="M${x - 4} ${f1(yy)}H${x + w + 4}" stroke="#000" stroke-opacity=".08" stroke-width=".8"/>`;
+    s += `<path d="M${x - 4} ${f1(mid)}H${x + w + 4}" stroke="#f2b08c" stroke-width="1.6"/>`;
+    s += `<rect x="${x + w * .7 + 4}" y="${f1(ry + 8)}" width="10" height="13" fill="#2b2014" opacity=".2"/>`;
+    s += `<rect x="${x + w * .7}" y="${f1(ry + 5)}" width="10" height="13" fill="#8f523c"/><rect x="${x + w * .7}" y="${f1(ry + 5)}" width="10" height="3" fill="#a9654b"/>`;
+    s += `<rect x="${x + 18}" y="${f1(mid + 9)}" width="16" height="10" fill="#6f8fbe" stroke="#f3e6cc" stroke-width="1"/>`;
+  } else {
+    s += `<rect x="${x}" y="${f1(ry)}" width="${w}" height="${d}" fill="${b.roof}"/>`;
+    s += `<rect x="${x}" y="${f1(ry)}" width="${w}" height="${d}" fill="url(#roofSheen)"/>`;
+    s += `<rect x="${x + 3}" y="${f1(ry + 3)}" width="${w - 6}" height="${d - 6}" fill="none" stroke="#000" stroke-opacity=".1" stroke-width="1.2"/>`;
+    s += `<path d="M${x} ${f1(ry + .6)}H${x + w}" stroke="#fff" stroke-opacity=".6" stroke-width="1.2"/>`;
+    s += roofDetail(b, ry, r);
+  }
+  return s + `</g>`;
+}
+
+function box(x, y, w, h, fill, sh = 3) {
+  return `<rect x="${f1(x + sh)}" y="${f1(y + sh * .6)}" width="${w}" height="${h}" fill="#000" opacity=".16"/><rect x="${f1(x)}" y="${f1(y)}" width="${w}" height="${h}" rx="1" fill="${fill}"/><rect x="${f1(x)}" y="${f1(y)}" width="${w}" height="1.4" fill="#fff" opacity=".5"/>`;
+}
+function roofDetail(b, ry, r) {
+  const { x, w, d } = b; let s = '';
+  const cx = x + w / 2, cy = ry + d / 2;
+  if (b.id === 'tower') {
+    s += `<circle cx="${cx - 10}" cy="${f1(cy)}" r="24" fill="#cdc9c0"/><circle cx="${cx - 10}" cy="${f1(cy)}" r="20" fill="none" stroke="#f3c94a" stroke-width="2"/>`;
+    s += `<text x="${cx - 10}" y="${f1(cy + 7)}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="20" fill="#f7f4ec">H</text>`;
+    s += box(x + w - 30, ry + 12, 16, 12, '#c9c6bf') + box(x + w - 30, ry + d - 30, 16, 12, '#c9c6bf');
+  } else if (b.id === 'apts') {
+    for (let i = 0; i < 3; i++) {
+      const gx = x + 16 + i * 44, gy = ry + 14;
+      s += `<rect x="${gx}" y="${f1(gy)}" width="34" height="${d - 28}" rx="3" fill="#7fae52" stroke="#6b4f36" stroke-width="2"/>`;
+      for (let k = 0; k < 5; k++) s += `<circle cx="${f1(gx + 6 + r() * 22)}" cy="${f1(gy + 6 + r() * (d - 40))}" r="${f1(3 + r() * 3)}" fill="${r() < .3 ? '#f0a3a0' : '#5e9a3c'}"/>`;
+    }
+    s += `<circle cx="${x + w - 36 + 3}" cy="${f1(cy + 3)}" r="13" fill="#000" opacity=".15"/><circle cx="${x + w - 36}" cy="${f1(cy)}" r="13" fill="#aab3bb"/><circle cx="${x + w - 36}" cy="${f1(cy)}" r="9" fill="#c4ccd3"/><circle cx="${x + w - 39}" cy="${f1(cy - 3)}" r="3" fill="#fff" opacity=".5"/>`;
+    s += box(x + w - 22, ry + 10, 12, 10, '#e8d7c2');
+  } else if (b.id === 'hq') {
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) {
+      const fx = x + 22 + i * 30, fy = ry + 26 + j * 40;
+      s += `<circle cx="${fx + 2}" cy="${f1(fy + 2)}" r="10" fill="#000" opacity=".12"/><circle cx="${fx}" cy="${f1(fy)}" r="10" fill="#dfe3e6" stroke="#b5bcc3" stroke-width="1.2"/><path d="M${fx - 7} ${f1(fy)}H${fx + 7}M${fx} ${f1(fy - 7)}V${f1(fy + 7)}" stroke="#9aa3ab" stroke-width="1.2"/><circle cx="${fx}" cy="${f1(fy)}" r="2.2" fill="#8a939c"/>`;
+    }
+    // mast + dish + beacon
+    const mx = x + w - 26, my = ry + 60, top = my - 56;
+    s += `<path d="M${mx + 2} ${f1(my)}L${mx + 30} ${f1(my + 13)}" stroke="#000" stroke-opacity=".16" stroke-width="3"/>`;
+    s += `<ellipse cx="${mx}" cy="${f1(my)}" rx="7" ry="3.5" fill="#9aa3ab"/>`;
+    s += `<path d="M${mx - 3} ${f1(my)}L${mx} ${f1(top)}L${mx + 3} ${f1(my)}" fill="none" stroke="#6b7480" stroke-width="1.4"/><path d="M${mx} ${f1(my)}V${f1(top - 2)}" stroke="#56606b" stroke-width="1.6"/>`;
+    for (let k = 1; k < 5; k++) { const yy = my - k * 11; s += `<path d="M${f1(mx - 3 + k * .6)} ${f1(yy)}H${f1(mx + 3 - k * .6)}" stroke="#6b7480" stroke-width=".9"/>`; }
+    s += `<ellipse cx="${mx - 6}" cy="${f1(top + 18)}" rx="4" ry="6" fill="#eef1f3" stroke="#9aa3ab" transform="rotate(-25 ${mx - 6} ${top + 18})"/>`;
+    s += `<circle id="beaconHalo" cx="${mx}" cy="${f1(top - 2)}" r="5"/><circle id="beacon" cx="${mx}" cy="${f1(top - 2)}" r="3.4" stroke="#fff" stroke-width="1"/>`;
+  } else if (b.id === 'cafe') {
+    s += `<rect x="${x + 16}" y="${f1(ry + 12)}" width="${w - 60}" height="${d - 30}" rx="2" fill="#bcd6e6" stroke="#fff" stroke-width="2"/>`;
+    s += `<path d="M${x + 16} ${f1(ry + 12)}L${x + w - 44} ${f1(ry + d - 18)}" stroke="#fff" stroke-opacity=".5" stroke-width="1"/>`;
+    s += box(x + w - 34, ry + 14, 18, 14, '#d8cdb8');
+    // awning over the sidewalk side + terrace umbrellas
+    const ay = b.y + d - 4;
+    s += `<rect x="${x + 4}" y="${ay + 4}" width="${w - 8}" height="10" fill="#000" opacity=".14"/>`;
+    for (let k = 0, xx = x + 4; xx < x + w - 4; xx += 8, k++) s += `<rect x="${xx}" y="${ay}" width="${Math.min(8, x + w - 4 - xx)}" height="9" fill="${k % 2 ? '#fff4e4' : '#e0533d'}"/>`;
+    s += `<path d="M${x + 4} ${ay + 9}H${x + w - 4}" stroke="#a83a2a" stroke-width="1"/>`;
+    for (let k = 0; k < 4; k++) {
+      const ux = x + 24 + k * 34, uy = b.y + d + 22;
+      s += `<circle cx="${ux + 4}" cy="${uy + 3}" r="9" fill="#000" opacity=".16"/><circle cx="${ux}" cy="${uy}" r="9" fill="${k % 2 ? '#f0b347' : '#e0533d'}"/><path d="M${ux - 9} ${uy}H${ux + 9}M${ux} ${uy - 9}V${uy + 9}" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/><circle cx="${ux}" cy="${uy}" r="1.6" fill="#fff"/>`;
+    }
+  } else if (b.id === 'mid') {
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) {
+      const px = x + 12 + i * 30, py = ry + 12 + j * 26;
+      s += `<rect x="${px + 2}" y="${f1(py + 2)}" width="25" height="19" fill="#000" opacity=".14"/><rect x="${px}" y="${f1(py)}" width="25" height="19" fill="#2c4a7c" stroke="#8fa9d4" stroke-width=".8"/><path d="M${px + 8.3} ${f1(py)}V${f1(py + 19)}M${px + 16.6} ${f1(py)}V${f1(py + 19)}M${px} ${f1(py + 9.5)}H${px + 25}" stroke="#6f8fbf" stroke-width=".5"/><path d="M${px + 2} ${f1(py + 2)}L${px + 12} ${f1(py + 2)}" stroke="#fff" stroke-opacity=".4"/>`;
+    }
+    s += box(x + w - 30, ry + d - 30, 20, 18, '#d9dde1');
+  }
+  return s;
+}
+
+/* =====================================================================
+   VIEWPORT
+   ===================================================================== */
+let W = 0, H = 0, PORTRAIT = false, PS = 1, L = {};
+const city = $('city'), air = $('air');
+function fit() {
+  W = innerWidth; H = innerHeight; PORTRAIT = W / H < 0.85;
+  const c = PORTRAIT ? { cx: 552, cy: 350, w: 820, h: 700 } : { cx: 524, cy: 350, w: 1040, h: 660 };
+  let vw = c.w, vh = c.w * H / W;
+  if (vh < c.h) { vh = c.h; vw = vh * W / H; }
+  city.setAttribute('viewBox', `${f1(c.cx - vw / 2)} ${f1(c.cy - vh / 2)} ${f1(vw)} ${f1(vh)}`);
+  air.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  PS = clamp(Math.min(W, H * 1.4) / 1250, 0.74, 1.12);
+  L = {
+    cx: W * 0.5, cy: H * (PORTRAIT ? 0.5 : 0.53),
+    rx: PORTRAIT ? W * 0.3 : Math.min(W * 0.3, 430),
+    ry: PORTRAIT ? Math.min(H * 0.27, 250) : Math.min(H * 0.24, 220),
+    V: PORTRAIT ? 46 : 62,
+  };
+  sizeGL();
+  measureBanner();
+}
+
+/* =====================================================================
+   CLOUDS — WebGL fbm field: one pass for the cloud, one for its ground shadow
+   ===================================================================== */
+const FS = `
+precision highp float;
+uniform vec2 uRes, uCss;
+uniform float uT, uCover, uFront, uS, uMode;
+float hash(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * .1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
+float noise(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f*f*(3.-2.*f);
+  return mix(mix(hash(i), hash(i+vec2(1,0)), u.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), u.x), u.y); }
+const mat2 R = mat2(1.62, 1.18, -1.18, 1.62);
+float fbm5(vec2 p){ float s = 0., a = .5; for (int i = 0; i < 5; i++){ s += a*noise(p); p = R*p + 11.3; a *= .5; } return s; }
+float fbm3(vec2 p){ float s = 0., a = .5; for (int i = 0; i < 3; i++){ s += a*noise(p); p = R*p + 7.1; a *= .5; } return s * 1.14; }
+float covAt(vec2 xy){
+  float f = uFront * 1.75 - .38 + .1 * sin(xy.y * 6. + 1.3);
+  float m = smoothstep(xy.x - .38, xy.x + .02, f);
+  float r = length((xy - vec2(.5, .52)) * vec2(uCss.x / uCss.y, 1.));
+  float hole = mix(.8, 1., smoothstep(.1, .55, r));
+  return uCover * m * hole;
+}
+// returns un-clamped density: <0 clear air, 0..1 the cloud's edge, >1 its body
+float cloud(vec2 p, float cov, float detail, float seed){
+  vec2 q = p + seed;
+  vec2 w = vec2(fbm3(q * .8 + vec2(0., uT * .018)), fbm3(q * .8 + vec2(5.2, 1.3) - uT * .014));
+  float b = fbm5(q + (w - .5) * 1.15);
+  float det = fbm3(q * 4.3 + w * 1.8 + vec2(uT * .035, 0.));
+  float v = b + (det - .55) * detail;
+  float th = mix(1.3, .44, cov);
+  return (v - th) / .26;
+}
+void main(){
+  vec2 xy = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y) / uRes;
+  vec2 p = xy * uCss / uS;
+  vec2 drift = vec2(.012, .004) * uT;
+  float fade = smoothstep(0., .2, uCover);
+  if (uMode > .5) {
+    vec2 so = vec2(.088, .062);
+    float cov = covAt(xy - so * uS / uCss);
+    vec2 ps = p - so;
+    float a = clamp(cloud(ps + drift, cov, .15, 0.), 0., 1.);
+    float b = clamp(cloud(ps * 1.55 + drift * 1.7, cov * .85, .3, 17.3), 0., 1.) * .55;
+    float d = a + b * (1. - a);
+    float al = smoothstep(0., .9, d) * .36 * fade;
+    gl_FragColor = vec4(vec3(.06, .1, .2) * al, al);
+    return;
+  }
+  float cov = covAt(xy);
+  vec2 pa = p + drift;
+  vec2 pb = p * 1.55 + drift * 1.7;
+  float nA = cloud(pa, cov, .42, 0.);
+  float nB = cloud(pb, cov * .85, .65, 17.3);
+  if (nA <= 0. && nB <= 0.) { gl_FragColor = vec4(0.); return; }
+  vec2 sun = vec2(-.034, -.026);
+  float nAs = cloud(pa + sun, cov, .42, 0.);
+  float nBs = cloud(pb + sun * 1.55, cov * .85, .65, 17.3);
+  float litA = clamp(.56 + (nA - nAs) * 1.15 + smoothstep(1., 2.4, nA) * .14, 0., 1.);
+  float litB = clamp(.5 + (nB - nBs) * 1.0, 0., 1.);
+  vec3 shade = vec3(.6, .655, .755), sunC = vec3(1., .982, .945);
+  vec3 cA = mix(shade, sunC, litA);
+  cA = mix(vec3(.9, .93, .97), cA, smoothstep(0., .7, nA));          // thin wisps: translucent, bright
+  vec3 cB = mix(shade * .96, sunC * .97, litB);
+  float aA = smoothstep(0., 1.35, nA) * .8;
+  float aB = smoothstep(0., 1.2, nB) * .52;
+  vec3 col = cA * aA + cB * aB * (1. - aA);
+  float al = aA + aB * (1. - aA);
+  gl_FragColor = vec4(col * fade, al * fade);
+}`;
+const VS = `attribute vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
+
+function makeGL(canvas, mode) {
+  const gl = canvas.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false, depth: false });
+  if (!gl) return null;
+  const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(o)); return null; } return o; };
+  const vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, FS);
+  if (!vs || !fs) return null;
+  const pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+  gl.useProgram(pr);
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const u = {}; ['uRes', 'uCss', 'uT', 'uCover', 'uFront', 'uS', 'uMode'].forEach(k => u[k] = gl.getUniformLocation(pr, k));
+  gl.uniform1f(u.uMode, mode);
+  gl.clearColor(0, 0, 0, 0);
+  return { gl, u, canvas, mode, res: 1, blank: false };
+}
+const glCloud = makeGL($('cloudCv'), 0), glShadow = makeGL($('shadowCv'), 1);
+function sizeGL() {
+  const base = Math.min(1, 920 / Math.max(W, H));
+  [[glCloud, base], [glShadow, base * .5]].forEach(([o, res]) => {
+    if (!o) return;
+    o.res = res; o.canvas.width = Math.max(2, Math.round(W * res)); o.canvas.height = Math.max(2, Math.round(H * res));
+    o.gl.viewport(0, 0, o.canvas.width, o.canvas.height); o.blank = false;
+  });
+}
+function drawGL(o, t, cover, front) {
+  if (!o) return;
+  const gl = o.gl;
+  if (cover <= 0.0005) { if (!o.blank) { gl.clear(gl.COLOR_BUFFER_BIT); o.blank = true; } return; }
+  o.blank = false;
+  gl.uniform2f(o.u.uRes, o.canvas.width, o.canvas.height);
+  gl.uniform2f(o.u.uCss, W, H);
+  gl.uniform1f(o.u.uT, t);
+  gl.uniform1f(o.u.uCover, cover);
+  gl.uniform1f(o.u.uFront, front);
+  gl.uniform1f(o.u.uS, Math.max(W, H) * 0.42);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+
+/* =====================================================================
+   PLANE + BANNER
+   ===================================================================== */
+const plane = $('plane'), pWings = $('pWings'), wingL = $('wingL'), wingR = $('wingR'), propBlade = $('propBlade');
+const pShadow = $('pShadow'), pShadowWings = $('pShadowWings');
+const rope = $('rope'), bridle = $('bridle'), pole = $('pole');
+const bEdgeT = $('bEdgeT'), bEdgeB = $('bEdgeB'), bPathF = $('bPathF'), bPathR = $('bPathR'), bTextF = $('bTextF'), bTextR = $('bTextR');
+const bShadow = $('bShadow'), rShadow = $('rShadow'), bSegs = $('bSegs');
+const BANNER_TEXT = "Can't reach the server since 10:42 · trying again";
+document.querySelectorAll('.bt').forEach(e => e.textContent = BANNER_TEXT);
+$('measure').textContent = BANNER_TEXT;
+
+const M = 30;                         // banner nodes 0..M (0 = leading edge, at the pole)
+const cx = new Float32Array(M + 1), cy = new Float32Array(M + 1), ox = new Float32Array(M + 1), oy = new Float32Array(M + 1);
+const segEls = [];
+for (let i = 0; i < M; i++) { const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('stroke-width', '.7'); bSegs.appendChild(p); segEls.push(p); }
+let ROPE = 50, BLEN = 340, BH = 22, SEG = BLEN / M, readFwd = false;
+
+function measureBanner() {
+  const fs = PORTRAIT ? 12.5 : 14 * PS / 1.05;
+  [bTextF, bTextR, $('measure')].forEach(t => t.setAttribute('font-size', f1(fs)));
+  let tl = 0; try { tl = $('measure').getComputedTextLength(); } catch (e) {}
+  if (!tl || tl < 50) tl = BANNER_TEXT.length * fs * .44;
+  BLEN = tl + fs * 2.6; BH = fs * 1.75; SEG = BLEN / M; ROPE = 50 * PS;
+}
+
+const P = { state: 'away', x: -200, y: 0, h: 0, v: 0, bank: 0, prop: 0, dip: -1, u: 0, hoverK: 1, hovered: false };
+
+function loopPt(u) {
+  const k = 1 + .14 * Math.sin(u * .5 + .7);            // lazy: each loop a little different
+  if (!PORTRAIT) return [L.cx + L.rx * k * Math.sin(u), L.cy + L.ry * Math.sin(2 * u) * .82 * (2 - k)];
+  return [L.cx + L.rx * Math.sin(2 * u) * .82 * (2 - k), L.cy + L.ry * k * Math.sin(u)];
+}
+function initChain() {
+  const dx = Math.cos(P.h), dy = Math.sin(P.h);
+  const tx = P.x - dx * 32 * PS, ty = P.y - dy * 32 * PS;
+  for (let i = 0; i <= M; i++) { const d = ROPE + i * SEG; cx[i] = ox[i] = tx - dx * d; cy[i] = oy[i] = ty - dy * d; }
+}
+function startEnter() {
+  P.state = 'entering';
+  P.u = PORTRAIT ? Math.PI : -Math.PI / 2;
+  const [tx, ty] = loopPt(P.u);
+  if (PORTRAIT) { P.x = -60; P.y = H * .28; } else { P.x = -60; P.y = ty - 40; }
+  P.h = Math.atan2(ty - P.y, tx - P.x); P.v = L.V * 2; P.bank = 0;
+  initChain(); air.classList.remove('gone');
+}
+function startLeave() { if (P.state === 'away') return; P.state = 'leaving'; P.exitDir = Math.cos(P.h) >= 0 ? 1 : -1; }
+function nearestU() {
+  let best = P.u, bd = 1e9;
+  for (let i = 0; i < 96; i++) { const u = P.u + i / 96 * Math.PI * 2; const [x, y] = loopPt(u); const d = Math.hypot(x - P.x, y - P.y); if (d < bd) { bd = d; best = u; } }
+  return best + .25;
+}
+
+function wrap(a) { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; }
+function shadeRGB(rgb, k) { return `rgb(${rgb.map(c => Math.round(clamp(c * k, 0, 255))).join(',')})`; }
+const WING = [62, 126, 226];
+
+function updatePlane(dt, T) {
+  if (P.state === 'away') return;
+  P.hoverK += ((P.hovered ? .5 : 1) - P.hoverK) * Math.min(1, dt * 2.5);
+  const V = L.V * P.hoverK;
+  let tx, ty, spT;
+  if (P.state === 'leaving') {
+    const a = P.exitDir > 0 ? -.18 : Math.PI + .18;
+    tx = P.x + Math.cos(a) * 3000; ty = P.y + Math.sin(a) * 3000; spT = L.V * 2.5;
+  } else {
+    // carrot runs along the loop at constant speed
+    const [ax, ay] = loopPt(P.u), [bx, by] = loopPt(P.u + .002);
+    const du = V * dt / Math.max(1e-3, Math.hypot(bx - ax, by - ay) / .002);
+    P.u += du;
+    [tx, ty] = loopPt(P.u);
+    let dist = Math.hypot(tx - P.x, ty - P.y);
+    let guard = 0;
+    while (dist < 70 * PS && guard++ < 40) { P.u += .02; [tx, ty] = loopPt(P.u); dist = Math.hypot(tx - P.x, ty - P.y); }
+    spT = clamp(V + (dist - 80 * PS) * .7, V * .7, V * 2.6);
+    if (P.state === 'entering' && dist < 140) P.state = 'looping';
+  }
+  P.v += (spT - P.v) * Math.min(1, dt * 1.1);
+  const maxRate = 0.95;
+  const dh = wrap(Math.atan2(ty - P.y, tx - P.x) - P.h);
+  const turn = clamp(dh * 1.6, -maxRate, maxRate);
+  P.h += turn * dt;
+  P.x += Math.cos(P.h) * P.v * dt; P.y += Math.sin(P.h) * P.v * dt;
+  P.bank += (clamp(turn / maxRate, -1, 1) * .62 - P.bank) * Math.min(1, dt * 2.2);
+  P.prop += dt * 47;
+  if (P.dip >= 0) { P.dip += dt; if (P.dip > 3.2) P.dip = -1; }
+
+  // tow chain: follow-the-leader with air drag (lags and swings wide in turns)
+  const s = PS, tailX = P.x - Math.cos(P.h) * 32 * s, tailY = P.y - Math.sin(P.h) * 32 * s;
+  const damp = Math.exp(-dt * 2.4);
+  for (let i = 0; i <= M; i++) { const vx = (cx[i] - ox[i]) * damp, vy = (cy[i] - oy[i]) * damp; ox[i] = cx[i]; oy[i] = cy[i]; cx[i] += vx; cy[i] += vy; }
+  let lx = tailX, ly = tailY;
+  for (let i = 0; i <= M; i++) {
+    const len = i === 0 ? ROPE : SEG;
+    const dx = cx[i] - lx, dy = cy[i] - ly, d = Math.hypot(dx, dy) || 1;
+    cx[i] = lx + dx / d * len; cy[i] = ly + dy / d * len; lx = cx[i]; ly = cy[i];
+  }
+
+  if (P.state === 'leaving') {
+    const pad = 40;
+    let out = true;
+    const pts = [[P.x, P.y], [cx[0], cy[0]], [cx[M >> 1], cy[M >> 1]], [cx[M], cy[M]]];
+    for (const [x, y] of pts) if (x > -pad && x < W + pad && y > -pad && y < H + pad) { out = false; break; }
+    if (out) { P.state = 'away'; air.classList.add('gone'); hideTip(); }
+  }
+  drawPlane(T, tailX, tailY);
+}
+
+function drawPlane(T) {
+  const alt = .6 * Math.sin(T * .55) + .4 * Math.sin(T * .21 + 1);
+  const dipK = P.dip >= 0 ? Math.sin(P.dip * 7.2) * .72 * Math.exp(-P.dip * 1.15) : 0;
+  const bk = P.bank + dipK;
+  const sc = PS * (1 + .05 * alt - (P.dip >= 0 ? .05 * Math.sin(Math.min(P.dip, 1) * Math.PI) : 0));
+  const deg = P.h * 180 / Math.PI;
+  const cb = Math.max(.18, Math.cos(bk));
+  plane.setAttribute('transform', `translate(${f1(P.x)} ${f1(P.y)}) rotate(${f1(deg)}) scale(${sc.toFixed(3)})`);
+  pWings.setAttribute('transform', `translate(0 ${f1(Math.sin(bk) * 1.4)}) scale(1 ${cb.toFixed(3)})`);
+  wingL.setAttribute('fill', shadeRGB(WING, 1 + bk * .42));
+  wingR.setAttribute('fill', shadeRGB(WING, 1 - bk * .42));
+  propBlade.setAttribute('transform', `scale(1 ${Math.cos(P.prop).toFixed(3)})`);
+
+  const so = (1 + .22 * alt) * PS;
+  const sx = 40 * so, sy = 30 * so;
+  pShadow.setAttribute('transform', `translate(${f1(P.x + sx)} ${f1(P.y + sy)}) rotate(${f1(deg)}) scale(${(sc * .96).toFixed(3)})`);
+  pShadowWings.setAttribute('transform', `scale(1 ${cb.toFixed(3)})`);
+
+  // banner geometry
+  const tailX = P.x - Math.cos(P.h) * 32 * sc, tailY = P.y - Math.sin(P.h) * 32 * sc;
+  const hh = BH / 2;
+  const top = [], bot = [], mid = [];
+  let T0x = 0, T0y = 0;
+  for (let i = 0; i <= M; i++) {
+    const a = i === 0 ? 0 : i - 1, b = i === M ? M : i + 1;
+    let tx = cx[b] - cx[a], ty = cy[b] - cy[a]; const tl = Math.hypot(tx, ty) || 1; tx /= tl; ty /= tl;
+    if (i === 0) { T0x = tx; T0y = ty; }
+    const nx = -ty, ny = tx, s = i / M;
+    const ph = s * Math.PI * 2 * 2.3 - T * 7.2;
+    const amp = (.8 + 4.6 * s * s) * PS;
+    const off = Math.sin(ph) * amp * .55;
+    const wsc = 1 - .17 * s * (.5 + .5 * Math.sin(ph + 1.2));
+    const mx = cx[i] + nx * off, my = cy[i] + ny * off;
+    mid.push([mx, my, Math.cos(ph) * (.35 + .65 * s)]);
+    top.push([mx + nx * hh * wsc, my + ny * hh * wsc]);
+    bot.push([mx - nx * hh * wsc, my - ny * hh * wsc]);
+  }
+  for (let i = 0; i < M; i++) {
+    const k = (mid[i][2] + mid[i + 1][2]) / 2;
+    const l = 1 - .1 - k * .1;
+    const col = `rgb(${Math.round(252 * l)},${Math.round(247 * l)},${Math.round(236 * l)})`;
+    const e = segEls[i];
+    e.setAttribute('d', `M${f1(top[i][0])} ${f1(top[i][1])}L${f1(top[i + 1][0])} ${f1(top[i + 1][1])}L${f1(bot[i + 1][0])} ${f1(bot[i + 1][1])}L${f1(bot[i][0])} ${f1(bot[i][1])}Z`);
+    e.setAttribute('fill', col); e.setAttribute('stroke', col);
+  }
+  const line = arr => 'M' + arr.map(p => f1(p[0]) + ' ' + f1(p[1])).join('L');
+  bEdgeT.setAttribute('d', line(top)); bEdgeB.setAttribute('d', line(bot));
+  bPathF.setAttribute('d', line(mid)); bPathR.setAttribute('d', line(mid.slice().reverse()));
+  // keep the words readable whichever way the plane is flying
+  const dxBanner = cx[M] - cx[0];
+  if (readFwd && dxBanner < -BLEN * .22) readFwd = false;
+  else if (!readFwd && dxBanner > BLEN * .22) readFwd = true;
+  bTextF.setAttribute('opacity', readFwd ? 1 : 0); bTextR.setAttribute('opacity', readFwd ? 0 : 1);
+
+  pole.setAttribute('x1', f1(top[0][0] + (top[0][0] - bot[0][0]) * .08)); pole.setAttribute('y1', f1(top[0][1] + (top[0][1] - bot[0][1]) * .08));
+  pole.setAttribute('x2', f1(bot[0][0] - (top[0][0] - bot[0][0]) * .08)); pole.setAttribute('y2', f1(bot[0][1] - (top[0][1] - bot[0][1]) * .08));
+  const bx = mid[0][0] - T0x * 11 * PS, by = mid[0][1] - T0y * 11 * PS;
+  rope.setAttribute('x1', f1(tailX)); rope.setAttribute('y1', f1(tailY)); rope.setAttribute('x2', f1(bx)); rope.setAttribute('y2', f1(by));
+  bridle.setAttribute('d', `M${f1(top[0][0])} ${f1(top[0][1])}L${f1(bx)} ${f1(by)}L${f1(bot[0][0])} ${f1(bot[0][1])}`);
+
+  // ground shadows: the banner flies lower than the plane, so its shadow sits closer
+  const bsx = 28 * PS, bsy = 21 * PS;
+  bShadow.setAttribute('d', line(top.map(p => [p[0] + bsx, p[1] + bsy])) + 'L' + bot.slice().reverse().map(p => f1(p[0] + bsx) + ' ' + f1(p[1] + bsy)).join('L') + 'Z');
+  rShadow.setAttribute('x1', f1(tailX + sx)); rShadow.setAttribute('y1', f1(tailY + sy));
+  rShadow.setAttribute('x2', f1(bx + bsx)); rShadow.setAttribute('y2', f1(by + bsy));
+
+  if (tipOn) placeTip();
+}
+
+/* =====================================================================
+   STATE · retry loop · UI
+   ===================================================================== */
+let down = false, tries = 6, nextIn = 20, trying = false, tipOn = false;
+let cover = 0, coverTarget = 0, front = 0;
+const tip = $('tip'), panel = $('panel'), sw = $('sw');
+
+function tipText() {
+  if (trying) return `trying now<b>…</b>`;
+  return `tried ${tries} times · next try in <b>${nextIn} s</b>`;
+}
+function placeTip() {
+  const r = PS * 46;
+  tip.style.left = f1(P.x) + 'px'; tip.style.top = f1(P.y - r) + 'px';
+}
+function showTip() { if (!down || P.state === 'away') return; tipOn = true; tip.innerHTML = tipText(); placeTip(); tip.classList.add('on'); }
+function hideTip() { tipOn = false; tip.classList.remove('on'); }
+
+function updateUI() {
+  if (tipOn) tip.innerHTML = tipText();
+  $('pSince').textContent = `Since 10:42 · ${tries} attempts so far`;
+  $('ringNum').textContent = trying ? '…' : nextIn;
+  $('ringArc').setAttribute('stroke-dashoffset', f1(106.8 * (1 - (trying ? 1 : nextIn / 20))));
+  $('pLine').innerHTML = trying ? `Trying to reach the server<b>…</b><br>Your edits are kept on this device until we're back.`
+                                : `Next automatic try in <b>${nextIn} s</b>.<br>Your edits are kept on this device until we're back.`;
+  const tn = $('tryNow'); tn.disabled = trying; tn.classList.toggle('busy', trying); $('tryLbl').textContent = trying ? 'Trying…' : 'Try now';
+  $('statusText').textContent = down ? 'Service unreachable' : 'All systems normal';
+  $('statusSub').textContent = down ? (trying ? '· trying now…' : `· retry in ${nextIn} s`) : '· synced 10:41';
+}
+function attempt(manual) {
+  if (trying || !down) return;
+  trying = true; updateUI();
+  if (manual) $('pNote').textContent = '';
+  setTimeout(() => {
+    trying = false; if (!down) return;
+    tries++; nextIn = 20; updateUI();
+    if (manual) $('pNote').textContent = 'Still no answer. We’ll keep trying on our own.';
+  }, 1700);
+}
+setInterval(() => {
+  if (!down || trying) return;
+  nextIn--; if (nextIn <= 0) { nextIn = 0; attempt(false); }
+  updateUI();
+}, 1000);
+
+function openPanel() { panel.classList.add('open'); document.body.classList.add('panel-open'); }
+function closePanel() { panel.classList.remove('open'); document.body.classList.remove('panel-open'); $('pNote').textContent = ''; }
+
+function setDown(on) {
+  down = on;
+  document.body.classList.toggle('down', on);
+  sw.setAttribute('aria-checked', String(on));
+  if (on) {
+    if (cover < .05) front = 0;
+    coverTarget = 1;
+    if (P.state === 'away') startEnter();
+    else if (P.state === 'leaving') { P.state = 'looping'; P.u = nearestU(); }
+  } else {
+    coverTarget = 0; trying = false; startLeave(); closePanel(); hideTip();
+  }
+  updateUI();
+}
+$('swCard').addEventListener('click', e => { e.preventDefault(); setDown(!down); });
+
+const hit = $('pHit');
+hit.addEventListener('pointerenter', () => { P.hovered = true; showTip(); });
+hit.addEventListener('pointerleave', () => { P.hovered = false; hideTip(); });
+hit.addEventListener('click', () => {
+  if (!down) return;
+  P.dip = 0; openPanel(); showTip();
+  if (!P.hovered) setTimeout(() => { if (!P.hovered) hideTip(); }, 2200);
+});
+$('tryNow').addEventListener('click', () => { attempt(true); P.dip = 0; });
+$('pClose').addEventListener('click', closePanel);
+$('pDismiss').addEventListener('click', closePanel);
+addEventListener('keydown', e => { if (e.key === 'Escape') closePanel(); });
+
+/* =====================================================================
+   LOOP
+   ===================================================================== */
+buildCity();
+fit();
+addEventListener('resize', fit);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measureBanner(); if (P.state !== 'away') initChain(); });
+
+let last = performance.now(), T = 0;
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now; T += dt;
+  const step = coverTarget > cover ? dt / 8 : dt / 5.5;
+  cover = coverTarget > cover ? Math.min(coverTarget, cover + step) : Math.max(coverTarget, cover - step);
+  if (coverTarget > 0) front = Math.min(1, front + dt / 10);
+  const c = ss(0, 1, cover);
+  drawGL(glShadow, T + 40, c, front);
+  drawGL(glCloud, T + 40, c, front);
+  updatePlane(dt, T);
+  requestAnimationFrame(frame);
+}
+updateUI();
+requestAnimationFrame(frame);
+setTimeout(() => setDown(true), 700);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Tern ships</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --past:#e2eaef; --ahead:#f6f9fa; --ink:#10293a; --soft:#46606f; --line:#9fb3bf;
+  --shipped:#2b6480; --shipped-on:#143f56; --due:#f7c640; --due-new:#ffdf85; --stop:#c23a2b;
+  --slip:24px; --sheet:8px;
+  --cond:"Barlow Semi Condensed","Barlow",Arial Narrow,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--past);-webkit-text-size-adjust:100%}
+body{font:400 16px/1.35 "Barlow",Arial,sans-serif;color:var(--ink);background:var(--past);
+  min-height:100vh;overflow-x:hidden;font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:3px}
+
+.page{position:relative;isolation:isolate;max-width:1440px;min-height:100vh;margin:0 auto;padding:30px 48px 28px;
+  display:flex;flex-direction:column;overflow-x:visible;overflow-y:clip}
+header{display:flex;align-items:baseline;gap:18px;margin-bottom:34px}
+h1{font-size:22px;font-weight:600;letter-spacing:-.005em}
+header p{color:var(--soft)}
+
+.track{flex:1;display:grid;position:relative;
+  grid-template-columns:386fr 262fr 392fr 88px 216fr;
+  grid-template-rows:auto minmax(440px,1fr) 46px 30px auto}
+
+/* everything right of the gate has not happened yet: lighter ground */
+.ahead{grid-column:4/6;grid-row:1/-1;position:relative;z-index:-1}
+.ahead::before{content:"";position:absolute;left:44px;right:-60vw;top:-140px;bottom:-60vh;background:var(--ahead)}
+
+/* the four answers, each standing over its own stretch of time */
+.ans{grid-row:1;padding-bottom:18px}
+.ans h2{font-size:16px;font-weight:500;color:var(--soft)}
+.ans .big{font-size:clamp(27px,2.4vw,34px);line-height:1.14;font-weight:500;letter-spacing:-.018em;margin:2px 0 5px;white-space:nowrap}
+.ans .sub{font-size:15.5px;color:var(--soft)}
+.reg{grid-column:1}.last{grid-column:2}
+.wait{grid-column:3;padding-left:24px}
+.next{grid-column:5}
+.next .big{transition:color .3s}
+.held .next .big{color:var(--stop)}
+
+.clock{grid-column:4;grid-row:1;align-self:end;justify-self:center;text-align:center;padding-bottom:10px;white-space:nowrap}
+.clock svg{display:block;width:78px;height:78px;margin:0 auto 6px;filter:drop-shadow(0 3px 6px rgba(16,41,58,.16))}
+.clock b{display:block;font-weight:600;font-size:15px;line-height:1.2}
+.clock span{font:500 13.5px/1.2 var(--cond);color:var(--soft)}
+#mh,#hh{transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+
+.ground{grid-column:1/-1;grid-row:2;align-self:end;height:2px;background:var(--ink);margin-bottom:-2px;z-index:1}
+
+/* past Fridays */
+.hist{grid-column:1/3;grid-row:2/4;list-style:none;display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.hist li{display:flex;min-width:0}
+.fri{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center}
+.count{font:500 13px/1.15 var(--cond);color:var(--soft);margin-bottom:6px}
+.count b{display:block;font:600 19px/1.1 "Barlow",Arial,sans-serif;color:var(--ink)}
+.stack{width:72%;height:calc(var(--n)*var(--sheet));flex:none;transform-origin:50% 100%;
+  background:repeating-linear-gradient(to top,transparent 0 2px,var(--c,var(--shipped)) 2px var(--sheet));transition:filter .2s}
+.fri:hover{--c:var(--shipped-on)}
+.fri[aria-pressed=true]{--c:var(--shipped-on)}
+.date{height:46px;flex:none;padding-top:10px;font:500 14px/1.2 var(--cond);color:var(--soft);white-space:nowrap}
+.fri[aria-pressed=true] .date,.bay .date{color:var(--ink);font-weight:600}
+.fri[aria-pressed=true] .date span{border-bottom:2px solid var(--ink);padding-bottom:3px}
+.fri:hover .date{color:var(--ink)}
+.skip{font:500 13px/1.22 var(--cond);color:var(--ink);padding-bottom:10px}
+.skip b{display:block;font-weight:600;margin-bottom:2px}
+
+/* measured distance between one release and the next */
+.gaps{grid-column:1/3;grid-row:4;display:grid;grid-template-columns:repeat(24,minmax(0,1fr))}
+.gap{display:flex;align-items:center;gap:4px;height:20px;font:500 12.5px/1 var(--cond);color:var(--soft);
+  white-space:nowrap;border-left:1px solid var(--line)}
+.gap::before,.gap::after{content:"";flex:1;height:1px;background:var(--line)}
+.gap.long{color:var(--ink);font-weight:600}
+.gap.long::before,.gap.long::after{background:var(--ink)}
+.gaps .gap{grid-column:var(--a)/var(--b)}
+.gaps .tail{gap:0}
+.gaps .tail::after{display:none}
+.gap.so{grid-column:3/5;grid-row:4;margin-right:44px;border-left:0}
+.gap.togo{grid-column:5;grid-row:4;margin-left:-44px;margin-right:50%;border-right:1px solid var(--line)}
+
+.detail{grid-column:1/3;grid-row:5;padding:22px 40px 0 6px;min-height:92px;font-size:16px;line-height:1.42;text-wrap:pretty}
+.detail b{font-weight:600}
+.detail small{display:block;font-size:14px;color:var(--soft);margin-top:4px}
+
+/* waiting pieces */
+.pile{grid-column:3;grid-row:2;position:relative;list-style:none;margin-left:24px;margin-right:-26px}
+.pile li{position:absolute;width:calc(50% - 2px);height:calc(var(--slip) - 2px);
+  right:calc(var(--col)*(50% + 1px));bottom:calc(var(--row)*var(--slip));
+  display:flex;align-items:center;gap:8px;padding:0 8px;background:var(--due);border-radius:2px;
+  font:500 14px/1 var(--cond);animation:land .6s cubic-bezier(.25,.9,.35,1) both;animation-delay:var(--d,0s)}
+.pile li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.4}
+.pile li i{font-style:normal;font-size:13px;color:#5b4a12}
+.pile li.fresh{animation:land .75s cubic-bezier(.25,.9,.35,1) both,cool 3.5s ease-out both}
+@keyframes land{from{transform:translateY(-70px);opacity:0}}
+@keyframes cool{from{background:#fff3cb;box-shadow:0 0 0 2px var(--ink)}40%{box-shadow:0 0 0 2px rgba(16,41,58,0)}}
+.pile.bump{animation:bump .42s ease-out .4s}
+@keyframes bump{0%{transform:none}30%{transform:translateX(-5px)}70%{transform:translateX(1px)}100%{transform:none}}
+
+/* the gate */
+.gate{grid-column:4;grid-row:2;justify-self:center;position:relative;width:34px;z-index:2}
+.gate::before{content:"";position:absolute;left:-8px;right:-8px;top:0;height:12px;background:var(--ink);border-radius:2px;z-index:2}
+.slot{position:absolute;inset:10px 0 0;overflow:hidden;border:solid var(--ink);border-width:0 3px;
+  background:rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center}
+.slot span,.panel{writing-mode:vertical-rl;font-weight:600;font-size:15px;white-space:nowrap}
+.panel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;
+  transform:translateY(-91%);transition:transform 1s cubic-bezier(.3,.1,.2,1),background .6s}
+.panel::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:rgba(255,255,255,.35)}
+.held .panel{transform:none;background:var(--stop);transition:transform .48s cubic-bezier(.55,0,.8,.4),background .2s}
+
+/* the hold switch */
+.hold{grid-column:5;grid-row:2;align-self:start;padding-top:8px;z-index:2}
+.sw{display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px;min-height:44px;white-space:nowrap}
+.sw i{flex:none;position:relative;width:52px;height:30px;border-radius:15px;background:#8299a6;transition:background .25s}
+.sw i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;
+  box-shadow:0 1px 3px rgba(16,41,58,.35);transition:transform .25s cubic-bezier(.3,1.3,.5,1)}
+.sw:hover i{background:#6a8391}
+.held .sw i{background:var(--stop)}
+.held .sw i::after{transform:translateX(22px)}
+.hold p{font-size:14.5px;line-height:1.35;color:var(--soft);margin-top:3px;max-width:230px}
+
+/* Friday's bay, same shape as every past release */
+.bay{grid-column:5;grid-row:2/4;align-self:end;justify-self:center;width:96px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.bay .stack{--c:var(--due);width:42px;transition:height .4s}
+.held .bay .stack{background:none;border:1.5px dashed var(--soft);border-bottom:0;height:56px}
+
+/* opening beat: one Friday after another, then the waiting pieces */
+.hist .stack{animation:rise .5s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--k)*75ms)}
+.hist .count,.hist .skip{animation:show .4s ease both;animation-delay:calc(var(--k)*75ms + .2s)}
+@keyframes rise{from{transform:scaleY(0)}}
+@keyframes show{from{opacity:0}}
+
+@media (max-width:1199px){
+  :root{--slip:28px;--sheet:5px}
+  .page{padding:20px 20px 40px;max-width:600px;display:block}
+  header{display:block;margin-bottom:18px}
+  h1{font-size:20px}
+  header p{font-size:15px}
+  .track{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:auto}
+  .track>*{grid-column:1/-1;grid-row:auto}
+  .ahead{display:block;grid-row:1/4;grid-column:1/-1}
+  .ahead::before{left:-100vw;right:-100vw;top:-120px;bottom:-17px}
+  .ground,.gap.so,.gap.togo,.gaps .tail{display:none}
+  .ans{padding:0}
+  .ans h2{font-size:15px}
+  .ans .big{font-size:29px;margin:0 0 3px}
+  .ans .sub{font-size:14.5px;line-height:1.3}
+  .next{grid-column:1;grid-row:1;padding-right:12px}
+  .last{grid-column:2;grid-row:1}
+  .bay{grid-row:2}
+  .clock{grid-column:1;grid-row:3;justify-self:start;align-self:start;display:grid;grid-template-columns:56px auto;column-gap:10px;text-align:left;padding:8px 0 14px}
+  .clock svg{width:56px;height:56px;margin:0;grid-row:1/3}
+  .clock b{align-self:end}
+  .hold{grid-column:2;grid-row:3;padding:0 0 14px}
+  .sw{font-size:15.5px;gap:9px}
+  .sw i{order:-1;width:46px;height:28px}
+  .sw i::after{width:22px;height:22px}
+  .held .sw i::after{transform:translateX(18px)}
+  .hold p{font-size:14px;margin-top:0;min-height:38px}
+
+  .gate{grid-row:4;width:100%;height:34px}
+  .gate::before{left:auto;right:0;top:-5px;bottom:-5px;width:10px;height:auto}
+  .slot{inset:0 8px 0 0;border-width:3px 0}
+  .slot span,.panel{writing-mode:horizontal-tb}
+  .panel{transform:translateX(92%)}
+  .panel::after{right:auto;top:0;height:auto;width:6px}
+  .pile{grid-row:5;margin:4px 0 0;height:calc(var(--rows)*var(--slip));transition:height .5s}
+  .pile li{right:auto;left:calc(var(--col)*(50% + 1px));bottom:auto;top:calc(var(--row)*var(--slip));padding:0 7px}
+  .pile li i{display:none}
+  @keyframes land{from{transform:translateY(46px);opacity:0}}
+  @keyframes bump{0%{transform:none}30%{transform:translateY(5px)}70%{transform:translateY(-1px)}100%{transform:none}}
+  .wait{grid-row:6;padding:10px 0 0;display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:baseline}
+  .wait h2{grid-column:1/-1}
+  .reg{grid-row:7;padding-top:38px}
+  .detail{grid-row:8;padding:14px 0 16px;min-height:128px}
+
+  .hist,.gaps{grid-row:9}
+  .hist{grid-template-columns:1fr;grid-template-rows:repeat(12,46px);margin-right:62px}
+  .hist li{grid-row:calc(12 - var(--k))}
+  .fri,.bay{flex-direction:row;justify-content:flex-start;text-align:left;align-items:center}
+  .date{order:-1;height:auto;padding:0;width:58px;font-size:15px}
+  .hist .stack,.bay .stack{width:calc(var(--n)*var(--sheet));height:26px;transform-origin:0 50%;
+    background:repeating-linear-gradient(to right,var(--c,var(--shipped)) 0 3.5px,transparent 3.5px var(--sheet))}
+  .count{order:3;margin:0 0 0 7px;font-size:14px;white-space:nowrap}
+  .count b{display:inline;font-size:16px}
+  .skip{padding:0;font-size:14px}
+  .skip b{margin:0}
+  @keyframes rise{from{transform:scaleX(0)}}
+  .bay{width:100%;height:46px;margin:12px 0 6px;justify-self:start}
+  .bay .stack{transition:width .4s}
+  .held .bay .stack{background:none;width:56px;height:26px;border:1.5px dashed var(--soft)}
+
+  .gaps{justify-self:end;width:46px;grid-template-columns:1fr;grid-template-rows:repeat(24,23px)}
+  .gaps .gap{grid-column:1;grid-row:var(--ma)/var(--mb);flex-direction:column;height:auto;border:0;border-top:1px solid var(--line);font-size:13px}
+  .gap::before,.gap::after{width:1px;height:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  #sh{display:none}
+}
+</style>
+</head>
+<body>
+<div class="page" id="page">
+  <header>
+    <h1>How Tern ships</h1>
+    <p>Releases go out on Fridays at 10:00.</p>
+  </header>
+
+  <main class="track">
+    <div class="ahead" aria-hidden="true"></div>
+
+    <section class="ans reg"><h2>How regular</h2>
+      <p class="big">10 of the last 12 Fridays</p>
+      <p class="sub">Usually 7 days apart, twice 14 days.</p></section>
+    <section class="ans last"><h2>Last shipped</h2>
+      <p class="big">5 days ago</p>
+      <p class="sub">Friday 12 June, 20 pieces</p></section>
+    <section class="ans wait"><h2>Waiting to go out</h2>
+      <p class="big"><span id="n">23</span> pieces</p>
+      <p class="sub">Landed since the last release</p></section>
+
+    <div class="clock">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="47" fill="#fff" stroke="#10293a" stroke-width="4"/>
+        <g id="ticks" stroke="#10293a"></g>
+        <g id="hh"><path d="M50 60V25" stroke="#10293a" stroke-width="7"/></g>
+        <g id="mh"><path d="M50 61V12" stroke="#10293a" stroke-width="5"/></g>
+        <g id="sh"><path d="M50 64V25" stroke="#c23a2b" stroke-width="2"/><circle cx="50" cy="24" r="5" fill="#c23a2b"/></g>
+      </svg>
+      <b>Now, <span id="time" style="font:inherit;color:inherit">10:20</span></b><span>Wed 17 June</span>
+    </div>
+
+    <section class="ans next"><h2>Next release</h2>
+      <p class="big" id="nextBig">This Friday</p>
+      <p class="sub" id="nextSub">19 June, 10:00, in 2 days</p></section>
+
+    <ol class="hist" id="hist" aria-label="The last 12 Fridays"></ol>
+    <ol class="pile" id="pile" aria-label="Pieces of work waiting to go out"></ol>
+
+    <div class="gate" aria-hidden="true"><div class="slot"><span>Gate open</span><div class="panel">Gate shut</div></div></div>
+
+    <div class="hold">
+      <button class="sw" id="sw" role="switch" aria-checked="false">Hold the release<i></i></button>
+      <p id="status" aria-live="polite"></p>
+    </div>
+
+    <div class="bay">
+      <div class="count" id="bayCount"></div>
+      <div class="stack" id="bayStack"></div>
+      <div class="date">Fri 19 Jun</div>
+    </div>
+
+    <div class="ground" aria-hidden="true"></div>
+    <div class="gaps" id="gaps"></div>
+    <div class="gap so">5 days since the last release</div>
+    <div class="gap togo">2 days to go</div>
+
+    <p class="detail" id="detail" aria-live="polite"></p>
+  </main>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const fridays = [
+  {d:'27 Mar', full:'27 March', n:17, w:['Group bookings','Pay with a saved card','Clearer sailing times']},
+  {d:'3 Apr',  full:'3 April',  skip:'Nothing landed', more:'Nothing landed that week, so there was nothing to send.'},
+  {d:'10 Apr', full:'10 April', n:12, w:['Bring a bicycle','Refund by email','Larger map labels']},
+  {d:'17 Apr', full:'17 April', n:19, w:['Seat choice for families','Port opening hours','Faster checkout']},
+  {d:'24 Apr', full:'24 April', n:16, w:['Return trips in one step','Pet tickets','Tidier receipts']},
+  {d:'1 May',  full:'1 May',    n:14, w:['Delay alerts by text','Edit passenger names','Summer timetable']},
+  {d:'8 May',  full:'8 May',    n:21, w:['Travel passes','Search by island','Cabin photos']},
+  {d:'15 May', full:'15 May',   skip:'Couldn’t go out: checks failed', more:'Couldn’t go out: checks failed. The 15 pieces ready that day went out a week later, on 22 May.'},
+  {d:'22 May', full:'22 May',   n:31, w:['Vehicle sizes','Gift vouchers','Boarding pass on the lock screen']},
+  {d:'29 May', full:'29 May',   n:18, w:['Split the fare','Quieter emails','Wheelchair boarding']},
+  {d:'5 Jun',  full:'5 June',   n:15, w:['Weather on sailing day','Rebook in two taps','Crew sign-in']},
+  {d:'12 Jun', full:'12 June',  n:20, w:['Live boat position','Meals on board','Cancel up to one hour before']}
+];
+
+const waiting = [
+  ['Offline boarding pass','Fri'],['Fix double receipts','Fri'],['Route colours on map','Fri'],['Shorter sign-up','Fri'],
+  ['Trailer length check','Mon'],['Child fare reminder','Mon'],['Faster port search','Mon'],['Refund status page','Mon'],
+  ['Late boarding notice','Mon'],['Clearer seat numbers','Mon'],['Norwegian translation','Mon'],['Fix sold-out badge','Mon'],
+  ['Pay in instalments','Tue'],['Foot passenger lanes','Tue'],['Bigger tap targets','Tue'],['Winter timetable draft','Tue'],
+  ['Copy a past booking','Tue'],['Fix time zone on email','Tue'],['Crew handover notes','Tue'],['Cabin upgrade offer','Tue'],
+  ['Luggage allowance hint','Wed'],['Quicker first load','Wed'],['Fix voucher expiry','Wed']
+];
+const arriving = ['Dog-friendly cabins','Fix blank ticket','Tide warning banner','Share a sailing','Darker map at night',
+  'Fix phone prefix','Port parking prices','Resend confirmation','Bike rack count','Sort by departure',
+  'Fix fare rounding','Meal allergy note','Calendar reminder'];
+
+/* past Fridays, and the measured days between releases */
+$('hist').innerHTML = fridays.map((f,k)=>`<li style="--k:${k}"><button class="fri" data-k="${k}" aria-pressed="false">${
+  f.skip ? `<span class="skip"><b>Skipped</b>${f.skip}</span>`
+         : `<span class="count"><b>${f.n}</b> pieces</span><span class="stack" style="--n:${f.n}"></span>`
+}<span class="date"><span>${f.d}</span></span></button></li>`).join('');
+
+let gaps='', prev=null;
+fridays.forEach((f,k)=>{
+  if(f.skip) return;
+  if(prev!==null){
+    const days=(k-prev)*7;
+    gaps+=`<div class="gap${days>7?' long':''}" style="--a:${prev*2+2};--b:${k*2+2};--ma:${24-2*k};--mb:${24-2*prev}">${days} days</div>`;
+  }
+  prev=k;
+});
+$('gaps').innerHTML = gaps+'<div class="gap tail" style="--a:24;--b:25"></div>';
+
+function pick(k){
+  const f=fridays[k];
+  document.querySelectorAll('.fri').forEach(b=>b.setAttribute('aria-pressed', b.dataset.k==k));
+  $('detail').innerHTML = (f.skip
+    ? `<b>Friday ${f.full}, skipped.</b> ${f.more}`
+    : `<b>Friday ${f.full}, ${f.n} pieces went out.</b> Among them: ${f.w.join(', ')}.`)
+    + '<small>Choose any Friday to see what went out.</small>';
+}
+$('hist').addEventListener('click',e=>{const b=e.target.closest('.fri'); if(b) pick(+b.dataset.k)});
+pick(11);
+
+/* the waiting pile */
+let count=0, held=false, timer=null, mins=10*60+20;
+function addPiece(title,day,fresh){
+  const li=document.createElement('li');
+  li.style.setProperty('--col',count%2);
+  li.style.setProperty('--row',Math.floor(count/2));
+  if(fresh) li.className='fresh'; else li.style.setProperty('--d',(.75+count*.035)+'s');
+  li.innerHTML=`<span>${title}</span><i>${day}</i>`;
+  $('pile').appendChild(li);
+  count++;
+  $('pile').style.setProperty('--rows',Math.ceil(count/2));
+}
+waiting.forEach(([t,d])=>addPiece(t,d,false));
+
+function render(){
+  $('page').classList.toggle('held',held);
+  $('sw').setAttribute('aria-checked',held);
+  $('n').textContent=count;
+  $('nextBig').textContent=held?'On hold':'This Friday';
+  $('nextSub').textContent=held?'Was due 19 June, 10:00':'19 June, 10:00, in 2 days';
+  const s=held?`The gate is shut. ${count} pieces are held behind it.`:`The gate is open. All ${count} pieces go out on Friday.`;
+  if($('status').textContent!==s) $('status').textContent=s;
+  $('bayCount').innerHTML=held?'<b>0</b> pieces due':`<b>${count}</b> pieces due`;
+  $('bayStack').style.setProperty('--n',count);
+}
+function landOne(){
+  if(!arriving.length){clearInterval(timer);return}
+  mins+=33; setClock();
+  addPiece(arriving.shift(),'Wed',true);
+  render();
+}
+$('sw').addEventListener('click',()=>{
+  held=!held;
+  clearInterval(timer);
+  $('pile').classList.remove('bump');
+  if(held){
+    void $('pile').offsetWidth;
+    $('pile').classList.add('bump');
+    timer=setInterval(landOne,2200);
+  }
+  render();
+});
+render();
+
+/* station clock: the second hand rests at twelve, then the minute jumps */
+let t='';
+for(let i=0;i<60;i++){const h=i%5===0;t+=`<path d="M50 7V${h?17:10.5}" stroke-width="${h?4:1.4}" transform="rotate(${i*6} 50 50)"/>`}
+$('ticks').innerHTML=t;
+const turn=(id,a)=>$(id).style.transform=`rotate(${a}deg)`;
+['hh','mh','sh'].forEach(id=>{$(id).style.transformOrigin='50px 50px';$(id).style.transformBox='view-box'});
+function setClock(){
+  turn('mh',mins*6); turn('hh',mins*.5);
+  $('time').textContent=Math.floor(mins/60)+':'+String(mins%60).padStart(2,'0');
+}
+setClock();
+const start=performance.now()-12000; let lap=0;
+(function tick(now){
+  const s=Math.max(0,(now-start)/1000), l=Math.floor(s/60);
+  if(l>lap){mins+=1;lap=l;setClock()}
+  turn('sh',Math.min((s%60)/58.5,1)*360);
+  requestAnimationFrame(tick);
+})(performance.now());
+</script>
+</body>
+</html>

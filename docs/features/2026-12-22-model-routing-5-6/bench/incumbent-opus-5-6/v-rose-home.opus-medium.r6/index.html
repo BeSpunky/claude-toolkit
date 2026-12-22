@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4a1322">
+<title>Maya and Jonah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Hedvig+Letters+Serif:opsz@12..24&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#fff1e2;
+    --cream-soft:#ffdcc6;
+    --candle:#ffd3b0;
+    --wine:#470d1d;
+    --rose:#ffb3a6;
+    --amber:#ffc98a;
+    --serif:"Hedvig Letters Serif",Georgia,serif;
+    --sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --ease:cubic-bezier(.22,.8,.26,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden}
+  body{
+    background:radial-gradient(70% 80% at 50% 36%,#3c111d 0%,#1f0810 58%,#14050a 100%);
+    font-family:var(--sans);color:var(--cream);
+    -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+  }
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+  :focus-visible{outline:2px solid var(--cream);outline-offset:4px;border-radius:12px}
+
+  #stage{
+    position:absolute;left:50%;top:50%;width:390px;height:844px;overflow:hidden;
+    transform:translate(-50%,-50%) scale(var(--s,1));
+    background:
+      radial-gradient(240px 220px at 50% 118px,#d98468 0%,rgba(176,76,78,.6) 45%,transparent 100%),
+      linear-gradient(#7a2533,#8d333c 45%,#3a0c1a);
+  }
+  body.framed #stage{border-radius:46px;box-shadow:0 0 140px rgba(214,112,88,.2)}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+
+  /* status row */
+  .status{position:absolute;top:0;left:0;right:0;height:48px;padding:17px 30px 0 34px;
+    display:flex;justify-content:space-between;align-items:flex-start;font-size:15px;font-weight:600}
+  .status svg{display:block;margin-top:3px}
+
+  /* the two of you */
+  .pair{position:absolute;top:84px;left:0;right:0;height:68px}
+  .disc{position:absolute;top:0;width:68px;height:68px;border-radius:50%;
+    box-shadow:0 0 0 2.5px var(--cream);transition:box-shadow .9s var(--ease)}
+  .disc svg{display:block;width:100%;height:100%;border-radius:50%}
+  .disc.maya{left:133px}
+  .disc.jonah{left:189px}
+  .disc.lit{box-shadow:0 0 0 4.5px #fff8ef}
+  .names{position:absolute;top:166px;left:0;right:0;text-align:center;text-shadow:0 0 14px rgba(70,12,26,.5)}
+  .names h1{font:400 25px/30px var(--serif);letter-spacing:-.005em}
+  .names p{font-size:14.5px;line-height:20px;font-weight:500;color:var(--cream)}
+
+  /* what passed between you today */
+  .moment{position:absolute;height:52px;margin-top:-26px;width:246px;display:flex;flex-direction:column;justify-content:center;
+    text-shadow:0 0 12px rgba(60,10,22,.55);transition:opacity .3s}
+  .moment.l{left:112px;text-align:left;align-items:flex-start}
+  .moment.r{right:112px;text-align:right;align-items:flex-end}
+  .moment b{font-weight:600;font-size:16px;line-height:21px}
+  .moment span{font-size:13.5px;line-height:19px;font-weight:500;color:var(--cream-soft);display:flex;align-items:center;gap:8px}
+  .wave{display:inline-flex;align-items:center;gap:2px;height:14px}
+  .wave i{width:2px;border-radius:1px;background:var(--cream-soft);opacity:.7}
+  .playing .wave i{animation:voice .2s linear forwards;animation-delay:calc(var(--i)*.13s)}
+  @keyframes voice{to{background:#fff8ef;opacity:1}}
+
+  /* invitation */
+  .invite{position:absolute;left:24px;right:24px;bottom:250px;height:60px;text-align:center;
+    text-shadow:0 0 14px rgba(60,10,22,.5);transition:opacity .28s,transform .5s var(--ease)}
+  .invite.out{opacity:0;transform:translateY(5px)}
+  .invite b{display:block;font:400 27px/34px var(--serif);letter-spacing:-.01em}
+  .invite span{display:block;font-size:14.5px;line-height:21px;font-weight:500;color:var(--cream-soft)}
+
+  /* reach out */
+  .reach{position:absolute;left:32px;right:32px;bottom:166px;height:66px;border-radius:33px;
+    background:var(--candle);color:var(--wine);
+    display:flex;align-items:center;justify-content:space-between;padding:0 25px 0 29px;
+    font-size:20px;letter-spacing:-.01em;overflow:hidden;
+    transition:transform .35s var(--ease),background-color .35s}
+  .reach:hover{background:#ffdec2}
+  .reach:active{transform:scale(.97);background:#ffe9d5}
+  .reach:focus-visible{border-radius:33px}
+  .reach .say{transition:opacity .22s,transform .4s var(--ease);white-space:nowrap}
+  .reach .say.out{opacity:0;transform:translateY(-8px)}
+  .reach strong{font-weight:700}
+  .reach svg{flex:none;transition:transform .7s var(--ease),opacity .4s}
+  .reach.sent{background:#ffe9d5}
+  .reach.sent svg{transform:translateY(-46px);opacity:0}
+
+  /* give, share, play */
+  nav{position:absolute;left:26px;right:26px;bottom:44px;height:96px;display:flex}
+  nav button{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+    font-size:16px;line-height:20px;font-weight:600;transition:transform .35s var(--ease)}
+  nav button:active{transform:scale(.94)}
+  nav button+button::before{content:"";position:absolute;left:-2px;bottom:25px;width:4px;height:4px;border-radius:50%;background:var(--candle);opacity:.75}
+  nav svg{display:block;overflow:visible}
+  nav .ln{fill:none;stroke:var(--cream);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  nav .lt{fill:var(--amber);transition:fill .4s}
+  nav button.on .lt{fill:#fff6ea}
+  nav button.on{color:#fff}
+  .bar{position:absolute;left:50%;bottom:9px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:var(--cream);opacity:.8}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main id="stage">
+  <canvas id="medium" aria-hidden="true"></canvas>
+  <canvas id="light" aria-hidden="true"></canvas>
+
+  <div class="status" aria-hidden="true">
+    <span>8:47</span>
+    <svg width="50" height="14" viewBox="0 0 50 14" fill="none">
+      <g fill="#fff1e2"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="5.5" width="3" height="7.5" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y=".5" width="3" height="12.5" rx="1"/></g>
+      <rect x="24.6" y="1.6" width="21.8" height="11" rx="3.4" stroke="#fff1e2" stroke-opacity=".6" stroke-width="1.2"/>
+      <rect x="26.6" y="3.6" width="14" height="7" rx="1.7" fill="#fff1e2"/><rect x="47.6" y="5" width="1.6" height="4.2" rx=".8" fill="#fff1e2" fill-opacity=".6"/>
+    </svg>
+  </div>
+
+  <div class="pair">
+    <div class="disc maya" role="img" aria-label="Maya">
+      <svg viewBox="0 0 68 68">
+        <defs>
+          <linearGradient id="mb" x1=".1" y1="0" x2=".8" y2="1"><stop stop-color="#f4a693"/><stop offset=".55" stop-color="#c55b66"/><stop offset="1" stop-color="#7c2443"/></linearGradient>
+          <linearGradient id="mh" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#a03e52"/><stop offset="1" stop-color="#5c1733"/></linearGradient>
+          <linearGradient id="mf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#efa088"/><stop offset="1" stop-color="#b04c58"/></linearGradient>
+          <filter id="sf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.1"/></filter>
+        </defs>
+        <rect width="68" height="68" fill="url(#mb)"/>
+        <g filter="url(#sf)">
+          <path d="M34 9C20 9 15 20 16 33c.6 9-3 14-5 20h46c-2-6-5.600-11-5-20C53 20 48 9 34 9Z" fill="url(#mh)"/>
+          <path d="M6 72c1-14 12-20 28-20s27 6 28 20Z" fill="#8f3049"/>
+          <ellipse cx="34" cy="32" rx="12.500" ry="15.500" fill="url(#mf)"/>
+        </g>
+        <text x="34" y="43" text-anchor="middle" font-family="Hedvig Letters Serif,Georgia,serif" font-size="28" fill="#fff6ec">M</text>
+      </svg>
+    </div>
+    <div class="disc jonah" id="jonah" role="img" aria-label="Jonah">
+      <svg viewBox="0 0 68 68">
+        <defs>
+          <linearGradient id="jb" x1=".1" y1="0" x2=".8" y2="1"><stop stop-color="#f9cd92"/><stop offset=".5" stop-color="#d9854f"/><stop offset="1" stop-color="#8f3a26"/></linearGradient>
+          <linearGradient id="jf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dc9260"/><stop offset="1" stop-color="#a04a30"/></linearGradient>
+        </defs>
+        <rect width="68" height="68" fill="url(#jb)"/>
+        <g filter="url(#sf)">
+          <path d="M3 72c1-15 13-21 31-21s30 6 31 21Z" fill="#7d2f24"/>
+          <ellipse cx="34" cy="32" rx="13" ry="16" fill="url(#jf)"/>
+          <path d="M20 30C18 16 25 10 35 10s16 7 13.500 20C47 23 43 20 34 20.500 26 20.500 21.500 23 20 30Z" fill="#6b2520"/>
+        </g>
+        <text x="34" y="43" text-anchor="middle" font-family="Hedvig Letters Serif,Georgia,serif" font-size="28" fill="#fff6ec">J</text>
+      </svg>
+    </div>
+  </div>
+  <div class="names"><h1>Maya &amp; Jonah</h1><p>Both awake, 8 km apart</p></div>
+
+  <button class="moment l" data-voice><b>Jonah left you a voice note</b><span><i class="wave" aria-hidden="true" id="wave"></i>0:24, at breakfast</span></button>
+  <button class="moment r"><b>You sent the lemon tree</b><span>First flower, 1:40 pm</span></button>
+  <button class="moment l"><b>Jonah kept your side warm</b><span>Just now</span></button>
+
+  <button class="invite" id="invite"><b>Tonight: a quick game?</b><span>Five minutes, Jonah goes first</span></button>
+
+  <button class="reach" id="reach" aria-label="Reach out to Jonah">
+    <span class="say" id="say"><strong>Reach out</strong> to Jonah</span>
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#470d1d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 21.500V4.500M5.500 12 13 4.500 20.500 12"/></svg>
+  </button>
+
+  <nav aria-label="Main">
+    <button data-k="give"><svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true"><circle class="lt" cx="16" cy="8" r="4.200"/><path class="ln" d="M4 15.500c1.200 6.600 5.800 10.500 12 10.500s10.800-3.900 12-10.500"/></svg>Give</button>
+    <button data-k="share"><svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true"><path class="lt" d="M16 8.200a9 9 0 0 1 0 13.600 9 9 0 0 1 0-13.600Z"/><circle class="ln" cx="10.100" cy="15" r="9"/><circle class="ln" cx="21.900" cy="15" r="9"/></svg>Share</button>
+    <button data-k="play"><svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true"><g transform="rotate(-12 16 15)"><rect class="ln" x="5.500" y="4.500" width="21" height="21" rx="6"/><circle class="lt" cx="11.300" cy="19.700" r="2.200"/><circle class="lt" cx="16" cy="15" r="2.200"/><circle class="lt" cx="20.700" cy="10.300" r="2.200"/></g></svg>Play</button>
+  </nav>
+  <div class="bar" aria-hidden="true"></div>
+  <div class="sr" aria-live="polite" id="live"></div>
+</main>
+
+<script id="fs" type="x-shader/x-fragment">
+precision highp float;
+uniform vec2 uPx;      // buffer size
+uniform vec2 uSize;    // logical size
+uniform float uTime;
+uniform vec3 uThread;  // top, half-wave, bottom
+uniform vec3 uPulse;   // x, y, strength
+uniform float uFlare;  // Jonah receiving
+uniform float uPress;  // the control giving
+const float PI=3.14159265;
+float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);
+  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float a=.54,s=0.;for(int i=0;i<4;i++){s+=a*noise(p);p=mat2(1.6,1.15,-1.15,1.6)*p+3.7;a*=.44;}return s;}
+float fall(float d,float r){d/=r;return 1./(1.+d*d);}
+vec3 ramp(float t){
+  vec3 c=mix(vec3(.105,.022,.058),vec3(.245,.050,.110),smoothstep(.0,.2,t));
+  c=mix(c,vec3(.490,.140,.200),smoothstep(.17,.4,t));
+  c=mix(c,vec3(.690,.290,.300),smoothstep(.38,.58,t));
+  c=mix(c,vec3(.865,.525,.410),smoothstep(.56,.76,t));
+  c=mix(c,vec3(.975,.750,.560),smoothstep(.74,.92,t));
+  return mix(c,vec3(1.,.895,.760),smoothstep(.9,1.12,t));
+}
+void main(){
+  vec2 p=gl_FragCoord.xy/uPx*uSize;p.y=uSize.y-p.y;
+  vec2 q=p/390.;float t=uTime*.028,cx=uSize.x*.5;
+  vec2 s=vec2(q.x*1.55+q.y*.25,q.y*.9);
+  vec2 w=vec2(fbm(s+vec2(0.,t)),fbm(s+vec2(5.2,1.3-t)));
+  float n=fbm(s*1.15+1.9*w+vec2(-t*.6,t*.8));
+  float r=fbm(s*vec2(1.5,.7)+1.5*w+vec2(7.,-t*.5));
+  float veil=pow(max(0.,1.-abs(2.*r-1.)),6.);
+  float h=.20+.40*n+.10*veil*smoothstep(.3,.7,w.y);
+
+  // the pair is the candle: everything is lit from there
+  float lift=.94+.06*sin(uTime*.55)*sin(uTime*.23+1.);
+  h+=.47*lift*fall(length(p-vec2(cx,112.)),58.);
+  h+=.07*fall(length((p-vec2(cx,112.))*vec2(1.,.6)),190.);
+  h+=uFlare*.42*fall(length(p-vec2(cx+28.,118.)),52.);
+
+  // the thread between you
+  if(p.y>uThread.x-6.&&p.y<uThread.z+6.){
+    float a=PI*(p.y-uThread.x)/uThread.y,k=120.*PI/uThread.y;
+    float d=abs(p.x-(cx-120.*sin(a)))/sqrt(1.+k*k*cos(a)*cos(a));
+    float m=smoothstep(uThread.x-4.,uThread.x+40.,p.y)*(1.-smoothstep(uThread.z-40.,uThread.z+4.,p.y));
+    h+=m*(.13*fall(d,8.)+.05*exp(-d/26.));
+  }
+
+  // the control lights what is around it
+  vec2 b=abs(p-vec2(cx,uSize.y-199.))-vec2(163.,33.)+33.;
+  float bd=max(length(max(b,0.))-33.,0.);
+  h*=mix(1.,.50,smoothstep(uSize.y-215.,uSize.y-10.,p.y));
+  h+=(.21+.03*sin(uTime*.5)+uPress*.22)*exp(-bd/30.);
+
+  h+=uPulse.z*.44*fall(length(p-uPulse.xy),40.);
+  h-=.13*pow(abs(p.x-cx)/cx,3.);
+  h*=mix(.86,1.,smoothstep(0.,70.,p.y));
+
+  vec3 c=ramp(h);
+  c+=vec3(.035,-.012,.022)*(w.x-.5)*2.;
+  c+=(hash(gl_FragCoord.xy+fract(uTime)*61.)-.5)*.014;
+  gl_FragColor=vec4(c,1.);
+}
+</script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const stage = $('#stage'), W = 390, CX = 195, AMP = 120, R = 34, PY = 118;
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const MAYA = {x: CX - 28, y: PY}, JONAH = {x: CX + 28, y: PY};
+  let H = 844, px = 1, top = 240, half = 92, bottom = 516, count = 3;
+  let thread, reachPath;
+
+  // tiny waveform for the voice note
+  $('#wave').innerHTML = [5,9,13,7,10,14,8,5,11,13,6,9,4].map((h,i) => `<i style="height:${h}px;--i:${i}"></i>`).join('');
+
+  /* ---------- paths ---------- */
+  const threadX = y => CX - AMP * Math.sin(Math.PI * (y - top) / half);
+  function measured(pts){
+    let L = 0; const at = [0];
+    for (let i = 1; i < pts.length; i++) at.push(L += Math.hypot(pts[i][0]-pts[i-1][0], pts[i][1]-pts[i-1][1]));
+    return {L, pos(s){
+      s = Math.max(0, Math.min(L, s));
+      let a = 0, b = at.length - 1;
+      while (b - a > 1){ const m = (a + b) >> 1; at[m] <= s ? a = m : b = m; }
+      const k = (s - at[a]) / ((at[b] - at[a]) || 1);
+      return [pts[a][0] + (pts[b][0]-pts[a][0])*k, pts[a][1] + (pts[b][1]-pts[a][1])*k];
+    }};
+  }
+
+  /* ---------- the medium ---------- */
+  const glc = $('#medium');
+  const gl = glc.getContext('webgl', {antialias:false, alpha:false, preserveDrawingBuffer:true});
+  let U = null;
+  if (gl){
+    const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+    const pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, $('#fs').textContent));
+    gl.linkProgram(pr);
+    if (gl.getProgramParameter(pr, gl.LINK_STATUS)){
+      gl.useProgram(pr);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
+      const a = gl.getAttribLocation(pr, 'a');
+      gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+      U = {}; for (const n of ['uPx','uSize','uTime','uThread','uPulse','uFlare','uPress']) U[n] = gl.getUniformLocation(pr, n);
+    }
+  }
+  if (!U) glc.style.display = 'none';
+  const fx = {pulse:[0,0,0], flare:0, press:0};
+  function drawMedium(t){
+    if (!U) return;
+    gl.viewport(0, 0, glc.width, glc.height);
+    gl.uniform2f(U.uPx, glc.width, glc.height);
+    gl.uniform2f(U.uSize, W, H);
+    gl.uniform1f(U.uTime, t);
+    gl.uniform3f(U.uThread, top, half, bottom);
+    gl.uniform3f(U.uPulse, ...fx.pulse);
+    gl.uniform1f(U.uFlare, fx.flare);
+    gl.uniform1f(U.uPress, fx.press);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  /* ---------- motes: points of light with inverse-square falloff ---------- */
+  const cv = $('#light'), g = cv.getContext('2d');
+  function sprite(rgb){
+    const c = document.createElement('canvas'); c.width = c.height = 128;
+    const x = c.getContext('2d'), gr = x.createRadialGradient(64,64,0,64,64,64);
+    for (let i = 0; i <= 24; i++){
+      const r = i/24, a = Math.max(0, (1/(1 + (r*7.5)**2) - .0175) / .9825), k = Math.min(1, r*5);
+      gr.addColorStop(r, `rgba(${[255,248,234].map((v,j) => Math.round(v + (rgb[j]-v)*k))},${a.toFixed(4)})`);
+    }
+    x.fillStyle = gr; x.fillRect(0,0,128,128); return c;
+  }
+  const LIGHT = {maya: sprite([255,150,140]), jonah: sprite([255,186,104])};
+  const rnd = (a, b) => a + Math.random()*(b - a);
+  const motes = [], flow = [], sent = [];
+  const nodes = [0,0,0];
+  function emit(who, push = 1){
+    const c = who === 'maya' ? MAYA : JONAH, o = who === 'maya' ? JONAH : MAYA;
+    let a, x, y, n = 0;
+    do { a = rnd(0, Math.PI*2); x = c.x + Math.cos(a)*(R-1); y = c.y + Math.sin(a)*(R-1); }
+    while (Math.hypot(x-o.x, y-o.y) < R + 3 && ++n < 20);
+    const v = rnd(15, 27) * push;
+    motes.push({x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v, age:0, life:rnd(6,10.5), r:Math.random() < .2 ? rnd(2.5,3.3) : rnd(1.2,2.2), a:rnd(.65,1), k:rnd(0,6.28), who});
+  }
+  let debt = {maya:0, jonah:0};
+  function step(dt, t){
+    for (const who of ['maya','jonah']){
+      debt[who] += dt * 3.7;
+      while (debt[who] > 1){ debt[who] -= rnd(.7,1.3); emit(who); }
+    }
+    for (let i = motes.length; i--;){
+      const m = motes[i];
+      if ((m.age += dt) > m.life){ motes.splice(i,1); continue; }
+      const drag = Math.exp(-dt*.42); m.vx *= drag; m.vy *= drag;
+      m.x += (m.vx + 5*Math.sin(m.y*.021 + t*.27 + m.k)) * dt;
+      m.y += (m.vy + 4*Math.cos(m.x*.019 - t*.22 + m.k) - 1.6) * dt;
+    }
+    if (flow.length < 11 && Math.random() < dt*.8) flow.push({s:0, v:rnd(17,28), r:rnd(1.1,1.9), k:rnd(0,6.28), who:Math.random()<.5?'maya':'jonah'});
+    for (let i = flow.length; i--;) if ((flow[i].s += flow[i].v*dt) > thread.L) flow.splice(i,1);
+    for (let i = 0; i < 3; i++) nodes[i] *= Math.exp(-dt*1.1);
+    fx.flare *= Math.exp(-dt*.9); fx.press *= Math.exp(-dt*1.5);
+
+    if (sending){
+      sending.t += dt;
+      const e = u => { u = Math.max(0, Math.min(1, u)); return u*u*(3 - 2*u); }, u = sending.t / 2.7;
+      const [hx, hy] = reachPath.pos(e(u) * reachPath.L);
+      fx.pulse = [hx, hy, Math.min(1, u*6) * Math.max(0, Math.min(1, (1.08 - u)*6))];
+      for (const m of sent){
+        const k = e((sending.t - m.lag) / 2.7), [x,y] = reachPath.pos(k*reachPath.L);
+        m.x = x + m.ox*(1 - k*.7); m.y = y + m.oy*(1 - k*.7); m.f = k <= 0 ? 0 : k >= 1 ? 0 : Math.min(1, k*30)*Math.min(1, (1-k)*16);
+      }
+      for (let i = 0; i < count; i++) if (Math.hypot(hx - threadX(nodeY(i)), hy - nodeY(i)) < 22) nodes[i] = 1;
+      if (u >= 1 && !sending.landed){ sending.landed = true; landed(); }
+      if (sending.t > 3.7){ sending = null; sent.length = 0; fx.pulse[2] = 0; }
+    }
+  }
+  const nodeY = i => top + half*(i + .5);
+  const dot = (who, x, y, r, a) => { if (a <= .004) return; const d = r*7.5; g.globalAlpha = Math.min(1,a); g.drawImage(LIGHT[who], x-d, y-d, d*2, d*2); };
+  function drawLight(t){
+    g.setTransform(px,0,0,px,0,0); g.clearRect(0,0,W,H);
+    g.globalCompositeOperation = 'lighter';
+    // the thread's fine core
+    const gr = g.createLinearGradient(0, top, 0, bottom);
+    gr.addColorStop(0,'rgba(255,206,164,0)'); gr.addColorStop(.12,'rgba(255,206,164,.5)');
+    gr.addColorStop(.88,'rgba(255,206,164,.5)'); gr.addColorStop(1,'rgba(255,206,164,0)');
+    g.globalAlpha = 1; g.strokeStyle = gr; g.lineWidth = 1.3; g.lineJoin = 'round'; g.beginPath();
+    for (let y = top; y <= bottom; y += 1) y === top ? g.moveTo(threadX(y), y) : g.lineTo(threadX(y), y);
+    g.stroke();
+    for (let i = 0; i < count; i++){
+      const y = nodeY(i), who = i % 2 ? 'maya' : 'jonah', b = .9 + .1*Math.sin(t*.7 + i*2);
+      dot(who, threadX(y), y, 4.2 + nodes[i]*3.4, b);
+      dot(who, threadX(y), y, 2.4, 1);
+    }
+    for (const m of flow){
+      const [x,y] = thread.pos(m.s), u = m.s/thread.L;
+      dot(m.who, x + 3*Math.sin(t*.5 + m.k), y + 3*Math.cos(t*.4 + m.k), m.r, .8*Math.min(1, u*9, (1-u)*9));
+    }
+    for (const m of motes){
+      const u = m.age/m.life;
+      dot(m.who, m.x, m.y, m.r*(1 + u*.25), m.a * Math.min(1, m.age*2.2) * Math.pow(1-u, .8) * (.88 + .12*Math.sin(t*.9 + m.k)));
+    }
+    for (const m of sent) dot('maya', m.x, m.y, m.r, m.f || 0);
+    g.globalAlpha = 1;
+  }
+
+  /* ---------- layout ---------- */
+  function layout(){
+    const vw = innerWidth, vh = innerHeight, phone = vw <= 500;
+    const s = phone ? vw/W : Math.min(1, (vh - 24)/844);
+    H = phone ? Math.max(640, vh/s) : 844;
+    document.body.classList.toggle('framed', !phone);
+    stage.style.setProperty('--s', s); stage.style.height = H + 'px';
+    px = Math.min(3, (devicePixelRatio || 1)*s);
+    cv.width = Math.round(W*px); cv.height = Math.round(H*px);
+    const q = Math.min(1.25, px); glc.width = Math.round(W*q); glc.height = Math.round(H*q);
+    bottom = H - 328;
+    count = Math.max(1, Math.min(3, Math.floor((bottom - top)/66)));
+    half = (bottom - top)/count;
+    $$('.moment').forEach((m,i) => { m.style.display = i < count ? '' : 'none'; m.style.top = nodeY(i) + 'px'; });
+    const pts = []; for (let y = top; y <= bottom; y++) pts.push([threadX(y), y]);
+    thread = measured(pts);
+    const tail = []; for (let i = 1; i <= 24; i++){ const u = i/24, v = 1-u; tail.push([v*v*CX + 2*u*v*356 + u*u*(JONAH.x+30), v*v*top + 2*u*v*212 + u*u*(PY+14)]); }
+    reachPath = measured([[CX, H-232], ...pts.slice().reverse(), ...tail]);
+  }
+
+  /* ---------- touch ---------- */
+  let sending = null, busy = false;
+  const say = $('#say'), reach = $('#reach'), live = $('#live'), idle = say.innerHTML;
+  const tell = html => { say.classList.add('out'); setTimeout(() => { say.innerHTML = html; say.classList.remove('out'); }, 200); };
+  function landed(){
+    fx.flare = 1; $('#jonah').classList.add('lit');
+    if (!still) for (let i = 0; i < 16; i++) emit('jonah', 1.7);
+    tell('<strong>Jonah felt that</strong>'); live.textContent = 'Jonah felt that';
+    setTimeout(() => { $('#jonah').classList.remove('lit'); reach.classList.remove('sent'); tell(idle); busy = false; }, 2600);
+  }
+  reach.addEventListener('click', () => {
+    if (busy) return; busy = true;
+    reach.classList.add('sent'); tell('<strong>On its way</strong> to Jonah'); live.textContent = 'On its way to Jonah';
+    navigator.vibrate && navigator.vibrate(12);
+    if (still){ setTimeout(() => { landed(); frame0(); }, 700); return; }
+    fx.press = 1;
+    for (let i = 0; i < 30; i++) sent.push({lag:Math.pow(Math.random(),1.5)*.85, ox:rnd(-11,11), oy:rnd(-9,9), r:rnd(1.3,3), x:0, y:0, f:0});
+    sending = {t:0, landed:false};
+  });
+  const invite = $('#invite'); let swapTimer;
+  function suggest(a, b){
+    clearTimeout(swapTimer); invite.classList.add('out');
+    swapTimer = setTimeout(() => { invite.children[0].textContent = a; invite.children[1].textContent = b; invite.classList.remove('out'); }, 260);
+  }
+  const lines = {
+    give:['Leave him a slow morning?', 'He wakes to it at seven'],
+    share:['One photo from today?', 'Only Jonah will see it'],
+    play:['Tonight: a quick game?', 'Five minutes, Jonah goes first']
+  };
+  $$('nav button').forEach(b => b.addEventListener('click', () => {
+    $$('nav button').forEach(o => o.classList.toggle('on', o === b)); suggest(...lines[b.dataset.k]);
+  }));
+  invite.addEventListener('click', () => suggest('It’s a plan', 'Jonah will see your yes'));
+  $$('.moment').forEach((m,i) => m.addEventListener('click', () => {
+    nodes[i] = 1.3;
+    if ('voice' in m.dataset){ m.classList.remove('playing'); void m.offsetWidth; m.classList.add('playing'); setTimeout(() => m.classList.remove('playing'), 2600); }
+  }));
+
+  /* ---------- run ---------- */
+  layout();
+  for (let i = 0; i < 11; i++) flow.push({s:thread.L*(i + Math.random()*.8)/11, v:rnd(17,28), r:rnd(1.1,1.9), k:rnd(0,6.28), who:i%2?'maya':'jonah'});
+  let T = 20; for (let i = 0; i < 300; i++) step(1/30, T += 1/30);
+  const frame0 = () => { drawMedium(T); drawLight(T); };
+  frame0();
+  addEventListener('resize', () => { layout(); frame0(); });
+  if (!still){
+    let last = performance.now(), odd = 0;
+    requestAnimationFrame(function loop(now){
+      const dt = Math.min(.05, Math.max(0, (now - last)/1000)); last = now; T += dt;
+      step(dt, T);
+      if (sending || (odd ^= 1)) drawMedium(T);
+      drawLight(T);
+      requestAnimationFrame(loop);
+    });
+  }
+})();
+</script>
+</body>
+</html>

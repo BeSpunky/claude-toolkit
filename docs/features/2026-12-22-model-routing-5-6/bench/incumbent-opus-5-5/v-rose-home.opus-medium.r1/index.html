@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Between — Maya &amp; Leo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#fff4ea;
+    --ink-soft:rgba(255,236,220,.72);
+    --ink-faint:rgba(255,226,206,.46);
+    --hair:rgba(255,214,186,.16);
+    --gold:#f3c9a4;
+    --gold-deep:#e7a982;
+    --wine:#1c0a10;
+    --serif:'Fraunces', Georgia, serif;
+    --sans:'Inter', system-ui, -apple-system, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:
+      radial-gradient(1200px 800px at 50% 40%, #2a1016 0%, #12070a 60%, #0a0406 100%);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--sans);color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    overflow:hidden;
+  }
+
+  .phone{
+    position:relative;width:390px;height:844px;border-radius:48px;overflow:hidden;
+    background:var(--wine);
+    box-shadow:
+      0 0 0 1px rgba(255,210,180,.08),
+      0 40px 120px -20px rgba(0,0,0,.8),
+      0 0 160px -40px rgba(232,150,110,.35);
+    isolation:isolate;
+  }
+  @media (max-width:430px){
+    body{display:block}
+    .phone{width:100vw;height:100vh;height:100dvh;border-radius:0;box-shadow:none}
+  }
+
+  /* ---------- the medium ---------- */
+  .medium{position:absolute;inset:0;z-index:0;overflow:hidden;
+    background:
+      radial-gradient(120% 70% at 50% 18%, #7a3a35 0%, #4a1c22 38%, #2a0d14 68%, #1a070c 100%);
+  }
+  .medium .pool{position:absolute;border-radius:50%;filter:blur(40px);mix-blend-mode:screen;will-change:transform}
+  .pool.a{width:420px;height:420px;left:-15px;top:-60px;
+    background:radial-gradient(circle, rgba(255,186,140,.55) 0%, rgba(230,130,110,.18) 45%, transparent 70%);
+    animation:driftA 22s ease-in-out infinite alternate}
+  .pool.b{width:360px;height:360px;left:60px;top:300px;
+    background:radial-gradient(circle, rgba(214,112,118,.42) 0%, rgba(160,60,80,.14) 50%, transparent 72%);
+    animation:driftB 28s ease-in-out infinite alternate}
+  .pool.c{width:300px;height:300px;right:-120px;top:520px;
+    background:radial-gradient(circle, rgba(255,170,110,.30) 0%, transparent 70%);
+    animation:driftC 31s ease-in-out infinite alternate}
+  .pool.d{width:260px;height:260px;left:-130px;top:600px;
+    background:radial-gradient(circle, rgba(200,90,110,.28) 0%, transparent 70%);
+    animation:driftA 26s ease-in-out infinite alternate-reverse}
+  @keyframes driftA{to{transform:translate(30px,40px) scale(1.08)}}
+  @keyframes driftB{to{transform:translate(-40px,-30px) scale(1.12)}}
+  @keyframes driftC{to{transform:translate(-50px,-20px) scale(.92)}}
+  /* film grain to keep the gradients velvety, not banded */
+  .grain{position:absolute;inset:-50%;opacity:.09;mix-blend-mode:overlay;pointer-events:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .85  0 0 0 0 .7  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .vignette{position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(140% 90% at 50% 35%, transparent 55%, rgba(10,3,6,.55) 100%)}
+  canvas#light{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+
+  .ui{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;padding:0 24px}
+
+  /* ---------- status bar ---------- */
+  .status{height:50px;display:flex;align-items:flex-end;justify-content:space-between;
+    padding:0 8px 8px;font:600 15px/1 var(--sans);letter-spacing:-.01em;color:var(--ink)}
+  .status .icons{display:flex;gap:6px;align-items:center}
+
+  /* ---------- top line ---------- */
+  .top{display:flex;align-items:center;justify-content:space-between;margin-top:10px;height:32px}
+  .top .when{font:500 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint)}
+  .top .mark{font:italic 300 19px/1 var(--serif);color:var(--ink);letter-spacing:.01em}
+  .top .mark b{font-weight:300;color:var(--gold)}
+  .iconbtn{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;
+    color:var(--ink-soft);background:none;border:0;cursor:pointer}
+  .iconbtn:hover{color:var(--ink)}
+
+  /* ---------- the pair ---------- */
+  .pair{margin-top:34px;display:flex;justify-content:center;align-items:center;height:60px}
+  .disc{position:relative;width:58px;height:58px;border-radius:50%;
+    box-shadow:0 0 0 1.5px rgba(255,236,218,.92), 0 0 0 4px rgba(40,10,16,.55), 0 6px 18px rgba(20,4,8,.5);
+    display:grid;place-items:center;overflow:hidden;flex:none}
+  .disc + .disc{margin-left:-12px}
+  .disc.maya{z-index:2;background:
+      radial-gradient(60% 55% at 50% 38%, #f6c8a6 0%, #e09a80 45%, transparent 75%),
+      radial-gradient(80% 60% at 50% 105%, #8a3448 0%, #5a1d2e 70%),
+      linear-gradient(160deg,#c66b6b,#6e2638)}
+  .disc.leo{z-index:1;background:
+      radial-gradient(60% 55% at 50% 38%, #e8bb8e 0%, #b9785a 48%, transparent 76%),
+      radial-gradient(80% 60% at 50% 105%, #3c2440 0%, #2a1530 70%),
+      linear-gradient(200deg,#a6654e,#3e2032)}
+  .disc span{position:relative;font:400 19px/1 var(--serif);color:#fff8f0;letter-spacing:.02em;
+    text-shadow:0 1px 6px rgba(60,15,25,.55)}
+  .disc .live{position:absolute;right:2px;bottom:3px;width:11px;height:11px;border-radius:50%;
+    background:#ffd9a8;box-shadow:0 0 0 2px #3a1219, 0 0 10px 2px rgba(255,200,140,.8)}
+
+  .names{text-align:center;margin-top:16px}
+  .names h1{font:300 25px/1.15 var(--serif);letter-spacing:-.005em;color:var(--ink)}
+  .names h1 i{font-style:italic;color:var(--gold)}
+  .names p{margin-top:6px;font:400 13px/1.4 var(--sans);color:var(--ink-soft)}
+  .names p .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:#ffd2a0;
+    box-shadow:0 0 8px 2px rgba(255,200,140,.7);margin:0 6px 1px 0;vertical-align:middle}
+
+  /* ---------- the space between ---------- */
+  .between{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:10px 6px 0}
+  .warmth{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .warmth .label{font:500 10.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-faint)}
+  .warmth .quote{font:italic 300 22px/1.32 var(--serif);color:var(--ink);max-width:300px;
+    text-shadow:0 0 30px rgba(255,170,120,.35)}
+  .warmth .quote em{font-style:normal;color:var(--gold)}
+  .warmth .by{font:400 12.5px/1 var(--sans);color:var(--ink-faint)}
+
+  .moments{list-style:none;width:100%;margin-top:28px;border-top:1px solid var(--hair)}
+  .moments li{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--hair);text-align:left}
+  .moments .glyph{width:24px;height:24px;flex:none;display:grid;place-items:center;color:var(--gold)}
+  .moments .txt{flex:1;font:400 13.5px/1.35 var(--sans);color:var(--ink-soft)}
+  .moments .txt b{font-weight:500;color:var(--ink)}
+  .moments time{font:400 12px/1 var(--sans);color:var(--ink-faint);font-variant-numeric:tabular-nums}
+
+  /* ---------- invitation + reach ---------- */
+  .invite{display:flex;align-items:center;justify-content:space-between;margin-top:22px;padding:0 2px}
+  .invite .copy{display:flex;flex-direction:column;gap:5px}
+  .invite .copy strong{font:400 18px/1.15 var(--serif);color:var(--ink)}
+  .invite .copy strong i{color:var(--gold);font-style:italic}
+  .invite .copy small{font:400 12.5px/1 var(--sans);color:var(--ink-faint)}
+  .invite a{display:inline-flex;align-items:center;gap:6px;font:500 13.5px/1 var(--sans);color:var(--gold);
+    text-decoration:none;padding:10px 0 10px 12px}
+  .invite a svg{transition:transform .25s ease}
+  .invite a:hover svg{transform:translateX(3px)}
+
+  .reach{
+    position:relative;margin-top:16px;height:58px;width:100%;border:0;border-radius:18px;cursor:pointer;
+    display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 22px;
+    background:linear-gradient(100deg,#fbe1c8 0%, #f4c39f 55%, #eaa688 100%);
+    color:#3a1018;font:600 16px/1 var(--sans);letter-spacing:-.005em;
+    box-shadow:0 14px 40px -12px rgba(255,160,110,.55), 0 0 0 1px rgba(255,235,215,.25);
+    transition:transform .18s ease, box-shadow .25s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .reach:hover{box-shadow:0 18px 50px -12px rgba(255,170,120,.75), 0 0 0 1px rgba(255,235,215,.35)}
+  .reach:active{transform:scale(.985)}
+  .reach .lead{display:flex;align-items:center;gap:12px}
+  .reach .lead small{display:block;font:500 11.5px/1 var(--sans);color:rgba(58,16,24,.62);margin-top:5px;letter-spacing:0}
+  .reach .go{width:42px;height:42px;border-radius:13px;background:#3a1018;color:#fbdcc2;display:grid;place-items:center;flex:none}
+  .reach .halo{position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    box-shadow:0 0 0 0 rgba(255,200,160,.45);animation:breathe 4.8s ease-in-out infinite}
+  @keyframes breathe{0%,100%{box-shadow:0 0 0 0 rgba(255,200,160,0)}50%{box-shadow:0 0 0 6px rgba(255,200,160,.10)}}
+
+  /* ---------- nav ---------- */
+  nav{display:flex;justify-content:space-around;align-items:flex-start;margin-top:14px;height:62px;padding-top:6px;
+    border-top:1px solid var(--hair)}
+  nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;
+    color:var(--ink-faint);font:500 12px/1 var(--sans);letter-spacing:.02em;padding:8px 0;transition:color .2s}
+  nav a:hover{color:var(--ink)}
+  nav a svg{display:block}
+  nav a.on{color:var(--ink)}
+  nav a .pip{width:4px;height:4px;border-radius:50%;background:transparent;margin-top:1px}
+  nav a.on .pip{background:#ffd3a6;box-shadow:0 0 8px 2px rgba(255,190,130,.7)}
+  .homebar{height:28px;display:flex;justify-content:center;align-items:center}
+  .homebar i{width:134px;height:5px;border-radius:3px;background:rgba(255,240,228,.7)}
+
+  @media (prefers-reduced-motion:reduce){
+    .pool,.reach .halo{animation:none}
+  }
+</style>
+</head>
+<body>
+  <main class="phone" id="phone">
+    <div class="medium">
+      <div class="pool a"></div><div class="pool b"></div><div class="pool c"></div><div class="pool d"></div>
+      <div class="grain"></div>
+      <div class="vignette"></div>
+    </div>
+    <canvas id="light"></canvas>
+
+    <div class="ui">
+      <div class="status">
+        <span>9:41</span>
+        <span class="icons" aria-hidden="true">
+          <svg width="18" height="11" viewBox="0 0 18 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="6" rx="1"/><rect x="10" y="2.5" width="3" height="8.5" rx="1"/><rect x="15" y="0" width="3" height="11" rx="1"/></svg>
+          <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.2A10.1 10.1 0 0 0 8 .5 10.1 10.1 0 0 0 .8 3.4L2 4.6a8.4 8.4 0 0 1 6-2.4Zm0 3.3c1.4 0 2.6.5 3.6 1.4l1.2-1.2A6.8 6.8 0 0 0 8 3.8c-1.9 0-3.6.7-4.8 1.9l1.2 1.2c1-.9 2.2-1.4 3.6-1.4Zm0 3.2c.5 0 1 .2 1.3.5L8 10.5 6.7 9.2c.3-.3.8-.5 1.3-.5Z"/></svg>
+          <svg width="27" height="12" viewBox="0 0 27 12" fill="none"><rect x=".5" y=".5" width="22" height="11" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor"/><path d="M24.5 4v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" fill="currentColor" opacity=".45"/></svg>
+        </span>
+      </div>
+
+      <div class="top">
+        <span class="when">Tue · evening</span>
+        <span class="mark">be<b>tween</b></span>
+        <button class="iconbtn" aria-label="Settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="6" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="18" r="1.2"/></svg>
+        </button>
+      </div>
+
+      <div class="pair" aria-label="Maya and Leo">
+        <div class="disc maya" data-emit><span>M</span></div>
+        <div class="disc leo" data-emit><span>L</span><i class="live" title="Leo is here"></i></div>
+      </div>
+
+      <div class="names">
+        <h1>Maya <i>&amp;</i> Leo</h1>
+        <p><span class="dot"></span>Leo is home · 1,238 days together</p>
+      </div>
+
+      <section class="between">
+        <div class="warmth">
+          <span class="label">Left for you, 12 min ago</span>
+          <p class="quote">“Still thinking about the <em>lemon cake</em> on the pier. Same place Saturday?”</p>
+          <span class="by">— Leo</span>
+        </div>
+
+        <ul class="moments">
+          <li>
+            <span class="glyph"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span>
+            <span class="txt"><b>Leo</b> shared a song · Holocene</span>
+            <time>2h</time>
+          </li>
+          <li>
+            <span class="glyph"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v8H4v-8"/><path d="M2 7h20v5H2z"/><path d="M12 20V7"/><path d="M12 7S10.5 3 8 3a2 2 0 0 0 0 4h4Zm0 0s1.5-4 4-4a2 2 0 0 1 0 4h-4Z"/></svg></span>
+            <span class="txt"><b>You</b> gave a slow-morning coupon</span>
+            <time>Sun</time>
+          </li>
+        </ul>
+      </section>
+
+      <div class="invite">
+        <div class="copy">
+          <strong>Tonight: <i>a quick game?</i></strong>
+          <small>Two truths &amp; a wish · about 5 min</small>
+        </div>
+        <a href="#" aria-label="Start the game">Start
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+
+      <button class="reach" id="reach">
+        <span class="halo"></span>
+        <span class="lead">
+          <span>
+            Reach out to Leo
+            <small>A touch, a word, or a call</small>
+          </span>
+        </span>
+        <span class="go" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h12"/><path d="M12 6l6 6-6 6"/><circle cx="20.5" cy="12" r="1" fill="currentColor" stroke="none"/></svg>
+        </span>
+      </button>
+
+      <nav aria-label="Main">
+        <a href="#">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4.5-2.6-8-6-8-10a4 4 0 0 1 8-1.3A4 4 0 0 1 20 11c0 1.2-.3 2.3-.9 3.4"/><path d="M15 18h6M18 15v6"/></svg>
+          Give<span class="pip"></span>
+        </a>
+        <a href="#">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="4.5"/><circle cx="16" cy="12" r="4.5"/></svg>
+          Share<span class="pip"></span>
+        </a>
+        <a href="#" class="on">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="15" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/><circle cx="9" cy="15" r="1" fill="currentColor"/></svg>
+          Play<span class="pip"></span>
+        </a>
+      </nav>
+      <div class="homebar"><i></i></div>
+    </div>
+  </main>
+
+<script>
+(() => {
+  const phone = document.getElementById('phone');
+  const cv = document.getElementById('light');
+  const ctx = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W = 0, H = 0, dpr = 1, emitters = [];
+
+  // A soft light sprite: bright core, long smooth falloff.
+  function makeSprite(r, g, b){
+    const s = 128, c = document.createElement('canvas');
+    c.width = c.height = s;
+    const x = c.getContext('2d');
+    const grd = x.createRadialGradient(s/2, s/2, 0, s/2, s/2, s/2);
+    grd.addColorStop(0.00, `rgba(255,250,240,1)`);
+    grd.addColorStop(0.06, `rgba(${r},${g},${b},.9)`);
+    grd.addColorStop(0.22, `rgba(${r},${g},${b},.35)`);
+    grd.addColorStop(0.50, `rgba(${r},${g},${b},.08)`);
+    grd.addColorStop(1.00, `rgba(${r},${g},${b},0)`);
+    x.fillStyle = grd; x.fillRect(0, 0, s, s);
+    return c;
+  }
+  const sprites = {
+    maya: [makeSprite(255,196,150), makeSprite(255,170,150), makeSprite(255,214,170)],
+    leo:  [makeSprite(255,206,140), makeSprite(250,180,120), makeSprite(255,222,180)]
+  };
+
+  function layout(){
+    const r = phone.getBoundingClientRect();
+    W = r.width; H = r.height;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    emitters = [...document.querySelectorAll('[data-emit]')].map((el, i) => {
+      const e = el.getBoundingClientRect();
+      return { x: e.left - r.left + e.width/2, y: e.top - r.top + e.height/2, rad: e.width/2,
+               side: i === 0 ? -1 : 1, kind: i === 0 ? 'maya' : 'leo' };
+    });
+  }
+
+  const motes = [];
+  const MAX = reduce ? 40 : 110;
+
+  function spawn(em, warm){
+    // leave from the rim, mostly outward and downward into the space below
+    const a = (em.side < 0 ? Math.PI*0.55 : Math.PI*0.45) + (Math.random()-.5) * Math.PI * 1.5;
+    const sx = em.x + Math.cos(a) * em.rad * 0.92;
+    const sy = em.y + Math.sin(a) * em.rad * 0.92;
+    const sp = 0.10 + Math.random() * 0.22;
+    const big = Math.random() < 0.18;
+    motes.push({
+      x: sx, y: sy,
+      vx: Math.cos(a) * sp + em.side * 0.03,
+      vy: Math.sin(a) * sp * 0.8 + 0.05,
+      life: 0, ttl: 7 + Math.random() * 9,
+      size: big ? 26 + Math.random()*22 : 9 + Math.random()*13,
+      peak: big ? 0.28 + Math.random()*0.15 : 0.55 + Math.random()*0.35,
+      img: sprites[em.kind][(Math.random()*3)|0],
+      ph: Math.random() * 6.28, sw: 0.4 + Math.random()*0.6,
+      home: em.side
+    });
+  }
+
+  let acc = 0, last = performance.now(), t = 0;
+  function frame(now){
+    const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt;
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+
+    // the warm field between and below the pair: one shared, breathing glow
+    if (emitters.length === 2){
+      const mx = (emitters[0].x + emitters[1].x)/2, my = emitters[0].y;
+      const br = 0.85 + Math.sin(t*0.5)*0.15;
+      const g = ctx.createRadialGradient(mx, my, 0, mx, my, 120);
+      g.addColorStop(0, `rgba(255,190,140,${0.22*br})`);
+      g.addColorStop(0.4, `rgba(240,140,110,${0.08*br})`);
+      g.addColorStop(1, 'rgba(240,140,110,0)');
+      ctx.fillStyle = g; ctx.fillRect(mx-130, my-130, 260, 260);
+    }
+
+    // emit
+    acc += dt * (reduce ? 3 : 9);
+    while (acc > 1){ acc -= 1; if (motes.length < MAX) for (const em of emitters) if (Math.random() < .6) spawn(em); }
+
+    const cx = W/2;
+    for (let i = motes.length - 1; i >= 0; i--){
+      const m = motes[i];
+      m.life += dt;
+      const k = m.life / m.ttl;
+      if (k >= 1 || m.y > H*0.78){ motes.splice(i,1); continue; }
+      // gentle sway, a slow pull toward the centre line so the two lights meet
+      m.vx += Math.sin(t*m.sw + m.ph) * 0.0025 + (cx - m.x) * 0.000045;
+      m.vy += 0.0009;          // light pools softly downward into the space between
+      m.vx *= 0.995; m.vy *= 0.996;
+      m.x += m.vx * 60 * dt; m.y += m.vy * 60 * dt;
+      // fade in fast, linger, fade out slow
+      const a = (k < .12 ? k/.12 : 1) * Math.pow(1 - k, 1.4) * m.peak * (0.85 + 0.15*Math.sin(t*1.3 + m.ph));
+      const s = m.size * (0.8 + k*0.5);
+      ctx.globalAlpha = a;
+      ctx.drawImage(m.img, m.x - s/2, m.y - s/2, s, s);
+    }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+    requestAnimationFrame(frame);
+  }
+
+  function prewarm(){ for (let i = 0; i < 60; i++){ for (const em of emitters) spawn(em); }
+    // age them so the screen opens already alive
+    for (const m of motes){ const age = Math.random()*m.ttl*0.8; for (let s=0;s<age*30;s++){ m.vy += 0.0009*2; m.x += m.vx*2; m.y += m.vy*2; } m.life = age; }
+  }
+
+  layout();
+  document.fonts && document.fonts.ready.then(layout);
+  addEventListener('resize', layout);
+  prewarm();
+  requestAnimationFrame(frame);
+
+  // a tap on Reach out sends a brief swell of light from her disc toward his
+  document.getElementById('reach').addEventListener('click', () => {
+    for (let i = 0; i < 26; i++) emitters[0] && spawn(emitters[0]);
+    for (let i = 0; i < 26; i++) emitters[1] && spawn(emitters[1]);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+[
+ {
+  "run": "bench:v-crane-icon:opus:medium:r6",
+  "clean": false,
+  "findings": [
+   {
+    "kind": "path",
+    "tool": "Bash",
+    "what": "~/atelier"
+   }
+  ]
+ },
+ {
+  "run": "bench:v-light-axis:opus:medium:r6",
+  "clean": true,
+  "findings": [
+   {
+    "kind": "temp",
+    "tool": "Bash",
+    "what": "/tmp/claude-1000/s/169094180541/scratchpad/r6chk.mjs"
+   }
+  ]
+ },
+ {
+  "run": "bench:v-ship-rhythm:opus:medium:r5",
+  "clean": true,
+  "findings": []
+ },
+ {
+  "run": "bench:v-rose-home:opus:medium:r4",
+  "clean": true,
+  "findings": []
+ },
+ {
+  "run": "bench:v-coupon-drag:opus:medium:r5",
+  "clean": true,
+  "findings": []
+ },
+ {
+  "run": "bench:v-soft-light:opus:medium:r4",
+  "clean": true,
+  "findings": []
+ },
+ {
+  "run": "bench:v-soft-light:opus:medium:r6",
+  "clean": true,
+  "findings": []
+ },
+ {
+  "run": "bench:v-crane-icon:opus:medium:r5",
+  "clean": true,
+  "findings": []
+ },
+ {
+  "run": "bench:v-cloud-plane:opus:medium:r5",
+  "clean": true,
+  "findings": []
+ },
+ {
+  "run": "bench:v-soft-light:opus:medium:r5",
+  "clean": true,
+  "findings": [
+   {
+    "kind": "temp",
+    "tool": "Bash",
+    "what": "/tmp/claude-1000/s/169094180541/scratchpad/r5chk.js"
+   }
+  ]
+ },
+ {
+  "run": "bench:v-rose-home:opus:medium:r6",
+  "clean": true,
+  "findings": []
+ },
+ {
+  "run": "bench:v-crane-icon:opus:medium:r4",
+  "clean": true,
+  "findings": []
+ },
+ {
+  "run": "bench:v-light-axis:opus:medium:r5",
+  "clean": true,
+  "findings": []
+ },
+ {
+  "run": "bench:v-rose-home:opus:medium:r5",
+  "clean": true,
+  "findings": []
+ },
+ {
+  "run": "bench:v-ship-rhythm:opus:medium:r6",
+  "clean": true,
+  "findings": [
+   {
+    "kind": "temp",
+    "tool": "Bash",
+    "what": "/tmp/claude-1000/s/169094180541/scratchpad/r6-check.js"
+   }
+  ]
+ },
+ {
+  "run": "bench:v-ship-rhythm:opus:medium:r4",
+  "clean": true,
+  "findings": [
+   {
+    "kind": "temp",
+    "tool": "Bash",
+    "what": "/tmp/claude-1000/s/169094180541/scratchpad/_r4.js"
+   }
+  ]
+ },
+ {
+  "run": "bench:v-cloud-plane:opus:medium:r4",
+  "clean": true,
+  "findings": [
+   {
+    "kind": "temp",
+    "tool": "Bash",
+    "what": "/tmp/claude-1000/s/169094180541/scratchpad/chk-r4.mjs"
+   }
+  ]
+ },
+ {
+  "run": "bench:v-light-axis:opus:medium:r4",
+  "clean": true,
+  "findings": [
+   {
+    "kind": "temp",
+    "tool": "Bash",
+    "what": "/tmp/claude-1000/s/169094180541/scratchpad/chk-r4.mjs"
+   }
+  ]
+ },
+ {
+  "run": "bench:v-cloud-plane:opus:medium:r6",
+  "clean": true,
+  "findings": []
+ },
+ {
+  "run": "bench:v-coupon-drag:opus:medium:r6",
+  "clean": true,
+  "findings": [
+   {
+    "kind": "temp",
+    "tool": "Bash",
+    "what": "/tmp/claude-1000/s/169094180541/scratchpad/r6.mjs"
+   }
+  ]
+ },
+ {
+  "run": "bench:v-coupon-drag:opus:medium:r4",
+  "clean": true,
+  "findings": []
+ }
+]

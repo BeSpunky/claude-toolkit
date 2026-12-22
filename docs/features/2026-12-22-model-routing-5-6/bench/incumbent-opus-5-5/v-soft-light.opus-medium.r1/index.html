@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zanshin — a light that keeps watch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#3a3127; --ink2:rgba(58,49,39,.62);
+    --panel:rgba(252,248,240,.74); --edgeUI:rgba(90,70,40,.13);
+    --active:#fffdf8; --activeInk:#2e261d;
+    --shadow:0 14px 34px -16px rgba(70,50,25,.38), 0 1px 0 rgba(255,255,255,.6) inset;
+    --winA:.16; --litA:0; --edge:.55; --dashA:.7; --vig:rgba(90,65,35,.16);
+  }
+  body.dusk{
+    --ink:#ece6da; --ink2:rgba(236,230,218,.6);
+    --panel:rgba(30,33,48,.62); --edgeUI:rgba(255,255,255,.08);
+    --active:rgba(255,255,255,.13); --activeInk:#fbf6ec;
+    --shadow:0 14px 34px -16px rgba(0,0,0,.7), 0 1px 0 rgba(255,255,255,.06) inset;
+  }
+  html,body{margin:0;height:100%;overflow:hidden;background:#eae2d3}
+  body{font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--ink);transition:color .9s ease;-webkit-font-smoothing:antialiased}
+  #stage{position:fixed;inset:0;background:#eae2d3}
+  .layer{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;overflow:visible}
+  #L-pool,#L-objlight{mix-blend-mode:plus-lighter;will-change:opacity}
+  @supports not (mix-blend-mode:plus-lighter){#L-pool,#L-objlight{mix-blend-mode:screen}}
+  #auraWrap{will-change:opacity}
+  .grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.5;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42  0 0 0 0 .35  0 0 0 0 .27  0 0 0 .32 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+  .vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 50% 46%,transparent 52%,var(--vig) 100%)}
+
+  .win{fill:#2f3446;fill-opacity:var(--winA)}
+  .litw{fill:#ffcf8a;fill-opacity:var(--litA)}
+  .roof{stroke:rgba(255,251,242,var(--edge));stroke-width:.8;stroke-linejoin:round}
+  .dash{stroke:rgba(255,253,247,var(--dashA));stroke-width:1.3;stroke-dasharray:7 9;fill:none}
+
+  /* ---------- UI ---------- */
+  .brand{position:fixed;left:clamp(18px,3vw,40px);top:clamp(16px,3.4vh,36px);z-index:5;pointer-events:none}
+  .brand .word{font-family:Fraunces,Georgia,serif;font-size:clamp(26px,2.6vw,34px);font-weight:400;letter-spacing:.01em;line-height:1}
+  .brand .word em{font-style:italic;opacity:.55;font-size:.62em;margin-left:.35em;letter-spacing:.04em}
+  .brand .tag{margin-top:8px;font-size:13px;color:var(--ink2);max-width:270px;line-height:1.45}
+
+  .mode{position:fixed;right:clamp(16px,3vw,40px);top:clamp(16px,3.4vh,34px);z-index:5;
+    display:flex;align-items:center;gap:8px;height:38px;padding:0 14px 0 10px;border-radius:999px;
+    background:var(--panel);border:1px solid var(--edgeUI);box-shadow:var(--shadow);color:var(--ink);
+    font:500 13px Inter,system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);
+    transition:background .8s,border-color .8s,color .8s}
+  .mode svg{width:20px;height:20px}
+  .mode .sun{transition:opacity .5s, transform .6s}
+  .mode .moon{transition:opacity .5s, transform .6s;opacity:0;transform:rotate(-30deg) scale(.7);transform-origin:center}
+  body.dusk .mode .sun{opacity:0;transform:rotate(40deg) scale(.6);transform-origin:center}
+  body.dusk .mode .moon{opacity:1;transform:none}
+  .mode:focus-visible,.states button:focus-visible{outline:2px solid rgba(200,150,80,.7);outline-offset:2px}
+
+  .states{position:fixed;left:50%;bottom:clamp(18px,4vh,38px);transform:translateX(-50%);z-index:5;
+    display:flex;gap:4px;padding:5px;border-radius:999px;background:var(--panel);border:1px solid var(--edgeUI);
+    box-shadow:var(--shadow);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);
+    transition:background .8s,border-color .8s}
+  .states button{appearance:none;border:0;background:transparent;color:var(--ink2);cursor:pointer;
+    display:flex;align-items:center;gap:9px;height:40px;padding:0 18px 0 14px;border-radius:999px;
+    font:500 14px Inter,system-ui,sans-serif;letter-spacing:.005em;white-space:nowrap;
+    transition:background .45s ease,color .45s ease,box-shadow .45s ease}
+  .states button:hover{color:var(--ink)}
+  .states button[aria-pressed="true"]{background:var(--active);color:var(--activeInk);box-shadow:0 4px 14px -6px rgba(60,40,20,.35)}
+  body.dusk .states button[aria-pressed="true"]{box-shadow:0 4px 14px -6px rgba(0,0,0,.6)}
+  .dot{width:12px;height:12px;border-radius:4px;background:#1d1a1c;position:relative;flex:none}
+  .dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;background:radial-gradient(circle,var(--c) 0,transparent 68%);opacity:.75;z-index:-1}
+  .dot::before{content:"";position:absolute;left:4px;top:4px;width:4px;height:4px;border-radius:1px;background:var(--b,#f6efe0)}
+  .dot{isolation:isolate}
+
+  .chip{position:fixed;left:clamp(16px,3vw,40px);bottom:clamp(18px,4vh,38px);z-index:5;
+    display:flex;align-items:center;gap:12px;padding:9px 16px 9px 10px;border-radius:16px;max-width:330px;
+    background:var(--panel);border:1px solid var(--edgeUI);box-shadow:var(--shadow);
+    backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);transition:background .8s,border-color .8s}
+  .chip .ico{position:relative;width:40px;height:40px;flex:none}
+  .chip .ico svg{position:absolute;inset:0;width:40px;height:40px;overflow:visible}
+  .chip-t{font-size:13.5px;font-weight:600;display:flex;gap:7px;align-items:baseline}
+  .chip-t span{font-weight:500;color:var(--ink2)}
+  .chip-s{font-size:12.5px;color:var(--ink2);margin-top:3px;line-height:1.35;transition:opacity .35s}
+
+  @media (max-width:1080px){
+    .chip{left:50%;transform:translateX(-50%);bottom:calc(clamp(18px,4vh,38px) + 64px);max-width:min(92vw,420px)}
+  }
+  @media (max-width:560px){
+    .brand .tag{max-width:220px;font-size:12.5px}
+    .states{display:grid;grid-template-columns:1fr 1fr;border-radius:22px;width:min(92vw,380px);bottom:max(16px,env(safe-area-inset-bottom))}
+    .states button{justify-content:center;height:42px;padding:0 10px;font-size:14px;border-radius:16px}
+    .chip{width:min(92vw,380px);box-sizing:border-box;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 108px);border-radius:18px}
+    .mode span{display:none}
+    .mode{padding:0 9px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="stage" aria-hidden="true">
+  <svg id="L-base" class="layer" preserveAspectRatio="xMidYMid meet"></svg>
+  <svg id="L-pool" class="layer" preserveAspectRatio="xMidYMid meet"></svg>
+  <svg id="L-obj" class="layer" preserveAspectRatio="xMidYMid meet"></svg>
+  <svg id="L-objlight" class="layer" preserveAspectRatio="xMidYMid meet"></svg>
+  <div class="grain"></div>
+  <div id="auraWrap" class="layer"><svg id="L-aura" class="layer" preserveAspectRatio="xMidYMid meet"></svg></div>
+  <svg id="L-orb" class="layer" preserveAspectRatio="xMidYMid meet"></svg>
+  <div class="vignette"></div>
+</div>
+
+<header class="brand">
+  <div class="word">Zanshin<em>残心</em></div>
+  <div class="tag">Keeps working on your projects after you leave. Look for the light.</div>
+</header>
+
+<button class="mode" id="mode" aria-label="Switch the town to dusk">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+    <g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M5.5 18.5L7 17M17 7l1.5-1.5"/></g>
+    <g class="moon"><path d="M19.5 14.6A7.6 7.6 0 0 1 9.4 4.5a7.6 7.6 0 1 0 10.1 10.1z"/></g>
+  </svg>
+  <span id="modeLabel">Day</span>
+</button>
+
+<div class="chip" aria-live="polite">
+  <div class="ico"><svg id="chipAura" viewBox="-24 -24 48 48"></svg><svg id="chipOrb" viewBox="-24 -24 48 48"></svg></div>
+  <div>
+    <div class="chip-t">Zanshin <span id="chipState">Calm</span></div>
+    <div class="chip-s" id="chipSub">Resting · all 4 projects are green</div>
+  </div>
+</div>
+
+<nav class="states" role="group" aria-label="Light state">
+  <button data-s="calm" aria-pressed="true"><span class="dot" style="--c:#ffe3b8"></span>Calm</button>
+  <button data-s="work" aria-pressed="false"><span class="dot" style="--c:#ffbf6a"></span>At work</button>
+  <button data-s="needs" aria-pressed="false"><span class="dot" style="--c:#ff9a78"></span>Needs you</button>
+  <button data-s="off" aria-pressed="false"><span class="dot" style="--c:#8fa6c2;--b:#3a4049"></span>Can't reach</button>
+</nav>
+
+<script>
+(() => {
+const NS = 'http://www.w3.org/2000/svg';
+const $ = s => document.querySelector(s);
+function el(tag, attrs, parent){
+  const e = document.createElementNS(NS, tag);
+  if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
+const lerp = (a, b, t) => a + (b - a) * t;
+const mixA = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const sat = (c, k) => { const g = (c[0] + c[1] + c[2]) / 3; return c.map(v => clamp01(g + (v - g) * k)); };
+const rgb = c => `rgb(${Math.round(clamp01(c[0]) * 255)},${Math.round(clamp01(c[1]) * 255)},${Math.round(clamp01(c[2]) * 255)})`;
+const mul = (c, k) => [c[0] * k, c[1] * k, c[2] * k];
+
+/* ---------- projection: a miniature seen from slightly above ---------- */
+const KX = 0.866, KY = 0.36, KZ = 0.92;
+const P = (x, y, z = 0) => [(x - y) * KX, (x + y) * KY - z * KZ];
+const pts = a => a.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+const norm = v => { const l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; };
+
+const LIGHT = { x: 0, y: 0, z: 100 };
+const SUN = norm([-0.35, 0.5, 0.8]);
+const O = P(0, 0, LIGHT.z);
+
+function hull(points){
+  const p = points.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lo = [], up = [];
+  for (const q of p){ while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
+  for (let i = p.length - 1; i >= 0; i--){ const q = p[i]; while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
+  up.pop(); lo.pop(); return lo.concat(up);
+}
+
+function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const rnd = mulberry32(11);
+const R = (a, b) => a + (b - a) * rnd();
+
+/* ---------- the town ---------- */
+const PL = 420;
+const bands = [[-405, -300], [-268, -166], [-122, 122], [166, 268], [300, 405]];
+const PALETTE = [[.96,.93,.87],[.94,.88,.79],[.89,.77,.67],[.81,.85,.78],[.87,.85,.89],[.95,.86,.73],[.97,.95,.91],[.93,.91,.86]];
+const TREEC = [[.40,.57,.36],[.33,.50,.33],[.49,.61,.38]];
+const buildings = [], trees = [], pads = [];
+const addTree = (x, y, r) => trees.push({ x, y, r, zc: r + R(7, 12), v: Math.floor(rnd() * 3) });
+
+for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++){
+  if (i === 2 && j === 2) continue;
+  const [x0, x1] = bands[i], [y0, y1] = bands[j];
+  pads.push([x0, x1, y0, y1]);
+  const nx = (x1 - x0) > 200 ? 3 : (rnd() < .6 ? 2 : 1);
+  const ny = (y1 - y0) > 200 ? 3 : (rnd() < .6 ? 2 : 1);
+  const ins = 7, gap = 9;
+  const lw = (x1 - x0 - 2 * ins - (nx - 1) * gap) / nx, lh = (y1 - y0 - 2 * ins - (ny - 1) * gap) / ny;
+  for (let a = 0; a < nx; a++) for (let b = 0; b < ny; b++){
+    const lx0 = x0 + ins + a * (lw + gap), ly0 = y0 + ins + b * (lh + gap);
+    const cx = lx0 + lw / 2, cy = ly0 + lh / 2;
+    if (rnd() < .14){
+      const n = 1 + Math.floor(rnd() * Math.min(3, lw * lh / 700));
+      for (let k = 0; k < n; k++) addTree(lx0 + R(.25, .75) * lw, ly0 + R(.25, .75) * lh, R(7, 10.5));
+      continue;
+    }
+    const bx0 = lx0 + R(0, lw * .1), bx1 = lx0 + lw - R(0, lw * .1);
+    const by0 = ly0 + R(0, lh * .1), by1 = ly0 + lh - R(0, lh * .1);
+    const d = Math.hypot(cx, cy);
+    let H = R(24, 50) + (d > 330 ? R(0, 38) : 0);
+    if (cx + cy > 230) H = Math.min(H, R(24, 42));
+    if (cx + cy < -250 && Math.abs(cx - cy) < 170) H = R(66, 94);
+    buildings.push({ x0: bx0, x1: bx1, y0: by0, y1: by1, H, alb: PALETTE[Math.floor(rnd() * PALETTE.length)] });
+  }
+}
+// the lawn's trees
+[[-100,-100],[-78,-106],[-106,-76],[100,-100],[106,-74],[-100,100],[-74,106],[100,100],[78,106],[106,80],
+ [-104,-42],[-104,44],[42,-104],[-46,-104],[104,-44],[104,42],[46,104],[-42,104]]
+ .forEach(([x, y]) => addTree(x + R(-4, 4), y + R(-4, 4), R(9, 13.5)));
+
+/* ---------- layers ---------- */
+const svgBase = $('#L-base'), svgPool = $('#L-pool'), svgObj = $('#L-obj'), svgObjL = $('#L-objlight'),
+      svgAura = $('#L-aura'), svgOrb = $('#L-orb'), auraWrap = $('#auraWrap'), stage = $('#stage');
+const SCENE = [svgBase, svgPool, svgObj, svgObjL, svgAura, svgOrb];
+
+/* ---------- base layer: plate, ground, sun shadows ---------- */
+const dB = el('defs', {}, svgBase);
+const fPlate = el('filter', { id: 'fPlate', x: -1600, y: -1200, width: 3200, height: 2400, filterUnits: 'userSpaceOnUse' }, dB);
+el('feGaussianBlur', { stdDeviation: 18 }, fPlate);
+const fSun = el('filter', { id: 'fSun', x: -1600, y: -1200, width: 3200, height: 2400, filterUnits: 'userSpaceOnUse' }, dB);
+el('feGaussianBlur', { stdDeviation: 2.4 }, fSun);
+
+const ground = [];
+const gpoly = (q, alb, n, parent) => { const e = el('polygon', { points: pts(q) }, parent); ground.push({ e, alb, n }); return e; };
+function slab(x0, x1, y0, y1, z0, z1, side, top, parent){
+  gpoly([P(x1,y0,z0),P(x1,y1,z0),P(x1,y1,z1),P(x1,y0,z1)], side, [1,0,0], parent);
+  gpoly([P(x0,y1,z0),P(x1,y1,z0),P(x1,y1,z1),P(x0,y1,z1)], side, [0,1,0], parent);
+  return gpoly([P(x0,y0,z1),P(x1,y0,z1),P(x1,y1,z1),P(x0,y1,z1)], top, [0,0,1], parent);
+}
+const ROAD = [.85,.81,.74], CARD = [.78,.69,.56], PAD = [.93,.90,.84], PADS = [.84,.80,.73],
+      LAWN = [.57,.69,.42], LAWN2 = [.61,.73,.45], LAWNS = [.46,.55,.34], PATH = [.92,.88,.80], PLAZA = [.95,.92,.87], TRUNK = [.42,.33,.26];
+
+const gG = el('g', {}, svgBase);
+const plateShadow = el('polygon', { points: pts([P(-PL,-PL,-16),P(PL,-PL,-16),P(PL,PL,-16),P(-PL,PL,-16)].map(p => [p[0], p[1] + 22])), filter: 'url(#fPlate)' }, gG);
+slab(-PL, PL, -PL, PL, -16, 0, CARD, ROAD, gG);
+const gDash = el('g', { class: 'dash' }, gG);
+[-284, -144, 144, 284].forEach(v => {
+  el('line', { x1: P(-PL, v)[0], y1: P(-PL, v)[1], x2: P(PL, v)[0], y2: P(PL, v)[1] }, gDash);
+  el('line', { x1: P(v, -PL)[0], y1: P(v, -PL)[1], x2: P(v, PL)[0], y2: P(v, PL)[1] }, gDash);
+});
+pads.forEach(([x0, x1, y0, y1]) => slab(x0, x1, y0, y1, 0, 2.5, PADS, PAD, gG));
+slab(-122, 122, -122, 122, 0, 3, LAWNS, LAWN, gG);
+for (let k = 0; k < 8; k += 2){ const a = -122 + k * 30.5, b = a + 30.5; gpoly([P(a,-122,3),P(b,-122,3),P(b,122,3),P(a,122,3)], LAWN2, [0,0,1], gG); }
+gpoly([P(-122,-7,3),P(122,-7,3),P(122,7,3),P(-122,7,3)], PATH, [0,0,1], gG);
+gpoly([P(-7,-122,3),P(7,-122,3),P(7,122,3),P(-7,122,3)], PATH, [0,0,1], gG);
+{ const q = []; for (let k = 0; k < 48; k++){ const a = k / 48 * Math.PI * 2; q.push(P(Math.cos(a) * 36, Math.sin(a) * 36, 3)); } gpoly(q, PLAZA, [0,0,1], gG); }
+
+// sun shadows (static geometry)
+const gSun = el('g', { filter: 'url(#fSun)' }, svgBase);
+const sOff = [-SUN[0] / SUN[2], -SUN[1] / SUN[2]];
+buildings.forEach(b => {
+  const c = [[b.x0,b.y0],[b.x1,b.y0],[b.x1,b.y1],[b.x0,b.y1]];
+  const h = hull(c.concat(c.map(([x, y]) => [x + sOff[0] * b.H, y + sOff[1] * b.H])));
+  el('polygon', { points: pts(h.map(([x, y]) => P(x, y, 0))) }, gSun);
+});
+trees.forEach(t => {
+  const c = P(t.x + sOff[0] * t.zc, t.y + sOff[1] * t.zc, 0);
+  el('ellipse', { cx: c[0].toFixed(1), cy: c[1].toFixed(1), rx: (t.r * 1.1).toFixed(1), ry: (t.r * .52).toFixed(1) }, gSun);
+});
+
+/* ---------- pool layer: light on the ground, with the light's own shadows ---------- */
+const dP = el('defs', {}, svgPool);
+const plateClip = el('clipPath', { id: 'plateClip' }, dP);
+el('polygon', { points: pts([P(-PL,-PL),P(PL,-PL),P(PL,PL),P(-PL,PL)]) }, plateClip);
+const fOrbSh = el('filter', { id: 'fOrbSh', x: -1600, y: -1200, width: 3200, height: 2400, filterUnits: 'userSpaceOnUse' }, dP);
+el('feGaussianBlur', { stdDeviation: 4 }, fOrbSh);
+const mask = el('mask', { id: 'poolMask', maskUnits: 'userSpaceOnUse', x: -1600, y: -1200, width: 3200, height: 2400 }, dP);
+el('rect', { x: -1600, y: -1200, width: 3200, height: 2400, fill: '#fff' }, mask);
+const gMaskSh = el('g', { filter: 'url(#fOrbSh)', fill: '#000' }, mask);
+buildings.forEach(b => {
+  const Hs = Math.min(b.H, 80), t = LIGHT.z / (LIGHT.z - Hs);
+  const c = [[b.x0,b.y0],[b.x1,b.y0],[b.x1,b.y1],[b.x0,b.y1]];
+  const h = hull(c.concat(c.map(([x, y]) => [x * t, y * t])));
+  el('polygon', { points: pts(h.map(([x, y]) => P(x, y, 0))) }, gMaskSh);
+});
+trees.forEach(tr => {
+  const t = LIGHT.z / (LIGHT.z - tr.zc), q = [];
+  for (let k = 0; k < 20; k++){ const a = k / 20 * Math.PI * 2; q.push(P((tr.x + Math.cos(a) * tr.r) * t, (tr.y + Math.sin(a) * tr.r) * t, 0)); }
+  el('polygon', { points: pts(q), 'fill-opacity': .85 }, gMaskSh);
+});
+const poolG = el('radialGradient', { id: 'poolG' }, dP);
+const POOLR = 420, poolStops = [];
+for (let k = 0; k <= 16; k++) poolStops.push(el('stop', { offset: (k / 16).toFixed(4) }, poolG));
+const gPool = el('g', { 'clip-path': 'url(#plateClip)', mask: 'url(#poolMask)' }, svgPool);
+el('ellipse', { cx: 0, cy: 0, rx: POOLR * 1.2247, ry: POOLR * .509, fill: 'url(#poolG)' }, gPool);
+
+/* ---------- objects: base colours + additive light layer ---------- */
+const dO = el('defs', {}, svgObj), dOL = el('defs', {}, svgObjL);
+const gObj = el('g', {}, svgObj), gObjL = el('g', {}, svgObjL);
+let gid = 0;
+function lgrad(defs, a, b){
+  const id = 'g' + (gid++);
+  const g = el('linearGradient', { id, gradientUnits: 'userSpaceOnUse', x1: a[0].toFixed(1), y1: a[1].toFixed(1), x2: b[0].toFixed(1), y2: b[1].toFixed(1) }, defs);
+  return { id, s0: el('stop', { offset: 0 }, g), s1: el('stop', { offset: 1 }, g) };
+}
+const treeBase = TREEC.map((c, v) => {
+  const g = el('radialGradient', { id: 'tb' + v, cx: .5, cy: .5, r: .52, fx: .34, fy: .28 }, dO);
+  return [0, .55, 1].map(o => el('stop', { offset: o }, g));
+});
+
+function addWindows(b, gB, gL){
+  const walls = [['x', b.y0, b.y1], ['y', b.x0, b.x1]];
+  for (const [ax, a0, a1] of walls){
+    const len = a1 - a0, cols = Math.floor((len - 6) / 15), rows = Math.floor((b.H - 10) / 17);
+    if (cols < 1 || rows < 1) continue;
+    const sp = len / cols;
+    for (let c = 0; c < cols; c++) for (let r = 0; r < rows; r++){
+      const u = a0 + sp * (c + .5), z0 = 8 + r * 17, z1 = z0 + 8;
+      const q = ax === 'x'
+        ? [P(b.x1,u-3,z0),P(b.x1,u+3,z0),P(b.x1,u+3,z1),P(b.x1,u-3,z1)]
+        : [P(u-3,b.y1,z0),P(u+3,b.y1,z0),P(u+3,b.y1,z1),P(u-3,b.y1,z1)];
+      const s = pts(q);
+      el('polygon', { points: s, class: 'win' }, gB);
+      if (rnd() < .17) el('polygon', { points: s, class: 'litw' }, gB);
+      el('polygon', { points: s, fill: '#000', 'fill-opacity': .42 }, gL);
+    }
+  }
+}
+
+const items = buildings.map(b => ({ b, k: (b.x0 + b.x1) / 2 + (b.y0 + b.y1) / 2 }))
+  .concat(trees.map(t => ({ t, k: t.x + t.y + 2 })))
+  .sort((a, b) => a.k - b.k);
+
+const trunks = [];
+items.forEach(it => {
+  const gB = el('g', {}, gObj), gL = el('g', {}, gObjL);
+  if (it.b){
+    const b = it.b, mx = (b.x0 + b.x1) / 2, my = (b.y0 + b.y1) / 2;
+    const wx = [P(b.x1,b.y0,0),P(b.x1,b.y1,0),P(b.x1,b.y1,b.H),P(b.x1,b.y0,b.H)];
+    const wy = [P(b.x0,b.y1,0),P(b.x1,b.y1,0),P(b.x1,b.y1,b.H),P(b.x0,b.y1,b.H)];
+    const tp = [P(b.x0,b.y0,b.H),P(b.x1,b.y0,b.H),P(b.x1,b.y1,b.H),P(b.x0,b.y1,b.H)];
+    b.bx = lgrad(dO, P(b.x1, my, 0), P(b.x1, my, b.H));
+    b.by = lgrad(dO, P(mx, b.y1, 0), P(mx, b.y1, b.H));
+    el('polygon', { points: pts(wx), fill: `url(#${b.bx.id})` }, gB);
+    el('polygon', { points: pts(wy), fill: `url(#${b.by.id})` }, gB);
+    b.topEl = el('polygon', { points: pts(tp), class: 'roof' }, gB);
+    const zs = b.H * .6;
+    b.sx = [[b.x1, b.y0, zs], [b.x1, b.y1, zs]];
+    b.sy = [[b.x0, b.y1, zs], [b.x1, b.y1, zs]];
+    const cs = [[b.x0,b.y0],[b.x1,b.y0],[b.x1,b.y1],[b.x0,b.y1]].sort((p, q) => Math.hypot(p[0], p[1]) - Math.hypot(q[0], q[1]));
+    b.st = [[cs[0][0], cs[0][1], b.H], [cs[3][0], cs[3][1], b.H]];
+    b.lx = lgrad(dOL, P(...b.sx[0]), P(...b.sx[1]));
+    b.ly = lgrad(dOL, P(...b.sy[0]), P(...b.sy[1]));
+    b.lt = lgrad(dOL, P(...b.st[0]), P(...b.st[1]));
+    el('polygon', { points: pts(wx), fill: `url(#${b.lx.id})` }, gL);
+    el('polygon', { points: pts(wy), fill: `url(#${b.ly.id})` }, gL);
+    el('polygon', { points: pts(tp), fill: `url(#${b.lt.id})` }, gL);
+    addWindows(b, gB, gL);
+  } else {
+    const t = it.t, C = P(t.x, t.y, t.zc), B0 = P(t.x, t.y, 0), B1 = P(t.x, t.y, t.zc - t.r * .55);
+    trunks.push(el('line', { x1: B0[0].toFixed(1), y1: B0[1].toFixed(1), x2: B1[0].toFixed(1), y2: B1[1].toFixed(1), 'stroke-width': 2.6, 'stroke-linecap': 'round' }, gB));
+    el('circle', { cx: C[0].toFixed(1), cy: C[1].toFixed(1), r: t.r.toFixed(1), fill: `url(#tb${t.v})` }, gB);
+    el('line', { x1: B0[0].toFixed(1), y1: B0[1].toFixed(1), x2: B1[0].toFixed(1), y2: B1[1].toFixed(1), 'stroke-width': 2.6, stroke: '#000' }, gL);
+    const dx = O[0] - C[0], dy = O[1] - C[1], dl = Math.hypot(dx, dy) || 1;
+    const id = 'tl' + (gid++);
+    const g = el('radialGradient', { id, gradientUnits: 'userSpaceOnUse',
+      cx: (C[0] + dx / dl * t.r * .42).toFixed(1), cy: (C[1] + dy / dl * t.r * .42).toFixed(1), r: (t.r * 1.55).toFixed(1),
+      fx: (C[0] + dx / dl * t.r * .62).toFixed(1), fy: (C[1] + dy / dl * t.r * .62).toFixed(1) }, dOL);
+    t.ls = [0, .45, 1].map(o => el('stop', { offset: o }, g));
+    el('circle', { cx: C[0].toFixed(1), cy: C[1].toFixed(1), r: t.r.toFixed(1), fill: `url(#${id})` }, gL);
+  }
+});
+
+/* ---------- the light itself (shared by the big one and the chip) ---------- */
+const BIRD = [
+  { p: [[46,55],[30,14],[58,50]], t: 2 },
+  { p: [[12,58],[38,55],[34,64]], t: 1 },
+  { p: [[30,60],[50,53],[70,58],[50,70]], t: 3 },
+  { p: [[44,58],[70,12],[53,57]], t: 0 },
+  { p: [[53,57],[70,12],[61,56]], t: 3 },
+  { p: [[63,58],[79,30],[72,58]], t: 1 },
+  { p: [[79,30],[91,35],[76,35]], t: 2 },
+];
+const TONES = [[1,.98,.94],[.94,.91,.85],[.85,.81,.73],[.91,.87,.80]];
+const DARK = [[.21,.23,.26],[.18,.20,.23],[.15,.16,.19],[.17,.19,.22]];
+
+function makeLight(auraSvg, orbSvg, id, c){
+  const dA = el('defs', {}, auraSvg);
+  const dOr = auraSvg === orbSvg ? dA : el('defs', {}, orbSvg);
+  const hazeG = el('radialGradient', { id: id + 'H' }, dA);
+  const hs = []; for (let k = 0; k <= 14; k++) hs.push(el('stop', { offset: (k / 14).toFixed(4) }, hazeG));
+  const coreG = el('radialGradient', { id: id + 'C' }, dA);
+  const CO = [0, .4, .52, .66, .82, 1], cs = CO.map(o => el('stop', { offset: o }, coreG));
+  const lobeG = el('radialGradient', { id: id + 'L' }, dA);
+  const ls = [0, .55, 1].map(o => el('stop', { offset: o }, lobeG));
+
+  const gA = el('g', {}, auraSvg);
+  const hzW = el('g', {}, gA);
+  const haze = el('circle', { r: c.haze, fill: `url(#${id}H)` }, hzW);
+  const lobes = el('g', {}, hzW);
+  for (let k = 0; k < 3; k++) el('ellipse', { cx: 0, cy: 0, rx: c.lobeRy, ry: c.lobeRx, fill: `url(#${id}L)`, transform: `rotate(${k * 120}) translate(${c.lobeD},0) rotate(-26)` }, lobes);
+  const core = el('circle', { r: c.T * 1.35, fill: `url(#${id}C)` }, gA);
+
+  const T = c.T, rx = T * .24;
+  const tg = el('linearGradient', { id: id + 'T', x1: 0, y1: 0, x2: 0, y2: 1 }, dOr);
+  const ts = [el('stop', { offset: 0 }, tg), el('stop', { offset: 1 }, tg)];
+  const clip = el('clipPath', { id: id + 'K' }, dOr);
+  el('rect', { x: -T / 2, y: -T / 2, width: T, height: T, rx }, clip);
+  const ig = el('radialGradient', { id: id + 'I' }, dOr);
+  const is = [0, .5, 1].map(o => el('stop', { offset: o }, ig));
+  const blur = (n, sd) => { const f = el('filter', { id: id + n, x: -1, y: -1, width: 3, height: 3 }, dOr); el('feGaussianBlur', { stdDeviation: sd }, f); };
+  blur('B1', 6); blur('B2', 19);
+
+  const gO = el('g', {}, orbSvg);
+  el('rect', { x: -T / 2, y: -T / 2, width: T, height: T, rx, fill: `url(#${id}T)` }, gO);
+  const inner = el('circle', { cx: 0, cy: -T * .04, r: T * .66, fill: `url(#${id}I)`, 'clip-path': `url(#${id}K)` }, gO);
+  el('rect', { x: -T / 2, y: -T / 2, width: T, height: T, rx, fill: 'none', stroke: 'rgba(255,255,255,.08)', 'stroke-width': 1, 'vector-effect': 'non-scaling-stroke' }, gO);
+  const bs = T * .66 / 100, bt = `scale(${bs}) translate(-51,-41)`;
+  const b2 = el('g', { filter: `url(#${id}B2)`, transform: bt }, gO);
+  const b1 = el('g', { filter: `url(#${id}B1)`, transform: bt }, gO);
+  const bird = el('g', { transform: bt }, gO);
+  const facets = [];
+  for (const f of BIRD){
+    const s = f.p.map(q => q.join(',')).join(' ');
+    el('polygon', { points: s }, b2); el('polygon', { points: s }, b1);
+    facets.push({ e: el('polygon', { points: s, 'vector-effect': 'non-scaling-stroke', 'stroke-width': .8, 'stroke-linejoin': 'round' }, bird), t: f.t });
+  }
+  let birdK = 1, workK = 0;
+
+  return {
+    recolor(p, dusk){
+      const lc = p.col.map(v => v / 255), Iref = p.I * (1 + p.amp);
+      const hc = mixA(sat(lc, 1.8), lc, dusk * .6);
+      const A = Math.min(.68, .42 * Math.pow(Iref, .75)) * c.hazeK;
+      hs.forEach((s, k) => {
+        const t = k / 14;
+        const a = A * (.58 * Math.exp(-((t / .3) ** 2)) + .42 * Math.exp(-((t / .64) ** 2))) * (1 - t * t);
+        s.setAttribute('stop-color', rgb(hc)); s.setAttribute('stop-opacity', a.toFixed(4));
+      });
+      const cc = mixA(lc, [1, 1, 1], .45), m = Math.min(1, .22 + .62 * Iref);
+      const CA = [.97, .93, .78, .42, .12, 0];
+      cs.forEach((s, k) => { s.setAttribute('stop-color', rgb(k < 2 ? mixA(cc, [1, 1, 1], .4) : cc)); s.setAttribute('stop-opacity', (CA[k] * m).toFixed(3)); });
+      const lcol = mixA(lc, [1, 1, 1], .35);
+      [.5, .22, 0].forEach((a, k) => { ls[k].setAttribute('stop-color', rgb(lcol)); ls[k].setAttribute('stop-opacity', a); });
+      ts[0].setAttribute('stop-color', rgb(mixA([.175, .16, .17], [.145, .16, .185], p.off)));
+      ts[1].setAttribute('stop-color', rgb(mixA([.085, .078, .088], [.07, .08, .10], p.off)));
+      const ic = mixA(lc, [1, 1, 1], .2);
+      [.42, .16, 0].forEach((a, k) => { is[k].setAttribute('stop-color', rgb(ic)); is[k].setAttribute('stop-opacity', (a * Math.min(1, Iref)).toFixed(3)); });
+      b1.setAttribute('fill', rgb(mixA(lc, [1, 1, 1], .55)));
+      b2.setAttribute('fill', rgb(lc));
+      const bright = .86 + .14 * Math.min(1, Iref);
+      facets.forEach(f => {
+        const lit = mul(mixA(TONES[f.t], lc, .2), bright);
+        f.e.setAttribute('fill', rgb(mixA(DARK[f.t], lit, p.bird)));
+        f.e.setAttribute('stroke', `rgba(146,168,196,${(.5 * (1 - p.bird)).toFixed(3)})`);
+      });
+      birdK = p.bird; workK = p.work;
+    },
+    frame(k, scale, rot, bob){
+      const tr = `translate(0,${(c.cy + bob).toFixed(2)})`;
+      gA.setAttribute('transform', tr); gO.setAttribute('transform', tr);
+      hzW.setAttribute('transform', `scale(${scale.toFixed(4)})`);
+      haze.setAttribute('opacity', k.toFixed(3));
+      core.setAttribute('opacity', k.toFixed(3));
+      const lw = workK * k;
+      lobes.style.display = lw < .004 ? 'none' : '';
+      lobes.setAttribute('transform', `rotate(${rot.toFixed(2)})`);
+      lobes.setAttribute('opacity', lw.toFixed(3));
+      const kb = k * birdK;
+      b1.setAttribute('opacity', (.85 * kb).toFixed(3));
+      b2.setAttribute('opacity', (.6 * kb).toFixed(3));
+      inner.setAttribute('opacity', kb.toFixed(3));
+    }
+  };
+}
+
+const mainLight = makeLight(svgAura, svgOrb, 'm', { T: 84, haze: 290, lobeD: 56, lobeRx: 88, lobeRy: 40, cy: O[1], hazeK: 1 });
+const chipAura = $('#chipAura'), chipOrb = $('#chipOrb');
+const chipLight = makeLight(chipAura, chipOrb, 'c', { T: 17, haze: 21, lobeD: 4.5, lobeRx: 8, lobeRy: 3.6, cy: 0, hazeK: 1.35 });
+
+/* ---------- states ---------- */
+const STATES = {
+  calm:  { col: [255, 231, 194], I: 1.0,  rad: 1.0,  amp: .05,  per: 7.5, work: 0, off: 0, bird: 1, label: 'Calm',        sub: 'Resting · all 4 projects are green' },
+  work:  { col: [255, 192, 108], I: 1.38, rad: 1.1,  amp: .035, per: 6,   work: 1, off: 0, bird: 1, label: 'At work',     sub: 'Refactoring billing-service · step 7 of 12' },
+  needs: { col: [255, 146, 112], I: 1.5,  rad: 1.16, amp: .2,   per: 2.8, work: 0, off: 0, bird: 1, label: 'Needs you',   sub: 'Waiting on your call: the auth migration plan' },
+  off:   { col: [146, 170, 198], I: .34,  rad: .78,  amp: .02,  per: 9,   work: 0, off: 1, bird: 0, label: "Can't reach", sub: 'Last heard from 14 min ago · retrying quietly' },
+};
+const NUMK = ['I', 'rad', 'amp', 'per', 'work', 'off', 'bird'];
+const cur = JSON.parse(JSON.stringify(STATES.calm));
+let tgt = STATES.calm;
+let dusk = 0, tgtDusk = 0;
+let needColor = true, needBase = true;
+
+/* ---------- recolouring (only while something is changing) ---------- */
+const AMB_D = [.60, .59, .575], AMB_N = [.25, .27, .37], SUN_D = [.46, .43, .37], SUN_N = [.09, .06, .08];
+let amb = AMB_D, sunC = SUN_D;
+const lv = n => { const d = Math.max(0, n[0] * SUN[0] + n[1] * SUN[1] + n[2] * SUN[2]); return [amb[0] + sunC[0] * d, amb[1] + sunC[1] * d, amb[2] + sunC[2] * d]; };
+const lit = (alb, n, k = 1) => { const l = lv(n); return [alb[0] * l[0] * k, alb[1] * l[1] * k, alb[2] * l[2] * k]; };
+const root = document.documentElement.style;
+
+function recolorBase(){
+  amb = mixA(AMB_D, AMB_N, dusk); sunC = mixA(SUN_D, SUN_N, dusk);
+  ground.forEach(g => g.e.setAttribute('fill', rgb(lit(g.alb, g.n))));
+  plateShadow.setAttribute('fill', dusk < .5 ? 'rgb(80,58,32)' : 'rgb(4,5,12)');
+  plateShadow.setAttribute('fill-opacity', lerp(.26, .55, dusk).toFixed(3));
+  gSun.setAttribute('fill', rgb(mixA([.25, .19, .13], [.05, .06, .12], dusk)));
+  gSun.setAttribute('opacity', lerp(.2, .06, dusk).toFixed(3));
+  buildings.forEach(b => {
+    const cx = rgb(lit(b.alb, [1, 0, 0])), cxb = rgb(lit(b.alb, [1, 0, 0], .84));
+    const cy = rgb(lit(b.alb, [0, 1, 0])), cyb = rgb(lit(b.alb, [0, 1, 0], .84));
+    b.bx.s0.setAttribute('stop-color', cxb); b.bx.s1.setAttribute('stop-color', cx);
+    b.by.s0.setAttribute('stop-color', cyb); b.by.s1.setAttribute('stop-color', cy);
+    b.topEl.setAttribute('fill', rgb(lit(b.alb, [0, 0, 1])));
+  });
+  TREEC.forEach((a, v) => {
+    const l = lv([0, 0, 1]);
+    treeBase[v][0].setAttribute('stop-color', rgb([a[0] * l[0] * 1.08, a[1] * l[1] * 1.08, a[2] * l[2] * 1.08]));
+    treeBase[v][1].setAttribute('stop-color', rgb([a[0] * (amb[0] + sunC[0] * .45), a[1] * (amb[1] + sunC[1] * .45), a[2] * (amb[2] + sunC[2] * .45)]));
+    treeBase[v][2].setAttribute('stop-color', rgb(mul([a[0] * amb[0], a[1] * amb[1], a[2] * amb[2]], .72)));
+  });
+  const tc = rgb(lit(TRUNK, [0, 1, 0]));
+  trunks.forEach(t => t.setAttribute('stroke', tc));
+  const bg = mixA([234, 226, 211], [36, 39, 54], dusk);
+  stage.style.background = `rgb(${bg.map(Math.round).join(',')})`;
+  document.body.style.background = stage.style.background;
+  root.setProperty('--winA', lerp(.15, .46, dusk).toFixed(3));
+  root.setProperty('--litA', clamp01((dusk - .3) / .7 * .9).toFixed(3));
+  root.setProperty('--edge', lerp(.55, .1, dusk).toFixed(3));
+  root.setProperty('--dashA', lerp(.7, .16, dusk).toFixed(3));
+  root.setProperty('--vig', `rgba(${Math.round(lerp(90, 4, dusk))},${Math.round(lerp(65, 5, dusk))},${Math.round(lerp(35, 16, dusk))},${lerp(.16, .55, dusk).toFixed(3)})`);
+}
+
+function contrib(x, y, z, n, Rf, Rc){
+  const dx = LIGHT.x - x, dy = LIGHT.y - y, dz = LIGHT.z - z, d = Math.hypot(dx, dy, dz);
+  const dot = n ? (n[0] * dx + n[1] * dy + n[2] * dz) / d : 1;
+  const w = Math.max(0, (dot + .2) / 1.2);
+  return w / (1 + (d / Rf) ** 2) * Math.exp(-((d / Rc) ** 2));
+}
+
+function recolorLight(){
+  const lc = cur.col.map(v => v / 255), Iref = cur.I * (1 + cur.amp);
+  const K = Iref * lerp(.62, 1.3, dusk), Rf = 150 * cur.rad, Rc = 760 * cur.rad;
+  const col = (alb, c) => rgb([alb[0] * lc[0] * K * c, alb[1] * lc[1] * K * c, alb[2] * lc[2] * K * c]);
+  buildings.forEach(b => {
+    b.lx.s0.setAttribute('stop-color', col(b.alb, contrib(...b.sx[0], [1, 0, 0], Rf, Rc)));
+    b.lx.s1.setAttribute('stop-color', col(b.alb, contrib(...b.sx[1], [1, 0, 0], Rf, Rc)));
+    b.ly.s0.setAttribute('stop-color', col(b.alb, contrib(...b.sy[0], [0, 1, 0], Rf, Rc)));
+    b.ly.s1.setAttribute('stop-color', col(b.alb, contrib(...b.sy[1], [0, 1, 0], Rf, Rc)));
+    b.lt.s0.setAttribute('stop-color', col(b.alb, contrib(...b.st[0], [0, 0, 1], Rf, Rc)));
+    b.lt.s1.setAttribute('stop-color', col(b.alb, contrib(...b.st[1], [0, 0, 1], Rf, Rc)));
+  });
+  trees.forEach(t => {
+    const c = contrib(t.x, t.y, t.zc, null, Rf, Rc) * 1.1, a = TREEC[t.v];
+    t.ls[0].setAttribute('stop-color', col(a, c));
+    t.ls[1].setAttribute('stop-color', col(a, c * .5));
+    t.ls[2].setAttribute('stop-color', '#000');
+  });
+  const g = lerp(.34, .74, dusk), he = 118 * cur.rad;
+  poolStops.forEach((s, k) => {
+    const t = k / (poolStops.length - 1), r = t * POOLR;
+    const E = (.72 * Math.pow(1 + (r / he) ** 2, -1.5) + .28 / (1 + (r / (2.6 * he)) ** 2)) * (1 - t ** 3);
+    const v = Iref * g * E * .92;
+    s.setAttribute('stop-color', rgb([lc[0] * v, lc[1] * v, lc[2] * v]));
+  });
+  mainLight.recolor(cur, dusk);
+  chipLight.recolor(cur, dusk);
+  // "signal breaking up": two drifting interference bands, only when offline
+  if (cur.off > .01){
+    const m = (1 - .88 * cur.off).toFixed(3);
+    const band = (p, f) => `repeating-linear-gradient(180deg, rgba(0,0,0,1) 0px, rgba(0,0,0,1) ${p * f}px, rgba(0,0,0,${m}) ${p * (f + .12)}px, rgba(0,0,0,${m}) ${p * .88}px, rgba(0,0,0,1) ${p}px)`;
+    setMask(auraWrap, `${band(13, .34)}, ${band(19, .46)}`);
+    setMask(chipAura, `${band(4, .34)}, ${band(6.5, .46)}`);
+  } else { setMask(auraWrap, 'none'); setMask(chipAura, 'none'); }
+}
+function setMask(e, v){ e.style.webkitMaskImage = v; e.style.maskImage = v; }
+
+/* ---------- viewport ---------- */
+function layout(){
+  const w = innerWidth, h = innerHeight, portrait = w / h < .85;
+  const W0 = portrait ? 720 : 1500, H0 = portrait ? 1150 : 960;
+  const s = Math.min(w / W0, h / H0), vw = w / s, vh = h / s;
+  const cy = portrait ? -70 : -44;
+  const vb = `${(-vw / 2).toFixed(1)} ${(cy - vh / 2).toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`;
+  SCENE.forEach(sv => sv.setAttribute('viewBox', vb));
+}
+addEventListener('resize', layout); layout();
+
+/* ---------- controls ---------- */
+const btns = [...document.querySelectorAll('.states button')];
+const chipState = $('#chipState'), chipSub = $('#chipSub');
+function setState(key){
+  tgt = STATES[key];
+  btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.s === key)));
+  chipState.textContent = tgt.label;
+  chipSub.style.opacity = 0;
+  setTimeout(() => { chipSub.textContent = tgt.sub; chipSub.style.opacity = 1; }, 260);
+}
+btns.forEach(b => b.addEventListener('click', () => setState(b.dataset.s)));
+const modeBtn = $('#mode'), modeLabel = $('#modeLabel');
+function setDusk(on){
+  tgtDusk = on ? 1 : 0;
+  document.body.classList.toggle('dusk', on);
+  modeLabel.textContent = on ? 'Dusk' : 'Day';
+  modeBtn.setAttribute('aria-label', on ? 'Switch the town to day' : 'Switch the town to dusk');
+}
+modeBtn.addEventListener('click', () => setDusk(tgtDusk < .5));
+addEventListener('keydown', e => {
+  const map = { '1': 'calm', '2': 'work', '3': 'needs', '4': 'off' };
+  if (map[e.key]) setState(map[e.key]);
+  if (e.key === 'd' || e.key === 'D') setDusk(tgtDusk < .5);
+});
+
+/* ---------- the loop: almost everything here is opacity ---------- */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let last = performance.now(), time = 0, phase = 0, rot = 0;
+let nextDrop = 2.2, dropAt = -9, dropDur = .3, dropDepth = .5, bandA = 0, bandB = 0;
+function tick(now){
+  const dt = Math.min(.05, (now - last) / 1000); last = now; time += dt;
+  const a = 1 - Math.exp(-dt * 2.3);
+  let ch = 0;
+  for (const k of NUMK){ const d = tgt[k] - cur[k]; cur[k] += d * a; ch = Math.max(ch, Math.abs(d) / (k === 'per' ? 10 : 1)); }
+  for (let i = 0; i < 3; i++){ const d = tgt.col[i] - cur.col[i]; cur.col[i] += d * a; ch = Math.max(ch, Math.abs(d) / 255); }
+  const dd = tgtDusk - dusk;
+  if (Math.abs(dd) > .0008){ dusk += dd * (1 - Math.exp(-dt * 1.9)); needBase = true; needColor = true; }
+  else if (dusk !== tgtDusk){ dusk = tgtDusk; needBase = true; needColor = true; }
+  if (ch > .0012) needColor = true;
+  if (needBase){ recolorBase(); needBase = false; }
+  if (needColor){ recolorLight(); needColor = false; }
+
+  phase += dt * 2 * Math.PI / cur.per;
+  const s = Math.sin(phase);
+  const breath = (1 + cur.amp * s) / (1 + cur.amp);
+
+  // offline: the signal drops out now and then, softly
+  let drop = 1;
+  if (cur.off > .5 && time > nextDrop){
+    dropAt = time; dropDur = .22 + Math.random() * .4; dropDepth = .35 + Math.random() * .4;
+    nextDrop = time + 1.6 + Math.random() * 3.2;
+    bandA += 3 + Math.random() * 8; bandB -= 2 + Math.random() * 6;
+  }
+  if (time - dropAt < dropDur){
+    const u = (time - dropAt) / dropDur;
+    drop = 1 - dropDepth * Math.pow(Math.sin(Math.PI * u), .8) * (u > .45 && u < .6 ? .55 : 1);
+  }
+  drop = 1 - cur.off * (1 - drop);
+
+  const k = breath * drop;
+  const scale = cur.rad * (1 + cur.amp * .35 * s);
+  if (!reduce) rot += dt * 360 / 24;
+  const bob = reduce ? 0 : 1.3 * Math.sin(time * 2 * Math.PI / 9);
+  mainLight.frame(k, scale, rot, bob);
+  chipLight.frame(k, scale, rot, 0);
+  svgPool.style.opacity = k.toFixed(3);
+  svgObjL.style.opacity = k.toFixed(3);
+
+  if (cur.off > .01 && !reduce){
+    bandA += dt * 5; bandB += dt * 3;
+    const pos = `0px ${bandA.toFixed(1)}px, 0px ${bandB.toFixed(1)}px`;
+    auraWrap.style.webkitMaskPosition = pos; auraWrap.style.maskPosition = pos;
+    const cpos = `0px ${(bandA * .3).toFixed(1)}px, 0px ${(bandB * .3).toFixed(1)}px`;
+    chipAura.style.webkitMaskPosition = cpos; chipAura.style.maskPosition = cpos;
+  }
+  requestAnimationFrame(tick);
+}
+recolorBase(); recolorLight();
+requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

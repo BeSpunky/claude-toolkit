@@ -1,0 +1,590 @@
+{
+ "v-soft-light.opus-medium.r4": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 21,
+   "overflowX": false,
+   "visibleElements": 28,
+   "canvases": 2,
+   "textChars": 118,
+   "screenshotBytes": 1272256,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 56,
+   "overflowX": false,
+   "visibleElements": 27,
+   "canvases": 2,
+   "textChars": 92,
+   "screenshotBytes": 339315,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.opus-medium.r4": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 6,
+   "overflowX": false,
+   "visibleElements": 18,
+   "canvases": 1,
+   "textChars": 74,
+   "screenshotBytes": 810166,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 10,
+   "overflowX": false,
+   "visibleElements": 18,
+   "canvases": 1,
+   "textChars": 74,
+   "screenshotBytes": 277855,
+   "blank": false
+  }
+ },
+ "v-light-axis.opus-medium.r4": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 33,
+   "overflowX": false,
+   "visibleElements": 6,
+   "canvases": 1,
+   "textChars": 2058,
+   "screenshotBytes": 657857,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 56,
+   "overflowX": false,
+   "visibleElements": 6,
+   "canvases": 1,
+   "textChars": 2057,
+   "screenshotBytes": 279257,
+   "blank": false
+  }
+ },
+ "v-rose-home.opus-medium.r4": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 73,
+   "canvases": 2,
+   "textChars": 215,
+   "screenshotBytes": 713405,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 73,
+   "canvases": 2,
+   "textChars": 215,
+   "screenshotBytes": 295330,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.opus-medium.r4": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 320,
+   "canvases": 1,
+   "textChars": 326,
+   "screenshotBytes": 686134,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 320,
+   "canvases": 1,
+   "textChars": 326,
+   "screenshotBytes": 265796,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.opus-medium.r4": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": true,
+   "visibleElements": 219,
+   "canvases": 0,
+   "textChars": 1500,
+   "screenshotBytes": 151874,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 193,
+   "canvases": 0,
+   "textChars": 1365,
+   "screenshotBytes": 84103,
+   "blank": false
+  }
+ },
+ "v-crane-icon.opus-medium.r4": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 59,
+   "overflowX": false,
+   "visibleElements": 181,
+   "canvases": 0,
+   "textChars": 410,
+   "screenshotBytes": 127027,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 161,
+   "canvases": 0,
+   "textChars": 388,
+   "screenshotBytes": 105942,
+   "blank": false
+  }
+ },
+ "v-soft-light.opus-medium.r5": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 1,
+   "overflowX": false,
+   "visibleElements": 30,
+   "canvases": 2,
+   "textChars": 80,
+   "screenshotBytes": 1753596,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 4,
+   "overflowX": false,
+   "visibleElements": 30,
+   "canvases": 2,
+   "textChars": 80,
+   "screenshotBytes": 423663,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.opus-medium.r5": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 8,
+   "overflowX": false,
+   "visibleElements": 15,
+   "canvases": 1,
+   "textChars": 52,
+   "screenshotBytes": 734802,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 11,
+   "overflowX": false,
+   "visibleElements": 15,
+   "canvases": 1,
+   "textChars": 52,
+   "screenshotBytes": 246086,
+   "blank": false
+  }
+ },
+ "v-light-axis.opus-medium.r5": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 49,
+   "overflowX": false,
+   "visibleElements": 142,
+   "canvases": 1,
+   "textChars": 1081,
+   "screenshotBytes": 1119438,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 142,
+   "canvases": 1,
+   "textChars": 1080,
+   "screenshotBytes": 368960,
+   "blank": false
+  }
+ },
+ "v-rose-home.opus-medium.r5": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 141,
+   "canvases": 2,
+   "textChars": 212,
+   "screenshotBytes": 641716,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 141,
+   "canvases": 2,
+   "textChars": 212,
+   "screenshotBytes": 276267,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.opus-medium.r5": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 191,
+   "canvases": 1,
+   "textChars": 705,
+   "screenshotBytes": 346512,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 191,
+   "canvases": 1,
+   "textChars": 705,
+   "screenshotBytes": 290366,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.opus-medium.r5": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 232,
+   "canvases": 0,
+   "textChars": 1524,
+   "screenshotBytes": 209260,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 234,
+   "canvases": 0,
+   "textChars": 1076,
+   "screenshotBytes": 79911,
+   "blank": false
+  }
+ },
+ "v-crane-icon.opus-medium.r5": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 220,
+   "canvases": 0,
+   "textChars": 713,
+   "screenshotBytes": 146193,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 190,
+   "canvases": 0,
+   "textChars": 677,
+   "screenshotBytes": 73396,
+   "blank": false
+  }
+ },
+ "v-soft-light.opus-medium.r6": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 2,
+   "overflowX": false,
+   "visibleElements": 130,
+   "canvases": 1,
+   "textChars": 113,
+   "screenshotBytes": 1591356,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 30,
+   "overflowX": false,
+   "visibleElements": 130,
+   "canvases": 1,
+   "textChars": 113,
+   "screenshotBytes": 384047,
+   "blank": false
+  }
+ },
+ "v-cloud-plane.opus-medium.r6": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 9,
+   "overflowX": false,
+   "visibleElements": 21,
+   "canvases": 1,
+   "textChars": 36,
+   "screenshotBytes": 576745,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 15,
+   "overflowX": false,
+   "visibleElements": 21,
+   "canvases": 1,
+   "textChars": 36,
+   "screenshotBytes": 214465,
+   "blank": false
+  }
+ },
+ "v-light-axis.opus-medium.r6": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 38,
+   "overflowX": false,
+   "visibleElements": 103,
+   "canvases": 1,
+   "textChars": 764,
+   "screenshotBytes": 749598,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 103,
+   "canvases": 1,
+   "textChars": 763,
+   "screenshotBytes": 298036,
+   "blank": false
+  }
+ },
+ "v-rose-home.opus-medium.r6": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 65,
+   "canvases": 2,
+   "textChars": 263,
+   "screenshotBytes": 812665,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 65,
+   "canvases": 2,
+   "textChars": 263,
+   "screenshotBytes": 353958,
+   "blank": false
+  }
+ },
+ "v-coupon-drag.opus-medium.r6": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 59,
+   "overflowX": false,
+   "visibleElements": 206,
+   "canvases": 2,
+   "textChars": 472,
+   "screenshotBytes": 681109,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 206,
+   "canvases": 2,
+   "textChars": 472,
+   "screenshotBytes": 210425,
+   "blank": false
+  }
+ },
+ "v-ship-rhythm.opus-medium.r6": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 220,
+   "canvases": 0,
+   "textChars": 1440,
+   "screenshotBytes": 157521,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 61,
+   "overflowX": false,
+   "visibleElements": 185,
+   "canvases": 0,
+   "textChars": 1321,
+   "screenshotBytes": 72029,
+   "blank": false
+  }
+ },
+ "v-crane-icon.opus-medium.r6": {
+  "desktop": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 33,
+   "overflowX": false,
+   "visibleElements": 138,
+   "canvases": 0,
+   "textChars": 540,
+   "screenshotBytes": 230913,
+   "blank": false
+  },
+  "phone": {
+   "pageErrors": [],
+   "consoleErrors": [],
+   "failed": [],
+   "offLimits": [],
+   "fps": 60,
+   "overflowX": false,
+   "visibleElements": 122,
+   "canvases": 0,
+   "textChars": 594,
+   "screenshotBytes": 108231,
+   "blank": false
+  }
+ }
+}

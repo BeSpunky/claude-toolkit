@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3a1118">
+<title>Noa &amp; Elias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Rosarivo:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#1d070c; --wine:#45121a; --rose:#a8483f;
+  --candle:#ffdcb8; --cream:#fff1e2; --soft:#f9d5c1;
+  --noa:#ffa595; --elias:#ffd38a;
+  --serif:"Rosarivo",Georgia,serif;
+  --sans:"Figtree",system-ui,sans-serif;
+  --ease:cubic-bezier(.22,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:radial-gradient(60% 70% at 50% 45%,#3b1319 0,#1d080c 60%,#130508 100%);
+  color:var(--cream);font-family:var(--sans);
+  display:grid;place-items:center;
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:2px solid var(--candle);outline-offset:4px;border-radius:12px}
+
+.stage{
+  position:relative;isolation:isolate;overflow:hidden;
+  width:100%;max-width:430px;height:100vh;height:100dvh;min-height:660px;
+  display:flex;flex-direction:column;
+  padding:max(26px,env(safe-area-inset-top)) 24px max(18px,env(safe-area-inset-bottom));
+  /* what shows if the live medium cannot run */
+  background:
+    radial-gradient(180px 130px at 50% 17%,#d88763 0,#d8876300 100%),
+    linear-gradient(#4b1820,#87372f 48%,#2d0d13);
+}
+@media (min-width:600px){
+  .stage{width:390px;height:844px;border-radius:44px;box-shadow:0 0 140px #b14f3c38}
+}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+
+/* top */
+.when{display:flex;justify-content:space-between;font-size:14px;font-weight:500;color:var(--soft)}
+.pair{display:flex;justify-content:center;margin-top:clamp(30px,6.4vh,54px)}
+.disc{
+  width:76px;height:76px;border-radius:50%;overflow:hidden;position:relative;flex:none;
+  border:1.5px solid #ffe6cb;
+}
+.disc+.disc{margin-left:-14px}
+.disc svg{display:block;width:100%;height:100%}
+.disc b{
+  position:absolute;inset:0;display:grid;place-items:center;
+  font:400 28px/1 var(--serif);color:#fff6ea;padding-top:3px;
+}
+.names{margin-top:18px;text-align:center;font:400 24px/1.25 var(--serif)}
+.presence{
+  margin-top:5px;text-align:center;font-size:14.5px;line-height:20px;color:#ffe4d0;
+  transition:opacity .35s;
+}
+.presence.swap{opacity:0}
+
+/* middle */
+.mid{flex:1;position:relative;min-height:0}
+.view{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  transition:opacity .45s var(--ease),transform .6s var(--ease),visibility 0s;
+}
+.view[inert]{opacity:0;visibility:hidden;transform:translateY(10px);
+  transition:opacity .25s,transform .3s,visibility 0s .3s}
+.home{justify-content:space-evenly;padding:10px 0 4px}
+
+.word{text-align:center;transition:opacity .28s,filter .28s}
+.word.swap{opacity:0;filter:blur(5px)}
+.word blockquote{
+  min-height:86px;display:grid;place-content:center;
+  font:400 34px/43px var(--serif);letter-spacing:-.01em;text-wrap:balance;
+}
+.word p{margin-top:8px;font-size:14.5px;color:#ffe0cb}
+
+.strand{position:relative;height:66px}
+.strand svg{position:absolute;inset:0 0 auto;width:100%;height:48px;overflow:visible}
+.strand small{
+  position:absolute;top:46px;font-size:13px;color:#ffdcc8;pointer-events:none;
+}
+.strand small:first-of-type{left:0}.strand small:last-of-type{right:0}
+.light{
+  --c:var(--elias);
+  position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;
+  transition:left .9s var(--ease),top .9s var(--ease),opacity .6s;
+}
+.light.noa{--c:var(--noa)}
+.light::before,.light::after{content:"";position:absolute;inset:0;margin:auto;border-radius:50%;transition:transform .5s var(--ease),opacity .5s}
+.light::before{width:44px;height:44px;opacity:.42;transform:scale(.6);
+  background:radial-gradient(circle,var(--c) 0,color-mix(in srgb,var(--c) 34%,transparent) 26%,color-mix(in srgb,var(--c) 9%,transparent) 48%,transparent 70%)}
+.light::after{width:7px;height:7px;background:var(--c)}
+.light[aria-pressed=true]::before{opacity:.95;transform:scale(1.25)}
+.light[aria-pressed=true]::after{transform:scale(1.65);background:#fff4df}
+.light.new{opacity:0}
+
+.invite{
+  align-self:center;min-height:44px;padding:0 10px;display:flex;align-items:center;gap:10px;
+  font:italic 400 21px/1 var(--serif);color:#ffe7cc;
+}
+.invite svg{width:20px;height:12px;transition:transform .4s var(--ease)}
+.invite:hover svg,.row:hover svg{transform:translateX(4px)}
+
+/* section view */
+.section{justify-content:center}
+.section header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.section h2{font:400 25px/1.25 var(--serif)}
+.close{width:44px;height:44px;margin-right:-12px;display:grid;place-items:center}
+.close svg{width:15px;height:15px}
+.row{
+  width:100%;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  text-align:left;font-size:17.5px;font-weight:500;
+}
+.row+.row{border-top:1px solid #ffdcb840}
+.row span{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:400;color:#ffe0cb;white-space:nowrap}
+.row svg{width:20px;height:12px;transition:transform .4s var(--ease)}
+
+/* the one action */
+.reach{
+  position:relative;flex:none;width:100%;height:70px;border-radius:35px;overflow:hidden;
+  background:var(--candle);color:var(--wine);
+  display:grid;place-content:center;text-align:center;
+  transition:transform .35s var(--ease),background .35s;
+}
+.reach:hover{background:#ffe6cb}
+.reach:active{transform:scale(.972);background:#fff3e2;transition-duration:.09s}
+.reach:focus-visible{border-radius:35px}
+.reach::before{ /* light leaves through the top edge when it is sent */
+  content:"";position:absolute;inset:0;background:#fff8ec;transform:translateY(101%);
+}
+.reach.sent::before{animation:rise 1.1s var(--ease)}
+@keyframes rise{55%{transform:none}100%{transform:translateY(-101%)}}
+.reach span{position:relative;transition:opacity .22s}
+.reach.swap span{opacity:0}
+.reach .l{font-size:21px;font-weight:600;line-height:26px;letter-spacing:-.01em}
+.reach .s{font-size:13.5px;font-weight:500;line-height:18px;color:#7b3230}
+
+/* navigation */
+nav{flex:none;display:grid;grid-template-columns:repeat(3,1fr);margin-top:20px}
+nav button{
+  position:relative;height:76px;display:grid;justify-items:center;align-content:center;gap:7px;
+  font-size:15.5px;font-weight:500;color:#ffe9d7;
+}
+nav svg{width:43px;height:26px;overflow:visible;fill:none;stroke:var(--candle);stroke-width:1.5;stroke-linecap:round}
+nav .f{fill:var(--candle);stroke:none}
+nav .m{transition:transform .6s var(--ease);transform-box:view-box;transform-origin:20px 12px}
+nav button::before{
+  content:"";position:absolute;left:50%;top:50%;width:130px;height:100px;margin:-56px 0 0 -65px;z-index:-1;
+  background:radial-gradient(closest-side,#f0a47a7a,#e08c662e 48%,transparent);
+  opacity:0;transform:scale(.6);transition:opacity .5s,transform .7s var(--ease);
+}
+nav [aria-expanded=true]::before{opacity:1;transform:none}
+nav [aria-expanded=true]{color:#fff7ec}
+nav [aria-expanded=true] .give{transform:translateX(3.5px)}
+nav [aria-expanded=true] .play{transform:rotate(180deg)}
+
+@media (max-height:760px){
+  .word blockquote{font-size:29px;line-height:36px;min-height:72px}
+  .pair{margin-top:22px}.names{margin-top:12px}
+  nav{margin-top:8px}.row{min-height:54px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+  <canvas id="medium" aria-hidden="true"></canvas>
+  <canvas id="motes" aria-hidden="true"></canvas>
+
+  <div class="when"><span>Thursday evening</span><span>Home in 3 days</span></div>
+
+  <div class="pair">
+    <div class="disc" id="noa" role="img" aria-label="Noa">
+      <svg viewBox="0 0 72 72" aria-hidden="true">
+        <defs>
+          <radialGradient id="nb" cx=".3" cy=".2" r="1"><stop stop-color="#f6a88e"/><stop offset=".55" stop-color="#cb6462"/><stop offset="1" stop-color="#8c3042"/></radialGradient>
+          <linearGradient id="nf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d98370"/><stop offset="1" stop-color="#a94c50"/></linearGradient>
+          <filter id="s1" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.1"/></filter>
+        </defs>
+        <rect width="72" height="72" fill="url(#nb)"/>
+        <g filter="url(#s1)">
+          <path d="M36 11C21 11 17 24 18 37c.7 9-3 15-6 21h48c-3-6-6.700-12-6-21 1-13-3-26-18-26Z" fill="#7a2636"/>
+          <path d="M8 76c1-14 13-19 28-19s27 5 28 19Z" fill="#b5545a"/>
+          <path d="M31 45h10v12c-2 4-8 4-10 0Z" fill="#a34a4c"/>
+          <ellipse cx="36" cy="34" rx="11.500" ry="14.500" fill="url(#nf)"/>
+          <path d="M23 34c0-11 6-17 14-17 7 0 12 5 12.500 14C42 30 37 27 34 22c-2 5-6 9-11 12Z" fill="#7a2636"/>
+        </g>
+      </svg><b aria-hidden="true">N</b>
+    </div>
+    <div class="disc" id="elias" role="img" aria-label="Elias">
+      <svg viewBox="0 0 72 72" aria-hidden="true">
+        <defs>
+          <radialGradient id="eb" cx=".72" cy=".18" r="1"><stop stop-color="#f8c37d"/><stop offset=".5" stop-color="#cc7f49"/><stop offset="1" stop-color="#7d3b26"/></radialGradient>
+          <linearGradient id="ef" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#cb8453"/><stop offset="1" stop-color="#8f4a30"/></linearGradient>
+        </defs>
+        <rect width="72" height="72" fill="url(#eb)"/>
+        <g filter="url(#s1)">
+          <path d="M3 76c1-15 15-20 33-20s32 5 33 20Z" fill="#6b2c22"/>
+          <path d="M30 44h12v13c-3 4-9 4-12 0Z" fill="#8a452d"/>
+          <path d="M23.500 30c0-9 5-14 12.500-14s12.500 5 12.500 14c0 11-5 20-12.500 20S23.500 41 23.500 30Z" fill="url(#ef)"/>
+          <path d="M22 32c-2-13 4-21 15-21 10 0 15 8 13 21-2-5-3-8-6-10-6 2-13 1-17-1-3 3-4 6-5 11Z" fill="#552119"/>
+          <path d="M24 36c2 7 5 9 12 9s10-2 12-9c0 9-5 16-12 16s-12-7-12-16Z" fill="#6b2c1f" opacity=".7"/>
+        </g>
+      </svg><b aria-hidden="true">E</b>
+    </div>
+  </div>
+  <h1 class="names">Noa &amp; Elias</h1>
+  <p class="presence" id="presence" aria-live="polite">Elias is here now, from Porto</p>
+
+  <div class="mid">
+    <div class="view home" id="home">
+      <div class="word" id="word"><blockquote></blockquote><p></p></div>
+      <div class="strand" id="strand" role="group" aria-label="Today, between you">
+        <svg viewBox="0 0 342 48" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="th"><stop stop-color="#ffdcb8" stop-opacity="0"/><stop offset=".12" stop-color="#ffdcb8" stop-opacity=".6"/><stop offset=".88" stop-color="#ffdcb8" stop-opacity=".6"/><stop offset="1" stop-color="#ffdcb8" stop-opacity="0"/></linearGradient></defs>
+          <path d="M0 8Q171 52 342 8" fill="none" stroke="url(#th)" stroke-width="1.200" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <small>This morning</small><small>Now</small>
+      </div>
+      <button class="invite" id="invite">Tonight: a quick game?
+        <svg viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h18M14 1l5 5-5 5"/></svg>
+      </button>
+    </div>
+    <section class="view section" id="section" inert>
+      <header><h2 id="title"></h2>
+        <button class="close" id="close" aria-label="Close"><svg viewBox="0 0 15 15" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" aria-hidden="true"><path d="M1 1l13 13M14 1L1 14"/></svg></button>
+      </header>
+      <div id="rows"></div>
+    </section>
+  </div>
+
+  <button class="reach" id="reach"><span class="l">Reach out</span><span class="s">Elias’s phone will glow</span></button>
+
+  <nav aria-label="Main">
+    <button data-s="give" aria-expanded="false">
+      <svg viewBox="0 0 40 24" aria-hidden="true"><circle cx="8" cy="12" r="6"/><circle class="f m give" cx="19" cy="12" r="2.200"/><circle class="f" cx="32" cy="12" r="6.700"/></svg>Give</button>
+    <button data-s="share" aria-expanded="false">
+      <svg viewBox="0 0 40 24" aria-hidden="true"><path class="f" d="M20 5.755A8 8 0 0 1 20 18.245A8 8 0 0 1 20 5.755Z"/><circle cx="15" cy="12" r="8"/><circle cx="25" cy="12" r="8"/></svg>Share</button>
+    <button data-s="play" aria-expanded="false">
+      <svg viewBox="0 0 40 24" aria-hidden="true"><g class="m play"><circle cx="10" cy="12" r="4.500"/><circle class="f" cx="30" cy="12" r="5.200"/><path d="M13 4.500A10.500 10.500 0 0 1 27 4.500M27 19.500A10.500 10.500 0 0 1 13 19.500"/></g></svg>Play</button>
+  </nav>
+</main>
+
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const stage = $('stage'), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const rnd = (a,b) => a + Math.random()*(b-a);
+
+/* ───────── geometry shared by the light and the page ───────── */
+const G = {w:390,h:844,noa:{x:0,y:0},elias:{x:0,y:0},r:38,btn:{x:0,y:0,w:0,h:0}};
+function measure(){
+  const s = stage.getBoundingClientRect();
+  G.w = s.width; G.h = s.height;
+  for (const k of ['noa','elias']){
+    const b = $(k).getBoundingClientRect();
+    G[k].x = b.left-s.left+b.width/2; G[k].y = b.top-s.top+b.height/2; G.r = b.width/2;
+  }
+  const e = $('reach'), b = e.getBoundingClientRect();
+  G.btn = {x:b.left-s.left+b.width/2, y:b.top-s.top+b.height/2, w:e.offsetWidth/2, h:e.offsetHeight/2};
+}
+/* how brightly each source burns; events push it up, it settles back to 1 */
+const glow = {noa:1, elias:1, btn:1}, wave = {y:0, i:0};
+
+/* ───────── the medium ───────── */
+const mc = $('medium'), gl = mc.getContext('webgl',{alpha:false,antialias:false});
+let U = null;
+const SCALE = .8;
+if (gl){
+  const vs = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+  const fs = `
+  precision highp float;
+  uniform vec2 R; uniform float S,T; uniform vec2 A,B; uniform vec4 K; uniform vec3 E; uniform vec2 W;
+  float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+  float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);
+    return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+  float fbm(vec2 p){float v=0.,a=.53;for(int i=0;i<4;i++){v+=a*n2(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.3;a*=.47;}return v;}
+  float lamp(vec2 p,vec2 c){
+    float d=length(p-c);
+    float l=.31/(1.+pow(d/44.,2.))+.12*exp(-d/165.);
+    return l*mix(1.,.5,smoothstep(16.,84.,p.y-c.y));      /* hold back where the names sit */
+  }
+  vec3 ramp(float x){
+    vec3 c=mix(vec3(.098,.024,.043),vec3(.345,.098,.133),smoothstep(0.,.25,x));
+    c=mix(c,vec3(.640,.262,.232),smoothstep(.22,.52,x));
+    c=mix(c,vec3(.900,.600,.445),smoothstep(.48,.82,x));
+    return mix(c,vec3(1.,.890,.720),smoothstep(.80,1.2,x));
+  }
+  void main(){
+    vec2 p=vec2(gl_FragCoord.x/S,R.y-gl_FragCoord.y/S), q=p/390.;
+    float t=T*.032;
+    vec2 a=vec2(fbm(q*1.5+vec2(0.,t)),fbm(q*1.5+vec2(5.2,1.3-t)));
+    vec2 b=vec2(fbm(q*1.4+2.3*a+vec2(1.7+t,9.2)),fbm(q*1.4+2.3*a+vec2(8.3,2.8-t*1.3)));
+    float n=fbm(q*1.2+2.1*b);
+    float y=p.y/R.y;
+    float amb=mix(.215,.40,smoothstep(.04,.46,y))*mix(1.,.50,smoothstep(.62,1.,y));
+    amb*=1.-.30*pow(abs(p.x/R.x*2.-1.),2.6);
+    float body=.42+1.16*n;
+    float fold=pow(1.-abs(sin((n*2.1+b.x*1.5+q.y*.5)*3.14159)),2.6);
+    float x=amb*body+fold*.075*(1.-smoothstep(.5,1.,y));
+    x+=(lamp(p,A)*E.x+lamp(p,B)*E.y)*(.55+.9*n);
+    vec2 d=abs(p-K.xy)-vec2(K.z-K.w,0.); float s=max(length(max(d,0.))-K.w,0.);
+    x+=E.z*(.25*exp(-s/20.)+.115*exp(-s/95.))*(.7+.6*n);
+    float mx=mix(R.x*.5,B.x,smoothstep(K.y,B.y,p.y));
+    x+=W.y*.30*exp(-pow((p.y-W.x)/62.,2.))*exp(-pow((p.x-mx)/110.,2.))*(.5+n);
+    vec3 c=ramp(x);
+    c+=(h(gl_FragCoord.xy+fract(T)*61.)-.5)*.012;
+    gl_FragColor=vec4(c,1.);
+  }`;
+  const sh = (t,src) => {const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o;};
+  const pr = gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs)); gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));
+  gl.linkProgram(pr);
+  if (gl.getProgramParameter(pr,gl.LINK_STATUS)){
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr,'a');
+    gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+    U = {}; for (const k of 'RSTABKEW') U[k] = gl.getUniformLocation(pr,k);
+  }
+}
+if (!U) mc.style.display = 'none';
+function drawMedium(t){
+  if (!U) return;
+  const breath = 1 + .1*Math.sin(t*.9);
+  gl.uniform2f(U.R,G.w,G.h); gl.uniform1f(U.S,SCALE); gl.uniform1f(U.T,t+40);
+  gl.uniform2f(U.A,G.noa.x,G.noa.y); gl.uniform2f(U.B,G.elias.x,G.elias.y);
+  gl.uniform4f(U.K,G.btn.x,G.btn.y,G.btn.w,G.btn.h);
+  gl.uniform3f(U.E,glow.noa*(1+.06*Math.sin(t*.7)),glow.elias*(1+.06*Math.sin(t*.7+2)),glow.btn*breath);
+  gl.uniform2f(U.W,wave.y,wave.i);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+}
+
+/* ───────── the motes ───────── */
+const pc = $('motes'), cx = pc.getContext('2d');
+function sprite(rgb){
+  const c = document.createElement('canvas'); c.width = c.height = 96;
+  const g = c.getContext('2d'), r = g.createRadialGradient(48,48,0,48,48,48);
+  /* a small hot core, then light that falls away with distance */
+  [[0,'255,250,236',1],[.055,'255,244,222',.96],[.11,rgb,.56],[.2,rgb,.27],[.34,rgb,.12],[.56,rgb,.04],[.8,rgb,.01],[1,rgb,0]]
+    .forEach(([o,k,a]) => r.addColorStop(o,`rgba(${k},${a})`));
+  g.fillStyle = r; g.fillRect(0,0,96,96); return c;
+}
+const SPR = {noa:sprite('255,158,138'), elias:sprite('255,200,122')};
+const motes = [], flying = [], dust = [];
+const rate = {noa:6, elias:6}, debt = {noa:0, elias:0};
+
+function emit(who){
+  const a = (who==='noa' ? Math.PI : 0) + rnd(-1,1)*Math.PI*.72;
+  const dx = Math.cos(a), dy = Math.sin(a), sp = rnd(15,34), c = G[who], big = Math.random();
+  motes.push({who,x:c.x+dx*(G.r-2),y:c.y+dy*(G.r-2),vx:dx*sp,vy:dy*sp,age:0,life:rnd(6,12),
+    size:16+38*big*big, a:rnd(.6,1), seed:rnd(0,6.28)});
+}
+function stepMotes(dt,t){
+  for (const who of ['noa','elias']){
+    debt[who] += dt*rate[who]*(1+(glow[who]-1)*3.2);
+    while (debt[who] > 1){ debt[who]--; emit(who); }
+  }
+  for (let i=motes.length-1;i>=0;i--){
+    const m = motes[i]; m.age += dt;
+    if (m.age > m.life){ motes.splice(i,1); continue; }
+    const f = 1.7*(Math.sin(m.x*.014+t*.13+m.seed*.35)+Math.cos(m.y*.012-t*.1));
+    m.vx += Math.cos(f)*4.6*dt; m.vy += (Math.sin(f)*4.2-1.5)*dt;
+    const k = Math.exp(-.42*dt); m.vx *= k; m.vy *= k;
+    m.x += m.vx*dt; m.y += m.vy*dt;
+  }
+  for (let i=flying.length-1;i>=0;i--){
+    const m = flying[i]; m.age += dt; if (m.age > m.life) flying.splice(i,1);
+  }
+}
+function put(spr,x,y,s,a){ if (a>.004){ cx.globalAlpha = Math.min(a,1); cx.drawImage(spr,x-s/2,y-s/2,s,s); } }
+function drawMotes(t){
+  cx.clearRect(0,0,G.w,G.h); cx.globalCompositeOperation = 'lighter';
+  for (const d of dust)
+    put(SPR[d.who], ((d.x+t*d.v)%1+1)%1*G.w+14*Math.sin(t*.12+d.s), (((d.y-t*d.u)%1+1)%1)*(G.h+60)-30, d.size, d.a*(.7+.3*Math.sin(t*.35+d.s)));
+  for (const m of motes){
+    const p = m.age/m.life, below = Math.max(0,Math.min(1,(m.y-G[m.who].y-48)/30));
+    const e = Math.min(1,m.age/.45)*Math.pow(1-p,1.15)*(1-.5*below);
+    put(SPR[m.who],m.x,m.y,m.size*(1+.35*p),m.a*e*(.92+.08*Math.sin(t*1.1+m.seed)));
+  }
+  for (const m of flying){
+    if (m.age < 0) continue;
+    const p = m.age/m.life, e = p<.5 ? 4*p*p*p : 1-Math.pow(-2*p+2,3)/2, q = 1-e;
+    const x = q*q*m.x0+2*q*e*m.cx+e*e*m.x1, y = q*q*m.y0+2*q*e*m.cy+e*e*m.y1;
+    put(SPR[m.who],x,y,m.size,m.a*Math.min(1,p*7)*Math.min(1,(1-p)*8));
+  }
+  cx.globalAlpha = 1;
+}
+for (let i=0;i<20;i++) dust.push({who:i%2?'noa':'elias',x:Math.random(),y:.3+.7*Math.random(),v:rnd(-.003,.003),u:rnd(.002,.006),size:rnd(14,44),a:rnd(.2,.5),s:rnd(0,6)});
+
+function send(){ /* from the button up to Elias */
+  for (let i=0;i<54;i++){
+    const x0 = G.btn.x+rnd(-.86,.86)*G.btn.w, a = rnd(0,6.28);
+    flying.push({who:'noa',age:-rnd(0,.8),life:rnd(1.7,2.5),size:rnd(18,50),a:rnd(.55,1),
+      x0,y0:G.btn.y-G.btn.h+4, cx:G.btn.x+(x0-G.btn.x)*1.15+rnd(-30,30), cy:G.btn.y-rnd(210,330),
+      x1:G.elias.x+Math.cos(a)*G.r*.7, y1:G.elias.y+Math.sin(a)*G.r*.7});
+  }
+}
+function answer(){ /* over the top of the pair, from Elias back to Noa */
+  for (let i=0;i<30;i++)
+    flying.push({who:'elias',age:-rnd(0,.7),life:rnd(1.5,2.2),size:rnd(16,42),a:rnd(.6,1),
+      x0:G.elias.x+rnd(-8,26),y0:G.elias.y-G.r*.8, cx:(G.noa.x+G.elias.x)/2+rnd(-34,34), cy:G.noa.y-rnd(90,170),
+      x1:G.noa.x+rnd(-26,8),y1:G.noa.y-G.r*.6});
+}
+
+/* ───────── time ───────── */
+const tweens = [];
+function tween(o,k,to,dur,delay=0){ tweens.push({o,k,to,dur,wait:delay,t:0,from:null}); }
+function stepTweens(dt){
+  for (let i=tweens.length-1;i>=0;i--){
+    const w = tweens[i]; if ((w.wait-=dt) > 0) continue;
+    if (w.from===null) w.from = w.o[w.k];
+    w.t = Math.min(1,w.t+dt/w.dur);
+    const e = w.t*w.t*(3-2*w.t); w.o[w.k] = w.from+(w.to-w.from)*e;
+    if (w.t===1) tweens.splice(i,1);
+  }
+}
+let clock = 0, last = 0;
+function draw(){ drawMedium(clock); drawMotes(clock); }
+function resize(){
+  measure();
+  const d = Math.min(devicePixelRatio||1,2.5);
+  pc.width = Math.round(G.w*d); pc.height = Math.round(G.h*d); cx.setTransform(d,0,0,d,0,0);
+  mc.width = Math.round(G.w*SCALE); mc.height = Math.round(G.h*SCALE);
+  if (U) gl.viewport(0,0,mc.width,mc.height);
+  draw();
+}
+function warm(){ motes.length = 0; for (let i=0;i<360;i++){ clock += 1/30; stepMotes(1/30,clock); } }
+function frame(now){
+  const dt = Math.min(.05,(now-last)/1000||0); last = now; clock += dt;
+  stepTweens(dt); stepMotes(dt,clock); draw(); requestAnimationFrame(frame);
+}
+measure(); warm(); resize();
+addEventListener('resize',resize);
+if (document.fonts) document.fonts.ready.then(() => { const y = G.noa.y; measure(); if (Math.abs(y-G.noa.y)>2) warm(); draw(); });
+if (!still) requestAnimationFrame(frame);
+
+/* ───────── today, between you ───────── */
+const day = [
+  ['elias','07:12','Morning from Porto. Rain again.'],
+  ['noa','08:40','The cat is on your pillow.'],
+  ['elias','12:55','Found us an olive shop.'],
+  ['noa','15:20','Can’t focus. Your fault.'],
+  ['noa','18:04','Home. It’s too quiet.'],
+  ['elias','21:26','I lit the candle you packed.']
+];
+const strand = $('strand'), word = $('word'), lights = [];
+const by = m => (m[0]==='noa' ? 'You' : 'Elias')+', '+m[1];
+function swap(el,fn,ms=280){ el.classList.add('swap'); setTimeout(() => { fn(); el.classList.remove('swap'); },still?0:ms); }
+function setWord(m){ word.children[0].textContent = '“'+m[2]+'”'; word.children[1].textContent = by(m); }
+function show(i,quiet){
+  lights.forEach((l,j) => l.setAttribute('aria-pressed',j===i));
+  quiet ? setWord(day[i]) : swap(word,() => setWord(day[i]));
+}
+function place(){
+  lights.forEach((l,i) => {
+    const u = .06+.88*i/(lights.length-1), k = 2*u-1;
+    l.style.left = u*100+'%'; l.style.top = 8+22*(1-k*k)+'px';
+  });
+}
+function hang(m,isNew){
+  const b = document.createElement('button'), i = lights.length;
+  b.className = 'light '+m[0]+(isNew?' new':''); b.setAttribute('aria-label',by(m)+': '+m[2]);
+  b.onclick = () => show(i); lights.push(b); strand.append(b); place();
+  if (isNew) setTimeout(() => b.classList.remove('new'),60);
+}
+day.forEach(m => hang(m)); show(day.length-1,true);
+
+/* ───────── reach out ───────── */
+const btn = $('reach'), presence = $('presence'); let busy = false, answered = false;
+const say = s => swap(presence,() => { presence.textContent = s; });
+const label = (l,s) => swap(btn,() => { btn.children[0].textContent = l; btn.children[1].textContent = s; },200);
+function reach(what){
+  if (busy) return; busy = true;
+  btn.classList.add('sent'); setTimeout(() => btn.classList.remove('sent'),1150);
+  label('On its way',what||'A little of your light');
+  if (!still){
+    send();
+    tween(glow,'btn',2.1,.35); tween(glow,'btn',.55,1,.4); tween(glow,'btn',1,2.5,3.2);
+    wave.y = G.btn.y; tween(wave,'i',1,.5); tween(wave,'y',G.elias.y,2.1,.1); tween(wave,'i',0,.8,1.9);
+    tween(glow,'elias',2,.8,1.7); tween(glow,'elias',1,3.4,3);
+  }
+  setTimeout(() => { label('Elias felt it','Just now'); say('Your light is with Elias'); },2300);
+  setTimeout(() => {
+    if (!still){ answer(); tween(glow,'noa',2,.9,1.4); tween(glow,'noa',1,3.6,2.6); }
+    say('Elias reached back');
+    if (!answered){ answered = true; const m = ['elias','just now','I felt that. Stay a minute?']; day.push(m); hang(m,true); show(day.length-1); }
+  },5200);
+  setTimeout(() => { label('Reach out','Elias’s phone will glow'); busy = false; },8000);
+  setTimeout(() => { if (!busy) say('Elias is here now, from Porto'); },11500);
+}
+btn.onclick = () => { open(null); reach(); };
+
+/* ───────── give · share · play ───────── */
+const S = {
+  give:['Give Elias something small',[['A song for the walk back','3 min'],['Breakfast at the hotel','€12'],['A voice to fall asleep to','Record']]],
+  share:['Share a piece of tonight',[['A photo of right now','Camera'],['What you’re listening to','Live'],['One good thing from today','Write']]],
+  play:['Play something quick',[['Guess my answer','5 min'],['Draw each other','60 sec'],['Where were we?','3 photos']]]
+};
+const arrow = $('invite').querySelector('svg').outerHTML;
+const tabs = [...document.querySelectorAll('nav button')]; let current = null;
+function open(k){
+  const from = current; current = k;
+  tabs.forEach(b => b.setAttribute('aria-expanded',b.dataset.s===k));
+  $('home').inert = !!k; $('section').inert = !k;
+  if (!k || k===from) return;
+  $('title').textContent = S[k][0]; $('rows').textContent = '';
+  for (const [name,meta] of S[k][1]){
+    const r = document.createElement('button'); r.className = 'row';
+    r.innerHTML = `${name}<span>${meta}${arrow}</span>`;
+    r.onclick = () => { if (busy) return; open(null); reach(name); };
+    $('rows').append(r);
+  }
+}
+tabs.forEach(b => b.onclick = () => open(current===b.dataset.s ? null : b.dataset.s));
+$('invite').onclick = () => open('play');
+$('close').onclick = () => open(null);
+addEventListener('keydown',e => { if (e.key==='Escape') open(null); });
+})();
+</script>
+</body>
+</html>

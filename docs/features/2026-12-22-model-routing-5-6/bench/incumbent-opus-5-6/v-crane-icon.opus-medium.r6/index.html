@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zanshin app icon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --mist: #dde2e4;
+    --ink: #18202d;
+    --ink-soft: #4b5666;
+    --hero: min(512px, calc(100vw - 64px));
+    --dock-icon: 56px;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--mist);
+    color: var(--ink);
+    font: 400 16px/1.55 "Zen Kaku Gothic New", "Hiragino Sans", "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  svg { display: block; overflow: visible; }
+  .defs { position: absolute; width: 0; height: 0; }
+
+  /* ---------- presentation ---------- */
+  .sheet { width: 1136px; max-width: calc(100vw - 64px); margin: 0 auto; padding: 34px 0 72px; }
+  header { display: flex; align-items: baseline; gap: 28px; margin-bottom: 30px; }
+  h1 { font-size: 34px; line-height: 1.1; font-weight: 700; letter-spacing: -.02em; }
+  header p { color: var(--ink-soft); max-width: 60ch; text-wrap: pretty; }
+  .pair { display: grid; grid-template-columns: 512px 512px; justify-content: space-between; }
+  .hero { width: var(--hero); height: var(--hero); filter: drop-shadow(0 26px 30px rgba(24,32,45,.26)) drop-shadow(0 3px 4px rgba(24,32,45,.2)); }
+  .sizes { display: flex; align-items: flex-end; gap: 34px; margin-top: 44px; }
+  .sizes figure { flex: none; display: grid; gap: 14px; justify-items: start; }
+  .sizes figcaption { font-size: 14px; line-height: 1; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .name { margin-left: auto; width: 204px; align-self: flex-end; }
+  h2 { font-size: 18px; font-weight: 700; line-height: 1.3; }
+  .name p { font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
+  .fit { display: none; }
+
+  /* The light under the wing: slow as a resting breath */
+  .lamp { animation: breathe 7s ease-in-out infinite; }
+  @keyframes breathe { 0%, 100% { opacity: 1; } 50% { opacity: .62; } }
+
+  /* ---------- desktops ---------- */
+  .desks { display: grid; grid-template-columns: 1fr 1fr; }
+  .desk { position: relative; height: 620px; overflow: hidden; isolation: isolate; }
+  .wall { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+  .bar { display: flex; justify-content: space-between; align-items: center; padding: 0 18px; height: 32px; font-size: 13px; font-weight: 500; }
+  .day { color: #223040; } .day .bar { background: rgba(255,255,255,.42); }
+  .night { color: #dfe5ec; } .night .bar { background: rgba(8,12,19,.38); }
+
+  .win { width: min(500px, calc(100% - 40px)); margin: 76px auto 0; border-radius: 12px; overflow: hidden; background: #fbfbf9; box-shadow: 0 24px 50px -12px rgba(40,58,74,.4), 0 0 0 1px rgba(40,58,74,.12); }
+  .win-top { display: flex; align-items: center; gap: 11px; height: 46px; padding: 0 14px; background: #eef0ef; font-size: 14px; font-weight: 500; }
+  .win-top svg { flex: none; }
+  .win pre { padding: 18px 18px 22px; font: 13px/1.75 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: #2b3746; white-space: pre-wrap; }
+  .win pre i { font-style: normal; color: #667383; }
+  .caret { display: inline-block; width: 8px; height: 15px; vertical-align: -2px; background: #2b3746; animation: blink 1.2s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .note { display: flex; gap: 15px; width: min(400px, calc(100% - 40px)); margin: 20px 20px 0 auto; padding: 15px 17px 16px 15px; border-radius: 17px; background: rgba(43,54,71,.94); box-shadow: 0 18px 40px -10px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.08); font-size: 14px; line-height: 1.5; }
+  .note svg { flex: none; }
+  .note strong { display: flex; justify-content: space-between; font-weight: 700; }
+  .note time { font-weight: 400; color: #a9b4c2; }
+
+  .dock { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; align-items: center; gap: 13px; padding: 12px 14px 15px; border-radius: 23px; }
+  .day .dock { background: rgba(250,251,251,.62); box-shadow: 0 12px 30px -8px rgba(40,58,74,.34), inset 0 0 0 1px rgba(255,255,255,.65); }
+  .night .dock { background: rgba(36,45,60,.72); box-shadow: 0 12px 30px -6px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.12); }
+  @supports (backdrop-filter: blur(1px)) { .dock { backdrop-filter: blur(22px); } }
+  .app { position: relative; width: var(--dock-icon); height: var(--dock-icon); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+  .app > svg { width: 100%; height: 100%; }
+  .app::before { content: attr(data-name); position: absolute; bottom: calc(100% + 13px); left: 50%; transform: translate(-50%, 4px); padding: 4px 10px; border-radius: 7px; white-space: nowrap; font-size: 13px; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity .2s, transform .3s; }
+  .day .app::before { background: #fbfbf9; color: #223040; box-shadow: 0 3px 12px rgba(40,58,74,.25); }
+  .night .app::before { background: #2f3a4b; color: #edf1f5; box-shadow: 0 3px 12px rgba(0,0,0,.4); }
+  .app.on::after { content: ""; position: absolute; left: 50%; bottom: -9px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: currentColor; opacity: .75; }
+  .rule { width: 1px; height: 42px; background: currentColor; opacity: .2; }
+  @media (hover: hover) {
+    .app:hover { transform: translateY(-7px); }
+    .app:hover::before { opacity: 1; transform: translate(-50%, 0); }
+  }
+
+  @media (max-width: 1200px) {
+    .sheet { width: 512px; }
+    header { display: block; }
+    header p { margin-top: 10px; }
+    .pair { grid-template-columns: var(--hero); row-gap: 72px; }
+    .desks { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    :root { --dock-icon: 46px; }
+    .sheet { padding: 28px 0 60px; }
+    .sizes { gap: 30px; margin-top: 34px; flex-wrap: wrap; }
+    .name { order: -1; width: 100%; margin: 0; }
+    .fit { display: inline; }
+    .desk { height: 540px; }
+    .win { margin-top: 48px; }
+    .dock { gap: 11px; padding: 10px 12px 14px; border-radius: 20px; }
+    .wide { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lamp, .caret { animation: none; }
+    .app, .app::before { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- tile -->
+    <linearGradient id="g-tile" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="512">
+      <stop offset="0" stop-color="#1e2838"/><stop offset="1" stop-color="#131a26"/>
+    </linearGradient>
+    <linearGradient id="g-rim" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="512">
+      <stop offset="0" stop-color="#fff" stop-opacity=".17"/><stop offset=".35" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".03"/>
+    </linearGradient>
+
+    <!-- paper: each facet falls off gently toward the fold it meets -->
+    <linearGradient id="p-wing1" gradientUnits="userSpaceOnUse" x1="370" y1="80" x2="222" y2="312"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#f1efe9"/></linearGradient>
+    <linearGradient id="p-wing2" gradientUnits="userSpaceOnUse" x1="390" y1="70" x2="262" y2="314"><stop offset="0" stop-color="#eae9e6"/><stop offset="1" stop-color="#cfd2d5"/></linearGradient>
+    <linearGradient id="p-wing3" gradientUnits="userSpaceOnUse" x1="395" y1="70" x2="304" y2="312"><stop offset="0" stop-color="#c3c8ce"/><stop offset="1" stop-color="#98a2af"/></linearGradient>
+    <linearGradient id="p-far1" gradientUnits="userSpaceOnUse" x1="230" y1="70" x2="222" y2="296"><stop offset="0" stop-color="#bcc3cb"/><stop offset="1" stop-color="#8b96a5"/></linearGradient>
+    <linearGradient id="p-far2" gradientUnits="userSpaceOnUse" x1="236" y1="70" x2="262" y2="250"><stop offset="0" stop-color="#939eac"/><stop offset="1" stop-color="#616d7f"/></linearGradient>
+    <linearGradient id="p-neck1" gradientUnits="userSpaceOnUse" x1="104" y1="180" x2="250" y2="410"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#dcdddc"/></linearGradient>
+    <linearGradient id="p-neck2" gradientUnits="userSpaceOnUse" x1="120" y1="150" x2="226" y2="330"><stop offset="0" stop-color="#cdd1d5"/><stop offset="1" stop-color="#97a1ae"/></linearGradient>
+    <linearGradient id="p-tail1" gradientUnits="userSpaceOnUse" x1="484" y1="214" x2="300" y2="340"><stop offset="0" stop-color="#f8f6f1"/><stop offset="1" stop-color="#c3c8cd"/></linearGradient>
+    <linearGradient id="p-tail2" gradientUnits="userSpaceOnUse" x1="484" y1="214" x2="262" y2="416"><stop offset="0" stop-color="#a7b0bb"/><stop offset="1" stop-color="#778393"/></linearGradient>
+    <linearGradient id="p-body1" gradientUnits="userSpaceOnUse" x1="236" y1="314" x2="250" y2="412"><stop offset="0" stop-color="#ffdca8"/><stop offset=".45" stop-color="#e6dfd4"/><stop offset="1" stop-color="#d3d6d8"/></linearGradient>
+    <linearGradient id="p-body2" gradientUnits="userSpaceOnUse" x1="294" y1="312" x2="262" y2="412"><stop offset="0" stop-color="#e3b27a"/><stop offset=".45" stop-color="#ada9a6"/><stop offset="1" stop-color="#929ca9"/></linearGradient>
+
+    <clipPath id="c-far"><path d="M214 296C208 220 212 140 232 64C246 110 272 140 312 174L250 316Z"/></clipPath>
+    <clipPath id="c-tail"><path d="M484 214L312 292L286 372L258 420Z"/></clipPath>
+
+    <filter id="f-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="f-cast" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="13"/></filter>
+    <filter id="f-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".55 .8" numOctaves="2" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 .16  0 0 0 0 .2  0 0 0 0 .27  0 0 0 -1.6 .95" result="t"/>
+      <feComposite in="t" in2="SourceAlpha" operator="in"/>
+    </filter>
+
+    <!-- whole silhouette, for the cast shadow and paper grain -->
+    <path id="crane-shape" d="M122 146L36 222L106 205.300L258 420L484 214L342 278C378 214 394 140 400 58C350 92 316 126 292 157C266 132 246 110 232 64C212 140 208 220 214 296Z"/>
+
+    <!-- the crane, folded -->
+    <g id="crane">
+      <!-- far wing -->
+      <path fill="url(#p-far1)" d="M214 296C208 220 212 140 232 64C230 150 236 230 250 316Z"/>
+      <path fill="url(#p-far2)" d="M232 64C246 110 272 140 312 174L250 316C236 230 230 150 232 64Z"/>
+      <g clip-path="url(#c-far)"><path fill="#1b2534" opacity=".5" filter="url(#f-soft)" d="M196 306C204 228 256 144 384 50L420 320Z"/></g>
+      <!-- tail: one long clean point -->
+      <path fill="url(#p-tail1)" d="M484 214L312 292L286 372Z"/>
+      <path fill="url(#p-tail2)" d="M484 214L286 372L258 420Z"/>
+      <path fill="url(#p-tail1)" d="M312 292L250 300L258 420L286 372Z"/>
+      <g clip-path="url(#c-tail)"><path fill="#1b2534" opacity=".42" filter="url(#f-soft)" d="M250 270H346L334 322L262 424Z"/></g>
+      <!-- neck -->
+      <path fill="url(#p-neck2)" d="M122 146L214 296L250 318L258 420L112 176Z"/>
+      <path fill="url(#p-neck1)" d="M98 194L112 176L234 352L258 420Z"/>
+      <!-- head, folded down over the neck -->
+      <path fill="#aab3be" d="M36 222L114 177L106 205.300Z"/>
+      <path fill="#fffdf8" d="M122 146L36 222L114 177Z"/>
+      <!-- body -->
+      <path fill="url(#p-body1)" d="M206 312L264 312L258 420Z"/>
+      <path fill="url(#p-body2)" d="M263 312L322 308L258 420Z"/>
+      <!-- near wing -->
+      <path fill="url(#p-wing3)" d="M400 58C392 150 372 240 322 308L286 314C306 236 360 140 400 58Z"/>
+      <path fill="url(#p-wing2)" d="M400 58C360 140 306 236 288 316L242 316C250 230 330 120 400 58Z"/>
+      <path fill="url(#p-wing1)" d="M206 312C214 236 268 150 400 58C330 120 250 230 244 316Z"/>
+    </g>
+
+    <!-- optical masters: tile and crane -->
+    <g id="icon-l">
+      <rect width="512" height="512" rx="116" fill="url(#g-tile)"/>
+      <rect x="1.500" y="1.500" width="509" height="509" rx="114.500" fill="none" stroke="url(#g-rim)" stroke-width="3"/>
+      <g transform="translate(38.400 51.200) scale(.84)">
+        <use href="#crane-shape" transform="translate(10 30)" fill="#05080e" opacity=".6" filter="url(#f-cast)"/>
+        <use href="#crane"/>
+        <use href="#crane-shape" filter="url(#f-grain)" opacity=".3"/>
+        <g fill="none" stroke="#fff" stroke-linecap="round">
+          <path stroke-width="1.600" opacity=".75" d="M244 308C250 230 330 120 400 58"/>
+          <path stroke-width="1.400" opacity=".5" d="M289 308C306 236 360 140 400 58"/>
+          <path stroke-width="1.400" opacity=".4" d="M232 64C230 140 234 200 240 250"/>
+          <path stroke-width="1.400" opacity=".6" d="M484 214L300 361M112 176L234 352"/>
+        </g>
+        <path class="lamp" fill="#ffb14a" d="M208 311Q262 316 321 307.500Q266 334 208 311Z"/>
+        <path class="lamp" fill="#fff0cf" d="M226 314Q264 317 302 311.500Q264 323 226 314Z"/>
+      </g>
+    </g>
+
+    <g id="icon-m">
+      <rect width="512" height="512" rx="116" fill="url(#g-tile)"/>
+      <rect x="4" y="4" width="504" height="504" rx="112" fill="none" stroke="url(#g-rim)" stroke-width="8"/>
+      <g transform="translate(17.700 32) scale(.92)">
+        <use href="#crane"/>
+        <path fill="#ffb14a" d="M206 309L322 305Q268 346 206 309Z"/>
+      </g>
+    </g>
+
+    <!-- 24 px: redrawn on the pixel grid, fewer folds, sturdier neck and beak -->
+    <g id="icon-s">
+      <rect width="512" height="512" rx="116" fill="#19212f"/>
+      <g transform="scale(21.3333)">
+        <path fill="#8a95a4" d="M10.200 13.800C9.900 10 10 6.600 10.900 3.200C11.600 5.400 12.600 6.800 14.200 8L13 14Z"/>
+        <path fill="#d3d7da" d="M22 9.400L14.200 13L11.800 14L12.200 19.400Z"/>
+        <path fill="#f4f2ec" d="M6.700 6.300L10.700 12.900L12.200 19.400L5.400 9.200Z"/>
+        <path fill="#fffdf8" d="M6.800 6.200L2.100 10.700L6.300 9.900Z"/>
+        <path fill="#c9ced3" d="M9.600 14.200H14.800L12.200 19.400Z"/>
+        <path fill="#ffb14a" d="M9.700 14H14.900L14.200 15.400H10.300Z"/>
+        <path fill="#c0c6cd" d="M18.500 2.900C18.100 7 17.100 10.600 14.900 14.100H12.500C13.400 10 15.800 6.200 18.500 2.900Z"/>
+        <path fill="#fffdf8" d="M9.500 14.100C9.900 11 12.300 6.600 18.500 2.900C15.800 6.200 13.500 10 12.700 14.100Z"/>
+      </g>
+    </g>
+
+    <!-- terminal badge, one per master -->
+    <g id="badge-l">
+      <rect x="350" y="350" width="200" height="200" rx="56" fill="#131a26"/>
+      <rect x="362" y="362" width="176" height="176" rx="44" fill="#f3f1eb"/>
+      <path d="M538 406V494A44 44 0 0 1 494 538H406A44 44 0 0 1 374.900 525.100L525.100 374.900A44 44 0 0 1 538 406Z" fill="#dcdedf"/>
+      <g fill="none" stroke="#18202d" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"><path d="M403 416L437 450L403 484"/><path d="M454 487H497"/></g>
+    </g>
+    <g id="badge-m">
+      <rect x="326" y="326" width="224" height="224" rx="64" fill="#131a26"/>
+      <rect x="342" y="342" width="192" height="192" rx="48" fill="#f3f1eb"/>
+      <g fill="none" stroke="#18202d" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"><path d="M385 396L425 436L385 476"/><path d="M445 480H491"/></g>
+    </g>
+    <g id="badge-s" transform="scale(21.3333)">
+      <rect x="14.200" y="14.200" width="12" height="12" rx="3.600" fill="#19212f"/>
+      <rect x="15.100" y="15.100" width="10.200" height="10.200" rx="2.700" fill="#f7f5ef"/>
+      <g fill="none" stroke="#18202d" stroke-width="1.450" stroke-linecap="round" stroke-linejoin="round"><path d="M17.300 17.900L19.500 20.100L17.300 22.300"/><path d="M20.700 22.500H23.100"/></g>
+    </g>
+
+    <!-- dock neighbours -->
+    <g id="n-files"><rect width="48" height="48" rx="10.900" fill="#5b8fb0"/><path fill="#d9e8ee" d="M10 16a3 3 0 0 1 3-3h7l4 4h11a3 3 0 0 1 3 3v2H10z"/><path fill="#f4f8f8" d="M10 21h28v12a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3z"/></g>
+    <g id="n-web"><rect width="48" height="48" rx="10.900" fill="#eef1f0"/><circle cx="24" cy="24" r="16" fill="#3a6f8f"/><path fill="#f4f8f8" d="M33 15L26.500 26.500L21.500 21.500Z"/><path fill="#d5705a" d="M15 33L21.500 21.500L26.500 26.500Z"/></g>
+    <g id="n-mail"><rect width="48" height="48" rx="10.900" fill="#47758f"/><rect x="9" y="14" width="30" height="21" rx="3" fill="#f4f6f4"/><path d="M10.500 16L24 27L37.500 16" fill="none" stroke="#47758f" stroke-width="2.200" stroke-linejoin="round"/></g>
+    <g id="n-cal"><rect width="48" height="48" rx="10.900" fill="#f6f6f3"/><path d="M10.900 0h26.200A10.900 10.900 0 0 1 48 10.900V14H0v-3.100A10.900 10.900 0 0 1 10.900 0z" fill="#c4604e"/><text x="24" y="37" text-anchor="middle" font-family="Zen Kaku Gothic New, sans-serif" font-weight="500" font-size="22" fill="#26303c">22</text></g>
+    <g id="n-notes"><rect width="48" height="48" rx="10.900" fill="#e4c66f"/><rect x="11" y="9" width="26" height="30" rx="3" fill="#fbf8ec"/><path d="M16 17h16M16 23h16M16 29h10" stroke="#a88f4a" stroke-width="2.200" stroke-linecap="round"/></g>
+    <g id="n-music"><rect width="48" height="48" rx="10.900" fill="#7d5f86"/><path d="M19 33V15l15-3v18" fill="none" stroke="#f3edf4" stroke-width="3" stroke-linejoin="round"/><ellipse cx="15.500" cy="33" rx="4.500" ry="3.700" fill="#f3edf4"/><ellipse cx="30.500" cy="30" rx="4.500" ry="3.700" fill="#f3edf4"/></g>
+  </defs>
+</svg>
+
+<main>
+  <div class="sheet">
+    <header>
+      <h1>Zanshin</h1>
+      <p>A paper crane with a lamp left on under its wing. You have gone; it is still paying attention.</p>
+    </header>
+
+    <div class="pair">
+      <section>
+        <svg class="hero" viewBox="0 0 512 512" role="img" aria-label="Zanshin icon: a pale folded paper crane on a dark tile"><use href="#icon-l"/></svg>
+        <div class="sizes">
+          <figure><svg width="128" height="128" viewBox="0 0 512 512" role="img" aria-label="Zanshin icon at 128 pixels"><use href="#icon-l"/></svg><figcaption>128</figcaption></figure>
+          <figure><svg width="48" height="48" viewBox="0 0 512 512" role="img" aria-label="Zanshin icon at 48 pixels"><use href="#icon-m"/></svg><figcaption>48</figcaption></figure>
+          <figure><svg width="24" height="24" viewBox="0 0 512 512" role="img" aria-label="Zanshin icon at 24 pixels"><use href="#icon-s"/></svg><figcaption>24</figcaption></figure>
+          <div class="name"><h2>Zanshin</h2><p>The app. Above at 512 px<span class="fit">, scaled to fit this screen</span>.</p></div>
+        </div>
+      </section>
+      <section>
+        <svg class="hero" viewBox="0 0 512 512" role="img" aria-label="Zanshin Shell icon: the same crane with a terminal prompt badge at the bottom right"><use href="#icon-l"/><use href="#badge-l"/></svg>
+        <div class="sizes">
+          <figure><svg width="128" height="128" viewBox="0 0 512 512" role="img" aria-label="Zanshin Shell icon at 128 pixels"><use href="#icon-l"/><use href="#badge-l"/></svg><figcaption>128</figcaption></figure>
+          <figure><svg width="48" height="48" viewBox="0 0 512 512" role="img" aria-label="Zanshin Shell icon at 48 pixels"><use href="#icon-m"/><use href="#badge-m"/></svg><figcaption>48</figcaption></figure>
+          <figure><svg width="24" height="24" viewBox="0 0 512 512" role="img" aria-label="Zanshin Shell icon at 24 pixels"><use href="#icon-s"/><use href="#badge-s"/></svg><figcaption>24</figcaption></figure>
+          <div class="name"><h2>Zanshin Shell</h2><p>Opens a remote shell. Above at 512 px<span class="fit">, scaled to fit this screen</span>.</p></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="desks">
+    <section class="desk day" aria-label="Light desktop">
+      <svg class="wall" viewBox="0 0 720 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <rect width="720" height="620" fill="#cbdadd"/>
+        <path fill="#bacdd1" d="M0 330L170 236L330 322L520 196L720 306V620H0Z"/>
+        <path fill="#a9c0c4" d="M520 196L720 306V620H600Z"/>
+        <path fill="#9fb8bb" d="M0 430L240 350L460 440L720 372V620H0Z"/>
+        <path fill="#8eabae" d="M240 350L460 440L520 620H300Z"/>
+        <path fill="#83a1a3" d="M0 540L300 470L720 560V620H0Z"/>
+      </svg>
+      <div class="bar"><span>Zanshin Shell</span><span>Tue 22 Dec, 09:12</span></div>
+      <div class="win">
+        <div class="win-top"><svg width="24" height="24" viewBox="0 0 512 512" aria-hidden="true"><use href="#icon-s"/><use href="#badge-s"/></svg><span>studio-server</span></div>
+<pre><i>Connected. Last here yesterday, 18:40.</i>
+~/atelier $ zanshin status
+watching   3 projects
+finished   nightly backup, 02:14
+~/atelier $ <span class="caret"></span></pre>
+      </div>
+      <div class="dock">
+        <div class="app" data-name="Files"><svg viewBox="0 0 48 48"><use href="#n-files"/></svg></div>
+        <div class="app" data-name="Browser"><svg viewBox="0 0 48 48"><use href="#n-web"/></svg></div>
+        <div class="app wide" data-name="Mail"><svg viewBox="0 0 48 48"><use href="#n-mail"/></svg></div>
+        <div class="app on" data-name="Zanshin"><svg viewBox="0 0 512 512"><use href="#icon-m"/></svg></div>
+        <div class="app on" data-name="Zanshin Shell"><svg viewBox="0 0 512 512"><use href="#icon-m"/><use href="#badge-m"/></svg></div>
+        <div class="app" data-name="Calendar"><svg viewBox="0 0 48 48"><use href="#n-cal"/></svg></div>
+        <div class="app wide" data-name="Notes"><svg viewBox="0 0 48 48"><use href="#n-notes"/></svg></div>
+        <span class="rule wide"></span>
+        <div class="app wide" data-name="Music"><svg viewBox="0 0 48 48"><use href="#n-music"/></svg></div>
+      </div>
+    </section>
+
+    <section class="desk night" aria-label="Dark desktop">
+      <svg class="wall" viewBox="0 0 720 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <rect width="720" height="620" fill="#1d2a38"/>
+        <path fill="#192532" d="M0 330L170 236L330 322L520 196L720 306V620H0Z"/>
+        <path fill="#15202c" d="M520 196L720 306V620H600Z"/>
+        <path fill="#131d28" d="M0 430L240 350L460 440L720 372V620H0Z"/>
+        <path fill="#101923" d="M240 350L460 440L520 620H300Z"/>
+        <path fill="#0d151e" d="M0 540L300 470L720 560V620H0Z"/>
+      </svg>
+      <div class="bar"><span>Files</span><span>Tue 22 Dec, 23:47</span></div>
+      <div class="note">
+        <svg width="48" height="48" viewBox="0 0 512 512" aria-hidden="true"><use href="#icon-m"/></svg>
+        <div style="flex:1"><strong>Zanshin <time>23:46</time></strong>The photo archive finished sorting. Two duplicates are waiting for you; nothing else needs you tonight.</div>
+      </div>
+      <div class="dock">
+        <div class="app" data-name="Files"><svg viewBox="0 0 48 48"><use href="#n-files"/></svg></div>
+        <div class="app" data-name="Browser"><svg viewBox="0 0 48 48"><use href="#n-web"/></svg></div>
+        <div class="app wide" data-name="Mail"><svg viewBox="0 0 48 48"><use href="#n-mail"/></svg></div>
+        <div class="app on" data-name="Zanshin"><svg viewBox="0 0 512 512"><use href="#icon-m"/></svg></div>
+        <div class="app" data-name="Zanshin Shell"><svg viewBox="0 0 512 512"><use href="#icon-m"/><use href="#badge-m"/></svg></div>
+        <div class="app" data-name="Calendar"><svg viewBox="0 0 48 48"><use href="#n-cal"/></svg></div>
+        <div class="app wide" data-name="Notes"><svg viewBox="0 0 48 48"><use href="#n-notes"/></svg></div>
+        <span class="rule wide"></span>
+        <div class="app wide" data-name="Music"><svg viewBox="0 0 48 48"><use href="#n-music"/></svg></div>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>
