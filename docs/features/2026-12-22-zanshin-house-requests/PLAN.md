@@ -240,3 +240,4 @@ The dogfood (~45 min each) and integration are mine, not counted as agents.
 - **The upgrade report** says when the pin was set, moved or removed (compared with what the last stamp recorded).
 - **Size:** 6b grows from M to M+ — one more builder (the hook and the report), ~+3 agent-hours. R2 becomes 4 builders;
   the whole build ~28 agents, ~35 agent-hours. Told to the coordinator before R2 starts.
+- **Call 74 (coordinator, 2026-12-22):** approved — the project owns the Claude Code version (one line in `.bespunky/house.json`), the toolkit carries none; the extra builder approved (~28 agents, ~35 agent-hours). R2 after R1.
