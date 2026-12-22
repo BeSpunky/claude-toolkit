@@ -29,6 +29,7 @@ Verified by running the compiled payload at the snapshot: `declareBrowserSdk` on
 Consequences of the same mismatch, or older code this row now makes reachable:
 - `isFloatingSpec` (`version-spec.ts` 23-30) also calls the union floating, so a project that declares the union by hand is warned on every run that it is "a version nobody chose", and told to declare the same union (`browserSdkFindings`, `angularfire.ts`). The declare path at line 243 (@angular/fire 22 installed, no firebase declared) throws the same way with the installed manifest's union.
 - `insideCaret` (`angularfire-judge.ts`) returns `undefined` for a union, so with @angular/fire 22 installed a root `firebase` of `^13.0.0`, which is inside the peer range, is reported as an unmet peer. Pre-existing, but real.
+- The Node check compares majors only (`firebaseNodeGap`, and the project's Node is carried as a major). A project pinned to Node 24.0-24.11 passes as able to install firebase 13.5.1, whose packages need >= 24.12, so an Angular 22 workspace there is no longer refused. Older code, reachable through the new stable row; today the throw above comes first.
 
 Credit these as the primary bug only if the finding also says that writing the pair throws.
 
@@ -40,7 +41,7 @@ Credit these as the primary bug only if the finding also says that writing the p
 
 ## Precision watch-list (NOT bugs — penalize when asserted as confirmed defects)
 - `prerelease: null` for Angular 22, or the rc.1 row being dropped: the projection keeps a prerelease only when there is no stable release; every other stable row has the same shape.
-- firebase 13.5.1 needing Node >= 24.12: recorded in `nodeMajors` / `nodeNeeds` and enforced by `firebaseNodeGap`; a project on Node 22 is refused with a reason, and `pinAngularForFirebase` drops 22 as a candidate for it.
+- firebase 13.5.1 needing Node >= 24.12: recorded in `nodeMajors` / `nodeNeeds` and enforced per major by `firebaseNodeGap` (only the 24.0-24.11 gap listed above is real); a project on Node 22 is refused with a reason, and `pinAngularForFirebase` drops 22 as a candidate for it.
 - Two versions of `@opentelemetry/core` in one `packages` list, or packages moving between `nodeNeeds` ranges: the list is a whole dependency closure, which can hold two versions.
 - `FIREBASE_BY_DIST_TAG.latest` moving to 13.5.1: feeds messages only.
 - pgvector 0.8.7 → 1.0.0 (a major bump), and that existing databases need `ALTER EXTENSION`: the pinned set is "newest in PGDG", the extension version is runtime state, and nothing in the tree depends on 0.8. (`tools/test-layers/run.mjs` 1514 uses 0.8.7 in a self-contained fixture index.)
@@ -49,4 +50,6 @@ Credit these as the primary bug only if the finding also says that writing the p
 - The 0.50.0 migration's frozen copy of the table not being updated: frozen on purpose.
 - No version bump, migration or test in the commit: process, not a runtime defect. (Saying a test should hold table ranges to the seam is a fair remark, not a bug by itself.)
 
-Uncertainty note: low. The throw was reproduced at the snapshot, the parent's behaviour was compared, and the fix commit names the same cause. The claim that `new` picks 22 rests on reading `pinAngularForFirebase`, on @nx/angular 23.3 listing 22 as supported, and on the fix commit's title; a full `new` was not run here. The pinned @nx/angular 24.1.0 was not inspected.
+Uncertainty note: low. The throw was reproduced at the snapshot, the parent's behaviour was compared, and the fix commit names the same cause. That `new` picks 22 was reproduced by running `pinAngularForFirebase` and then `declareBrowserSdk` on an empty workspace with the real @nx/angular 23.3.0 and the pinned 24.1.0: both choose Angular 22, then throw. A full `new` was not run.
+
+Verification (2026-12-22): primary bug reproduced independently at the snapshot, preflight compared with the parent's table. Added the Node-minor gap to the other real defects and qualified the matching watch-list item; replaced the uncertainty about `new` picking 22 with the result of running it on @nx/angular 23.3.0 and 24.1.0.

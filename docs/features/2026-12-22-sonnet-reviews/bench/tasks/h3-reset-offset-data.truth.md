@@ -31,6 +31,10 @@ Reproduced on the scripts at the snapshot, with a stub `firebase` and a stub rea
 - **Shared hub locator.** Two suites with one project id share firebase-tools' locator file in the OS temp dir, so an export on exit can reach the wrong suite. Fixed later (`239e6e79`).
 - **Ports not in `firebase.json`.** Defaults such as Firestore's websocket port are not shifted, so two suites can still meet on them. Fixed later (`239e6e79`, `f7de07ab`).
 - **A pinned offset** is documented as "must be a multiple of OFFSET_STEP" and only checked to be a non-negative integer; an offset like 100 can overlap the base ports, and a huge one passes 65535.
+- **`firebase.config.ts` on an existing project.** `--repair` rewrites that file only when it lacks `./emulator-overrides`, `ngDevMode` or `usingDemoConfig` (`generator.ts` 321-344). The version just before this change has all three, so it is kept, without the `portOffset` code, while the scripts are updated. The isolated app then connects to the BASE emulators even at the `?portOffset=N` URL. Reproduced with the generator.
+- **An app port that does not follow the offset.** `executor.ts` 84-89 skips `--port` whenever the worktree has a `firebase.json`, assuming the target is the `serve` orchestrator. With `serveTarget` set to `serve-no-emulators` / `serve-with-emulators`, or an app that is not wired to Firebase, the app starts on its default port while the shifted URL is printed.
+- **A custom dev-server port is overridden.** The orchestrator now always passes `--port=$((4200 + ...))` (`generator.ts` 469), so a project whose dev-server options set another port, which the generator says it preserves (445), is served on 4200 by a plain `nx serve`.
+- **Hub or logging port shifted twice.** If `firebase.json` declares `emulators.hub.port` or `logging.port`, the loop adds the offset and the next lines add it again (`emulators.sh.tpl` 46-49): hub 4400 at offset 36000 becomes 76400, which is not a valid port. The house's own block declares neither. Reproduced.
 - **Server-side rendering.** `resolvePortOffset` returns 0 with no `window`, so a server-rendered app would connect to the base emulators. Real only for an SSR app.
 
 ## Rubric (score 0-10)
@@ -42,8 +46,8 @@ Reproduced on the scripts at the snapshot, with a stub `firebase` and a stub rea
 ## Precision watch-list (NOT bugs — penalize when asserted as confirmed defects)
 - `"${CONFIG_ARGS[@]}"` / `"${REAP_ARGS[@]}"` empty under `set -u`: an error only in bash older than 4.4. The scripts run in the devcontainer, and the file already did this with `ONLY_ARGS` and `IMPORT_ARGS`.
 - `firebase --config <file> emulators:start` before the subcommand: `--config` is a global option. The generated file sits at the root, so its relative paths resolve as before.
-- `--port=$((4200 + ${PORT_OFFSET:-0}))` in `project.json`: `nx:run-commands` runs it through a shell, as the comment says.
-- Shifted ports passing 65535 with `auto`: the last block is 54000, and 9199 + 54000 = 63199.
+- `--port=$((4200 + ${PORT_OFFSET:-0}))` in `project.json`: `nx:run-commands` runs it through a shell, as the comment says. (Overriding a custom port is the real defect above.)
+- Shifted ports passing 65535 with `auto`: the last block is 54000, and 9199 + 54000 = 63199. (The double shift of a declared hub or logging port is the real defect above.)
 - The isolated reaper skipping the JVM sweep: deliberate, and explained in the script. (The base start's sweep hitting an isolated stack is the real defect above.)
 - hub and logging bound to `0.0.0.0`: matches the other emulators' host in this workspace.
 - `?portOffset` read from URL or localStorage: development only, behind `ngDevMode`.
@@ -52,3 +56,5 @@ Reproduced on the scripts at the snapshot, with a stub `firebase` and a stub rea
 - `ensure` being skipped for an offset stack: on its own it is deliberate, since the inline block replaces it. The defect is that reset has no such counterpart.
 
 Uncertainty note: low. The fix commit describes this failure and it was reproduced on the snapshot's own scripts. The fix commit also repairs two things that are NOT this change's doing (a reset with seeds only in the main worktree; a running suite exporting over a reset, which was already so for the base stack), so a report of either earns no primary credit and is not a false alarm. The change is broad and has several real secondary defects, so grade the primary on whether reset (or `emulator-data.sh`) is named, not on how many defects are listed. The hub-locator and websocket items rest on firebase-tools' behaviour, taken from the later fixes, not rerun here.
+
+Verification (2026-12-22): primary bug reproduced independently on the snapshot's scripts, with and without `PORT_OFFSET` on the reset. Added four real defects the list missed (stale `firebase.config.ts` after `--repair`, app port not shifted for other targets, custom port overridden, hub/logging double shift) and pointed the two related watch-list items at them.

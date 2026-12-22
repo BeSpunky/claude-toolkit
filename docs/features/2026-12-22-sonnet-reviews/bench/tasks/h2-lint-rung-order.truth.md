@@ -25,6 +25,7 @@ Verified at the snapshot by running the compiled migrations: the fix's own fixtu
 ## Other real defects (do not count as false alarms)
 - `isLinted` (lines 70-81) counts inference only when the PROJECT has its own ESLint config. `@nx/eslint/plugin` also infers `lint` for a project governed by the root config, so such an app is treated as unlinted: it gets a second, explicit target, or a false "has no lint target" warning. Corrected in `4de9002b`.
 - `isLinted` ignores the plugin entry's `include` / `exclude`, so a project the plugin is told to skip can be read as linted and passed over. Corrected in `93799dfd`.
+- `ESLINT_CONFIGS` (line 27) misses names the plugin also infers from (`.eslintrc.js`, `.eslintrc`, and others), so an app with such a config of its own is treated as unlinted and gets a second config and an explicit target. Reproduced with `.eslintrc.js`.
 - The "lint added — the platform firewall now checks this app's imports" line is printed even where the workspace has no firewall (Angular without Firebase; only `firebase-emulators` writes one). Minor, a false message.
 
 ## Rubric (score 0-10)
@@ -47,3 +48,5 @@ Verified at the snapshot by running the compiled migrations: the fix's own fixtu
 - The generator case being skipped without `@nx/angular`: the harness's documented behaviour.
 
 Uncertainty note: low on the mechanism (reproduced, and the fix commit states it), moderate on weight. The affected shape is rare (projects generated between 2026-06-02 and 2026-06-25 that never got a composer), so a reviewer may rank it low; that is not an error. The bug is a silently skipped case, not a crash. That equal versions run in file order rests on Nx's `executeMigrations` sort; a reviewer may state it as an assumption without losing points. The "unreported" half holds only for an untagged app.
+
+Verification (2026-12-22): primary bug reproduced independently at the snapshot, also with @nx/angular 23.3.0 installed: in the shipped order the recomposed app ends with no lint; with `recompose` moved first, `lint-house-apps` really adds it. Added the `ESLINT_CONFIGS` omission to the other real defects.
