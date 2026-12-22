@@ -2,16 +2,15 @@
 // the one derivation behind both writers of a stated target: the `explicit-test-targets` conversion, and the project
 // the house creates where targets are stated (./stating-test-target).
 //
-// The plugin's own `createNodes` is called with its nx.json options over the files its include/exclude admit. Not the
-// project graph: the graph's targets already have `targetDefaults` and the project's own configuration merged into them,
+// The plugin's own `createNodes` is called with its nx.json options over the files its include/exclude admit, in a
+// process of its own (./plugin-process). Not the project graph: the graph's targets already have `targetDefaults` and the project's own configuration merged into them,
 // and writing those back would freeze every workspace default into every project file. What is stated is the plugin's
 // target (its inputs, outputs and env) under the project's own keys, merged by Nx's own `mergeTargetConfigurations` —
 // minus what a target default supplies, which keeps applying. The plugin's `metadata` (descriptions for Nx Console and
 // help) is not written: it changes nothing that runs.
-import { createRequire } from 'node:module';
-import { join } from 'node:path';
 import { type TargetConfiguration, type Tree, glob, readNxJson } from '@nx/devkit';
 import { pluginEntryMatches } from './globs';
+import { PluginLoadError, withWorkspacePlugin } from './plugin-process';
 import {
   type PluginEntry,
   type TargetOwner,
@@ -32,26 +31,30 @@ export interface Inferred {
   ci: Map<string, { tests: string; parts: number }>;
 }
 
-interface CreateNodesContext {
-  nxJsonConfiguration: unknown;
-  workspaceRoot: string;
-}
-type CreateNodes = [
-  string,
-  (files: string[], options: unknown, context: CreateNodesContext) => Promise<Array<[string, { projects?: Record<string, { targets?: Targets }> }]>>,
-];
-
-function loadPlugin(tree: Tree, name: string, who: string): CreateNodes {
-  let loaded: { createNodesV2?: CreateNodes; createNodes?: CreateNodes };
+/** What the plugin `name`, as installed, makes of the files of its pattern that `admits` lets through. */
+async function askPlugin(
+  tree: Tree,
+  name: string,
+  who: string,
+  find: (pattern: string) => string[],
+  admits: (file: string) => boolean,
+  options: Record<string, unknown>,
+  context: unknown,
+) {
+  let files: string[] = [];
   try {
-    const require = createRequire(join(tree.root, 'package.json'));
-    loaded = require(require.resolve(name, { paths: [tree.root] }));
+    return await withWorkspacePlugin(tree.root, name, (plugin) => {
+      files = find(plugin.pattern).filter(admits).sort();
+      return plugin.createNodes(files, { ...options }, context);
+    });
   } catch (error) {
-    throw new Error(`${who} Could not load ${name}, which nx.json registers: ${(error as Error).message}. Install the workspace's dependencies, then run this again.`);
+    const why = (error as Error).message;
+    throw new Error(
+      error instanceof PluginLoadError
+        ? `${who} Could not load ${name}, which nx.json registers: ${why}. Install the workspace's dependencies, then run this again.`
+        : `${who} ${name} could not read ${files.join(', ') || 'its files'}: ${why}. Nothing was changed.`,
+    );
   }
-  const createNodes = loaded.createNodesV2 ?? loaded.createNodes;
-  if (!createNodes) throw new Error(`${who} ${name} exports no createNodes, so what it infers cannot be read. Nothing was changed.`);
-  return createNodes;
 }
 
 /**
@@ -72,21 +75,10 @@ export async function inferredTests(
     const { options = {}, include, exclude } = typeof entry === 'string' ? {} : entry;
     const testName = (options[TEST_ONLY_PLUGINS[name].nameOption] as string | undefined) ?? 'test';
     const ciName = options.ciTargetName as string | undefined;
-    const [pattern, createNodes] = loadPlugin(tree, name, who);
-    const files = find(pattern).filter((file) => pluginEntryMatches(file, include, exclude)).sort();
-    let results: Awaited<ReturnType<CreateNodes[1]>>;
-    // From the workspace root, as Nx runs a plugin: @nx/vitest resolves the specs it splits against the working directory.
-    const cwd = process.cwd();
-    try {
-      if (files.length) process.chdir(tree.root);
-      results = await createNodes(files, { ...options }, context);
-    } catch (error) {
-      throw new Error(`${who} ${name} could not read ${files.join(', ') || 'its files'}: ${(error as Error).message}. Nothing was changed.`);
-    } finally {
-      process.chdir(cwd);
-    }
+    const results = await askPlugin(tree, name, who, find, (file) => pluginEntryMatches(file, include, exclude), options, context);
     for (const [, result] of results) {
-      for (const [root, { targets = {} }] of Object.entries(result.projects ?? {})) {
+      for (const [root, project] of Object.entries(result.projects ?? {})) {
+        const targets = (project.targets ?? {}) as Targets;
         const found: Inferred = roots.get(root) ?? { tests: {}, ci: new Map() };
         let parts = 0;
         for (const [targetName, target] of Object.entries(targets)) {

@@ -5,6 +5,7 @@
 // (an FsTree) holding a stand-in `@nx/vitest` shaped as the real one is (its `test` target, its `test-ci` parent and
 // per-file parts) — which runs anywhere. The case against the real plugin needs it installed.
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import Module, { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { REPO, requireFromRepo } from '../../test-support/payload.mjs';
@@ -53,6 +54,15 @@ exports.createNodesV2 = ['**/{vite,vitest}.config.{js,ts,mjs,mts,cjs,cts}', asyn
     }
     return [file, { projects: { [root]: { root, targets } } }];
   })];
+`;
+
+// A plugin that fails as Nx's `createNodesFromFiles` does: an aggregate whose own message names nothing.
+const FAILING_VITEST = `
+exports.createNodesV2 = ['**/{vite,vitest}.config.{js,ts,mjs,mts,cjs,cts}', async () => {
+  const error = new Error('Failed to create nodes');
+  error.errors = ["Cannot find package 'vite'\\nDid you mean", 'second', 'third'].map((message) => ['a config', new Error(message)]);
+  throw error;
+}];
 `;
 
 const plain = { name: 'plain', targets: { build: { executor: 'x:y' } } };
@@ -193,6 +203,71 @@ export default {
         t.equal(written(tree, 'nx.json').plugins.map((p) => p.plugin), ['@nx/eslint/plugin'], 'plugins');
         // The plugin's own target: its command, inputs, outputs and cache.
         t.equal(written(tree, 'packages/born/project.json').targets.test, inferredFor('packages/born'), 'test target');
+      },
+    },
+    {
+      name: 'a plugin that cannot read the new project: its registration is left in nx.json, and its own error is told',
+      setup: () => {
+        const tree = workspace();
+        tree.write('.bespunky/house.json', '{ "inferTargets": { "test": false } }\n');
+        const nx = JSON.parse(tree.read('nx.json', 'utf8'));
+        nx.plugins = [nx.plugins[0]];
+        tree.write('nx.json', `${JSON.stringify(nx, null, 2)}\n`);
+        writeFileSync(join(tree.root, 'node_modules/@nx/vitest/index.js'), FAILING_VITEST);
+        return tree;
+      },
+      once: 'a project is created once; the callback writes to disk',
+      run: (tree, ctx) => create(tree, ctx, 'packages/born', fakeCreate(tree)),
+      expect: (tree, t, ctx) => {
+        t.equal(written(tree, 'nx.json').plugins.map((p) => p.plugin), ['@nx/eslint/plugin', '@nx/vitest'], 'plugins');
+        t.equal(written(tree, 'packages/born/project.json').targets, undefined, 'a target was written');
+        const said = ctx.logs.join('\n');
+        for (const needle of ["Failed to create nodes (Cannot find package 'vite'; second; and 1 more)", 'LEFT in nx.json']) {
+          t.ok(said.includes(needle), `the warning misses ${needle}: ${said}`);
+        }
+      },
+    },
+    {
+      // What a first library of a runner met: Nx fetched the plugin into a temporary folder on NODE_PATH, this process
+      // resolved it there, and the install then put the real one in the workspace.
+      name: 'the plugin is asked as installed now, not as this process resolved it before the install',
+      setup: () => {
+        const tree = workspace();
+        tree.write('.bespunky/house.json', '{ "inferTargets": { "test": false } }\n');
+        const nx = JSON.parse(tree.read('nx.json', 'utf8'));
+        nx.plugins = [nx.plugins[0]];
+        tree.write('nx.json', `${JSON.stringify(nx, null, 2)}\n`);
+        rmSync(join(tree.root, 'node_modules'), { recursive: true });
+        return tree;
+      },
+      once: 'a project is created once; the callback writes to disk',
+      run: async (tree, ctx) => {
+        const fetched = onDisk({
+          'node_modules/@nx/vitest/package.json': { name: '@nx/vitest', main: 'index.js' },
+          'node_modules/@nx/vitest/index.js': FAILING_VITEST,
+        }).root;
+        const nodePath = process.env.NODE_PATH;
+        process.env.NODE_PATH = join(fetched, 'node_modules');
+        Module._initPaths();
+        try {
+          createRequire(join(tree.root, 'package.json')).resolve('@nx/vitest', { paths: [tree.root] });
+          await create(tree, ctx, 'packages/born', async () => {
+            await fakeCreate(tree)();
+            return () => {
+              tree.write('node_modules/@nx/vitest/package.json', JSON.stringify({ name: '@nx/vitest', main: 'index.js' }));
+              tree.write('node_modules/@nx/vitest/index.js', FAKE_VITEST);
+              flushChanges(tree.root, tree.listChanges());
+            };
+          });
+        } finally {
+          if (nodePath === undefined) delete process.env.NODE_PATH;
+          else process.env.NODE_PATH = nodePath;
+          Module._initPaths();
+        }
+      },
+      expect: (tree, t) => {
+        t.equal(written(tree, 'packages/born/project.json').targets?.test, inferredFor('packages/born'), 'test target');
+        t.equal(written(tree, 'nx.json').plugins.map((p) => p.plugin), ['@nx/eslint/plugin'], 'plugins');
       },
     },
     {
