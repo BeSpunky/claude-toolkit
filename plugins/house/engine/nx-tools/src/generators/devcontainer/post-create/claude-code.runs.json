@@ -1,0 +1,16 @@
+{
+  "programs": [
+    "curl",
+    "bash"
+  ],
+  "downloads": [
+    {
+      "url": "https://claude.ai/install.sh",
+      "pin": null,
+      "what": "The Claude Code installer, piped to bash, when ~/.local/bin/claude is absent. It downloads the newest Claude Code, which then updates itself."
+    }
+  ],
+  "reads": [
+    "~/.local/bin/claude"
+  ]
+}

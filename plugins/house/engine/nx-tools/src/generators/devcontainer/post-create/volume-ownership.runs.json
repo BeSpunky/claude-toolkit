@@ -1,0 +1,8 @@
+{
+  "programs": [
+    "stat",
+    "sudo",
+    "chown",
+    "chmod"
+  ]
+}

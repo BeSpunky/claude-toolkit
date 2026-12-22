@@ -1,0 +1,21 @@
+{
+  "programs": [
+    "grep",
+    "mktemp",
+    "git",
+    "mkdir",
+    "rm",
+    "cp",
+    "sleep"
+  ],
+  "downloads": [
+    {
+      "url": "https://github.com/angular/skills",
+      "pin": null,
+      "what": "Cloned at its latest commit, when package.json names @angular/core. Skills are copied into .claude/skills/; nothing in it is executed here."
+    }
+  ],
+  "reads": [
+    "package.json"
+  ]
+}

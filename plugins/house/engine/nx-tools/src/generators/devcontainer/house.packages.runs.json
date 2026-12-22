@@ -1,0 +1,67 @@
+{
+  "programs": [
+    "sed",
+    "tr",
+    "awk",
+    "cat",
+    "dpkg-query",
+    "grep",
+    "id",
+    "env",
+    "apt-get",
+    "sleep"
+  ],
+  "computed": {
+    "$as_root": "`sudo` when not root, otherwise nothing"
+  },
+  "reads": [
+    ".devcontainer/os-packages.txt"
+  ],
+  "when": {
+    "CODENAME": {
+      "reads": [
+        "/etc/os-release"
+      ]
+    },
+    "ARCHIVE_TOOLS": {
+      "programs": [
+        "uname",
+        "curl",
+        "sha256sum",
+        "rm"
+      ]
+    },
+    "ARCHIVES": {
+      "programs": [
+        "readlink",
+        "mktemp",
+        "mkdir",
+        "tar",
+        "mv",
+        "ln",
+        "rm"
+      ]
+    },
+    "BINARY_ARCHIVES": {
+      "programs": [
+        "cp",
+        "chmod"
+      ]
+    },
+    "DEB_ARCHIVES": {
+      "programs": [
+        "readlink",
+        "mktemp",
+        "mkdir",
+        "mv",
+        "dpkg-deb",
+        "tee",
+        "chmod",
+        "ln",
+        "rm",
+        "sed",
+        "tr"
+      ]
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "programs": [
+    "grep",
+    "node",
+    "claude"
+  ],
+  "reads": [
+    ".claude-plugin/marketplace.json",
+    "/etc/claude-code/managed-settings.json",
+    "$CLAUDE_CONFIG_DIR/settings.json"
+  ]
+}
