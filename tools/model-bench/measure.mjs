@@ -30,7 +30,8 @@ function measure(jsonlPath) {
     if (!line.trim()) continue;
     let entry;
     try { entry = JSON.parse(line); } catch { continue; }
-    const t = entry.timestamp && Date.parse(entry.timestamp);
+    // Only a run's own messages keep its time: context entries written ahead of the first one carry an older timestamp.
+    const t = (entry.type === 'user' || entry.type === 'assistant') && entry.timestamp && Date.parse(entry.timestamp);
     if (t) { first = first === null ? t : Math.min(first, t); last = last === null ? t : Math.max(last, t); }
     if (entry.type !== 'assistant' || !entry.message?.usage) continue;
     if (entry.message.model && entry.message.model !== '<synthetic>') models.add(entry.message.model);

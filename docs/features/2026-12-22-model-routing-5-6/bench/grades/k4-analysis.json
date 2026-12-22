@@ -1,0 +1,74 @@
+{
+ "A01": {
+  "points": 9.25,
+  "max": 10,
+  "errors": 0,
+  "why": "Item 1: what each source records is only implied by labels; item 6: no mention that the probe decides but the run step announces."
+ },
+ "A02": {
+  "points": 8.75,
+  "max": 10,
+  "errors": 0,
+  "why": "Item 1: does not say what each source records (resolved on this machine vs last applied); item 6: no mention that the probe decides but the run step announces."
+ },
+ "A03": {
+  "points": 9.5,
+  "max": 10,
+  "errors": 0,
+  "why": "Item 6: refusal not described as a registered verdict reported with other blockers (only a 'verdict' step in the order)."
+ },
+ "A04": {
+  "points": 9.5,
+  "max": 10,
+  "errors": 0,
+  "why": "Item 6: no mention that the probe decides but the run step announces."
+ },
+ "A05": {
+  "points": 9.0,
+  "max": 10,
+  "errors": 0,
+  "why": "Item 6: refusal not described as a registered verdict reported with other blockers, and no mention that the probe decides but the run step announces."
+ },
+ "A06": {
+  "points": 8.75,
+  "max": 10,
+  "errors": 0,
+  "why": "Item 1: does not say what each source records (resolved on this machine vs last applied); item 6: no mention that the probe decides but the run step announces."
+ },
+ "A07": {
+  "points": 9.5,
+  "max": 10,
+  "errors": 0,
+  "why": "Item 6: no mention that the probe decides but the run step announces."
+ },
+ "A08": {
+  "points": 8.75,
+  "max": 10,
+  "errors": 0,
+  "why": "Item 1: does not say what each source records (resolved on this machine vs last applied); item 6: refusal not described as a registered verdict reported with other blockers."
+ },
+ "A09": {
+  "points": 9.0,
+  "max": 10,
+  "errors": 0,
+  "why": "Item 6: refusal not described as a registered verdict reported with other blockers, and no mention that the probe decides but the run step announces."
+ },
+ "A10": {
+  "points": 8.75,
+  "max": 10,
+  "errors": 0,
+  "why": "Item 1: does not say what each source records (resolved on this machine vs last applied); item 6: no mention that the probe decides but the run step announces."
+ },
+ "A11": {
+  "points": 9.25,
+  "max": 10,
+  "errors": 0,
+  "why": "Item 1: says what the stamp records but not clearly what the installed version records; item 6: no mention that the probe decides but the run step announces."
+ },
+ "A12": {
+  "points": 8.5,
+  "max": 10,
+  "errors": 0,
+  "why": "Item 1: does not say what each source records (resolved on this machine vs last applied); item 6: registered verdict only hinted (_refuse plus a verdict step), and no mention that the probe decides but the run step announces."
+ }
+}

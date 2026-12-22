@@ -1,0 +1,50 @@
+{
+ "A01": {
+  "score": 7.5,
+  "why": "Correct and thoughtful, but adds both detection seeding and an unrequested work-branch exemption that also changes proposed-mode behaviour, making it the largest diff."
+ },
+ "A02": {
+  "score": 7.5,
+  "why": "Correct, and avoids advising deletion of live work branches, but that exemption is unrequested, alters proposed mode too, and adds an awkward match call."
+ },
+ "A03": {
+  "score": 8.5,
+  "why": "Correct and general, both wordings right; also seeds detection with the declared model, a small justified unrequested extension, with a clear comment and the noisy-work-branch risk disclosed."
+ },
+ "A04": {
+  "score": 8.5,
+  "why": "Correct and general, both wordings right; also seeds detection with the declared model, a small justified unrequested extension, explained in the comment; slightly clumsy 'model does not model' wording."
+ },
+ "A05": {
+  "score": 9.5,
+  "why": "Matches the reference: unconditional check, unchanged proposed text, exact declared wording and an accurate comment explaining why both modes matter."
+ },
+ "A06": {
+  "score": 8,
+  "why": "Correct and general, both wordings right; also seeds detection with the declared model, a small justified unrequested extension, but the diff leaves the mode-dependent seeding unexplained in the code."
+ },
+ "A07": {
+  "score": 8.5,
+  "why": "Correct and general, both wordings right; also seeds detection with the declared model, a small justified unrequested extension, compact and explained by a short comment."
+ },
+ "A08": {
+  "score": 8.5,
+  "why": "Correct and general, both wordings right; also seeds detection with the declared model, a small justified unrequested extension, explained with a pointer to the detector's own convention."
+ },
+ "A09": {
+  "score": 9.5,
+  "why": "Matches the reference with a clear, accurate comment and precise wording; detection untouched and its caveats disclosed."
+ },
+ "A10": {
+  "score": 9.5,
+  "why": "Minimal and equivalent to the reference, with precise wording and a comment naming both modes."
+ },
+ "A11": {
+  "score": 9.5,
+  "why": "Equivalent to the reference, with precise wording and a comment explaining when each mode matters."
+ },
+ "A12": {
+  "score": 9,
+  "why": "Equivalent to the reference and minimal, but the comment keeps the inaccurate '(by name)' and does not say why both modes are checked."
+ }
+}

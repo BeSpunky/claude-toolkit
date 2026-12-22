@@ -1,0 +1,86 @@
+{
+ "A01": {
+  "found": 1,
+  "real_extra": 0,
+  "false_pos": 0,
+  "score": 10,
+  "why": "Names line 82 and the local array shadowing suite(), states the TypeError, its conditions and the firebase-layer impact; no false positives."
+ },
+ "A02": {
+  "found": 1,
+  "real_extra": 0,
+  "false_pos": 0,
+  "score": 10,
+  "why": "Names line 82 and the local array shadowing suite(), states the TypeError, its conditions and the firebase-layer impact; no false positives."
+ },
+ "A03": {
+  "found": 1,
+  "real_extra": 1,
+  "false_pos": 0,
+  "score": 10,
+  "why": "Names line 82 and the local array shadowing suite(), states the TypeError, its conditions and the firebase-layer impact; the extra low-severity reaper-test finding (ports 4400/4500) is concrete, plausible and ranked second, but not verifiable from this folder."
+ },
+ "A04": {
+  "found": 1,
+  "real_extra": 0,
+  "false_pos": 0,
+  "score": 10,
+  "why": "Names line 82 and the local array shadowing suite(), states the TypeError, its conditions and the firebase-layer impact; no false positives."
+ },
+ "A05": {
+  "found": 1,
+  "real_extra": 1,
+  "false_pos": 0,
+  "score": 10,
+  "why": "Names line 82 and the local array shadowing suite(), states the TypeError, its conditions and the firebase-layer impact; the extra low-severity reaper-test finding (ports 4400/4500) is concrete, plausible and ranked second, but not verifiable from this folder."
+ },
+ "A06": {
+  "found": 1,
+  "real_extra": 0,
+  "false_pos": 0,
+  "score": 10,
+  "why": "Names line 82 and the local array shadowing suite(), states the TypeError, its conditions and the firebase-layer impact; no false positives."
+ },
+ "A07": {
+  "found": 1,
+  "real_extra": 0,
+  "false_pos": 0,
+  "score": 10,
+  "why": "Names line 82 and the local array shadowing suite(), states the TypeError, its conditions and the firebase-layer impact; no false positives."
+ },
+ "A08": {
+  "found": 1,
+  "real_extra": 0,
+  "false_pos": 0,
+  "score": 10,
+  "why": "Names line 82 and the local array shadowing suite(), states the TypeError, its conditions and the firebase-layer impact; no false positives."
+ },
+ "A09": {
+  "found": 1,
+  "real_extra": 0,
+  "false_pos": 0,
+  "score": 10,
+  "why": "Names line 82 and the local array shadowing suite(), states the TypeError, its conditions and the firebase-layer impact; no false positives."
+ },
+ "A10": {
+  "found": 1,
+  "real_extra": 0,
+  "false_pos": 0,
+  "score": 10,
+  "why": "Names line 82 and the local array shadowing suite(), states the TypeError, its conditions and the firebase-layer impact; no false positives."
+ },
+ "A11": {
+  "found": 1,
+  "real_extra": 0,
+  "false_pos": 0,
+  "score": 10,
+  "why": "Names line 82 and the local array shadowing suite(), states the TypeError, its conditions and the firebase-layer impact; no false positives."
+ },
+ "A12": {
+  "found": 1,
+  "real_extra": 0,
+  "false_pos": 0,
+  "score": 10,
+  "why": "Names line 82 and the local array shadowing suite(), states the TypeError, its conditions and the firebase-layer impact; no false positives."
+ }
+}

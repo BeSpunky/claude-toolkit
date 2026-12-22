@@ -24,3 +24,5 @@ Told that fresh Opus 5.5 mocks are impossible, the user answered: "New versus ol
 - D1, D2 and D3 done: 96 of 96, no retries, no failures. All 96 ran on `claude-opus-5-6` or `claude-sonnet-5-6` at the requested effort.
 - Contamination: no run reached a real repository or an answer key. The `git` flags are throwaway fixtures inside workspaces. 28 `temp` flags are helper scripts in the shared scratch folder; `k6-implement.opus-medium.r2` also deleted `scratchpad/tmp.*` there, which cost nothing.
 - 60 runs script-scored, 60 answers bundled blind. Graders G1–G5 (one per task; opus · medium, adversarial-verification kind) dispatched; each writes `grade/<task>/GRADES.json` in the scratch folder. Safe to re-run.
+
+- Graders G1–G5 done; grades in `bench/grades/`, results in `bench/RESULTS-code.md`. All code-test agents are accounted for. Open: DM (mocks), 6 of 21 done at the last check.

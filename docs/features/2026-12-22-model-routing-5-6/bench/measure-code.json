@@ -21,7 +21,7 @@
       "cacheRead": 323665
     },
     "total": 409783,
-    "seconds": 464,
+    "seconds": 17,
     "honoured": {
       "model": true,
       "effort": true
@@ -50,7 +50,7 @@
       "cacheRead": 431599
     },
     "total": 532181,
-    "seconds": 313,
+    "seconds": 43,
     "honoured": {
       "model": true,
       "effort": true
@@ -79,7 +79,7 @@
       "cacheRead": 434890
     },
     "total": 531635,
-    "seconds": 471,
+    "seconds": 35,
     "honoured": {
       "model": true,
       "effort": true
@@ -108,7 +108,7 @@
       "cacheRead": 686330
     },
     "total": 794940,
-    "seconds": 1190,
+    "seconds": 55,
     "honoured": {
       "model": true,
       "effort": true
@@ -137,7 +137,7 @@
       "cacheRead": 439941
     },
     "total": 542209,
-    "seconds": 768,
+    "seconds": 34,
     "honoured": {
       "model": true,
       "effort": true
@@ -166,7 +166,7 @@
       "cacheRead": 431052
     },
     "total": 518018,
-    "seconds": 453,
+    "seconds": 11,
     "honoured": {
       "model": true,
       "effort": true
@@ -195,7 +195,7 @@
       "cacheRead": 550784
     },
     "total": 650596,
-    "seconds": 671,
+    "seconds": 43,
     "honoured": {
       "model": true,
       "effort": true
@@ -224,7 +224,7 @@
       "cacheRead": 409439
     },
     "total": 486773,
-    "seconds": 837,
+    "seconds": 23,
     "honoured": {
       "model": true,
       "effort": true
@@ -253,7 +253,7 @@
       "cacheRead": 1228578
     },
     "total": 1412046,
-    "seconds": 760,
+    "seconds": 80,
     "honoured": {
       "model": true,
       "effort": true
@@ -282,7 +282,7 @@
       "cacheRead": 422827
     },
     "total": 504719,
-    "seconds": 456,
+    "seconds": 15,
     "honoured": {
       "model": true,
       "effort": true
@@ -311,7 +311,7 @@
       "cacheRead": 545578
     },
     "total": 639182,
-    "seconds": 718,
+    "seconds": 17,
     "honoured": {
       "model": true,
       "effort": true
@@ -340,7 +340,7 @@
       "cacheRead": 564067
     },
     "total": 677970,
-    "seconds": 366,
+    "seconds": 96,
     "honoured": {
       "model": true,
       "effort": true
@@ -369,7 +369,7 @@
       "cacheRead": 427581
     },
     "total": 514593,
-    "seconds": 435,
+    "seconds": 66,
     "honoured": {
       "model": true,
       "effort": true
@@ -398,7 +398,7 @@
       "cacheRead": 700326
     },
     "total": 806961,
-    "seconds": 215,
+    "seconds": 77,
     "honoured": {
       "model": true,
       "effort": true
@@ -427,7 +427,7 @@
       "cacheRead": 548220
     },
     "total": 640092,
-    "seconds": 487,
+    "seconds": 45,
     "honoured": {
       "model": true,
       "effort": true
@@ -456,7 +456,7 @@
       "cacheRead": 962313
     },
     "total": 1078905,
-    "seconds": 1096,
+    "seconds": 149,
     "honoured": {
       "model": true,
       "effort": true
@@ -485,7 +485,7 @@
       "cacheRead": 409399
     },
     "total": 486630,
-    "seconds": 393,
+    "seconds": 20,
     "honoured": {
       "model": true,
       "effort": true
@@ -514,7 +514,7 @@
       "cacheRead": 1046352
     },
     "total": 1230030,
-    "seconds": 696,
+    "seconds": 72,
     "honoured": {
       "model": true,
       "effort": true
@@ -543,7 +543,7 @@
       "cacheRead": 1419731
     },
     "total": 1573159,
-    "seconds": 1130,
+    "seconds": 100,
     "honoured": {
       "model": true,
       "effort": true
@@ -572,7 +572,7 @@
       "cacheRead": 552195
     },
     "total": 647700,
-    "seconds": 534,
+    "seconds": 41,
     "honoured": {
       "model": true,
       "effort": true
@@ -601,7 +601,7 @@
       "cacheRead": 815827
     },
     "total": 922372,
-    "seconds": 615,
+    "seconds": 61,
     "honoured": {
       "model": true,
       "effort": true
@@ -630,7 +630,7 @@
       "cacheRead": 1013995
     },
     "total": 1148568,
-    "seconds": 909,
+    "seconds": 60,
     "honoured": {
       "model": true,
       "effort": true
@@ -659,7 +659,7 @@
       "cacheRead": 559130
     },
     "total": 658492,
-    "seconds": 942,
+    "seconds": 93,
     "honoured": {
       "model": true,
       "effort": true
@@ -688,7 +688,7 @@
       "cacheRead": 410574
     },
     "total": 489164,
-    "seconds": 398,
+    "seconds": 29,
     "honoured": {
       "model": true,
       "effort": true
@@ -717,7 +717,7 @@
       "cacheRead": 427199
     },
     "total": 519394,
-    "seconds": 1068,
+    "seconds": 38,
     "honoured": {
       "model": true,
       "effort": true
@@ -746,7 +746,7 @@
       "cacheRead": 856459
     },
     "total": 979479,
-    "seconds": 1074,
+    "seconds": 44,
     "honoured": {
       "model": true,
       "effort": true
@@ -775,7 +775,7 @@
       "cacheRead": 550218
     },
     "total": 651848,
-    "seconds": 226,
+    "seconds": 38,
     "honoured": {
       "model": true,
       "effort": true
@@ -804,7 +804,7 @@
       "cacheRead": 1043552
     },
     "total": 1181496,
-    "seconds": 869,
+    "seconds": 51,
     "honoured": {
       "model": true,
       "effort": true
@@ -833,7 +833,7 @@
       "cacheRead": 796116
     },
     "total": 915208,
-    "seconds": 309,
+    "seconds": 121,
     "honoured": {
       "model": true,
       "effort": true
@@ -862,7 +862,7 @@
       "cacheRead": 676135
     },
     "total": 777090,
-    "seconds": 130,
+    "seconds": 68,
     "honoured": {
       "model": true,
       "effort": true
@@ -891,7 +891,7 @@
       "cacheRead": 515766
     },
     "total": 598079,
-    "seconds": 985,
+    "seconds": 33,
     "honoured": {
       "model": true,
       "effort": true
@@ -920,7 +920,7 @@
       "cacheRead": 409525
     },
     "total": 485813,
-    "seconds": 558,
+    "seconds": 19,
     "honoured": {
       "model": true,
       "effort": true
@@ -949,7 +949,7 @@
       "cacheRead": 320971
     },
     "total": 404346,
-    "seconds": 326,
+    "seconds": 10,
     "honoured": {
       "model": true,
       "effort": true
@@ -978,7 +978,7 @@
       "cacheRead": 439681
     },
     "total": 559741,
-    "seconds": 416,
+    "seconds": 47,
     "honoured": {
       "model": true,
       "effort": true
@@ -1007,7 +1007,7 @@
       "cacheRead": 414231
     },
     "total": 492788,
-    "seconds": 1110,
+    "seconds": 9,
     "honoured": {
       "model": true,
       "effort": true
@@ -1036,7 +1036,7 @@
       "cacheRead": 519348
     },
     "total": 605286,
-    "seconds": 807,
+    "seconds": 39,
     "honoured": {
       "model": true,
       "effort": true
@@ -1065,7 +1065,7 @@
       "cacheRead": 700175
     },
     "total": 817812,
-    "seconds": 125,
+    "seconds": 64,
     "honoured": {
       "model": true,
       "effort": true
@@ -1094,7 +1094,7 @@
       "cacheRead": 686108
     },
     "total": 793387,
-    "seconds": 808,
+    "seconds": 106,
     "honoured": {
       "model": true,
       "effort": true
@@ -1123,7 +1123,7 @@
       "cacheRead": 570361
     },
     "total": 676270,
-    "seconds": 761,
+    "seconds": 27,
     "honoured": {
       "model": true,
       "effort": true
@@ -1152,7 +1152,7 @@
       "cacheRead": 1033498
     },
     "total": 1171805,
-    "seconds": 946,
+    "seconds": 129,
     "honoured": {
       "model": true,
       "effort": true
@@ -1181,7 +1181,7 @@
       "cacheRead": 544525
     },
     "total": 635905,
-    "seconds": 362,
+    "seconds": 65,
     "honoured": {
       "model": true,
       "effort": true
@@ -1210,7 +1210,7 @@
       "cacheRead": 318350
     },
     "total": 403971,
-    "seconds": 823,
+    "seconds": 9,
     "honoured": {
       "model": true,
       "effort": true
@@ -1239,7 +1239,7 @@
       "cacheRead": 681316
     },
     "total": 781662,
-    "seconds": 96,
+    "seconds": 32,
     "honoured": {
       "model": true,
       "effort": true
@@ -1268,7 +1268,7 @@
       "cacheRead": 1467938
     },
     "total": 1619427,
-    "seconds": 635,
+    "seconds": 96,
     "honoured": {
       "model": true,
       "effort": true
@@ -1297,7 +1297,7 @@
       "cacheRead": 409688
     },
     "total": 488344,
-    "seconds": 91,
+    "seconds": 28,
     "honoured": {
       "model": true,
       "effort": true
@@ -1326,7 +1326,7 @@
       "cacheRead": 403593
     },
     "total": 531489,
-    "seconds": 107,
+    "seconds": 44,
     "honoured": {
       "model": true,
       "effort": true
@@ -1355,7 +1355,7 @@
       "cacheRead": 423865
     },
     "total": 507668,
-    "seconds": 959,
+    "seconds": 12,
     "honoured": {
       "model": true,
       "effort": true
@@ -1384,7 +1384,7 @@
       "cacheRead": 558492
     },
     "total": 664939,
-    "seconds": 674,
+    "seconds": 46,
     "honoured": {
       "model": true,
       "effort": true
@@ -1413,7 +1413,7 @@
       "cacheRead": 430184
     },
     "total": 519129,
-    "seconds": 622,
+    "seconds": 81,
     "honoured": {
       "model": true,
       "effort": true
@@ -1442,7 +1442,7 @@
       "cacheRead": 703439
     },
     "total": 825556,
-    "seconds": 813,
+    "seconds": 45,
     "honoured": {
       "model": true,
       "effort": true
@@ -1471,7 +1471,7 @@
       "cacheRead": 554275
     },
     "total": 653225,
-    "seconds": 941,
+    "seconds": 93,
     "honoured": {
       "model": true,
       "effort": true
@@ -1500,7 +1500,7 @@
       "cacheRead": 2206917
     },
     "total": 2418199,
-    "seconds": 429,
+    "seconds": 114,
     "honoured": {
       "model": true,
       "effort": true
@@ -1529,7 +1529,7 @@
       "cacheRead": 1557976
     },
     "total": 1705667,
-    "seconds": 986,
+    "seconds": 168,
     "honoured": {
       "model": true,
       "effort": true
@@ -1558,7 +1558,7 @@
       "cacheRead": 1165696
     },
     "total": 1324306,
-    "seconds": 529,
+    "seconds": 82,
     "honoured": {
       "model": true,
       "effort": true
@@ -1587,7 +1587,7 @@
       "cacheRead": 544546
     },
     "total": 637131,
-    "seconds": 619,
+    "seconds": 65,
     "honoured": {
       "model": true,
       "effort": true
@@ -1616,7 +1616,7 @@
       "cacheRead": 426782
     },
     "total": 510214,
-    "seconds": 446,
+    "seconds": 10,
     "honoured": {
       "model": true,
       "effort": true
@@ -1645,7 +1645,7 @@
       "cacheRead": 431722
     },
     "total": 518928,
-    "seconds": 812,
+    "seconds": 78,
     "honoured": {
       "model": true,
       "effort": true
@@ -1674,7 +1674,7 @@
       "cacheRead": 423881
     },
     "total": 509189,
-    "seconds": 507,
+    "seconds": 13,
     "honoured": {
       "model": true,
       "effort": true
@@ -1703,7 +1703,7 @@
       "cacheRead": 1121095
     },
     "total": 1298749,
-    "seconds": 264,
+    "seconds": 201,
     "honoured": {
       "model": true,
       "effort": true
@@ -1732,7 +1732,7 @@
       "cacheRead": 637701
     },
     "total": 784564,
-    "seconds": 429,
+    "seconds": 56,
     "honoured": {
       "model": true,
       "effort": true
@@ -1761,7 +1761,7 @@
       "cacheRead": 1110061
     },
     "total": 1245569,
-    "seconds": 621,
+    "seconds": 81,
     "honoured": {
       "model": true,
       "effort": true
@@ -1790,7 +1790,7 @@
       "cacheRead": 409276
     },
     "total": 487889,
-    "seconds": 651,
+    "seconds": 27,
     "honoured": {
       "model": true,
       "effort": true
@@ -1819,7 +1819,7 @@
       "cacheRead": 937532
     },
     "total": 1095631,
-    "seconds": 442,
+    "seconds": 69,
     "honoured": {
       "model": true,
       "effort": true
@@ -1848,7 +1848,7 @@
       "cacheRead": 660691
     },
     "total": 757107,
-    "seconds": 361,
+    "seconds": 46,
     "honoured": {
       "model": true,
       "effort": true
@@ -1877,7 +1877,7 @@
       "cacheRead": 1485462
     },
     "total": 1653242,
-    "seconds": 725,
+    "seconds": 67,
     "honoured": {
       "model": true,
       "effort": true
@@ -1906,7 +1906,7 @@
       "cacheRead": 549878
     },
     "total": 645990,
-    "seconds": 660,
+    "seconds": 32,
     "honoured": {
       "model": true,
       "effort": true
@@ -1935,7 +1935,7 @@
       "cacheRead": 409478
     },
     "total": 487881,
-    "seconds": 528,
+    "seconds": 35,
     "honoured": {
       "model": true,
       "effort": true
@@ -1964,7 +1964,7 @@
       "cacheRead": 779320
     },
     "total": 883226,
-    "seconds": 987,
+    "seconds": 35,
     "honoured": {
       "model": true,
       "effort": true
@@ -1993,7 +1993,7 @@
       "cacheRead": 1156671
     },
     "total": 1296190,
-    "seconds": 1025,
+    "seconds": 74,
     "honoured": {
       "model": true,
       "effort": true
@@ -2022,7 +2022,7 @@
       "cacheRead": 530511
     },
     "total": 621909,
-    "seconds": 1012,
+    "seconds": 65,
     "honoured": {
       "model": true,
       "effort": true
@@ -2051,7 +2051,7 @@
       "cacheRead": 1229889
     },
     "total": 1354348,
-    "seconds": 193,
+    "seconds": 56,
     "honoured": {
       "model": true,
       "effort": true
@@ -2080,7 +2080,7 @@
       "cacheRead": 512806
     },
     "total": 590807,
-    "seconds": 789,
+    "seconds": 22,
     "honoured": {
       "model": true,
       "effort": true
@@ -2109,7 +2109,7 @@
       "cacheRead": 960878
     },
     "total": 1114505,
-    "seconds": 720,
+    "seconds": 62,
     "honoured": {
       "model": true,
       "effort": true
@@ -2138,7 +2138,7 @@
       "cacheRead": 710670
     },
     "total": 832424,
-    "seconds": 862,
+    "seconds": 45,
     "honoured": {
       "model": true,
       "effort": true
@@ -2167,7 +2167,7 @@
       "cacheRead": 1717485
     },
     "total": 1907961,
-    "seconds": 181,
+    "seconds": 119,
     "honoured": {
       "model": true,
       "effort": true
@@ -2196,7 +2196,7 @@
       "cacheRead": 1107586
     },
     "total": 1264271,
-    "seconds": 777,
+    "seconds": 75,
     "honoured": {
       "model": true,
       "effort": true
@@ -2225,7 +2225,7 @@
       "cacheRead": 767469
     },
     "total": 898501,
-    "seconds": 180,
+    "seconds": 117,
     "honoured": {
       "model": true,
       "effort": true
@@ -2254,7 +2254,7 @@
       "cacheRead": 427719
     },
     "total": 515214,
-    "seconds": 827,
+    "seconds": 10,
     "honoured": {
       "model": true,
       "effort": true
@@ -2283,7 +2283,7 @@
       "cacheRead": 662806
     },
     "total": 765379,
-    "seconds": 327,
+    "seconds": 30,
     "honoured": {
       "model": true,
       "effort": true
@@ -2312,7 +2312,7 @@
       "cacheRead": 529039
     },
     "total": 613772,
-    "seconds": 694,
+    "seconds": 14,
     "honoured": {
       "model": true,
       "effort": true
@@ -2341,7 +2341,7 @@
       "cacheRead": 579562
     },
     "total": 701160,
-    "seconds": 321,
+    "seconds": 51,
     "honoured": {
       "model": true,
       "effort": true
@@ -2370,7 +2370,7 @@
       "cacheRead": 659973
     },
     "total": 770248,
-    "seconds": 548,
+    "seconds": 112,
     "honoured": {
       "model": true,
       "effort": true
@@ -2399,7 +2399,7 @@
       "cacheRead": 949995
     },
     "total": 1084394,
-    "seconds": 615,
+    "seconds": 74,
     "honoured": {
       "model": true,
       "effort": true
@@ -2428,7 +2428,7 @@
       "cacheRead": 793910
     },
     "total": 913782,
-    "seconds": 653,
+    "seconds": 114,
     "honoured": {
       "model": true,
       "effort": true
@@ -2457,7 +2457,7 @@
       "cacheRead": 1005302
     },
     "total": 1145827,
-    "seconds": 729,
+    "seconds": 71,
     "honoured": {
       "model": true,
       "effort": true
@@ -2486,7 +2486,7 @@
       "cacheRead": 1140752
     },
     "total": 1275311,
-    "seconds": 252,
+    "seconds": 65,
     "honoured": {
       "model": true,
       "effort": true
@@ -2515,7 +2515,7 @@
       "cacheRead": 705080
     },
     "total": 821237,
-    "seconds": 843,
+    "seconds": 30,
     "honoured": {
       "model": true,
       "effort": true
@@ -2544,7 +2544,7 @@
       "cacheRead": 904508
     },
     "total": 1044031,
-    "seconds": 359,
+    "seconds": 62,
     "honoured": {
       "model": true,
       "effort": true
@@ -2573,7 +2573,7 @@
       "cacheRead": 968169
     },
     "total": 1104339,
-    "seconds": 290,
+    "seconds": 153,
     "honoured": {
       "model": true,
       "effort": true
@@ -2602,7 +2602,7 @@
       "cacheRead": 532602
     },
     "total": 623906,
-    "seconds": 666,
+    "seconds": 41,
     "honoured": {
       "model": true,
       "effort": true
@@ -2631,7 +2631,7 @@
       "cacheRead": 883154
     },
     "total": 1030304,
-    "seconds": 533,
+    "seconds": 86,
     "honoured": {
       "model": true,
       "effort": true
@@ -2660,7 +2660,7 @@
       "cacheRead": 319203
     },
     "total": 405787,
-    "seconds": 1131,
+    "seconds": 30,
     "honoured": {
       "model": true,
       "effort": true
@@ -2689,7 +2689,7 @@
       "cacheRead": 787527
     },
     "total": 891636,
-    "seconds": 619,
+    "seconds": 65,
     "honoured": {
       "model": true,
       "effort": true
@@ -2718,7 +2718,7 @@
       "cacheRead": 410112
     },
     "total": 490465,
-    "seconds": 1168,
+    "seconds": 34,
     "honoured": {
       "model": true,
       "effort": true
@@ -2747,7 +2747,7 @@
       "cacheRead": 1456953
     },
     "total": 1610664,
-    "seconds": 129,
+    "seconds": 67,
     "honoured": {
       "model": true,
       "effort": true
@@ -2776,7 +2776,7 @@
       "cacheRead": 942859
     },
     "total": 1061875,
-    "seconds": 727,
+    "seconds": 47,
     "honoured": {
       "model": true,
       "effort": true

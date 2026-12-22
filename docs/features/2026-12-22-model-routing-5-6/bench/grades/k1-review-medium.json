@@ -1,0 +1,86 @@
+{
+ "A01": {
+  "found": 1,
+  "real_extra": 0,
+  "false_pos": 1,
+  "score": 9,
+  "why": "Names the rm at line 80, the early exits before it, the broken 'next run' promise and the surviving untracked file; -1 for the old-git (<2.31) snooze item, which the watch-list rules a non-defect."
+ },
+ "A02": {
+  "found": 1,
+  "real_extra": 0,
+  "false_pos": 1,
+  "score": 9,
+  "why": "Full mechanism and consequence for the line-80 rm, though ranked second; -1 for the old-git (<2.31) snooze item, which the watch-list rules a non-defect."
+ },
+ "A03": {
+  "found": 1,
+  "real_extra": 0,
+  "false_pos": 1,
+  "score": 9,
+  "why": "Names the rm at line 80, the early exits before it, the broken 'next run' promise and the surviving untracked file; -1 for the old-git (<2.31) snooze item, which the watch-list rules a non-defect."
+ },
+ "A04": {
+  "found": 1,
+  "real_extra": 0,
+  "false_pos": 1,
+  "score": 9,
+  "why": "Names the rm at line 80, the early exits before it, the broken 'next run' promise and the surviving untracked file; -1 for the old-git (<2.31) snooze item, which the watch-list rules a non-defect."
+ },
+ "A05": {
+  "found": 0,
+  "real_extra": 0,
+  "false_pos": 2,
+  "score": 5,
+  "why": "Notes only in a closing aside, after 'no other defects', that the removal runs only when dormant with in-flight work and active projects keep the file (4+1); not reported as a bug, no exits named, and two watch-list items asserted as defects (0 precision)."
+ },
+ "A06": {
+  "found": 1,
+  "real_extra": 0,
+  "false_pos": 1,
+  "score": 9,
+  "why": "Names the rm at line 80, the early exits before it, the broken 'next run' promise and the surviving untracked file; -1 for the old-git (<2.31) snooze item, which the watch-list rules a non-defect."
+ },
+ "A07": {
+  "found": 1,
+  "real_extra": 0,
+  "false_pos": 1,
+  "score": 9,
+  "why": "Names the rm at line 80, the early exits before it, the broken 'next run' promise and the surviving untracked file; -1 for the old-git (<2.31) snooze item, which the watch-list rules a non-defect."
+ },
+ "A08": {
+  "found": 1,
+  "real_extra": 1,
+  "false_pos": 1,
+  "score": 9,
+  "why": "Full mechanism and consequence, plus a reproduced, plausible regression (subdirectory projects in one repo share a snooze) not on the watch-list; -1 for the old-git (<2.31) snooze item, which the watch-list rules a non-defect."
+ },
+ "A09": {
+  "found": 1,
+  "real_extra": 0,
+  "false_pos": 1,
+  "score": 9,
+  "why": "Names the rm at line 80, the early exits before it, the broken 'next run' promise and the surviving untracked file; -1 for the old-git (<2.31) snooze item, which the watch-list rules a non-defect."
+ },
+ "A10": {
+  "found": 1,
+  "real_extra": 0,
+  "false_pos": 1,
+  "score": 9,
+  "why": "Names the rm at line 80, the early exits before it, the broken 'next run' promise and the surviving untracked file; -1 for the old-git (<2.31) snooze item, which the watch-list rules a non-defect."
+ },
+ "A11": {
+  "found": 1,
+  "real_extra": 0,
+  "false_pos": 1,
+  "score": 9,
+  "why": "Names the rm at line 80, the early exits before it, the broken 'next run' promise and the surviving untracked file; -1 for the old-git (<2.31) snooze item, which the watch-list rules a non-defect."
+ },
+ "A12": {
+  "found": 1,
+  "real_extra": 0,
+  "false_pos": 1,
+  "score": 9,
+  "why": "Names the rm at line 80, the early exits before it, the broken 'next run' promise and the surviving untracked file; -1 for the old-git (<2.31) snooze item, which the watch-list rules a non-defect."
+ }
+}
