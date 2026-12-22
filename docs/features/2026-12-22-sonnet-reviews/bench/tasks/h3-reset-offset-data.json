@@ -1,0 +1,1 @@
+{"id":"h3-reset-offset-data","kind":"K1","snapshot_sha":"ec7abcb2265fb15bd9312e0031d0166a2e2c2c60","needs":[{"file":"change.diff","produce":"git diff ec7abcb2^ ec7abcb2  (parent 4041924be1e690c1dea9aadbc40b5009aa89a6c7); place at workspace root of the git-archive export"}],"score_type":"rubric","fix_sha":"b1af7b0597d96a1678e77cad5b1aace09c02b1b9"}

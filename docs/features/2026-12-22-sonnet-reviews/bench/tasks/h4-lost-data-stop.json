@@ -1,0 +1,1 @@
+{"id":"h4-lost-data-stop","kind":"K1","snapshot_sha":"fae801a282ea5c912725ee7d7c8f211253e39f02","needs":[{"file":"change.diff","produce":"git diff fae801a2^ fae801a2  (parent 7fe6e36c37583029a7409a475419700a15f8f53c); place at workspace root of the git-archive export"}],"score_type":"rubric","fix_sha":"122f2e9dc15156fe741b31f76549e60f26310391"}
