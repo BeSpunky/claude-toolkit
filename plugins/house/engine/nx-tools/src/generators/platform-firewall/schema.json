@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "$id": "BeSpunkyPlatformFirewall",
+  "title": "Give the workspace the platform firewall",
+  "description": "Writes the platform firewall (module-boundary lint rules and `platform:` tags) into the root ESLint config. The Nx floor's step: every project with a code checker gets it. A silent no-op without a root eslint.config.mjs.",
+  "type": "object",
+  "properties": {}
+}
