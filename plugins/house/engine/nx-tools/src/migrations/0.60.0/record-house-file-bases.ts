@@ -2,7 +2,7 @@
 //
 // WHY. Since 0.56.0 a shared file (the design system's barrel and STRUCTURE.md, an Angular app's worktree-tab-label.ts)
 // with no house region was wholly the project's: no house change ever reached it again. From 0.60.0 such a file merges
-// three ways against `.bespunky/house-files/<path>` (generators/_utils/house-file) — and a merge needs a base: what the
+// three ways against `.bespunky/house-files/<path>.base` (generators/_utils/house-file) — and a merge needs a base: what the
 // house last wrote there. A project already in that state has none recorded, so this rung records it once: of every
 // shape the house shipped at that path (0.56.0's frozen catalogue of stock revisions, and the region shapes 0.56.0
 // wrote, ../0.56.0/house-regions), filled with this workspace's values, the one the file is closest to — recorded in

@@ -6,7 +6,7 @@
 // Now it merges three ways, the text half of what ./house-targets does for targets:
 //
 //   base    what the house last wrote, IN ITS REGION SHAPE (markers included), one plain file per shared file:
-//           `.bespunky/house-files/<workspace-relative path>`, committed beside the project
+//           `.bespunky/house-files/<workspace-relative path>.base`, committed beside the project
 //   theirs  the file on disk
 //   ours    that base with the body of each house region replaced by today's render of it
 //
@@ -16,7 +16,8 @@
 //
 // A clean merge is written, with the region markers put back when the house's part survives whole and exactly once (so
 // the next upgrade is a plain region rewrite again). A conflict leaves the file exactly as it is — never a conflict
-// marker in a project's file — and keeps the house's side beside the base, as `<base>.pending`. That file is also the
+// marker in a project's file — and keeps the house's side beside the base, as `<path>.pending`. Neither suffix is code to
+// any tool: no linter or compiler glob reaches them, and no formatter has a parser for them. That file is also the
 // acknowledgement: the conflict is put on the upgrade's attention list once per new house version, not on every run,
 // and HOUSE.md lists every file that has one (behindHouseFiles), so nothing goes silent. The base moves whenever the
 // house's version is applied (seeded, region rewritten, or merged), and stays put on a conflict. A regionless file
@@ -41,9 +42,9 @@ import { reportToUpgrade } from './upgrade-report';
 export const HOUSE_FILES_DIR = '.bespunky/house-files';
 
 /** Where the house's last version of the shared file `path` is recorded. */
-export const houseFileBase = (path: string): string => `${HOUSE_FILES_DIR}/${path}`;
+export const houseFileBase = (path: string): string => `${HOUSE_FILES_DIR}/${path}.base`;
 /** Where the house's side waits while `path` could not take it. */
-export const houseFilePending = (path: string): string => `${houseFileBase(path)}.pending`;
+export const houseFilePending = (path: string): string => `${HOUSE_FILES_DIR}/${path}.pending`;
 
 const inLf = (text: string): string => text.replace(/\r\n/g, '\n');
 
@@ -131,7 +132,12 @@ async function mergeHouseFile(tree: Tree, path: string, base: string, rendered: 
   };
   const best = pairs.reduce((a, b) => (distance(b.base) < distance(a.base) ? b : a));
 
-  const merged = merge3(toLines(withoutMarkers(best.base, names)), toLines(withoutMarkers(best.ours, names)), theirs);
+  // A region the file still holds as one block is simply swapped, whatever the project wrote against its edges (an
+  // export appended right after it); only a region it edited inside needs the three-way merge.
+  const spliced = spliceRegions(best.base, best.ours, theirs, known);
+  const merged = spliced
+    ? { lines: spliced, conflicts: [] }
+    : merge3(toLines(withoutMarkers(best.base, names)), toLines(withoutMarkers(best.ours, names)), theirs);
   if (merged.conflicts.length) return refused(tree, path, house, describe(merged.conflicts));
   const twice = newDuplicateExports(path, merged.lines, theirs);
   if (twice.length) return refused(tree, path, house, `merged, it would export ${quoted(twice)} twice (yours and the house's)`);
@@ -223,6 +229,35 @@ function withoutMarkers(text: string, names: readonly string[]): string {
   return lines.filter((line) => !names.some((name) => markerLine(line, name, 'start') || markerLine(line, name, 'end'))).join('\n');
 }
 
+/** The lines between `name`'s markers in `text`, and where they sit — or null. */
+function regionBody(text: string, name: string): { from: number; to: number; lines: string[] } | null {
+  const lines = toLines(text);
+  const start = lines.findIndex((line) => markerLine(line, name, 'start'));
+  const end = lines.findIndex((line, i) => i > start && markerLine(line, name, 'end'));
+  return start < 0 || end < 0 ? null : { from: start, to: end, lines: lines.slice(start + 1, end) };
+}
+
+/** Every index `block` starts at in `lines`. */
+const occurrences = (lines: readonly string[], block: readonly string[]): number[] =>
+  lines.flatMap((_, i) => (block.every((line, j) => lines[i + j] === line) ? [i] : []));
+
+/**
+ * `theirs` with each region the house changed swapped for its new body — or null where one of them is not there as one
+ * block exactly once.
+ */
+function spliceRegions(base: string, ours: string, theirs: readonly string[], names: readonly string[]): string[] | null {
+  let lines = [...theirs];
+  for (const name of names) {
+    const was = regionBody(base, name)!.lines;
+    const now = regionBody(ours, name)!.lines;
+    if (was.length === now.length && was.every((line, i) => line === now[i])) continue;
+    const at = was.length ? occurrences(lines, was) : [];
+    if (at.length !== 1) return null;
+    lines = [...lines.slice(0, at[0]), ...now, ...lines.slice(at[0] + was.length)];
+  }
+  return lines;
+}
+
 /**
  * `merged` with each region's marker lines put back where the house's part sits unambiguously: every line between
  * `ours`'s markers, unchanged, as one block found exactly once. Anything else is left unmarked.
@@ -231,14 +266,11 @@ function withMarkers(merged: readonly string[], ours: string, names: readonly st
   const house = toLines(ours);
   let lines = [...merged];
   for (const name of names) {
-    const start = house.findIndex((line) => markerLine(line, name, 'start'));
-    const end = house.findIndex((line, i) => i > start && markerLine(line, name, 'end'));
-    if (start < 0 || end < 0) continue;
-    const block = house.slice(start + 1, end);
-    if (block.length === 0) continue;
-    const at = lines.flatMap((_, i) => (block.every((line, j) => lines[i + j] === line) ? [i] : []));
+    const region = regionBody(ours, name);
+    if (!region || region.lines.length === 0) continue;
+    const at = occurrences(lines, region.lines);
     if (at.length !== 1) continue;
-    lines = [...lines.slice(0, at[0]), house[start], ...block, house[end], ...lines.slice(at[0] + block.length)];
+    lines = [...lines.slice(0, at[0]), house[region.from], ...region.lines, house[region.to], ...lines.slice(at[0] + region.lines.length)];
   }
   return lines;
 }

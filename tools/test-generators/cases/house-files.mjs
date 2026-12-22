@@ -1,4 +1,4 @@
-// A SHARED FILE WITHOUT ITS HOUSE REGION — merged three ways against what the house last wrote (.bespunky/house-files/<path>).
+// A SHARED FILE WITHOUT ITS HOUSE REGION — merged three ways against what the house last wrote (.bespunky/house-files/<path>.base).
 //
 // Until 0.60.0 such a file was the project's for good and no house change reached it again. These give the generator
 // (or, for a project coming from before, the rung and then the generator) a regionless file and assert: a clean merge
@@ -12,8 +12,8 @@ import { workspace, angularApp, RESOLVED } from '../workspaces.mjs';
 const { addProjectConfiguration, updateJson } = requireFromRepo('@nx/devkit');
 const DS = `${RESOLVED.hybrid.libsDir}/design-system`;
 const BARREL = `${DS}/src/index.ts`;
-const baseOf = (path) => `.bespunky/house-files/${path}`;
-const pendingOf = (path) => `${baseOf(path)}.pending`;
+const baseOf = (path) => `.bespunky/house-files/${path}.base`;
+const pendingOf = (path) => `.bespunky/house-files/${path}.pending`;
 const TAB = 'apps/shop/src/app/worktree-tab-label.ts';
 const template = (path) => readFileSync(join(PAYLOAD, 'src', path), 'utf8');
 const REAL = (file) => readFileSync(join(REPO, 'tools/test-migrations/fixtures/0.60.0-regionless', file), 'utf8');
@@ -28,9 +28,7 @@ const SEEDED = () => template('generators/design-system/neutral/src/index.ts.tpl
 const unmarked = (text) => text.split('\n').filter((line) => !/@bespunky\/[\w-]+:(start|end)/.test(line)).join('\n');
 const record = (tree, path, base) => tree.write(baseOf(path), base);
 const houseDoc = (ctx) => ctx.load('generators/house-doc/generator').default;
-// The house as it was "last time": its region also exported a name it has since retired. The retired line is not the
-// region's last, so a project's appends after the region sit apart from the house's change (adjacent ones conflict, as
-// git has it).
+// The house as it was "last time": its region also exported a name it has since retired.
 const EARLIER = () => SEEDED().replace(/^export \{ setMode/m, "export { legacy } from './lib/legacy';\nexport { setMode");
 const theirEdit = (text) => text.replace('export { legacy }', 'export { legacy as old }');
 const OURS = "\n// Ours.\nexport { DsMotion } from './lib/ds-motion';\n";
@@ -56,6 +54,21 @@ export default {
         const after = t.read(BARREL);
         t.equal(after, SEEDED() + OURS, "today's house text, its region marked again, and the project's export after it");
         t.ok(t.read(baseOf(BARREL)) === SEEDED(), 'the base moved to today’s render');
+        t.missing(pendingOf(BARREL));
+      },
+    },
+    {
+      name: 'the house changes the region’s last line, the project appended right after it: merges clean',
+      setup: () => {
+        const tree = neutralDesignSystem();
+        const base = SEEDED().replace('resolvedMode, ', '');
+        record(tree, BARREL, base);
+        tree.write(BARREL, `${unmarked(base).replace(/\n$/, '')}\nexport { DsMotion } from './lib/ds-motion';\n`);
+        return tree;
+      },
+      run: designSystem,
+      expect: (tree, t) => {
+        t.equal(t.read(BARREL), `${SEEDED()}export { DsMotion } from './lib/ds-motion';\n`, 'swapped in place, marked, the append kept');
         t.missing(pendingOf(BARREL));
       },
     },

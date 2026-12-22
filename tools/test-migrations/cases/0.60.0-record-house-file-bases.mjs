@@ -14,7 +14,7 @@ const BARREL = `${DS}/src/index.ts`;
 const DOC = `${DS}/STRUCTURE.md`;
 const TAB = 'apps/shop/src/app/worktree-tab-label.ts';
 const DIR = '.bespunky/house-files';
-const baseOf = (path) => `${DIR}/${path}`;
+const baseOf = (path) => `${DIR}/${path}.base`;
 const unmarked = (text) => text.split('\n').filter((line) => !/@bespunky\/[\w-]+:(start|end)/.test(line)).join('\n');
 const VALUES = { importPath: '@acme/design-system', root: DS, name: 'design-system', specifier: 'design-system/styles', tokenPrefix: 'ds', prefix: 'bs', mainTreeSlug: 'acme', workspaceName: 'acme', designPhaseSkills: '' };
 const fill = (text) => text.replace(/\{\{(\w+)\}\}/g, (m, token) => VALUES[token] ?? m);

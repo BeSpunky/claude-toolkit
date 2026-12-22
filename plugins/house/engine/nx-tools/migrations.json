@@ -363,7 +363,7 @@
     "record-house-file-bases": {
       "version": "0.60.0",
       "layer": "design-system",
-      "description": "A file the house shares with a project (the design system's src/index.ts and STRUCTURE.md, an Angular app's worktree-tab-label.ts) that has no house region was wholly the project's and never changed again. What the house changes inside its region now merges three ways against .bespunky/house-files/<path>, and this writes the first base for each such file: the shape the house shipped there that the file is closest to, in region shape. Records nothing, and says so, for a file that resembles none. Never overwrites a record, and leaves the files themselves alone.",
+      "description": "A file the house shares with a project (the design system's src/index.ts and STRUCTURE.md, an Angular app's worktree-tab-label.ts) that has no house region was wholly the project's and never changed again. What the house changes inside its region now merges three ways against .bespunky/house-files/<path>.base, and this writes the first base for each such file: the shape the house shipped there that the file is closest to, in region shape. Records nothing, and says so, for a file that resembles none. Never overwrites a record, and leaves the files themselves alone.",
       "implementation": "./src/migrations/0.60.0/record-house-file-bases"
     }
   }
