@@ -61,6 +61,15 @@ export function isYarnBerry(tree: Tree): boolean {
   return declared ? Number(declared) >= 2 : hasYarnBerryEvidence(tree);
 }
 
+/** The command that adds one exactly-pinned devDependency at the workspace root, as a person types it. */
+export function addDevDependencyCommand(tree: Tree, pm: PackageManager, spec: string): string {
+  if (pm === 'pnpm') return `pnpm add --save-dev --save-exact ${tree.exists('pnpm-workspace.yaml') ? '--workspace-root ' : ''}${spec}`;
+  if (pm === 'npm') return `npm install --save-dev --save-exact ${spec}`;
+  // Classic yarn refuses a root dependency in a workspace unless told it is meant.
+  const root = !isYarnBerry(tree) && /"workspaces"\s*:/.test(tree.read('package.json', 'utf8') ?? '');
+  return `yarn add --dev --exact ${root ? '--ignore-workspace-root-check ' : ''}${spec}`;
+}
+
 /**
  * The workspace's package manager, or `undefined` when there is no root package.json to have one (a repo hosted by
  * the Nx wrapper — never answered with a guess, which is how a Python repo used to be told to run `yarn nx …`).

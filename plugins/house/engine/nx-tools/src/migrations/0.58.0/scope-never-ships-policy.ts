@@ -79,6 +79,7 @@ const declaration = (severity: string): string[] => [
   `//   allow:  import paths (Nx \`allow\` patterns) exempt from the module-boundary checks IN THOSE FILES ONLY — the`,
   `//           relative import a vitest config needs to reach a harness, since Vite ignores tsconfig paths.`,
   `// Shipping code is never loosened by it: that is what \`moduleBoundaryOptions\` is for, and it is a decision of its own.`,
+  `// Nor does it widen Nx's \`allowedExternalImports\`: a constraint that lists the only packages allowed still holds here.`,
   `const NEVER_SHIPS = { files: [], mayUse: [], allow: [] };`,
   `const neverShipsBoundaries = [`,
   `  ${severity},`,

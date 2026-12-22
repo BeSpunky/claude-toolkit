@@ -185,6 +185,7 @@ export function neverShipsDeclaration(severity: string): string[] {
     `//   allow:  import paths (Nx \`allow\` patterns) exempt from the module-boundary checks IN THOSE FILES ONLY — the`,
     `//           relative import a vitest config needs to reach a harness, since Vite ignores tsconfig paths.`,
     `// Shipping code is never loosened by it: that is what \`${OPTIONS}\` is for, and it is a decision of its own.`,
+    `// Nor does it widen Nx's \`allowedExternalImports\`: a constraint that lists the only packages allowed still holds here.`,
     `const ${NEVER_SHIPS} = { files: [], mayUse: [], allow: [] };`,
     `const ${NEVER_SHIPS_ENTRY} = [`,
     `  ${severity},`,
@@ -270,8 +271,34 @@ const tableBans = (externals: PlatformExternals): Record<Platform, string[]> => 
   shared: bannedFor('shared', externals),
 });
 
-/** Is the 0.50 firewall already in this config? */
-export const hasPlatformFirewall = (source: string): boolean => new RegExp(`\\b${CONSTRAINTS}\\b`).test(source);
+/**
+ * THE DECLINE MARKER — the comment a root ESLint config carries when the house did not write the firewall, so that it
+ * says so once instead of on every upgrade. In the project's own file, in plain sight (HOUSE.md repeats it); deleting
+ * the line is how a project asks for another try.
+ */
+const DECLINED = '@bespunky/platform-firewall: not installed';
+const RETRY = 'Delete this line to have the next upgrade try again.';
+const declineLines = () => new RegExp(`^[^\\S\\r\\n]*(?://|#)[^\\S\\r\\n]*${DECLINED}\\b([^\\r\\n]*)(?:\\r?\\n)?`, 'gm');
+
+/** The reason the decline marker in `source` gives, or null when it carries none. */
+export function readDecline(source: string): string | null {
+  const rest = declineLines().exec(source)?.[1];
+  if (rest === undefined) return null;
+  return rest.replace(RETRY, '').replace(/^\s*—\s*/, '').replace(/[.\s]+$/, '') || 'no reason given';
+}
+
+export const removeDecline = (source: string): string => source.replace(declineLines(), '');
+
+/** `source` with the marker on top, or null when `file`'s format cannot be trusted to hold a comment (JSON, `.eslintrc`). */
+export function markDecline(source: string, file: string, reason: string): string | null {
+  const comment = /\.[cm]?[jt]s$/.test(file) ? '//' : /\.ya?ml$/.test(file) ? '#' : null;
+  if (!comment) return null;
+  const shebang = /^#![^\n]*\n/.exec(source)?.[0] ?? '';
+  return `${shebang}${comment} ${DECLINED} — ${reason}. ${RETRY}\n${source.slice(shebang.length)}`;
+}
+
+/** Is the 0.50 firewall already in this config? (The decline marker's own words are not it.) */
+export const hasPlatformFirewall = (source: string): boolean => new RegExp(`\\b${CONSTRAINTS}\\b`).test(removeDecline(source));
 
 /** What a writer did to the config — or why it would not touch it (the caller then prints `firewallSnippet`). */
 export type FirewallEdit =
