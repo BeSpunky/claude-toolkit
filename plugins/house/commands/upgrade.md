@@ -91,8 +91,10 @@ by a path written here — the skill knows where it lives. Then:
 
   ```
   SLUG="house-upgrade-$(date -u +%F)"
-  git worktree add ".claude/worktrees/$SLUG" -b "chore/$SLUG" <integration>
+  git worktree add --relative-paths ".claude/worktrees/$SLUG" -b "chore/$SLUG" <integration>
   ```
+
+  `--relative-paths` needs git ≥ 2.48 on every machine that opens the repo (an older git refuses it): check `git --version`, and drop the flag, saying why, when it is older.
 
   If that worktree already exists (an earlier upgrade today, not yet landed), it is the same effort — use it.
   Run step 4 from inside the worktree, with the Nx workspace-root override the branch rule requires for any

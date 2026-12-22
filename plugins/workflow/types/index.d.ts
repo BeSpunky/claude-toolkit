@@ -77,6 +77,12 @@ export type Standing = {
   repo: { lastCommit: number; commitAgeDays: number; hasFeatures: boolean; hasRecentDoc: boolean } | null
   packages: StandingPackage[]
   orphans: StandingOrphan[]
+  /**
+   * Worktrees registered by ABSOLUTE path (git's default; `--relative-paths` records a relative one), named as `worktree` is.
+   * Unreachable from a machine that sees the repository elsewhere, and what a prune there drops. The fix is
+   * `git worktree repair --relative-paths` (git >= 2.48 on every machine that opens the repo); detected, never run.
+   */
+  absoluteWorktrees: string[]
 }
 
 /**

@@ -42,6 +42,7 @@ const pkg = (over: Partial<StandingPackage> & Pick<StandingPackage, 'dir' | 'sta
 
 const STANDING: Standing = {
   orphans: [],
+  absoluteWorktrees: [],
   version: 1,
   staleDays: 14,
   now: NOW,
@@ -313,6 +314,12 @@ describe('standing pane', () => {
     expect(looseEnds({ ...STANDING, packages })).toBe('1 concluded, never landed: docker')
     expect(looseEnds({ ...STANDING, packages, orphans: [{ path: '.claude/worktrees/db', reason: 'unregistered' }] })).toBe(
       '1 orphaned checkout: db · 1 concluded, never landed: docker',
+    )
+  })
+
+  test('worktrees registered by absolute path are a loose end, with the repair that fixes them', () => {
+    expect(looseEnds({ ...STANDING, absoluteWorktrees: ['.claude/worktrees/a', '.claude/worktrees/b'] })).toBe(
+      '2 worktrees registered by absolute path (git ≥ 2.48: git worktree repair --relative-paths)',
     )
   })
 

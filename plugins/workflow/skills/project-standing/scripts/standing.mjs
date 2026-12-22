@@ -423,6 +423,35 @@ function orphanedCheckouts({ mainRoot, commonDir, registered, branchNamed }) {
   return orphans;
 }
 
+/**
+ * The worktrees whose registration records an ABSOLUTE path (`.git/worktrees/<id>/gitdir`; git 2.48's `--relative-paths`
+ * writes a relative one). An absolute one is unreachable from a machine that sees the repository under another path (a
+ * host and its container), and is what an explicit `git worktree prune` there deletes. Named as `whereOf` names a path;
+ * one that fails the charset is not echoed. Detect only: the fix is `git worktree repair --relative-paths`, a human's to run.
+ */
+function absoluteRegistrations(commonDir, whereOf) {
+  let ids;
+  try {
+    ids = fs.readdirSync(path.join(commonDir, 'worktrees'), { withFileTypes: true }).filter(entry => entry.isDirectory()).map(entry => entry.name).sort();
+  } catch {
+    return [];
+  }
+  const found = [];
+  for (const id of ids) {
+    let recorded;
+    try {
+      recorded = fs.readFileSync(path.join(commonDir, 'worktrees', id, 'gitdir'), 'utf8').trim();
+    } catch {
+      continue;
+    }
+    if (!path.isAbsolute(recorded)) continue;
+    const where = whereOf(path.dirname(recorded));
+    if (where !== undefined) found.push(where);
+  }
+
+  return found;
+}
+
 const UNDECLARED_LINES = ['main', 'master', 'development', 'develop', 'staging'];
 const BRANCHES_ENGINE = fileURLToPath(new URL('../../branch-and-release/scripts/branches.mjs', import.meta.url));
 
@@ -677,7 +706,7 @@ function shallowBoundaries(commonDir) {
 
 export function derive(projectDir, env = process.env, now = Math.floor(Date.now() / 1000)) {
   const stale = staleDays(env);
-  const base = { version: 1, staleDays: stale, now, repo: null, packages: [], orphans: [] };
+  const base = { version: 1, staleDays: stale, now, repo: null, packages: [], orphans: [], absoluteWorktrees: [] };
   const [top, rawCommonDir] = git(projectDir, ['rev-parse', '--show-toplevel', '--git-common-dir'])?.trim().split('\n') ?? [];
   if (!top) return base;
   const commonDir = path.resolve(projectDir, rawCommonDir);
@@ -744,7 +773,7 @@ export function derive(projectDir, env = process.env, now = Math.floor(Date.now(
   for (const orphan of orphans) {
     if (orphan.reason !== 'no-git-link') trees.push({ project: path.join(orphan.full, sub), where: orphan.path, orphaned: true });
   }
-  const report = { ...base, orphans: orphans.map(({ full, ...orphan }) => orphan) };
+  const report = { ...base, orphans: orphans.map(({ full, ...orphan }) => orphan), absoluteWorktrees: absoluteRegistrations(commonDir, whereOf) };
 
   const scanned = trees.filter(tree => fs.existsSync(path.join(tree.project, 'docs', 'features')));
   if (!hasFeatures && scanned.length === 0 && refs.length === 0) return { ...report, repo };
