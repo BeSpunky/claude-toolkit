@@ -1,0 +1,17 @@
+{
+  "programs": [
+    "curl",
+    "bash",
+    "cut"
+  ],
+  "downloads": [
+    {
+      "url": "https://claude.ai/install.sh",
+      "pin": "{{CLAUDE_CODE_VERSION}}",
+      "what": "The Claude Code installer, piped to bash with the version .bespunky/house.json pins, when ~/.local/bin/claude is another version. The installer script itself is whatever the address serves that day; the Claude Code it installs is the pin."
+    }
+  ],
+  "reads": [
+    "~/.local/bin/claude"
+  ]
+}

@@ -16,7 +16,7 @@ import { join } from 'node:path';
 
 import type { ClaudePlugins } from '../_utils/layer-contributions';
 import { PACKAGE_MANAGER_PINS, PLAYWRIGHT_VERSION } from '../_utils/versions';
-import { type Composition, aptGroups, mountField, osPackagesSections, postCreatePieces } from './compose';
+import { type Composition, aptGroups, fillPiece, mountField, osPackagesSections, postCreatePieces } from './compose';
 
 export const MOUNTS_FILE = '.devcontainer/house.mounts.json';
 export const RUNS_FILE = '.devcontainer/house.runs.json';
@@ -105,9 +105,10 @@ interface Declaration {
   when?: Record<string, Declaration>;
 }
 
-function declared(name: string): Declaration {
+/** A template's declaration, with the values its layer filled into the template filled into it too. */
+function declared(name: string, values: Readonly<Record<string, string>> = {}): Declaration {
   const text = readFileSync(join(__dirname, `${name}.runs.json`), 'utf8');
-  return JSON.parse(text.split('{{PLAYWRIGHT_VERSION}}').join(PLAYWRIGHT_VERSION)) as Declaration;
+  return JSON.parse(fillPiece(text, { PLAYWRIGHT_VERSION, ...values })) as Declaration;
 }
 
 /** A declaration's parts that this rendering holds: itself, and each `when` section that is rendered. */
@@ -175,8 +176,8 @@ export function renderRunsFile({ composition, plugins, postCreatePath, written }
     postCreatePath.endsWith('post-create.sh')
       ? 'devcontainer.json postCreateCommand, when the container is created'
       : 'the bespunky-house-setup devcontainer feature, when the container is created',
-    postCreatePieces(composition).flatMap((piece) => [
-      ...rendered(declared(`post-create/${piece}`), none),
+    postCreatePieces(composition).flatMap(({ piece, values }) => [
+      ...rendered(declared(`post-create/${piece}`, values), none),
       ...(piece === 'claude-plugins' ? [marketplaces] : []),
     ]),
   );

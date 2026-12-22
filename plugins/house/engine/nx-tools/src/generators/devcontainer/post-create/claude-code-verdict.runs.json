@@ -1,0 +1,10 @@
+{
+  "programs": [
+    "cut",
+    "node"
+  ],
+  "reads": [
+    "~/.local/bin/claude",
+    ".bespunky/house.json"
+  ]
+}
