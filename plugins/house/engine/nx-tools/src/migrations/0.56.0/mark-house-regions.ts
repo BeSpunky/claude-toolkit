@@ -30,6 +30,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { basename, join } from 'node:path';
 import { findDesignSystem } from '../../generators/_utils/design-system';
+import { houseFileBase } from '../../generators/_utils/house-file';
 import { DAMAGED_REGION, findRegion, inLineEndingsOf, regionState, regionText } from '../../generators/_utils/house-region';
 import { workspaceLinking } from '../../generators/_utils/linking';
 import { workspaceIdentity } from '../../generators/_utils/workspace-identity';
@@ -100,7 +101,7 @@ async function migrate(tree: Tree, shared: Shared, prettier: Prettier | null): P
   const state = regionState(text, shared.region);
   if (state === 'present') return;
   if (state === 'damaged') {
-    logger.warn(`${TAG} ${DAMAGED_REGION(shared.path, [shared.region])}`);
+    logger.warn(`${TAG} ${DAMAGED_REGION(shared.path, [shared.region], houseFileBase(shared.path))}`);
     return;
   }
 

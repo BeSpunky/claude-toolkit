@@ -91,6 +91,8 @@ export function snapshot(tree) {
   const files = {};
   const walk = (dir) => {
     for (const child of tree.children(dir)) {
+      // Installed packages are not the generator's output (and a fixture may link the repo's whole store in).
+      if (child === 'node_modules') continue;
       const path = dir === '.' ? child : `${dir}/${child}`;
       if (tree.isFile(path)) files[path] = tree.read(path, 'utf8');
       else walk(path);

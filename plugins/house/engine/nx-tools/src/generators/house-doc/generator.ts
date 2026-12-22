@@ -48,6 +48,7 @@ import { resolveWorkspaceLayout } from '../_utils/workspace-layout';
 import { detectLinking } from '../_utils/linking';
 import { houseProjectHome } from '../_utils/project-files';
 import { recordedHouseProjects } from '../_utils/house-targets';
+import { behindHouseFiles, houseFileBase, houseFilePending } from '../_utils/house-file';
 import { claudeCodeVersion, HOUSE_SETTINGS, inferredKindChoice } from '../_utils/house-settings';
 import { parse as parseJsonc } from 'jsonc-parser';
 import { reportToUpgrade } from '../_utils/upgrade-report';
@@ -198,6 +199,10 @@ export default async function houseDocGenerator(
   const houseProjects = recordedHouseProjects(tree);
   flags['house-targets'] = houseProjects.length > 0;
   flags['shared-files'] = flags['angular'] === true || flags['design-system'] === true;
+  // The shared files a house change is waiting on (../_utils/house-file): said in full once by the upgrade, and here
+  // for as long as it is true.
+  const behind = behindHouseFiles(tree);
+  flags['behind-files'] = behind.length > 0;
   // Test targets are the TypeScript layers' (their adapters write the runner configs); which way they are named is the
   // project's own choice in `.bespunky/house.json`, so the doc says the one that holds here.
   flags['test-targets'] = flags['js'] === true || flags['angular'] === true;
@@ -216,6 +221,9 @@ export default async function houseDocGenerator(
     FUNCTIONS_PROJECT: functions?.name ?? '',
     LINKING: linking,
     HOUSE_PROJECTS: houseProjects.map((name) => `\`${name}\``).join(', '),
+    BEHIND_FILES: behind
+      .map((path) => `  - \`${path}\` — apply what \`git diff --no-index ${houseFileBase(path)} ${houseFilePending(path)}\` shows, then re-run the upgrade.`)
+      .join('\n'),
     NX_TOOLS_VERSION: nxTools,
     PLUGIN_VERSION: plugin,
     CLAUDE_CODE_VERSION: pin ?? '',

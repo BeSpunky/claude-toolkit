@@ -31,7 +31,7 @@ import { appIsZoneless, workspaceAngular } from './workspace-angular';
 import { angularGeneratorCall, stateAngularCompilerContract } from './ts-solution';
 import { addSkipLink, seedLandmark } from './app-shell';
 import { convertBareLint } from '../../generators/_utils/lint-inference';
-import { statingTestTarget } from '../../generators/_utils/test-targets';
+import { statingTestTarget } from '../../generators/_utils/stating-test-target';
 
 /**
  * The executors that make a project an Angular one. Applications build with `@angular/build:` (or the legacy

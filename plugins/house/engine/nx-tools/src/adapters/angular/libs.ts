@@ -6,7 +6,7 @@ import { angularGeneratorCall, stateAngularCompilerContract } from './ts-solutio
 import { withPlatform, csvTags } from '../../platform/platform';
 import { stateAnalogTsconfig } from './analog-tsconfig';
 import { convertBareLint } from '../../generators/_utils/lint-inference';
-import { statingTestTarget } from '../../generators/_utils/test-targets';
+import { statingTestTarget } from '../../generators/_utils/stating-test-target';
 import { libraryUnitTestRunner } from './workspace-angular';
 import { pruneShimPeers, pruneUnusedPeers } from './library-peers';
 import { aimUnitTestTargets } from './entry-point-specs';

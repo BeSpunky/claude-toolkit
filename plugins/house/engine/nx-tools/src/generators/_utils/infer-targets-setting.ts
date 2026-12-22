@@ -3,7 +3,8 @@
 // BEFORE anything is written, with the words the generators throw.
 //
 // One kind today: `test`. Lint is not one of them — it follows Nx's own switch (`useInferencePlugins`), which turns
-// every inferred target off at once. A kind this payload does not know is left alone (a newer toolkit's).
+// every inferred target off at once, so `inferTargets.lint` is refused rather than silently ignored. Another kind this
+// payload does not know is left alone (a newer toolkit's).
 
 export type InferredKind = 'test';
 
@@ -22,6 +23,9 @@ export function inferTargetsChoice(settings: Record<string, unknown>): Partial<R
   };
   if (!declared || typeof declared !== 'object' || Array.isArray(declared)) return fail('"inferTargets" must be an object', declared);
   const kinds = declared as Record<string, unknown>;
+  if (kinds.lint !== undefined) {
+    throw new Error("[house] .bespunky/house.json: lint follows Nx's `useInferencePlugins`; remove `inferTargets.lint`.");
+  }
   const choice: Partial<Record<InferredKind, boolean>> = {};
   for (const kind of KINDS) {
     const value = kinds[kind];

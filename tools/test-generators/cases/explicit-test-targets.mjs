@@ -4,12 +4,12 @@
 // The conversion asks the registered plugin what it infers, over files on DISK. So its fixtures are real directories
 // (an FsTree) holding a stand-in `@nx/vitest` shaped as the real one is (its `test` target, its `test-ci` parent and
 // per-file parts) — which runs anywhere. The case against the real plugin needs it installed.
-import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { REPO, requireFromRepo } from '../../test-support/payload.mjs';
 
-const { FsTree } = requireFromRepo('nx/src/generators/tree');
+const { FsTree, flushChanges } = requireFromRepo('nx/src/generators/tree');
 const { mergeTargetConfigurations } = requireFromRepo('nx/src/devkit-internals');
 
 const directories = [];
@@ -106,6 +106,14 @@ const fakeCreate = (tree) => async () => {
   }
 };
 
+/** Create as Nx does: run the generator on the Tree, write it, then run the callback it returned. */
+const create = async (tree, ctx, directory, generate) => {
+  const after = await ctx.load('generators/_utils/stating-test-target').statingTestTarget(tree, directory, generate);
+  flushChanges(tree.root, tree.listChanges());
+  await after?.();
+};
+const written = (tree, path) => JSON.parse(readFileSync(join(tree.root, path), 'utf8'));
+
 export default {
   name: 'explicit test targets · stated instead of inferred',
   cases: [
@@ -179,23 +187,19 @@ export default {
         tree.write('nx.json', `${JSON.stringify(nx, null, 2)}\n`);
         return tree;
       },
-      run: async (tree, ctx) => {
-        await ctx.load('generators/_utils/test-targets').statingTestTarget(tree, 'packages/born', fakeCreate(tree));
-      },
+      once: 'a project is created once; the callback writes to disk',
+      run: (tree, ctx) => create(tree, ctx, 'packages/born', fakeCreate(tree)),
       expect: (tree, t) => {
-        t.equal(t.json('nx.json').plugins.map((p) => p.plugin), ['@nx/eslint/plugin'], 'plugins');
-        t.equal(t.json('packages/born/project.json').targets.test, inferredFor('packages/born'), 'test target');
-        // Having no spec is still not a failure: a stated `vitest` command reads the config as the inferred target did.
-        tree.write('packages/born/vitest.config.mts', 'export default {\n  test: {\n  },\n};\n');
-        const stated = requireFromRepo('@nx/devkit').getProjects(tree).get('born');
-        t.ok(stated.targets.test.command === 'vitest', 'command');
+        t.equal(written(tree, 'nx.json').plugins.map((p) => p.plugin), ['@nx/eslint/plugin'], 'plugins');
+        // The plugin's own target: its command, inputs, outputs and cache.
+        t.equal(written(tree, 'packages/born/project.json').targets.test, inferredFor('packages/born'), 'test target');
       },
     },
     {
       name: 'where tests are inferred, creating is left exactly as the generator did it',
       setup: workspace,
       run: async (tree, ctx) => {
-        await ctx.load('generators/_utils/test-targets').statingTestTarget(tree, 'packages/born', fakeCreate(tree));
+        await ctx.load('generators/_utils/stating-test-target').statingTestTarget(tree, 'packages/born', fakeCreate(tree));
       },
       expect: (tree, t) => {
         t.equal(t.json('packages/born/project.json').targets, undefined, 'a target was written');
@@ -213,6 +217,19 @@ export default {
       expect: (tree, t) => t.has('packages/bare/vitest.config.mts', 'passWithNoTests: true'),
     },
     {
+      name: 'inferTargets.lint is refused: lint follows Nx’s own switch',
+      setup: () => onDisk({ '.bespunky/house.json': { inferTargets: { lint: false } } }),
+      once: 'it only reads',
+      run: (tree, ctx) => {
+        try {
+          ctx.load('generators/_utils/target-inference').infersTargets(tree, 'test');
+        } catch (error) {
+          tree.write('said', error.message);
+        }
+      },
+      expect: (tree, t) => t.has('said', "lint follows Nx's `useInferencePlugins`; remove `inferTargets.lint`"),
+    },
+    {
       name: 'a malformed choice is refused with what to write',
       setup: () => onDisk({ '.bespunky/house.json': { inferTargets: { test: 'no' } } }),
       once: 'it only reads',
@@ -226,7 +243,7 @@ export default {
       expect: (tree, t) => t.has('said', '"inferTargets.test" must be true or false'),
     },
     {
-      name: 'the real @nx/js library generator, tests stated: an explicit target and no @nx/vitest registration',
+      name: 'the real @nx/js library generator, tests stated: no @nx/vitest registration left behind',
       needs: ['@nx/js', '@nx/vitest', '@nx/eslint'],
       setup: () => {
         const { createTreeWithEmptyWorkspace } = requireFromRepo('@nx/devkit/testing');
@@ -238,8 +255,40 @@ export default {
       run: (tree, ctx) =>
         ctx.load('adapters/js').js.libs.create(tree, { name: 'born', directory: 'packages/born', importPath: '@acme/born', publishable: false, platform: 'shared' }),
       expect: (tree, t) => {
-        t.equal(t.json('packages/born/project.json').targets.test?.command, 'vitest', 'test target');
+        // The target itself is stated after the install (the case below runs that half against the real plugin).
         t.ok(!(t.json('nx.json').plugins ?? []).some((p) => (p.plugin ?? p) === '@nx/vitest'), 'the plugin is registered');
+      },
+    },
+    {
+      name: 'the real @nx/vitest plugin: a created project states exactly what it would have inferred',
+      needs: ['@nx/vitest', 'vitest'],
+      once: 'a project is created once; the callback writes to disk',
+      setup: () => {
+        const tree = onDisk({
+          'package.json': { name: 'ws', private: true },
+          'nx.json': { plugins: [] },
+          '.bespunky/house.json': { inferTargets: { test: false } },
+          '.gitignore': 'node_modules\n',
+        });
+        symlinkSync(join(REPO, 'node_modules'), join(tree.root, 'node_modules'));
+        return tree;
+      },
+      run: async (tree, ctx) => {
+        const options = { testTargetName: 'test' };
+        await create(tree, ctx, 'packages/born', async () => {
+          tree.write('packages/born/project.json', JSON.stringify({ name: 'born' }));
+          tree.write('packages/born/vitest.config.mjs', 'export default { test: {} };\n');
+          tree.write('packages/born/tsconfig.spec.json', '{}');
+          tree.write('nx.json', JSON.stringify({ plugins: [{ plugin: '@nx/vitest', options }] }));
+        });
+        const plugin = requireFromRepo('@nx/vitest');
+        const [, createNodes] = plugin.createNodesV2 ?? plugin.createNodes;
+        const [[, result]] = await createNodes(['packages/born/vitest.config.mjs'], options, { nxJsonConfiguration: {}, workspaceRoot: tree.root });
+        const { metadata: _metadata, ...inferred } = result.projects['packages/born'].targets.test;
+        writeFileSync(join(tree.root, 'inferred.json'), JSON.stringify(inferred));
+      },
+      expect: (tree, t) => {
+        t.equal(written(tree, 'packages/born/project.json').targets.test, written(tree, 'inferred.json'), 'the stated target');
       },
     },
     {

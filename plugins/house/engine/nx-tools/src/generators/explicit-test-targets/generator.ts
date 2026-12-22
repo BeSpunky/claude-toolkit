@@ -2,135 +2,24 @@
 //
 // OPT-IN, so it is a generator and no migration: inferring is as supported as stating.
 //
-// WHAT AN INFERRED TARGET IS is asked of the plugin that infers it: its own `createNodes` is called with its nx.json
-// options over the files its include/exclude admit. Not the project graph: the graph's targets already have
-// `targetDefaults` and the project's own configuration merged into them, and writing those back would freeze every
-// workspace default into every project file. What is written is the plugin's target under the project's own keys,
-// merged by Nx's own `mergeTargetConfigurations` — minus what a target default supplies, which keeps applying. The
-// plugin's `metadata` (descriptions for Nx Console and help) is not written: it changes nothing that runs.
+// WHAT AN INFERRED TARGET IS is asked of the plugin that infers it — ../_utils/inferred-test-targets, shared with the
+// projects the house creates.
 //
 // EVERYTHING IS COMPUTED BEFORE ANYTHING IS WRITTEN, so a plugin that cannot be loaded or read leaves the tree alone.
-import { createRequire } from 'node:module';
-import { join } from 'node:path';
-import { type ProjectConfiguration, type TargetConfiguration, type Tree, getProjects, glob, logger, readJson, readNxJson } from '@nx/devkit';
+import { type ProjectConfiguration, type TargetConfiguration, type Tree, getProjects, logger, readJson } from '@nx/devkit';
 import { chooseInferredKind, HOUSE_SETTINGS, inferredKindChoice } from '../_utils/house-settings';
-import { pluginEntryMatches } from '../_utils/globs';
+import { type Inferred, inferredTests, statedTarget } from '../_utils/inferred-test-targets';
 import { sameJson, updateJsonInPlace } from '../_utils/json-edits';
 import { projectDefinitionFile, updateProjectConfigInPlace } from '../_utils/project-files';
-import {
-  type PluginEntry,
-  type TargetOwner,
-  TEST_ONLY_PLUGINS,
-  defaultedKeys,
-  isTestOnlyPlugin,
-  nxInternals,
-  pluginEntries,
-  pluginOf,
-  withoutDefaults,
-} from '../_utils/test-targets';
+import { type PluginEntry, TEST_ONLY_PLUGINS, isTestOnlyPlugin, pluginEntries, pluginOf } from '../_utils/test-targets';
 
 const WHO = '[explicit-test-targets]';
-
-type Targets = Record<string, TargetConfiguration>;
-
-/** What the test plugins infer for one project root. */
-interface Inferred {
-  /** The test targets, by name. */
-  tests: Targets;
-  /** The file-by-file targets, with the parent that gathers them, by the parent's name. */
-  ci: Map<string, { tests: string; parts: number }>;
-}
-
-interface CreateNodesContext {
-  nxJsonConfiguration: unknown;
-  workspaceRoot: string;
-}
-type CreateNodes = [
-  string,
-  (files: string[], options: unknown, context: CreateNodesContext) => Promise<Array<[string, { projects?: Record<string, { targets?: Targets }> }]>>,
-];
-
-function loadPlugin(tree: Tree, name: string): CreateNodes {
-  let loaded: { createNodesV2?: CreateNodes; createNodes?: CreateNodes };
-  try {
-    const require = createRequire(join(tree.root, 'package.json'));
-    loaded = require(require.resolve(name, { paths: [tree.root] }));
-  } catch (error) {
-    throw new Error(`${WHO} Could not load ${name}, which nx.json registers: ${(error as Error).message}. Install the workspace's dependencies, then run this again.`);
-  }
-  const createNodes = loaded.createNodesV2 ?? loaded.createNodes;
-  if (!createNodes) throw new Error(`${WHO} ${name} exports no createNodes, so what it infers cannot be read. Nothing was changed.`);
-  return createNodes;
-}
-
-/** Every test target the registered test plugins infer, by project root. */
-async function inferredTests(tree: Tree, entries: PluginEntry[]): Promise<Map<string, Inferred>> {
-  const roots = new Map<string, Inferred>();
-  const context = { nxJsonConfiguration: readNxJson(tree) ?? {}, workspaceRoot: tree.root };
-  for (const entry of entries) {
-    const name = pluginOf(entry);
-    const { options = {}, include, exclude } = typeof entry === 'string' ? {} : entry;
-    const testName = (options[TEST_ONLY_PLUGINS[name].nameOption] as string | undefined) ?? 'test';
-    const ciName = options.ciTargetName as string | undefined;
-    const [pattern, createNodes] = loadPlugin(tree, name);
-    const files = glob(tree, [pattern]).filter((file) => pluginEntryMatches(file, include, exclude)).sort();
-    let results: Awaited<ReturnType<CreateNodes[1]>>;
-    try {
-      results = await createNodes(files, { ...options }, context);
-    } catch (error) {
-      throw new Error(`${WHO} ${name} could not read ${files.join(', ') || 'its files'}: ${(error as Error).message}. Nothing was changed.`);
-    }
-    for (const [, result] of results) {
-      for (const [root, { targets = {} }] of Object.entries(result.projects ?? {})) {
-        const found: Inferred = roots.get(root) ?? { tests: {}, ci: new Map() };
-        let parts = 0;
-        for (const [targetName, target] of Object.entries(targets)) {
-          if (targetName === testName) {
-            const { metadata: _metadata, ...stated } = target;
-            // A second config file (or registration) for the same project: the later one over the earlier, as Nx merges.
-            found.tests[testName] = found.tests[testName] ? nxInternals().mergeTargetConfigurations(stated, found.tests[testName]) : stated;
-          } else if (ciName && targetName.startsWith(`${ciName}--`)) parts += 1;
-          else if (targetName !== ciName) {
-            throw new Error(
-              `${WHO} ${name} infers a "${targetName}" target for ${root}, which is not a test target this knows, so its ` +
-                `registration cannot be removed without losing that target. Nothing was changed. State that project's ` +
-                `targets by hand (\`nx show project <name> --json\` shows what is inferred), or leave test inference on.`,
-            );
-          }
-        }
-        if (ciName && ciName in targets) found.ci.set(ciName, { tests: testName, parts });
-        roots.set(root, found);
-      }
-    }
-  }
-  return roots;
-}
-
-/** The project's own target over the inferred one, as Nx merges them, leaving to `targetDefaults` what they supply. */
-function statedTarget(
-  tree: Tree,
-  owner: TargetOwner,
-  targetName: string,
-  inferred: TargetConfiguration,
-  own: TargetConfiguration | undefined,
-): TargetConfiguration {
-  let base = withoutDefaults(tree, targetName, inferred, owner);
-  if (!own) return base;
-  // A target of the project's own that names an executor cannot sit beside the `command` shorthand.
-  const { command, ...rest } = base as TargetConfiguration & { command?: string };
-  if (own.executor && command) base = { ...rest, executor: 'nx:run-commands', options: { ...rest.options, command } };
-  const merged = nxInternals().mergeTargetConfigurations(own, base) as unknown as Record<string, unknown>;
-  // Where a default supplies a key, the project's own value stays as authored (a "..." in it spreads the default).
-  const supplied = defaultedKeys(tree, targetName, owner);
-  for (const key of supplied.keys) if (key in own) merged[key] = (own as unknown as Record<string, unknown>)[key];
-  return merged as TargetConfiguration;
-}
 
 /** Whether package.json's scripts make this target, over anything a plugin infers. */
 function scriptTarget(tree: Tree, root: string, targetName: string): boolean {
   const path = root === '.' ? 'package.json' : `${root}/package.json`;
   if (!tree.exists(path)) return false;
-  const manifest = readJson<{ scripts?: Record<string, string>; nx?: { includedScripts?: string[]; targets?: Targets } }>(tree, path);
+  const manifest = readJson<{ scripts?: Record<string, string>; nx?: { includedScripts?: string[]; targets?: Record<string, TargetConfiguration> } }>(tree, path);
   if (!manifest.scripts?.[targetName] || manifest.nx?.targets?.[targetName]) return false;
   return manifest.nx?.includedScripts?.includes(targetName) ?? true;
 }
@@ -141,7 +30,7 @@ const runsSomething = (target: TargetConfiguration): boolean =>
 /** Write one project's targets, and say in plain words what changed. */
 function convertProject(tree: Tree, root: string, name: string, project: ProjectConfiguration, inferred: Inferred): void {
   const said: string[] = [];
-  const writes: Targets = {};
+  const writes: Record<string, TargetConfiguration> = {};
   for (const [targetName, target] of Object.entries(inferred.tests)) {
     const own = project.targets?.[targetName];
     if (scriptTarget(tree, root, targetName)) {
@@ -249,7 +138,7 @@ export default async function explicitTestTargetsGenerator(tree: Tree): Promise<
     logger.info(`${WHO} No test plugin (${Object.keys(TEST_ONLY_PLUGINS).join(', ')}) is registered in nx.json, so no project had an inferred test target to state.`);
   }
 
-  const roots = await inferredTests(tree, entries);
+  const roots = await inferredTests(tree, entries, WHO);
   const byRoot = new Map([...getProjects(tree)].map(([name, project]) => [project.root || '.', { name, project }]));
   const unknown = [...roots].filter(([root, found]) => !byRoot.has(root) && Object.keys(found.tests).length).map(([root]) => root);
   if (unknown.length) {
