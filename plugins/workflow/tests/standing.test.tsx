@@ -317,9 +317,9 @@ describe('standing pane', () => {
     )
   })
 
-  test('worktrees registered by absolute path are a loose end, with the repair that fixes them', () => {
+  test('worktrees the engine reports as registered by absolute path (a detected split) are a loose end, with the repair that fixes them', () => {
     expect(looseEnds({ ...STANDING, absoluteWorktrees: ['.claude/worktrees/a', '.claude/worktrees/b'] })).toBe(
-      '2 worktrees registered by absolute path: a, b (git worktree repair --relative-paths on the machine that made them; every git opening this repo must then be ≥ 2.48)',
+      '2 worktrees registered by absolute path, not all reachable from this machine: a, b (git worktree repair --relative-paths on the machine that made them; every git opening this repo must then be ≥ 2.48)',
     )
   })
 

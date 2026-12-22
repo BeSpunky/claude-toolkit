@@ -425,11 +425,14 @@ function orphanedCheckouts({ mainRoot, commonDir, registered, branchNamed }) {
 
 /**
  * The worktrees whose registration records an ABSOLUTE path (`.git/worktrees/<id>/gitdir`; git 2.48's `--relative-paths`
- * writes a relative one). An absolute one is unreachable from a machine that sees the repository under another path (a
- * host and its container), and is what an explicit `git worktree prune` there deletes. Named as `whereOf` names a path;
- * one that fails the charset is not echoed. A registration whose tree is gone from under THIS checkout is not one: git
- * already lists it `prunable`, and no repair can reach it. Detect only: the fix is `git worktree repair --relative-paths`
- * on the machine that made the trees (elsewhere it repairs only a tree named by its path there), a human's to run.
+ * writes a relative one) — listed only when a split is DETECTED: at least one of them names a path this machine cannot
+ * reach, so it was made on another one (host and container see the repository under different paths). Absolute paths
+ * that all resolve here harm nothing on this machine and are not reported. In a split every absolute one is listed: each
+ * is what an explicit `git worktree prune` on the other side deletes. Named as `whereOf` names a path; one that fails the
+ * charset is not echoed. A registration whose tree is gone from under THIS checkout is neither: it was removed here,
+ * git already lists it `prunable`, and no repair can reach it. Detect only: the fix is
+ * `git worktree repair --relative-paths` on the machine that made the trees (elsewhere it repairs only a tree named by
+ * its path there), a human's to run.
  */
 function absoluteRegistrations(commonDir, whereOf, topReal) {
   let ids;
@@ -439,6 +442,7 @@ function absoluteRegistrations(commonDir, whereOf, topReal) {
     return [];
   }
   const found = [];
+  let split = false;
   for (const id of ids) {
     let recorded;
     try {
@@ -449,12 +453,15 @@ function absoluteRegistrations(commonDir, whereOf, topReal) {
     if (!path.isAbsolute(recorded)) continue;
     const dir = path.dirname(recorded);
     const real = realpath(dir);
-    if (real === undefined && (dir === topReal || dir.startsWith(topReal + path.sep))) continue;
+    if (real === undefined) {
+      if (dir === topReal || dir.startsWith(topReal + path.sep)) continue;
+      split = true;
+    }
     const where = whereOf(real ?? dir);
     if (where !== undefined) found.push(where);
   }
 
-  return found;
+  return split ? found : [];
 }
 
 const UNDECLARED_LINES = ['main', 'master', 'development', 'develop', 'staging'];

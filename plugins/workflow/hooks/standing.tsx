@@ -123,7 +123,7 @@ export function concludedLine(now: number, concluded: StandingPackage[]) {
   return `${concluded.length} concluded · latest: ${latest.slug} (${age(now, latest.closedAt ?? latest.lastActivity)})`
 }
 
-/** What was left behind, as one line: "2 orphaned checkouts: a, b · 1 concluded, never landed: c · 1 worktree registered by absolute path (…)". Leftovers with no git link are the skill's to mention. */
+/** What was left behind, as one line: "2 orphaned checkouts: a, b · 1 concluded, never landed: c · 2 worktrees registered by absolute path, …". Leftovers with no git link are the skill's to mention. */
 export function looseEnds({ orphans, packages, absoluteWorktrees = [] }: Standing) {
   const linked = orphans.filter(orphan => orphan.reason !== 'no-git-link')
   const unlanded = packages.filter(pkg => pkg.status === 'concluded' && pkg.branch !== undefined)
@@ -132,7 +132,7 @@ export function looseEnds({ orphans, packages, absoluteWorktrees = [] }: Standin
     linked.length > 0 && `${linked.length} orphaned checkout${linked.length === 1 ? '' : 's'}: ${linked.map(orphan => leaf(orphan.path)).join(', ')}`,
     unlanded.length > 0 && `${unlanded.length} concluded, never landed: ${unlanded.map(pkg => pkg.slug).join(', ')}`,
     absoluteWorktrees.length > 0 &&
-      `${absoluteWorktrees.length} worktree${absoluteWorktrees.length === 1 ? '' : 's'} registered by absolute path: ${absoluteWorktrees.map(leaf).join(', ')} (git worktree repair --relative-paths on the machine that made ${absoluteWorktrees.length === 1 ? 'it' : 'them'}; every git opening this repo must then be ≥ 2.48)`,
+      `${absoluteWorktrees.length} worktree${absoluteWorktrees.length === 1 ? '' : 's'} registered by absolute path, not all reachable from this machine: ${absoluteWorktrees.map(leaf).join(', ')} (git worktree repair --relative-paths on the machine that made ${absoluteWorktrees.length === 1 ? 'it' : 'them'}; every git opening this repo must then be ≥ 2.48)`,
   ].filter(Boolean)
 
   return parts.length > 0 ? parts.join(' · ') : undefined
