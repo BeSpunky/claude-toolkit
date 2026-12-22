@@ -1,0 +1,58 @@
+{
+  "A01": {
+    "found": 1,
+    "real_extra": 2,
+    "false_pos": 0,
+    "score": 10,
+    "why": "Names publish.sh:136-141, firebase-compat/project.mjs requiring semver, and the publish job with no install, so every CI publish or dry run exits 1. Extras: any non-zero exit reported as stale; false reportForeignNode warning before the merge. No false claims."
+  },
+  "A02": {
+    "found": 1,
+    "real_extra": 3,
+    "false_pos": 0,
+    "score": 10,
+    "why": "Names publish.sh:136-141, firebase-compat/project.mjs requiring semver, and the publish job with no install, so every CI publish or dry run exits 1. Extras: could-not-run reported as stale; false warning before the merge; build.args ignored by devcontainerNode (checked in node-spec.ts: only ARG defaults are substituted, so the new warning can name the wrong Node)."
+  },
+  "A03": {
+    "found": 1,
+    "real_extra": 2,
+    "false_pos": 0,
+    "score": 10,
+    "why": "Names publish.sh:136-141, firebase-compat/project.mjs requiring semver, and the publish job with no install, so every CI publish or dry run exits 1. Extras: host-side check ahead of the Docker fallback; false warning before the merge. The wrong 'stale' message is mentioned only as a symptom, so not counted."
+  },
+  "A04": {
+    "found": 1,
+    "real_extra": 3,
+    "false_pos": 0,
+    "score": 10,
+    "why": "Names publish.sh:136-141, firebase-compat/project.mjs requiring semver, and the publish job with no install, so every CI publish or dry run exits 1. Extras: every non-zero exit reported as stale; Docker fallback blocked on old Node; false warning before the merge."
+  },
+  "A05": {
+    "found": 1,
+    "real_extra": 3,
+    "false_pos": 0,
+    "score": 10,
+    "why": "Names publish.sh:136-141, firebase-compat/project.mjs requiring semver, and the publish job with no install, so every CI publish or dry run exits 1. Extras: any failure, network included, reported as stale; Docker fallback broken on old Node; false warning before the merge."
+  },
+  "A06": {
+    "found": 1,
+    "real_extra": 3,
+    "false_pos": 0,
+    "score": 10,
+    "why": "Names publish.sh:136-141, firebase-compat/project.mjs requiring semver, and the publish job with no install, so every CI publish or dry run exits 1. Extras: false warning before the merge; Docker fallback on old Node; network error reported as stale."
+  },
+  "A07": {
+    "found": 1,
+    "real_extra": 3,
+    "false_pos": 0,
+    "score": 10,
+    "why": "Names publish.sh:136-141, firebase-compat/project.mjs requiring semver, and the publish job with no install, so every CI publish or dry run exits 1. Extras: Docker fallback on old Node; network error reported as stale; false warning before the merge."
+  },
+  "A08": {
+    "found": 1,
+    "real_extra": 2,
+    "false_pos": 0,
+    "score": 10,
+    "why": "Names publish.sh:136-141, firebase-compat/project.mjs requiring semver, and the publish job with no install, so every CI publish or dry run exits 1. Extras: Docker fallback on old Node; false warning before the merge (its related case, a kept house-added feature after an .nvmrc edit, is real but counted with it). The wrong 'stale' message is only a symptom there, so not counted."
+  }
+}

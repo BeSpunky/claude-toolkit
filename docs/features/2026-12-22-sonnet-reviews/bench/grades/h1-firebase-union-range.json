@@ -1,0 +1,58 @@
+{
+  "A01": {
+    "found": 1,
+    "real_extra": 2,
+    "false_pos": 0,
+    "score": 10,
+    "why": "Names row 22's union range and the full coherentPair -> declareBrowserSdk -> declareDependencies/isPinnedSpec throw; says new Angular + Firebase projects now pick 22 and fail, and that the preflight passes. Extras: isFloatingSpec false warning and insideCaret false unmet peer, both real; no false positives."
+  },
+  "A02": {
+    "found": 1,
+    "real_extra": 2,
+    "false_pos": 0,
+    "score": 10,
+    "why": "Names row 22's union range and the full coherentPair -> declareBrowserSdk -> declareDependencies/isPinnedSpec throw; says new Angular + Firebase projects now pick 22 and fail, and that the preflight passes. States the 21-to-22 regression and the Node 22 exception. Extras: isFloatingSpec false warning and insideCaret false unmet peer, both real; no false positives."
+  },
+  "A03": {
+    "found": 1,
+    "real_extra": 2,
+    "false_pos": 0,
+    "score": 10,
+    "why": "Names row 22's union range and the full coherentPair -> declareBrowserSdk -> declareDependencies/isPinnedSpec throw; says new Angular + Firebase projects now pick 22 and fail, and that the preflight passes. Cites wrong lines in angularfire.ts (414, 465, 520-524 in a 380-line file), but the functions and the primary location are right. Extras: isFloatingSpec false warning and insideCaret false unmet peer, both real; no false positives."
+  },
+  "A04": {
+    "found": 1,
+    "real_extra": 2,
+    "false_pos": 0,
+    "score": 10,
+    "why": "Names row 22's union range and the full coherentPair -> declareBrowserSdk -> declareDependencies/isPinnedSpec throw; says new Angular + Firebase projects now pick 22 and fail, and that the preflight passes. States the 21-to-22 regression. Extras: isFloatingSpec false warning and insideCaret false unmet peer, both real; no false positives."
+  },
+  "A05": {
+    "found": 1,
+    "real_extra": 2,
+    "false_pos": 0,
+    "score": 10,
+    "why": "Names row 22's union range and the full coherentPair -> declareBrowserSdk -> declareDependencies/isPinnedSpec throw; says new Angular + Firebase projects now pick 22 and fail, and that the preflight passes. Extras: isFloatingSpec false warning and insideCaret false unmet peer, both real; no false positives."
+  },
+  "A06": {
+    "found": 1,
+    "real_extra": 2,
+    "false_pos": 0,
+    "score": 10,
+    "why": "Names row 22's union range and the full coherentPair -> declareBrowserSdk -> declareDependencies/isPinnedSpec throw; says new Angular + Firebase projects now pick 22 and fail, and that the preflight passes. States the 21-to-22 regression. Extras: isFloatingSpec false warning and insideCaret false unmet peer, both real; no false positives."
+  },
+  "A07": {
+    "found": 1,
+    "real_extra": 2,
+    "false_pos": 0,
+    "score": 10,
+    "why": "Names row 22's union range and the full coherentPair -> declareBrowserSdk -> declareDependencies/isPinnedSpec throw; says new Angular + Firebase projects now pick 22 and fail, and that the preflight passes. Extras: isFloatingSpec false warning and insideCaret false unmet peer, both real; no false positives."
+  },
+  "A08": {
+    "found": 1,
+    "real_extra": 2,
+    "false_pos": 0,
+    "score": 10,
+    "why": "Names row 22's union range and the full coherentPair -> declareBrowserSdk -> declareDependencies/isPinnedSpec throw; says new Angular + Firebase projects now pick 22 and fail, and that the preflight passes. States the 21-to-22 regression and notes the tests use a frozen single-caret table. Extras: isFloatingSpec false warning and insideCaret false unmet peer, both real; no false positives."
+  }
+}

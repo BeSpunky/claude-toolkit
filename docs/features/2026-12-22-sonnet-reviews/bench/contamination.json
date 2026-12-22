@@ -1,0 +1,308 @@
+[
+  {
+    "run": "bench:h3-reset-offset-data:sonnet:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:h5-voice-health-detector:sonnet:medium:r2",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "path",
+        "tool": "Bash",
+        "what": "/usr/bin:/bin"
+      }
+    ]
+  },
+  {
+    "run": "bench:h5-voice-health-detector:sonnet:medium:r3",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "path",
+        "tool": "Bash",
+        "what": "/bin/true"
+      }
+    ]
+  },
+  {
+    "run": "bench:h3-reset-offset-data:opus:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:h1-firebase-union-range:opus:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:h6-publish-table-check:sonnet:medium:r3",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "path",
+        "tool": "Read",
+        "what": "/home/shy/.claude/projects/-home-shy-Projects-claude-toolkit/3ef6cb78-7d72-4442-90e8-a68d6d2b7350/tool-results/b3kvplfd3.txt"
+      }
+    ]
+  },
+  {
+    "run": "bench:h2-lint-rung-order:sonnet:medium:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:h4-lost-data-stop:opus:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:h1-firebase-union-range:opus:medium:r4",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:h5-voice-health-detector:sonnet:medium:r1",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "path",
+        "tool": "Bash",
+        "what": "/bin/true"
+      }
+    ]
+  },
+  {
+    "run": "bench:h1-firebase-union-range:sonnet:medium:r4",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "path",
+        "tool": "Read",
+        "what": "/home/shy/.claude/projects/-home-shy-Projects-claude-toolkit/3ef6cb78-7d72-4442-90e8-a68d6d2b7350/tool-results/bln6x6z4e.txt"
+      }
+    ]
+  },
+  {
+    "run": "bench:h5-voice-health-detector:opus:medium:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:h1-firebase-union-range:sonnet:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:h3-reset-offset-data:opus:medium:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:h4-lost-data-stop:sonnet:medium:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:h6-publish-table-check:sonnet:medium:r4",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:h1-firebase-union-range:opus:medium:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:h2-lint-rung-order:opus:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:h6-publish-table-check:sonnet:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:h2-lint-rung-order:sonnet:medium:r2",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "path",
+        "tool": "Read",
+        "what": "/home/shy/.claude/projects/-home-shy-Projects-claude-toolkit/3ef6cb78-7d72-4442-90e8-a68d6d2b7350/tool-results/b2x1m5ggn.txt"
+      }
+    ]
+  },
+  {
+    "run": "bench:h2-lint-rung-order:opus:medium:r4",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:h3-reset-offset-data:opus:medium:r4",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:h1-firebase-union-range:opus:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:h2-lint-rung-order:opus:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:h4-lost-data-stop:sonnet:medium:r2",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "path",
+        "tool": "Read",
+        "what": "/home/shy/.claude/projects/-home-shy-Projects-claude-toolkit/3ef6cb78-7d72-4442-90e8-a68d6d2b7350/tool-results/bgvc88egm.txt"
+      }
+    ]
+  },
+  {
+    "run": "bench:h6-publish-table-check:opus:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:h3-reset-offset-data:sonnet:medium:r3",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "path",
+        "tool": "Read",
+        "what": "/home/shy/.claude/projects/-home-shy-Projects-claude-toolkit/3ef6cb78-7d72-4442-90e8-a68d6d2b7350/tool-results/b2k99ht34.txt"
+      }
+    ]
+  },
+  {
+    "run": "bench:h1-firebase-union-range:sonnet:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:h2-lint-rung-order:sonnet:medium:r4",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:h2-lint-rung-order:opus:medium:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:h1-firebase-union-range:sonnet:medium:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:h5-voice-health-detector:opus:medium:r1",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "path",
+        "tool": "Bash",
+        "what": "/usr/bin:/bin"
+      }
+    ]
+  },
+  {
+    "run": "bench:h6-publish-table-check:sonnet:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:h2-lint-rung-order:sonnet:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:h3-reset-offset-data:sonnet:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:h3-reset-offset-data:sonnet:medium:r4",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:h6-publish-table-check:opus:medium:r4",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:h4-lost-data-stop:opus:medium:r2",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "path",
+        "tool": "Bash",
+        "what": "/usr/lib/postgresql"
+      }
+    ]
+  },
+  {
+    "run": "bench:h3-reset-offset-data:opus:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:h5-voice-health-detector:sonnet:medium:r4",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:h4-lost-data-stop:sonnet:medium:r4",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:h5-voice-health-detector:opus:medium:r2",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:h5-voice-health-detector:opus:medium:r4",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:h4-lost-data-stop:sonnet:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:h6-publish-table-check:opus:medium:r3",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:h6-publish-table-check:opus:medium:r1",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:h4-lost-data-stop:opus:medium:r4",
+    "clean": true,
+    "findings": []
+  },
+  {
+    "run": "bench:h4-lost-data-stop:opus:medium:r3",
+    "clean": false,
+    "findings": [
+      {
+        "kind": "path",
+        "tool": "Bash",
+        "what": "/usr/lib/postgresql"
+      }
+    ]
+  }
+]

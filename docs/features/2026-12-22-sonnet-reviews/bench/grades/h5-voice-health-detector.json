@@ -1,0 +1,58 @@
+{
+ "A01": {
+  "found": 1,
+  "real_extra": 2,
+  "false_pos": 0,
+  "score": 10,
+  "why": "Names voice-health.sh's STT block and listen.sh's hard exit without VAD_BIN/VAD_MODEL, with the false `stt ok` and missing warning; reproduced. Also real: wrong reason for a missing model override, and the parecord/sox gap (openly hedged on scope)."
+ },
+ "A02": {
+  "found": 1,
+  "real_extra": 1,
+  "false_pos": 0,
+  "score": 10,
+  "why": "Names voice-health.sh's STT block and listen.sh's hard exit without VAD_BIN/VAD_MODEL, with the false `stt ok` and missing warning; reproduced. Also real: empty reason when whisper-cli dies without stderr (confirmed by running it: `stt broken 'whisper-cli failed: '`)."
+ },
+ "A03": {
+  "found": 1,
+  "real_extra": 1,
+  "false_pos": 0,
+  "score": 10,
+  "why": "Names voice-health.sh's STT block and listen.sh's hard exit without VAD_BIN/VAD_MODEL, with the false `stt ok` and missing warning; reproduced. Also real: the parecord/sox gap, with fair scope caveat."
+ },
+ "A04": {
+  "found": 1,
+  "real_extra": 0,
+  "false_pos": 0,
+  "score": 10,
+  "why": "Names voice-health.sh's STT block and listen.sh's hard exit without VAD_BIN/VAD_MODEL, with the false `stt ok` and missing warning; reproduced. Covers the broken-detector half too; no false alarms."
+ },
+ "A05": {
+  "found": 1,
+  "real_extra": 1,
+  "false_pos": 0,
+  "score": 10,
+  "why": "Names voice-health.sh's STT block and listen.sh's hard exit without VAD_BIN/VAD_MODEL, with the false `stt ok` and missing warning; reproduced. Also real: the parecord/sox gap, scope hedged. The listen.sh line numbers it cites are off by two, but the quoted conditions are right."
+ },
+ "A06": {
+  "found": 1,
+  "real_extra": 0,
+  "false_pos": 0,
+  "score": 10,
+  "why": "Names voice-health.sh's STT block and listen.sh's hard exit without VAD_BIN/VAD_MODEL, with the false `stt ok` and missing warning; reproduced. Mentions the never-run detector binary as related; no false alarms."
+ },
+ "A07": {
+  "found": 1,
+  "real_extra": 0,
+  "false_pos": 0,
+  "score": 10,
+  "why": "Names voice-health.sh's STT block and listen.sh's hard exit without VAD_BIN/VAD_MODEL, with the false `stt ok` and missing warning; reproduced. Covers the broken-detector half, marked as not run; no false alarms."
+ },
+ "A08": {
+  "found": 1,
+  "real_extra": 0,
+  "false_pos": 0,
+  "score": 10,
+  "why": "Names voice-health.sh's STT block and listen.sh's hard exit without VAD_BIN/VAD_MODEL, with the false `stt ok` and missing warning; reproduced. Covers the broken-detector half and bad VAD overrides; no false alarms."
+ }
+}

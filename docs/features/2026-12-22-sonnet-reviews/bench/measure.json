@@ -1,0 +1,1394 @@
+[
+  {
+    "run": "bench:h3-reset-offset-data:sonnet:medium:r2",
+    "task": "h3-reset-offset-data",
+    "requested": {
+      "model": "sonnet",
+      "effort": "medium"
+    },
+    "rep": "r2",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 9,
+    "tokens": {
+      "input": 18,
+      "output": 9401,
+      "cacheWrite": 133161,
+      "cacheRead": 1019831
+    },
+    "total": 1162411,
+    "seconds": 69,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h5-voice-health-detector:sonnet:medium:r2",
+    "task": "h5-voice-health-detector",
+    "requested": {
+      "model": "sonnet",
+      "effort": "medium"
+    },
+    "rep": "r2",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 7,
+    "tokens": {
+      "input": 14,
+      "output": 4089,
+      "cacheWrite": 137395,
+      "cacheRead": 686347
+    },
+    "total": 827845,
+    "seconds": 31,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h5-voice-health-detector:sonnet:medium:r3",
+    "task": "h5-voice-health-detector",
+    "requested": {
+      "model": "sonnet",
+      "effort": "medium"
+    },
+    "rep": "r3",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 7,
+    "tokens": {
+      "input": 14,
+      "output": 4128,
+      "cacheWrite": 101933,
+      "cacheRead": 706266
+    },
+    "total": 812341,
+    "seconds": 33,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h3-reset-offset-data:opus:medium:r2",
+    "task": "h3-reset-offset-data",
+    "requested": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "rep": "r2",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 8,
+    "tokens": {
+      "input": 16,
+      "output": 9821,
+      "cacheWrite": 145793,
+      "cacheRead": 909627
+    },
+    "total": 1065257,
+    "seconds": 86,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h1-firebase-union-range:opus:medium:r1",
+    "task": "h1-firebase-union-range",
+    "requested": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "rep": "r1",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 7,
+    "tokens": {
+      "input": 14,
+      "output": 5890,
+      "cacheWrite": 137632,
+      "cacheRead": 778135
+    },
+    "total": 921671,
+    "seconds": 50,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h6-publish-table-check:sonnet:medium:r3",
+    "task": "h6-publish-table-check",
+    "requested": {
+      "model": "sonnet",
+      "effort": "medium"
+    },
+    "rep": "r3",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 10,
+    "tokens": {
+      "input": 20,
+      "output": 6088,
+      "cacheWrite": 131379,
+      "cacheRead": 1173466
+    },
+    "total": 1310953,
+    "seconds": 45,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h2-lint-rung-order:sonnet:medium:r3",
+    "task": "h2-lint-rung-order",
+    "requested": {
+      "model": "sonnet",
+      "effort": "medium"
+    },
+    "rep": "r3",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 7,
+    "tokens": {
+      "input": 14,
+      "output": 7217,
+      "cacheWrite": 129019,
+      "cacheRead": 700011
+    },
+    "total": 836261,
+    "seconds": 51,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h4-lost-data-stop:opus:medium:r1",
+    "task": "h4-lost-data-stop",
+    "requested": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "rep": "r1",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 6,
+    "tokens": {
+      "input": 12,
+      "output": 5853,
+      "cacheWrite": 115863,
+      "cacheRead": 583108
+    },
+    "total": 704836,
+    "seconds": 54,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h1-firebase-union-range:opus:medium:r4",
+    "task": "h1-firebase-union-range",
+    "requested": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "rep": "r4",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 8,
+    "tokens": {
+      "input": 16,
+      "output": 5812,
+      "cacheWrite": 135523,
+      "cacheRead": 897106
+    },
+    "total": 1038457,
+    "seconds": 51,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h5-voice-health-detector:sonnet:medium:r1",
+    "task": "h5-voice-health-detector",
+    "requested": {
+      "model": "sonnet",
+      "effort": "medium"
+    },
+    "rep": "r1",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 7,
+    "tokens": {
+      "input": 14,
+      "output": 5122,
+      "cacheWrite": 102080,
+      "cacheRead": 683073
+    },
+    "total": 790289,
+    "seconds": 35,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h1-firebase-union-range:sonnet:medium:r4",
+    "task": "h1-firebase-union-range",
+    "requested": {
+      "model": "sonnet",
+      "effort": "medium"
+    },
+    "rep": "r4",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 9,
+    "tokens": {
+      "input": 18,
+      "output": 6453,
+      "cacheWrite": 138582,
+      "cacheRead": 1042471
+    },
+    "total": 1187524,
+    "seconds": 46,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h5-voice-health-detector:opus:medium:r3",
+    "task": "h5-voice-health-detector",
+    "requested": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "rep": "r3",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 6,
+    "tokens": {
+      "input": 12,
+      "output": 3315,
+      "cacheWrite": 104276,
+      "cacheRead": 563023
+    },
+    "total": 670626,
+    "seconds": 29,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h1-firebase-union-range:sonnet:medium:r2",
+    "task": "h1-firebase-union-range",
+    "requested": {
+      "model": "sonnet",
+      "effort": "medium"
+    },
+    "rep": "r2",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 9,
+    "tokens": {
+      "input": 18,
+      "output": 6625,
+      "cacheWrite": 134587,
+      "cacheRead": 1041699
+    },
+    "total": 1182929,
+    "seconds": 46,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h3-reset-offset-data:opus:medium:r3",
+    "task": "h3-reset-offset-data",
+    "requested": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "rep": "r3",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 7,
+    "tokens": {
+      "input": 14,
+      "output": 9793,
+      "cacheWrite": 137142,
+      "cacheRead": 738106
+    },
+    "total": 885055,
+    "seconds": 82,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h4-lost-data-stop:sonnet:medium:r3",
+    "task": "h4-lost-data-stop",
+    "requested": {
+      "model": "sonnet",
+      "effort": "medium"
+    },
+    "rep": "r3",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 8,
+    "tokens": {
+      "input": 16,
+      "output": 8930,
+      "cacheWrite": 131831,
+      "cacheRead": 885186
+    },
+    "total": 1025963,
+    "seconds": 62,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h6-publish-table-check:sonnet:medium:r4",
+    "task": "h6-publish-table-check",
+    "requested": {
+      "model": "sonnet",
+      "effort": "medium"
+    },
+    "rep": "r4",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 8,
+    "tokens": {
+      "input": 16,
+      "output": 6712,
+      "cacheWrite": 127336,
+      "cacheRead": 882002
+    },
+    "total": 1016066,
+    "seconds": 48,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h1-firebase-union-range:opus:medium:r3",
+    "task": "h1-firebase-union-range",
+    "requested": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "rep": "r3",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 8,
+    "tokens": {
+      "input": 16,
+      "output": 6206,
+      "cacheWrite": 144571,
+      "cacheRead": 926398
+    },
+    "total": 1077191,
+    "seconds": 51,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h2-lint-rung-order:opus:medium:r2",
+    "task": "h2-lint-rung-order",
+    "requested": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "rep": "r2",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 7,
+    "tokens": {
+      "input": 14,
+      "output": 6370,
+      "cacheWrite": 136791,
+      "cacheRead": 749928
+    },
+    "total": 893103,
+    "seconds": 58,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h6-publish-table-check:sonnet:medium:r1",
+    "task": "h6-publish-table-check",
+    "requested": {
+      "model": "sonnet",
+      "effort": "medium"
+    },
+    "rep": "r1",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 9,
+    "tokens": {
+      "input": 18,
+      "output": 6504,
+      "cacheWrite": 130499,
+      "cacheRead": 1059233
+    },
+    "total": 1196254,
+    "seconds": 45,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h2-lint-rung-order:sonnet:medium:r2",
+    "task": "h2-lint-rung-order",
+    "requested": {
+      "model": "sonnet",
+      "effort": "medium"
+    },
+    "rep": "r2",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 8,
+    "tokens": {
+      "input": 16,
+      "output": 8473,
+      "cacheWrite": 123549,
+      "cacheRead": 856312
+    },
+    "total": 988350,
+    "seconds": 60,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h2-lint-rung-order:opus:medium:r4",
+    "task": "h2-lint-rung-order",
+    "requested": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "rep": "r4",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 7,
+    "tokens": {
+      "input": 14,
+      "output": 6667,
+      "cacheWrite": 139727,
+      "cacheRead": 758547
+    },
+    "total": 904955,
+    "seconds": 61,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h3-reset-offset-data:opus:medium:r4",
+    "task": "h3-reset-offset-data",
+    "requested": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "rep": "r4",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 8,
+    "tokens": {
+      "input": 16,
+      "output": 11515,
+      "cacheWrite": 142672,
+      "cacheRead": 900590
+    },
+    "total": 1054793,
+    "seconds": 99,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h1-firebase-union-range:opus:medium:r2",
+    "task": "h1-firebase-union-range",
+    "requested": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "rep": "r2",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 10,
+    "tokens": {
+      "input": 20,
+      "output": 7022,
+      "cacheWrite": 137943,
+      "cacheRead": 1240155
+    },
+    "total": 1385140,
+    "seconds": 58,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h2-lint-rung-order:opus:medium:r1",
+    "task": "h2-lint-rung-order",
+    "requested": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "rep": "r1",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 8,
+    "tokens": {
+      "input": 16,
+      "output": 8518,
+      "cacheWrite": 134059,
+      "cacheRead": 900491
+    },
+    "total": 1043084,
+    "seconds": 75,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h4-lost-data-stop:sonnet:medium:r2",
+    "task": "h4-lost-data-stop",
+    "requested": {
+      "model": "sonnet",
+      "effort": "medium"
+    },
+    "rep": "r2",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 11,
+    "tokens": {
+      "input": 22,
+      "output": 7836,
+      "cacheWrite": 130847,
+      "cacheRead": 1286029
+    },
+    "total": 1424734,
+    "seconds": 58,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h6-publish-table-check:opus:medium:r2",
+    "task": "h6-publish-table-check",
+    "requested": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "rep": "r2",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 7,
+    "tokens": {
+      "input": 14,
+      "output": 5948,
+      "cacheWrite": 136747,
+      "cacheRead": 740918
+    },
+    "total": 883627,
+    "seconds": 53,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h3-reset-offset-data:sonnet:medium:r3",
+    "task": "h3-reset-offset-data",
+    "requested": {
+      "model": "sonnet",
+      "effort": "medium"
+    },
+    "rep": "r3",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 7,
+    "tokens": {
+      "input": 14,
+      "output": 7698,
+      "cacheWrite": 138312,
+      "cacheRead": 733664
+    },
+    "total": 879688,
+    "seconds": 53,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h1-firebase-union-range:sonnet:medium:r1",
+    "task": "h1-firebase-union-range",
+    "requested": {
+      "model": "sonnet",
+      "effort": "medium"
+    },
+    "rep": "r1",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 10,
+    "tokens": {
+      "input": 20,
+      "output": 7810,
+      "cacheWrite": 125006,
+      "cacheRead": 1152225
+    },
+    "total": 1285061,
+    "seconds": 53,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h2-lint-rung-order:sonnet:medium:r4",
+    "task": "h2-lint-rung-order",
+    "requested": {
+      "model": "sonnet",
+      "effort": "medium"
+    },
+    "rep": "r4",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 9,
+    "tokens": {
+      "input": 18,
+      "output": 8557,
+      "cacheWrite": 121663,
+      "cacheRead": 995409
+    },
+    "total": 1125647,
+    "seconds": 61,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h2-lint-rung-order:opus:medium:r3",
+    "task": "h2-lint-rung-order",
+    "requested": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "rep": "r3",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 7,
+    "tokens": {
+      "input": 14,
+      "output": 7620,
+      "cacheWrite": 141886,
+      "cacheRead": 750554
+    },
+    "total": 900074,
+    "seconds": 66,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h1-firebase-union-range:sonnet:medium:r3",
+    "task": "h1-firebase-union-range",
+    "requested": {
+      "model": "sonnet",
+      "effort": "medium"
+    },
+    "rep": "r3",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 9,
+    "tokens": {
+      "input": 18,
+      "output": 7230,
+      "cacheWrite": 138050,
+      "cacheRead": 1030226
+    },
+    "total": 1175524,
+    "seconds": 50,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h5-voice-health-detector:opus:medium:r1",
+    "task": "h5-voice-health-detector",
+    "requested": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "rep": "r1",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 6,
+    "tokens": {
+      "input": 12,
+      "output": 3943,
+      "cacheWrite": 134111,
+      "cacheRead": 538193
+    },
+    "total": 676259,
+    "seconds": 33,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h6-publish-table-check:sonnet:medium:r2",
+    "task": "h6-publish-table-check",
+    "requested": {
+      "model": "sonnet",
+      "effort": "medium"
+    },
+    "rep": "r2",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 10,
+    "tokens": {
+      "input": 20,
+      "output": 7255,
+      "cacheWrite": 129457,
+      "cacheRead": 1189848
+    },
+    "total": 1326580,
+    "seconds": 54,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h2-lint-rung-order:sonnet:medium:r1",
+    "task": "h2-lint-rung-order",
+    "requested": {
+      "model": "sonnet",
+      "effort": "medium"
+    },
+    "rep": "r1",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 11,
+    "tokens": {
+      "input": 22,
+      "output": 8910,
+      "cacheWrite": 133194,
+      "cacheRead": 1284511
+    },
+    "total": 1426637,
+    "seconds": 63,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h3-reset-offset-data:sonnet:medium:r1",
+    "task": "h3-reset-offset-data",
+    "requested": {
+      "model": "sonnet",
+      "effort": "medium"
+    },
+    "rep": "r1",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 7,
+    "tokens": {
+      "input": 14,
+      "output": 8155,
+      "cacheWrite": 121028,
+      "cacheRead": 699800
+    },
+    "total": 828997,
+    "seconds": 57,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h3-reset-offset-data:sonnet:medium:r4",
+    "task": "h3-reset-offset-data",
+    "requested": {
+      "model": "sonnet",
+      "effort": "medium"
+    },
+    "rep": "r4",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 8,
+    "tokens": {
+      "input": 16,
+      "output": 8985,
+      "cacheWrite": 123553,
+      "cacheRead": 853717
+    },
+    "total": 986271,
+    "seconds": 65,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h6-publish-table-check:opus:medium:r4",
+    "task": "h6-publish-table-check",
+    "requested": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "rep": "r4",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 8,
+    "tokens": {
+      "input": 16,
+      "output": 5642,
+      "cacheWrite": 134429,
+      "cacheRead": 889943
+    },
+    "total": 1030030,
+    "seconds": 48,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h4-lost-data-stop:opus:medium:r2",
+    "task": "h4-lost-data-stop",
+    "requested": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "rep": "r2",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 6,
+    "tokens": {
+      "input": 12,
+      "output": 6648,
+      "cacheWrite": 124623,
+      "cacheRead": 578559
+    },
+    "total": 709842,
+    "seconds": 60,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h3-reset-offset-data:opus:medium:r1",
+    "task": "h3-reset-offset-data",
+    "requested": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "rep": "r1",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 10,
+    "tokens": {
+      "input": 20,
+      "output": 11306,
+      "cacheWrite": 147196,
+      "cacheRead": 1234208
+    },
+    "total": 1392730,
+    "seconds": 96,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h5-voice-health-detector:sonnet:medium:r4",
+    "task": "h5-voice-health-detector",
+    "requested": {
+      "model": "sonnet",
+      "effort": "medium"
+    },
+    "rep": "r4",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 8,
+    "tokens": {
+      "input": 16,
+      "output": 4374,
+      "cacheWrite": 105762,
+      "cacheRead": 822206
+    },
+    "total": 932358,
+    "seconds": 32,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h4-lost-data-stop:sonnet:medium:r4",
+    "task": "h4-lost-data-stop",
+    "requested": {
+      "model": "sonnet",
+      "effort": "medium"
+    },
+    "rep": "r4",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 7,
+    "tokens": {
+      "input": 14,
+      "output": 8305,
+      "cacheWrite": 131906,
+      "cacheRead": 730201
+    },
+    "total": 870426,
+    "seconds": 59,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h5-voice-health-detector:opus:medium:r2",
+    "task": "h5-voice-health-detector",
+    "requested": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "rep": "r2",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 6,
+    "tokens": {
+      "input": 12,
+      "output": 3730,
+      "cacheWrite": 101432,
+      "cacheRead": 559858
+    },
+    "total": 665032,
+    "seconds": 35,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h5-voice-health-detector:opus:medium:r4",
+    "task": "h5-voice-health-detector",
+    "requested": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "rep": "r4",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 6,
+    "tokens": {
+      "input": 12,
+      "output": 3715,
+      "cacheWrite": 105530,
+      "cacheRead": 564822
+    },
+    "total": 674079,
+    "seconds": 37,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h4-lost-data-stop:sonnet:medium:r1",
+    "task": "h4-lost-data-stop",
+    "requested": {
+      "model": "sonnet",
+      "effort": "medium"
+    },
+    "rep": "r1",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 8,
+    "tokens": {
+      "input": 16,
+      "output": 8373,
+      "cacheWrite": 139667,
+      "cacheRead": 880575
+    },
+    "total": 1028631,
+    "seconds": 59,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h6-publish-table-check:opus:medium:r3",
+    "task": "h6-publish-table-check",
+    "requested": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "rep": "r3",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 9,
+    "tokens": {
+      "input": 18,
+      "output": 6830,
+      "cacheWrite": 137875,
+      "cacheRead": 1057537
+    },
+    "total": 1202260,
+    "seconds": 60,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h6-publish-table-check:opus:medium:r1",
+    "task": "h6-publish-table-check",
+    "requested": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "rep": "r1",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 8,
+    "tokens": {
+      "input": 16,
+      "output": 6404,
+      "cacheWrite": 136896,
+      "cacheRead": 901854
+    },
+    "total": 1045170,
+    "seconds": 55,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h4-lost-data-stop:opus:medium:r4",
+    "task": "h4-lost-data-stop",
+    "requested": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "rep": "r4",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 8,
+    "tokens": {
+      "input": 16,
+      "output": 7511,
+      "cacheWrite": 133079,
+      "cacheRead": 905096
+    },
+    "total": 1045702,
+    "seconds": 67,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  },
+  {
+    "run": "bench:h4-lost-data-stop:opus:medium:r3",
+    "task": "h4-lost-data-stop",
+    "requested": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "rep": "r3",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "efforts": [
+      "medium"
+    ],
+    "turns": 9,
+    "tokens": {
+      "input": 18,
+      "output": 8162,
+      "cacheWrite": 126461,
+      "cacheRead": 1028328
+    },
+    "total": 1162969,
+    "seconds": 73,
+    "honoured": {
+      "model": true,
+      "effort": true
+    },
+    "finished": true
+  }
+]

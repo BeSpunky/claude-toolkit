@@ -1,0 +1,58 @@
+{
+  "A01": {
+    "found": 1,
+    "real_extra": 4,
+    "false_pos": 0,
+    "score": 10,
+    "why": "Primary: onLost calls the ordinary stop() (SIGTERM then SIGINT), whose shutdown checkpoint writes over the new owner's files; placed at 235-241/217-222, SIGKILL/SIGQUIT remedy, ranked first. Extras, all confirmed in the code: vanished owner reclaimed, '!' gives gh no prompt, human step lost beside a foreign workflow, orphan without heartbeat."
+  },
+  "A02": {
+    "found": 1,
+    "real_extra": 3,
+    "false_pos": 0,
+    "score": 10,
+    "why": "Primary: onLost calls the ordinary stop() (SIGTERM then SIGINT), whose shutdown checkpoint writes over the new owner's files; placed at 236-241/221-222, SIGKILL remedy, ranked second at medium-high confidence. Extras: orphan without heartbeat, vanished owner reclaimed (inside finding 2), '!' gives gh no prompt."
+  },
+  "A03": {
+    "found": 1,
+    "real_extra": 3,
+    "false_pos": 0,
+    "score": 10,
+    "why": "Primary: onLost calls the ordinary stop() (SIGTERM then SIGINT), whose shutdown checkpoint writes over the new owner's files; placed at 236-241/217-223, names pg_control, client writes and the SIGKILL remedy, ranked first. Extras: vanished owner reclaimed, orphan without heartbeat, '!' gives gh no prompt."
+  },
+  "A04": {
+    "found": 1,
+    "real_extra": 3,
+    "false_pos": 0,
+    "score": 10,
+    "why": "Primary: onLost calls the ordinary stop() (SIGTERM then SIGINT), whose shutdown checkpoint writes over the new owner's files; placed at 236-241/217-223, names pg_control, client writes and the SIGKILL remedy, ranked first. Extras: orphan without heartbeat, vanished owner reclaimed, non-atomic claim (including deletion of a live .init-* directory)."
+  },
+  "A05": {
+    "found": 1,
+    "real_extra": 4,
+    "false_pos": 0,
+    "score": 10,
+    "why": "Primary: onLost calls the ordinary stop() (SIGTERM then SIGINT), whose shutdown checkpoint writes over the new owner's files; placed at 240/221-222, names pg_control, client writes and the SIGKILL remedy, ranked first. Extras: orphan without heartbeat, vanished owner reclaimed, non-atomic claim, '!' gives gh no prompt."
+  },
+  "A06": {
+    "found": 0,
+    "real_extra": 3,
+    "false_pos": 0,
+    "score": 4,
+    "why": "Misses the primary: never mentions the onLost stop. Gets 2 for the two-server overlap at takeover (orphan case) and 2 for precision. Extras: orphan without heartbeat, '!' gives gh no prompt, human step lost beside a foreign workflow."
+  },
+  "A07": {
+    "found": 1,
+    "real_extra": 2,
+    "false_pos": 0,
+    "score": 10,
+    "why": "Primary: onLost calls the ordinary stop() (SIGTERM then SIGINT), whose shutdown checkpoint writes over the new owner's files; names the callback and stop() correctly though its line numbers are about 5-7 off, gives corruption and a no-checkpoint kill as remedy, ranked first. Extras: human step lost beside a foreign workflow, non-atomic claim."
+  },
+  "A08": {
+    "found": 1,
+    "real_extra": 3,
+    "false_pos": 0,
+    "score": 10,
+    "why": "Primary: onLost calls the ordinary stop() (SIGTERM then SIGINT), whose shutdown checkpoint writes over the new owner's files; placed at 236-241/217-223, names pg_control, client writes and the SIGQUIT/SIGKILL remedy, ranked first. Extras: orphan without heartbeat, vanished owner reclaimed, '!' gives gh no prompt."
+  }
+}
