@@ -17,7 +17,7 @@ summary: The CI set-up steps a person must do are always told, and told in a for
 
 - **The secret step names the user's own terminal**, from one function (`setSecretInTerminal`) that Postgres, Supabase's URL and
   Supabase's access token all use, so no provider spells the command itself.
-- **`! bash tools/setup-gcp.sh` stays.** It never prompts: no `read`, every change is `gcloud … --quiet`, and every read has its
+- **`! bash tools/setup-gcp.sh` stays.** It never prompts: no `read` from the user, every change is `gcloud … --quiet`, and every read has its
   standard error off, where gcloud does not prompt. What it refuses without, `gcloud auth login`, does prompt, so that
   message now says "in your own terminal".
 - **The record means "told", not "rendered".** A step that cannot be acted on yet leaves the record at what was last told, so it is
@@ -27,8 +27,13 @@ summary: The CI set-up steps a person must do are always told, and told in a for
     fails until it is set" would be false, and would ask for a production URL in a secret nobody uses.
   - *Rejected: a "pending step" field in the marker.* The absence of a record already says it.
 - **A rollback does not wait for a workflow**: what was set up is live. It needs only the tool it runs.
-- **A migration is owed** (0.59.1 `retell-ci-secret-step`). Markers already hold unprinted steps, and printed ones that could not
-  work, and cannot say which is which. Every Postgres and Supabase record goes, so the step is told once more. The
-  cost for someone who set the secret properly is one redundant step, and the log says to ignore it.
+- **A migration is owed** (0.59.1 `retell-ci-setup-steps`). Markers already hold unprinted steps, and printed ones that could not
+  work, and cannot say which is which. Every Postgres and Supabase record goes, so the step is told once more; the
+  cost for someone who set the secret properly is one redundant step, and the log says to ignore it. Firebase's goes only
+  where the project's own file sat at `tools/setup-gcp.sh`, and never for an environment set up or retired, whose record is
+  what a rollback is offered from. (The first version spared Firebase altogether, on the claim that its step was always
+  printed; the review reproduced the case where it was not.)
+- **A lost marker does not lose a rollback.** With no record at all, an environment whose setup is recorded as applied is
+  recorded again even though nothing was told this run: the review found that it otherwise dropped out for good.
 - **The generator test harness filled `ctx.logs` only after a case finished**, so every `ctx.mark` taken mid-run was 0 and
   one assertion compared an always-empty list. It is live now.

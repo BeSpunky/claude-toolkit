@@ -445,7 +445,7 @@ silently and mention it in one clause.
 ### Steps only the human may take — `HUMAN_STEP:`
 
 A generator prints `HUMAN_STEP: <line> — <why>` for something the user must do themselves — today, the `ci` layer's
-cloud setup (`! bash tools/setup-gcp.sh --environment <env>`) whenever the environments it was rendered for changed, and
+cloud setup (`! bash tools/setup-gcp.sh --environment <env>`) whenever the environments it was last told for changed, and
 its `--rollback` while a removed binding's setup is still recorded; and a deploy secret to set (`gh secret set …`).
 **Relay each one verbatim, as a step for the user, and never attempt it yourself.** The cloud setup grants IAM, which
 Claude Code refuses to agents by design — no `gcloud iam …`, no workaround, no retry. Say what to paste back (the `gh

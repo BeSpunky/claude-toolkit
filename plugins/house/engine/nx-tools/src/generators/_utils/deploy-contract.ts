@@ -51,7 +51,7 @@ export const environmentSecretSuffix = (environment: string): string => environm
  * standard input instead, and stores an empty secret or waits for ever. So never write this command with a `!`.
  */
 export const setSecretInTerminal = (secret: string, environment: string): string =>
-  `in your own terminal, not with Claude Code's \`!\` (gh prompts for the value, and only a terminal can): gh secret set ${secret} --env ${environment}`;
+  `in your own terminal, not with Claude Code's \`!\` (gh prompts for the value, and only a terminal can): \`gh secret set ${secret} --env ${environment}\``;
 
 const stripDotSlash = (path: string) => path.replace(/^\.\//, '');
 

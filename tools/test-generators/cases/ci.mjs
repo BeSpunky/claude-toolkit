@@ -289,6 +289,26 @@ export default {
       },
     },
     {
+      name: 'the marker lost, a set-up environment is still offered for rollback when its binding goes',
+      once: 'runs across a lost marker and a model change',
+      setup: fixture(BOUND),
+      run: async (tree, ctx) => {
+        await run()(tree, ctx);
+        tree.write('.bespunky/gcp/dev.tsv', 'project\tdev-123\n');
+        tree.write('.bespunky/ci.json', '<<<<<<< a merge conflict');
+        await run()(tree, ctx);
+        declare(tree, { ...BOUND, deploys: BOUND.deploys.filter((d) => d.line !== 'development') });
+        await run()(tree, ctx);
+        tree.delete(SCRIPT); // it counts as the project's once the marker is lost: moved aside, as the note asks
+        ctx.mark = ctx.logs.length;
+        await run()(tree, ctx);
+      },
+      expect: (tree, t, ctx) => {
+        t.equal(t.json('.bespunky/ci.json').cloud.firebase.dev?.retired, true, 'kept as retired');
+        t.ok(ctx.logs.slice(ctx.mark).some((l) => l.includes('--rollback --environment dev')), ctx.logs.slice(ctx.mark).join(' | '));
+      },
+    },
+    {
       name: 'a retired environment rolled back (its record gone) is dropped from the script',
       once: 'runs across a model change and a rollback',
       setup: fixture(BOUND),

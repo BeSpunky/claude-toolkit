@@ -55,7 +55,7 @@ interface Marker {
   about?: string;
   /** Every file the house wrote and still owns. */
   files: string[];
-  /** What each provider's human-run setup was last TOLD for: provider → environment → target + branches. Untold is unrecorded. */
+  /** What each provider's human-run setup was last TOLD for: provider → environment → target + branches. A step not told yet leaves the last told entry, or none. */
   cloud: Record<string, Record<string, CloudEntry>>;
   /** The `ci-<environment>` configurations this layer wrote on provider deploy targets: `project:target` → names. */
   configurations: Record<string, string[]>;
@@ -196,8 +196,9 @@ export default async function ciGenerator(tree: Tree, options: CiSchema = {}): P
     for (const env of environments.get(provider.id) ?? []) {
       const before = previous.cloud[provider.id]?.[env.name];
       const changed = !before || before.retired || before.target !== env.target || before.branches.join(',') !== env.branches.join(',');
-      // A step that cannot be acted on yet is still owed, so the record stays at what was last told.
-      const told = useful ? { ...(env.target === undefined ? {} : { target: env.target }), branches: env.branches } : before;
+      // A step that cannot be acted on yet is still owed, so the record stays at what was last told. With none (a lost marker),
+      // a setup recorded as applied was told: unrecorded, removing its binding would never offer the rollback.
+      const told = useful || (!before && provider.isSetUp?.(tree, env.name)) ? { ...(env.target === undefined ? {} : { target: env.target }), branches: env.branches } : before;
       if (told) (cloud[provider.id] ??= {})[env.name] = told;
       if (changed && useful && provider.humanStep) human.push(provider.humanStep(env));
     }

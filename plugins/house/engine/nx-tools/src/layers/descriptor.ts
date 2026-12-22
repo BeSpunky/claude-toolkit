@@ -294,7 +294,7 @@ interface CiDeployProviderShape {
   isSetUp?(tree: Tree, environment: string): boolean;
   /**
    * The HUMAN_STEP that (re-)applies an environment's setup — told once, and again when what it was told for changed.
-   * It waits, unrecorded, until it can be acted on: until every one of this provider's `files` is the house's (the step
+   * It waits, the record staying at what was last told, until it can be acted on: until every one of this provider's `files` is the house's (the step
    * runs them), or, for a provider with none, until the house workflow is written, since nothing else reads what it sets up.
    * Claude Code's `!` runs a command with no terminal: give it only to one that never prompts.
    */

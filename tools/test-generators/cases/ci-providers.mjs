@@ -729,6 +729,31 @@ export default {
       expect: (tree, t, ctx) => t.equal(ctx.told, [['set the secret of production (main)'], [], ['set the secret of production (development)']]),
     },
     {
+      name: 'a pipeline of the project\'s own coming and going changes nothing that was told, so nothing is told again',
+      once: 'runs across a pipeline arriving and leaving',
+      setup: fixture(lines(['main', 'production', {}])),
+      run: async (tree, ctx) => {
+        const upgrade = withFake(FAKE_ONLY, { ...targetless, humanStep: (env) => `set the secret of ${env.name}` });
+        ctx.told = await toldPerRun(tree, ctx, [upgrade, () => (tree.write(OWN_WF, OWN_PIPELINE), upgrade(tree, ctx)), () => (tree.delete(OWN_WF), upgrade(tree, ctx))]);
+      },
+      expect: (tree, t, ctx) => t.equal(ctx.told, [['set the secret of production'], [], []]),
+    },
+    {
+      name: 'a rollback that runs a tool of the provider waits until that tool is the house\'s',
+      once: 'runs across the project moving its own file aside',
+      setup: () => {
+        const tree = fixture(PROJECTION)();
+        tree.write('tools/fakedb-setup.txt', 'theirs');
+        tree.write('.bespunky/ci.json', JSON.stringify({ files: [], cloud: { fakedb: { production: { branches: ['main'] } } }, configurations: {} }));
+        return tree;
+      },
+      run: async (tree, ctx) => {
+        const upgrade = withFake(FAKE_ONLY, { ...targetless, isSetUp: () => true, files: () => [{ path: 'tools/fakedb-setup.txt', content: 'house' }], retireStep: (env) => `undo ${env.name}` });
+        ctx.told = await toldPerRun(tree, ctx, [upgrade, () => (tree.delete('tools/fakedb-setup.txt'), upgrade(tree, ctx))]);
+      },
+      expect: (tree, t, ctx) => t.equal(ctx.told, [[], ['undo production']]),
+    },
+    {
       name: 'a step that runs a tool of the provider waits until that tool is the house\'s, never sending anyone to a file of the project\'s',
       once: 'runs across the project moving its own file aside',
       setup: () => {

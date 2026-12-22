@@ -482,7 +482,7 @@ export default {
         t.ok(ctx.logs.join('\n').includes('gh secret set POSTGRES_DEPLOY_URL_PRODUCTION') && ctx.logs.join('\n').includes('SESSION pooler'), `the human step: ${ctx.logs.join(' ').slice(0, 300)}`);
         const secrets = ctx.logs.filter((l) => l.includes('HUMAN_STEP:')).flatMap((l) => l.match(/.{0,120}gh secret set/g) ?? []);
         t.equal(secrets.length, 2, 'the database URL and the access token');
-        for (const secret of secrets) t.ok(!secret.includes('! gh') && /in your own terminal/i.test(secret), `never by Claude Code's \`!\`, which has no terminal to prompt in: ${secret}`);
+        for (const secret of secrets) t.ok(!/HUMAN_STEP: !|! `?gh/.test(secret) && /in your own terminal/i.test(secret), `never by Claude Code's \`!\`, which has no terminal to prompt in: ${secret}`);
       },
     },
     {
