@@ -217,3 +217,26 @@ The dogfood (~45 min each) and integration are mine, not counted as agents.
   Nx's lint cache does not know, so a policy change would be served from a stale cache. A hoisted `NEVER_SHIPS` constant beside
   the workspace's own `OPTIONS` (same pattern, same file, project state) has none of that, and the classifier already parses the
   config. `.bespunky/house.json` is then only item 6c's (read at generate time).
+
+## Item 6b — Shy's added requirement (2026-12-22, relayed by the coordinator)
+
+> "My answer stands: but I'll add that everything around that concept should be transparented to the user. Nothing should be
+> hidden. No surprises. No, this isn't working and I can't understand why situations."
+
+**Redesign of 6b around it** (replaces the 6b design above where they differ):
+- **The project owns the version, not the toolkit.** Opt-in is one readable line, `.bespunky/house.json`:
+  `"claudeCode": { "version": "<x.y.z>" }`. No line = today's behaviour (latest, self-updating). The toolkit carries no Claude
+  Code version at all, so it never has to "keep up": a bump is a one-line edit in the project and a rebuild. (This answers
+  Shy's earlier concern more directly than a toolkit pin with a weekly notice.)
+- **Visible opt-in.** When the line exists, the generated `HOUSE.md` says plainly: Claude Code is pinned at x.y.z, its own
+  updater is off (`DISABLE_AUTOUPDATER=1`, set only then), why, and the one step that moves it.
+- **Visible staleness.** The house's `SessionStart` hook (detect-only, throttled to once a day) compares the pin, the installed
+  `claude --version` and the newest published version, and says, at the start of the session:
+  newer exists → "pinned at X, Y is out: change `.bespunky/house.json` and rebuild"; installed ≠ pin → "the container still
+  runs Z, rebuild to get X"; could not check → says it could not check (never silent).
+- **No silent failure.** post-create installs exactly the pin and checks the result; a failed install or a mismatch prints a
+  message naming the pin as the cause and how to move it, and fails the step visibly. Residual stated in HOUSE.md: a plugin or
+  feature that needs a newer Claude Code than the pin fails in Claude Code's own words; the session notice keeps the pin in view.
+- **The upgrade report** says when the pin was set, moved or removed (compared with what the last stamp recorded).
+- **Size:** 6b grows from M to M+ — one more builder (the hook and the report), ~+3 agent-hours. R2 becomes 4 builders;
+  the whole build ~28 agents, ~35 agent-hours. Told to the coordinator before R2 starts.
