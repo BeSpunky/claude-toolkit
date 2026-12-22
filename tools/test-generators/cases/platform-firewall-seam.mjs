@@ -61,21 +61,114 @@ const firewallBeforeAngular = (ctx, tree, edit = (source) => source) => {
   tree.write('eslint.config.mjs', edit(tree.read('eslint.config.mjs', 'utf8')));
   writeJson(tree, 'package.json', { ...readJson(tree, 'package.json'), devDependencies: { ...readJson(tree, 'package.json').devDependencies, '@nx/angular': '23.1.0' } });
 };
+/** The firewall is a rule of @nx/eslint-plugin: a workspace that writes it into a config not yet importing the plugin declares it. */
+const declarePlugin = (tree) =>
+  writeJson(tree, 'package.json', { ...readJson(tree, 'package.json'), devDependencies: { ...readJson(tree, 'package.json').devDependencies, '@nx/eslint-plugin': '23.1.0' } });
 const STOCK_FIREWALL = join(dirname(fileURLToPath(import.meta.url)), '../../test-migrations/cases/0.52.0-stock-firewall/eslint.config.mjs');
 
 export default {
   name: 'platform firewall · a neutral seam',
   cases: [
     {
-      name: 'an ESLint config under another name: no firewall, and the log says so, with what to paste',
+      name: 'an ESLint config under another name: no firewall, said once on the attention list and marked in it, then quiet',
+      once: 'three runs, reading the log and the attention list between them',
       setup: () => workspace(),
       run: (tree, ctx) => {
         tree.write('eslint.config.js', ESLINT);
-        seam(ctx).ensurePlatformFirewall(tree, WHO);
+        ctx.first = attentionOf(() => seam(ctx).ensurePlatformFirewall(tree, WHO));
+        ctx.marked = tree.read('eslint.config.js', 'utf8');
+        ctx.mark = ctx.logs.length;
+        ctx.second = attentionOf(() => seam(ctx).ensurePlatformFirewall(tree, WHO));
+        ctx.quiet = ctx.logs.slice(ctx.mark);
+        tree.write('eslint.config.js', ESLINT); // the project deletes the line
+        ctx.third = attentionOf(() => seam(ctx).ensurePlatformFirewall(tree, WHO));
       },
       expect: (tree, t, ctx) => {
-        t.ok(tree.read('eslint.config.js', 'utf8') === ESLINT, 'left as it is');
-        t.ok(ctx.logs.some((l) => l.includes(`[${WHO}] No platform firewall`) && l.includes('eslint.config.js') && l.includes('platformConstraints')), `said so: ${ctx.logs.join(' | ')}`);
+        const [first, ...body] = ctx.marked.split('\n');
+        t.equal(first, '// @bespunky/platform-firewall: not installed — it is written only into eslint.config.mjs, and this workspace\'s ESLint config is eslint.config.js. Delete this line to have the next upgrade try again.');
+        t.equal(body.join('\n'), ESLINT, 'nothing else touched');
+        t.equal(ctx.first.length, 1, `one line: ${ctx.first.join(' | ')}`);
+        t.ok(ctx.first[0]?.startsWith(`[${WHO}] No platform firewall`) && ctx.first[0].includes('delete it'), ctx.first[0]);
+        t.ok(ctx.logs.some((l) => l.includes('platformConstraints')), 'the snippet is logged');
+        t.equal(ctx.second, [], 'quiet on the next upgrade');
+        t.equal(ctx.quiet, [], 'and in the log');
+        t.equal(ctx.third.length, 1, 'deleting the line has it try, and say, again');
+      },
+    },
+    {
+      name: 'a config that cannot hold a comment (JSON): no marker, so it is said every time',
+      once: 'two runs, counting the attention list',
+      setup: () => workspace(),
+      run: (tree, ctx) => {
+        tree.write('.eslintrc.json', '{}\n');
+        ctx.first = attentionOf(() => seam(ctx).ensurePlatformFirewall(tree, WHO));
+        ctx.second = attentionOf(() => seam(ctx).ensurePlatformFirewall(tree, WHO));
+      },
+      expect: (tree, t, ctx) => {
+        t.equal(tree.read('.eslintrc.json', 'utf8'), '{}\n', 'untouched');
+        t.ok(ctx.first.length === 1 && ctx.second.length === 1 && ctx.second[0].includes('every upgrade repeats'), ctx.second.join(' | '));
+      },
+    },
+    {
+      name: 'the missing plugin is named with the one command that adds it, at the installed Nx version, in the project\'s package manager',
+      once: 'walks several workspaces',
+      setup: () => workspace(),
+      run: (tree, ctx) => {
+        const config = "import js from '@eslint/js';\n\nexport default [js.configs.recommended];\n";
+        const say = (files) => {
+          const ws = workspace();
+          for (const [path, text] of Object.entries(files)) ws.write(path, typeof text === 'string' ? text : JSON.stringify(text));
+          ws.write('eslint.config.mjs', config);
+          seam(ctx).ensurePlatformFirewall(ws, WHO);
+          return ws.read('eslint.config.mjs', 'utf8').split('\n')[0];
+        };
+        const nx = { 'node_modules/nx/package.json': { version: '23.4.5' } };
+        const pkg = (more) => ({ 'package.json': { name: 'x', devDependencies: { nx: '^23.0.0' }, ...more } });
+        ctx.said = {
+          yarn: say({ ...nx, ...pkg({ packageManager: 'yarn@4.0.0', workspaces: ['packages/*'] }) }),
+          classic: say({ ...nx, ...pkg({ packageManager: 'yarn@1.22.22', workspaces: ['packages/*'] }) }),
+          pnpm: say({ ...nx, ...pkg({ packageManager: 'pnpm@9.0.0' }), 'pnpm-workspace.yaml': 'packages: []\n' }),
+          npm: say({ ...nx, ...pkg({ packageManager: 'npm@10.0.0' }) }),
+          unknown: say(pkg({ packageManager: 'npm@10.0.0' })),
+        };
+      },
+      expect: (tree, t, ctx) => {
+        const has = (key, text) => t.ok(ctx.said[key].includes(text), `${key}: ${ctx.said[key]}`);
+        has('yarn', '`yarn add --dev --exact @nx/eslint-plugin@23.4.5`');
+        has('classic', '`yarn add --dev --exact --ignore-workspace-root-check @nx/eslint-plugin@23.4.5`');
+        has('pnpm', '`pnpm add --save-dev --save-exact --workspace-root @nx/eslint-plugin@23.4.5`');
+        has('npm', '`npm install --save-dev --save-exact @nx/eslint-plugin@23.4.5`');
+        has('unknown', "exactly this workspace's Nx version");
+        t.ok(!ctx.said.unknown.includes('^23'), 'never a range');
+      },
+    },
+    {
+      name: 'a firewall that arrives by hand takes the "not installed" line with it',
+      setup: () => workspace(),
+      run: (tree, ctx) => {
+        const fw = ctx.load('platform/firewall');
+        const pasted = fw.insertPlatformFirewall(ESLINT, 'eslint.config.mjs', ctx.load('platform/externals').tableExternals([]), 'yarn nx').source;
+        tree.write('eslint.config.mjs', fw.markDecline(pasted, 'eslint.config.mjs', 'it could not be inserted'));
+        seam(ctx).ensurePlatformFirewall(tree, WHO);
+      },
+      expect: (tree, t) => t.ok(!tree.read('eslint.config.mjs', 'utf8').includes('not installed'), 'removed'),
+    },
+    {
+      name: 'HOUSE.md says the firewall is not installed, why, and where it is marked',
+      setup: () => {
+        const tree = workspace();
+        declarePlugin(tree);
+        tree.write('eslint.config.mjs', 'export default makeConfig();\n');
+        return tree;
+      },
+      run: async (tree, ctx) => {
+        seam(ctx).ensurePlatformFirewall(tree, WHO);
+        await ctx.load('generators/house-doc/generator').default(tree, { layers: ['nx', 'agent'], nxToolsVersion: '9.9.9', pluginVersion: '9.9.9' });
+      },
+      expect: (tree, t) => {
+        const doc = tree.read('HOUSE.md', 'utf8');
+        t.ok(/\*\*The platform firewall is NOT installed here:\*\* it could not be inserted into eslint\.config\.mjs safely: .+ \(marked in `eslint\.config\.mjs`\); delete that line and upgrade to try again\./.test(doc), 'the state is in the doc');
+        t.ok(!doc.includes('Platform firewall (ESLint-enforced') && !doc.includes('{{'), 'and no promise of one');
       },
     },
     {
@@ -300,17 +393,46 @@ export default {
       },
     },
     {
+      name: 'a config that neither uses @nx/eslint-plugin nor has it declared: no firewall (its import could not resolve), marked, and no dependency added',
+      setup: () => {
+        const tree = workspace();
+        tree.write('eslint.config.mjs', "import js from '@eslint/js';\n\nexport default [js.configs.recommended];\n");
+        return tree;
+      },
+      run: async (tree, ctx) => seam(ctx).ensurePlatformFirewall(tree, WHO),
+      expect: (tree, t, ctx) => {
+        const after = tree.read('eslint.config.mjs', 'utf8');
+        t.ok(after.startsWith('// @bespunky/platform-firewall: not installed — '), after);
+        t.ok(after.endsWith("\nimport js from '@eslint/js';\n\nexport default [js.configs.recommended];\n"), 'the config itself untouched');
+        t.ok(ctx.logs.join('\n').includes('@nx/eslint-plugin'), `names the package:\n${ctx.logs.join('\n')}`);
+        t.equal(ctx.load('generators/_utils/dependencies').declaredSpec(tree, '@nx/eslint-plugin'), undefined, 'the house adds nothing');
+      },
+    },
+    {
+      name: 'a root ESLint config under another name that already carries a firewall (added by hand): nothing is said',
+      setup: () => workspace(),
+      run: async (tree, ctx) => {
+        const fw = ctx.load('platform/firewall');
+        tree.write('eslint.config.js', fw.insertPlatformFirewall(ESLINT, 'eslint.config.js', ctx.load('platform/externals').tableExternals([]), 'yarn nx').source);
+        seam(ctx).ensurePlatformFirewall(tree, WHO);
+      },
+      expect: (tree, t, ctx) => {
+        t.ok(!ctx.logs.some((line) => line.includes(`[${WHO}]`)), `silent:\n${ctx.logs.join('\n')}`);
+      },
+    },
+    {
       name: 'a config it cannot edit: left alone, and the log carries the reason and the snippet',
       setup: () => {
         const tree = workspace();
+        declarePlugin(tree);
         tree.write('eslint.config.mjs', 'export default makeConfig();\n');
         return tree;
       },
       run: async (tree, ctx) => seam(ctx).ensurePlatformFirewall(tree, WHO),
       expect: (tree, t, ctx) => {
-        t.equal(tree.read('eslint.config.mjs', 'utf8'), 'export default makeConfig();\n', 'untouched');
+        t.ok(tree.read('eslint.config.mjs', 'utf8').endsWith('\nexport default makeConfig();\n'), 'only marked');
         const warning = ctx.logs.join('\n');
-        t.ok(warning.includes(`[${WHO}] Did not insert the platform firewall`) && warning.includes('platformConstraints'), `reason and snippet:\n${warning}`);
+        t.ok(warning.includes(`[${WHO}] No platform firewall`) && warning.includes('platformConstraints'), `reason and snippet:\n${warning}`);
       },
     },
     {
@@ -318,13 +440,14 @@ export default {
       once: 'it reads a file outside the tree that the first run appended to',
       setup: () => {
         const tree = workspace();
+        declarePlugin(tree);
         tree.write('eslint.config.mjs', 'export default makeConfig();\n');
         return tree;
       },
       run: async (tree, ctx) => { ctx.attention = attentionOf(() => seam(ctx).ensurePlatformFirewall(tree, WHO)); },
       expect: (tree, t, ctx) => {
         t.equal(ctx.attention.length, 1, `one line: ${ctx.attention.join(' | ')}`);
-        t.ok(ctx.attention[0]?.startsWith(`[${WHO}] Did not insert the platform firewall`) && !ctx.attention[0].includes('platformConstraints'), `the reason, not the snippet: ${ctx.attention[0]}`);
+        t.ok(ctx.attention[0]?.startsWith(`[${WHO}] No platform firewall`) && !ctx.attention[0].includes('platformConstraints'), `the reason, not the snippet: ${ctx.attention[0]}`);
       },
     },
     {

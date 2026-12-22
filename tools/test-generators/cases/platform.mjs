@@ -6,10 +6,10 @@
 //   2. every project the house creates is born classified — publishable-lib (the stack's platform, or --platform),
 //      the app generator (the stack's);
 //   3. `platform <project>` — the command the firewall's guidance names — infers, states, and refuses a mixed project.
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { dirname, join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { requireFromRepo } from '../../test-support/payload.mjs';
 import { workspace, angularWorkspace, SCOPE } from '../workspaces.mjs';
 
@@ -104,7 +104,7 @@ export default eslintConfig;
 // reported success. So the firewall's output is LOADED here, against a stub @nx/eslint-plugin, and what it exports
 // summarised: the blocks that configure the rule, in order.
 const RULE = '@nx/enforce-module-boundaries';
-async function loaded(source) {
+async function loadBlocks(source) {
   const dir = mkdtempSync(join(tmpdir(), 'firewall-load-'));
   try {
     const plugin = join(dir, 'node_modules/@nx/eslint-plugin');
@@ -112,7 +112,15 @@ async function loaded(source) {
     writeFileSync(join(plugin, 'package.json'), JSON.stringify({ name: '@nx/eslint-plugin', type: 'module', main: 'index.js' }));
     writeFileSync(join(plugin, 'index.js'), 'export default { configs: new Proxy({}, { get: () => [] }) };\n');
     writeFileSync(join(dir, 'eslint.config.mjs'), source);
-    const blocks = (await import(pathToFileURL(join(dir, 'eslint.config.mjs')).href)).default;
+    return (await import(pathToFileURL(join(dir, 'eslint.config.mjs')).href)).default;
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+async function loaded(source) {
+  {
+    const blocks = await loadBlocks(source);
     const ruled = (Array.isArray(blocks) ? blocks : []).filter((block) => block?.rules?.[RULE]);
     const web = (block) => block.rules[RULE][1].depConstraints.some((c) => c.sourceTag === 'platform:web' && c.onlyDependOnLibsWithTags);
     return {
@@ -121,8 +129,6 @@ async function loaded(source) {
       scopedLast: Array.isArray(blocks) && !!blocks.at(-1)?.ignores && !!blocks.at(-1)?.rules?.[RULE],
       firewalled: ruled.filter(web).length,
     };
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
   }
 }
 
@@ -298,8 +304,13 @@ export default {
         t.hasNot('eslint.config.mjs', 'plugins:');
         t.has('eslint.config.mjs', "export default [\n  // THE PLATFORM FIREWALL (house) — `platformConstraints` on every linted file");
         t.has('eslint.config.mjs', "files: ['**/src/server.ts', '**/src/server/**']");
-        t.occurrences('eslint.config.mjs', "moduleBoundaries([{ sourceTag: '*', onlyDependOnLibsWithTags: ['*'] }])", 2);
-        t.hasNot('eslint.config.mjs', "onlyDependOnLibsWithTags: ['*'],\n");
+        // Never-ships files take their OWN entry, built from the project's declared policy (empty here), never a bare
+        // catch-all added to the own constraints (0.58.0): the catch-all lives once, inside that entry.
+        t.has('eslint.config.mjs', 'const NEVER_SHIPS = { files: [], mayUse: [], allow: [] };');
+        t.occurrences('eslint.config.mjs', "'@nx/enforce-module-boundaries': neverShipsBoundaries", 2);
+        t.has('eslint.config.mjs', "'**/{e2e,__tests__,__mocks__}/**', ...NEVER_SHIPS.files],");
+        t.occurrences('eslint.config.mjs', "{ sourceTag: '*', onlyDependOnLibsWithTags: ['*'] }", 1);
+        t.hasNot('eslint.config.mjs', 'moduleBoundaries([{');
         t.has('eslint.config.mjs', "'@google-cloud/*'");
         t.has('eslint.config.mjs', "'@firebase/*'");
         t.ok(ctx.logs.some((line) => line.includes("removed Nx's stock catch-all")), `the catch-all's removal reported:\n${ctx.logs.join('\n')}`);
@@ -557,7 +568,7 @@ export default {
         t.equal(await loaded(out), { array: true, coverageFirst: true, scopedLast: true, firewalled: 2 }, `it loads, the firewall in force:\n${out}`);
         t.has('eslint.config.mjs', 'THE PLATFORM FIREWALL');
         // Declared above the binding: the array calls moduleBoundaries(platformConstraints) as it is evaluated.
-        t.ok(/const platformConstraints = \[[\s\S]*\];\n\n[\s\S]*const moduleBoundaries = [^\n]*\n\nconst eslintConfig = \[\n {4}\/\/ THE PLATFORM FIREWALL/.test(out), `declared before the binding, coverage block first:\n${out}`);
+        t.ok(/const platformConstraints = \[[\s\S]*\];\n\n[\s\S]*const moduleBoundaries = [^\n]*\n\n[\s\S]*const neverShipsBoundaries = [\s\S]*?\];\n\nconst eslintConfig = \[\n {4}\/\/ THE PLATFORM FIREWALL/.test(out), `declared before the binding, coverage block first:\n${out}`);
         t.ok(out.trimEnd().endsWith('export default eslintConfig;'), `the export stays as Nx wrote it:\n${out}`);
         t.occurrences('eslint.config.mjs', 'moduleBoundaries(platformConstraints)', 2);
         t.has('eslint.config.mjs', 'enforceBuildableLibDependency: true');
@@ -591,9 +602,146 @@ export default {
       },
     },
     {
+      name: 'never-ships files: the policy a project declares widens ITS constraints for those files only — mayUse, allow, files; shipping code is untouched',
+      setup: () => workspace(),
+      run: async (tree, ctx) => {
+        const fw = ctx.load('platform/firewall');
+        const table = ctx.load('platform/externals').tableExternals([]);
+        const own = `import nx from '@nx/eslint-plugin';
+
+export default [
+  ...nx.configs['flat/base'],
+  {
+    files: ['**/*.ts'],
+    rules: {
+      '@nx/enforce-module-boundaries': [
+        'error',
+        {
+          allow: ['^shipping-escape$'],
+          depConstraints: [
+            { sourceTag: 'type:feature', onlyDependOnLibsWithTags: ['type:feature', 'type:util'] },
+            { sourceTag: 'type:util', onlyDependOnLibsWithTags: ['type:util'], bannedExternalImports: ['left-pad'] },
+            { sourceTag: 'type:app', notDependOnLibsWithTags: ['type:ui'] },
+            { sourceTag: 'type:leaf', onlyDependOnLibsWithTags: [] },
+          ],
+        },
+      ],
+    },
+  },
+];
+`;
+        const written = fw.insertPlatformFirewall(own, 'eslint.config.mjs', table, 'yarn nx');
+        const declared = `const NEVER_SHIPS = { files: ['**/testing/**'], mayUse: ['type:tooling'], allow: ['../../harness/**'] };`;
+        const filled = written.source.replace('const NEVER_SHIPS = { files: [], mayUse: [], allow: [] };', declared);
+        ctx.empty = await loadBlocks(written.source);
+        ctx.filled = await loadBlocks(filled);
+        ctx.refused = 'refused' in written ? written.refused : null;
+        ctx.source = filled;
+        ctx.read = fw.readNeverShips;
+        ctx.readEmpty = fw.readNeverShips(written.source, 'eslint.config.mjs');
+        ctx.readFilled = fw.readNeverShips(filled, 'eslint.config.mjs');
+        ctx.readNone = fw.readNeverShips(own, 'eslint.config.mjs');
+        const bad = (text) => {
+          try { return fw.readNeverShips(text, 'eslint.config.mjs'); } catch (error) { return error.message; }
+        };
+        ctx.readComputed = bad(`const NEVER_SHIPS = build();\n`);
+        ctx.readSpread = bad(`const NEVER_SHIPS = { files: [...EXTRA] };\n`);
+        ctx.readImported = bad(`import { NEVER_SHIPS } from './policy.mjs';\nexport default [{ files: [...NEVER_SHIPS.files] }];\n`);
+        ctx.readShorthand = bad(`const files = ['x/**'];\nconst NEVER_SHIPS = { files, mayUse: [], allow: [] };\n`);
+        const scopes = ctx.load('platform/scopes');
+        ctx.scopes = [scopes.scopeOf('apps/x/preview/a.mjs'), scopes.scopeOf('apps/x/preview/a.mjs', ['apps/x/preview/**']), scopes.scopeOf('a/b.spec.ts', ['x/**'])];
+      },
+      expect: (tree, t, ctx) => {
+        t.ok(!ctx.refused, `written: ${ctx.refused}`);
+        const entry = (block) => Object.fromEntries(block.rules[RULE][1].depConstraints.filter((c) => c.sourceTag !== '*').map((c) => [c.sourceTag, c]));
+        const tests = (blocks) => blocks.find((b) => b.files?.some((f) => f.includes('__tests__')));
+        const tools = (blocks) => blocks.at(-1);
+        const ssr = (blocks) => blocks.find((b) => b.files?.includes('**/src/server.ts'));
+
+        // Empty policy: nothing changes for anyone — the never-ships blocks equal the own constraints (plus the catch-all).
+        for (const block of [tests(ctx.empty), tools(ctx.empty)]) {
+          t.equal(entry(block)['type:feature'].onlyDependOnLibsWithTags, ['type:feature', 'type:util'], 'empty policy: the own constraint, as it was');
+          t.equal(block.rules[RULE][1].allow, ['^shipping-escape$'], 'empty policy: only the workspace-wide allow');
+          t.ok(block.rules[RULE][1].depConstraints.some((c) => c.sourceTag === '*'), 'a project with no tag still matches a constraint');
+        }
+
+        // Declared: widened in the never-ships blocks (the tests block, the one `files` extends, and the tool configs).
+        const declaredFiles = ctx.filled.find((b) => b.files?.includes('**/testing/**'));
+        t.ok(declaredFiles && declaredFiles === tests(ctx.filled), '`files` joins the tests block, which is never-ships');
+        for (const block of [tests(ctx.filled), tools(ctx.filled)]) {
+          const own = entry(block);
+          t.equal(own['type:feature'].onlyDependOnLibsWithTags, ['type:feature', 'type:util', 'type:tooling'], 'mayUse added to an onlyDependOnLibsWithTags');
+          t.equal(own['type:util'].onlyDependOnLibsWithTags, ['type:util', 'type:tooling'], 'every such constraint');
+          t.equal(own['type:util'].bannedExternalImports, ['left-pad'], 'a ban on an external package is a prohibition: kept');
+          t.equal(own['type:app'], { sourceTag: 'type:app', notDependOnLibsWithTags: ['type:ui'] }, 'a constraint that only forbids is not widened');
+          t.equal(own['type:leaf'].onlyDependOnLibsWithTags, [], 'an EMPTY list (Nx: only untagged projects) is left as it is — appending would make it stricter');
+          t.equal(block.rules[RULE][1].allow, ['^shipping-escape$', '../../harness/**'], 'allow: the workspace-wide, then the never-ships one');
+        }
+        // Shipping code: the coverage block, the workspace's own entry, the SSR half — none of it moved.
+        for (const block of [ctx.filled[0], ssr(ctx.filled), ctx.filled.find((b) => b.files?.includes('**/*.ts') && b !== ctx.filled[0])].filter(Boolean)) {
+          t.equal(entry(block)['type:feature'].onlyDependOnLibsWithTags, ['type:feature', 'type:util'], 'shipping code is not widened');
+          t.equal(block.rules[RULE][1].allow, ['^shipping-escape$'], 'and gets no never-ships allow');
+        }
+
+        // The reader the classifier uses.
+        t.equal(ctx.readEmpty, { files: [] }, 'declared, empty');
+        t.equal(ctx.readFilled, { files: ['**/testing/**'] }, 'declared files');
+        t.equal(ctx.readNone, null, 'no declaration: null');
+        t.ok(/NEVER_SHIPS.*not an object literal.*without running it/s.test(ctx.readComputed), `refused clearly: ${ctx.readComputed}`);
+        t.ok(/NEVER_SHIPS.*\.files is not an array of string literals/.test(ctx.readSpread), `refused clearly: ${ctx.readSpread}`);
+        t.ok(/NEVER_SHIPS.*used but not declared in this file/.test(ctx.readImported), `an imported policy is refused, not read as empty: ${ctx.readImported}`);
+        t.ok(/NEVER_SHIPS.*shorthand, spread or method property/.test(ctx.readShorthand), `a shorthand property is refused, not read as empty: ${ctx.readShorthand}`);
+        t.equal(ctx.scopes, ['ships', 'never-ships', 'never-ships'], 'scopeOf: declared globs are never-ships, the house\'s still are');
+      },
+    },
+    {
+      name: 'never-ships files: 0.58.0 moves a stock firewall onto the policy, and the migrated config LOADS with the same blocks a fresh one has',
+      setup: () => {
+        const tree = workspace();
+        tree.write('eslint.config.mjs', readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../../test-migrations/cases/0.52.0-stock-firewall/eslint.config.mjs'), 'utf8'));
+        return tree;
+      },
+      run: async (tree, ctx) => {
+        await ctx.load('migrations/0.58.0/scope-never-ships-policy').default(tree);
+        ctx.blocks = await loadBlocks(tree.read('eslint.config.mjs', 'utf8'));
+        ctx.summary = await loaded(tree.read('eslint.config.mjs', 'utf8'));
+      },
+      expect: (tree, t, ctx) => {
+        t.equal(ctx.summary, { array: true, coverageFirst: true, scopedLast: true, firewalled: 2 }, 'loads, the firewall in force');
+        const never = [ctx.blocks.find((b) => b.files?.some((f) => f.includes('__tests__'))), ctx.blocks.at(-1)];
+        for (const block of never) t.equal(block.rules[RULE][1].depConstraints, [{ sourceTag: '*', onlyDependOnLibsWithTags: ['*'] }], 'the catch-all, once');
+      },
+    },
+    {
+      name: 'never-ships files: the classifier treats a declared glob as lint does — its imports are no evidence of where the product runs',
+      setup: () => {
+        const tree = workspace();
+        lib(tree, 'packages/seeded', { 'src/index.ts': 'export const x = 1;\n', 'src/testing/seed.ts': "import { getAuth } from 'firebase-admin/auth';\n" });
+        lib(tree, 'packages/plain', { 'src/index.ts': 'export const x = 1;\n', 'src/testing/seed.ts': "import { getAuth } from 'firebase-admin/auth';\n" });
+        return tree;
+      },
+      run: (tree, ctx) => {
+        const fw = ctx.load('platform/firewall');
+        const table = ctx.load('platform/externals').tableExternals([]);
+        const source = (policy) =>
+          fw.insertPlatformFirewall(ESLINT, 'eslint.config.mjs', table, 'yarn nx').source.replace('const NEVER_SHIPS = { files: [], mayUse: [], allow: [] };', policy);
+        const platformOf = (name) => ctx.load('platform/classify').classifyWorkspace(tree, table).get(name)?.platform;
+        tree.write('eslint.config.mjs', source('const NEVER_SHIPS = { files: [], mayUse: [], allow: [] };'));
+        ctx.before = platformOf('seeded');
+        tree.write('eslint.config.mjs', source("const NEVER_SHIPS = { files: ['**/testing/**'], mayUse: [], allow: [] };"));
+        ctx.after = platformOf('seeded');
+      },
+      expect: (tree, t, ctx) => {
+        t.equal(ctx.before, 'server', 'a /testing folder that is not declared is the project\'s code: firebase-admin makes it server');
+        t.ok(ctx.after !== 'server', `declared never-ships, the same import is no evidence: ${ctx.after}`);
+      },
+    },
+    {
       name: 'the firewall\'s writer: an old-shaped config elsewhere in the house (defineConfig), parsed back',
       setup: () => {
         const tree = workspace();
+        // The plugin the firewall imports is declared, as in any workspace Nx's lint generator set up.
+        updateJson(tree, 'package.json', (pkg) => ({ ...pkg, devDependencies: { ...pkg.devDependencies, '@nx/eslint-plugin': '23.1.0' } }));
         tree.write('eslint.config.mjs', "import { defineConfig } from 'eslint/config';\n\nexport default defineConfig([\n  { files: ['**/*.ts'] },\n]);\n");
         return tree;
       },
@@ -603,7 +751,7 @@ export default {
       expect: (tree, t) => {
         const out = t.read('eslint.config.mjs');
         t.ok(out.includes("import nx from '@nx/eslint-plugin';"), `the plugin import is added:\n${out}`);
-        t.ok(/const platformConstraints = \[[\s\S]*\];\n\n[\s\S]*const moduleBoundaryOptions = \{\};\nconst moduleBoundaries = [^\n]*\n\nexport default defineConfig\(\[/.test(out), `declared before the export:\n${out}`);
+        t.ok(/const platformConstraints = \[[\s\S]*\];\n\n[\s\S]*const moduleBoundaryOptions = \{\};\nconst moduleBoundaries = [^\n]*\n\n[\s\S]*const neverShipsBoundaries = [\s\S]*?\];\n\nexport default defineConfig\(\[/.test(out), `declared before the export:\n${out}`);
         // The rule was configured nowhere: the firewall's own block configures it, registering the plugin it imported.
         t.ok(/defineConfig\(\[\n  \/\/ THE PLATFORM FIREWALL[^\n]*\n  \{\n    files: \[[^\n]*\],\n    plugins: \{ '@nx': nx \},\n    rules: \{ '@nx\/enforce-module-boundaries': moduleBoundaries\(platformConstraints\) \},\n  \},\n  \{ files: \['\*\*\/\*\.ts'\] \},\n  \/\/ THE PLATFORM FIREWALL/.test(out), `the coverage block first, the scoped ones appended:\n${out}`);
       },

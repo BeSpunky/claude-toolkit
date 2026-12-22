@@ -8,7 +8,7 @@
 //                reach server and shared code and import server-only packages (verifying a token with
 //                firebase-admin there is the correct design, not a leak). Only the web constraint is relaxed: in
 //                a server or shared project the same paths are held to that project's platform as usual;
-//   never-ships  tests and the tools' own configs — they run under a test runner or a build tool, never in the
+//   never-ships  tests and the tools' own configs, plus any globs the project declares (`NEVER_SHIPS.files`) — they run under a test runner or a build tool, never in the
 //                product, so the firewall does not judge them (a spec seeding the emulator through firebase-admin,
 //                a jest.config.ts reading `fs`) and they are no evidence of where the product runs.
 //
@@ -32,8 +32,12 @@ export const SSR_SERVER_FILES: readonly string[] = ['**/src/server.ts', '**/src/
 
 export type FileScope = 'ships' | 'ssr-server' | 'never-ships';
 
-export function scopeOf(path: string): FileScope {
-  if (matchesAnyGlob(path, TEST_FILES)) return 'never-ships';
+/**
+ * `neverShips`: the globs the project declared as never-ships (`NEVER_SHIPS.files` in its ESLint config, read by
+ * ./firewall `readNeverShips`) — the classifier must judge the files lint judges, so it is told them.
+ */
+export function scopeOf(path: string, neverShips: readonly string[] = []): FileScope {
+  if (matchesAnyGlob(path, TEST_FILES) || matchesAnyGlob(path, neverShips)) return 'never-ships';
   if (matchesAnyGlob(path, TOOL_CONFIG_FILES.files) && !matchesAnyGlob(path, TOOL_CONFIG_FILES.ignores)) return 'never-ships';
   if (matchesAnyGlob(path, SSR_SERVER_FILES)) return 'ssr-server';
   return 'ships';

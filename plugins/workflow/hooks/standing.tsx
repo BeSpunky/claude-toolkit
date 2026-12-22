@@ -123,14 +123,16 @@ export function concludedLine(now: number, concluded: StandingPackage[]) {
   return `${concluded.length} concluded · latest: ${latest.slug} (${age(now, latest.closedAt ?? latest.lastActivity)})`
 }
 
-/** What was left behind, as one line: "2 orphaned checkouts: a, b · 1 concluded, never landed: c". Leftovers with no git link are the skill's to mention. */
-export function looseEnds({ orphans, packages }: Standing) {
+/** What was left behind, as one line: "2 orphaned checkouts: a, b · 1 concluded, never landed: c · 2 worktrees registered by absolute path, …". Leftovers with no git link are the skill's to mention. */
+export function looseEnds({ orphans, packages, absoluteWorktrees = [] }: Standing) {
   const linked = orphans.filter(orphan => orphan.reason !== 'no-git-link')
   const unlanded = packages.filter(pkg => pkg.status === 'concluded' && pkg.branch !== undefined)
   const leaf = (at: string) => at.slice(at.lastIndexOf('/') + 1)
   const parts = [
     linked.length > 0 && `${linked.length} orphaned checkout${linked.length === 1 ? '' : 's'}: ${linked.map(orphan => leaf(orphan.path)).join(', ')}`,
     unlanded.length > 0 && `${unlanded.length} concluded, never landed: ${unlanded.map(pkg => pkg.slug).join(', ')}`,
+    absoluteWorktrees.length > 0 &&
+      `${absoluteWorktrees.length} worktree${absoluteWorktrees.length === 1 ? '' : 's'} registered by absolute path, not all reachable from this machine: ${absoluteWorktrees.map(leaf).join(', ')} (git worktree repair --relative-paths on the machine that made ${absoluteWorktrees.length === 1 ? 'it' : 'them'}; every git opening this repo must then be ≥ 2.48)`,
   ].filter(Boolean)
 
   return parts.length > 0 ? parts.join(' · ') : undefined
@@ -156,7 +158,7 @@ export function resumePrompt(pkg: StandingPackage): string | undefined {
       return `Resume ${pkg.slug}: its package lives only on remote branch ${pkg.branch}, with no local branch, and it may be someone else's. Read \`git show ${first}\`; continuing it needs a local branch of its own first (bespunky-workflow:branch-and-release).`
     }
     if (pkg.checkedOutElsewhere === true) {
-      return `Resume ${pkg.slug}: its package lives on branch ${pkg.branch}, checked out only somewhere unreachable from here, so a plain \`git worktree add\` refuses it. Read \`git show ${first}\`; continuing here takes \`git worktree add --force\`, never a prune, which would delete that registration (bespunky-workflow:branch-and-release, then bespunky-workflow:session-handoff).`
+      return `Resume ${pkg.slug}: its package lives on branch ${pkg.branch}, checked out only somewhere unreachable from here, so a plain \`git worktree add\` refuses it. Read \`git show ${first}\`; continuing here takes \`git worktree add --force\` (with \`--relative-paths\` where git ≥ 2.48, as branch-and-release prints it), never a prune, which would delete that registration (bespunky-workflow:branch-and-release, then bespunky-workflow:session-handoff).`
     }
 
     return `Resume ${pkg.slug}: its package lives only on branch ${pkg.branch}, with no worktree. Read \`git show ${first}\`, open a worktree for that branch (bespunky-workflow:branch-and-release), and pick up from there (bespunky-workflow:session-handoff).`

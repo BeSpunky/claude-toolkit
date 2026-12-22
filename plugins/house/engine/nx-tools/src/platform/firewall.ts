@@ -64,6 +64,12 @@ export const CONSTRAINTS = 'platformConstraints';
 export const OPTIONS = 'moduleBoundaryOptions';
 /** The function every block builds the rule's entry with: the workspace's options plus that block's platform part. */
 export const ENTRY = 'moduleBoundaries';
+/** The root flat ESLint config the firewall lives in. */
+export const FIREWALL_CONFIG = 'eslint.config.mjs';
+/** The constant a project declares its never-ships policy in — what the classifier (./classify) reads too. */
+export const NEVER_SHIPS = 'NEVER_SHIPS';
+/** The rule entry the never-ships blocks use: the workspace's options, with that policy applied. */
+export const NEVER_SHIPS_ENTRY = 'neverShipsBoundaries';
 /** The ONE rule the firewall's constraints join. */
 export const RULE = '@nx/enforce-module-boundaries';
 const PLUGIN = '@nx/eslint-plugin';
@@ -117,8 +123,9 @@ export function guidance(nx: string): string[] {
     `//     no platform: the same command, for it. \`${nx} sync\` classifies every project whose evidence settles it.`,
     `//   '… is not allowed to import "<package>"' — that package belongs to another platform: move the code into a`,
     `//     project of that platform, or re-classify this one. Never widen these lists to make it pass.`,
-    `// Not judged: tests and the tools' own configs (they never ship), and in a platform:web project the server half`,
-    `// of SSR (src/server.ts, src/server/**), which runs only in Node — the blocks at the end of this config.`,
+    `// Not judged: tests and the tools' own configs (they never ship) and whatever \`${NEVER_SHIPS}.files\` adds, and in a`,
+    `// platform:web project the server half of SSR (src/server.ts, src/server/**), which runs only in Node — the blocks`,
+    `// at the end of this config. \`${NEVER_SHIPS}\`, above them, says what those files may additionally use.`,
   ];
 }
 
@@ -153,6 +160,46 @@ function optionsDeclaration(options: string, severity: string): string[] {
     `// constraints for that block's files — so these options hold in all of them.`,
     `const ${OPTIONS} = ${options};`,
     `const ${ENTRY} = (platform) => [${severity}, { ...${OPTIONS}, depConstraints: [...(${OPTIONS}.depConstraints ?? []), ...platform] }];`,
+    '',
+    ...neverShipsDeclaration(severity),
+  ];
+}
+
+/**
+ * The never-ships policy and the rule entry built from it — declared right after `${ENTRY}`. A file that never ships
+ * (tests, tool configs, what \`files\` adds) is held to the workspace's OWN constraints like any other: Nx applies every
+ * constraint whose source tag matches, so a spec in a \`type:feature\` project could not import a \`type:tooling\` test
+ * harness, and the relative-import check stayed on where Vite ignores tsconfig paths. So the entry the never-ships blocks
+ * use WIDENS the own constraints, for those files only: \`mayUse\` is added to every \`onlyDependOnLibsWithTags\` (a
+ * constraint that names no such list — \`notDependOnLibsWithTags\`, a ban on an external package — is a prohibition, and
+ * stays as written; so does an EMPTY list, which Nx reads as "only untagged projects" — appending to it would make it
+ * stricter, not wider, and Nx cannot say "untagged or these"), and \`allow\` is appended to the workspace's. The stock catch-all is added so a project with no tag
+ * still matches a constraint (the platform firewall's constraints are not in this entry at all).
+ */
+export function neverShipsDeclaration(severity: string): string[] {
+  return [
+    `// ${NEVER_SHIPS} — this project's policy for the files that never ship: tests, tool configs, and what it adds.`,
+    `//   files:  more globs held as never-ships — dev scripts, test-harness folders ('**/testing/**', 'apps/x/preview/**').`,
+    `//   mayUse: tags those files may depend on IN ADDITION to what their own project's constraint allows`,
+    `//           (a spec in a type:feature project importing a type:tooling harness: ['type:tooling']).`,
+    `//   allow:  import paths (Nx \`allow\` patterns) exempt from the module-boundary checks IN THOSE FILES ONLY — the`,
+    `//           relative import a vitest config needs to reach a harness, since Vite ignores tsconfig paths.`,
+    `// Shipping code is never loosened by it: that is what \`${OPTIONS}\` is for, and it is a decision of its own.`,
+    `// Nor does it widen Nx's \`allowedExternalImports\`: a constraint that lists the only packages allowed still holds here.`,
+    `const ${NEVER_SHIPS} = { files: [], mayUse: [], allow: [] };`,
+    `const ${NEVER_SHIPS_ENTRY} = [`,
+    `  ${severity},`,
+    `  {`,
+    `    ...${OPTIONS},`,
+    `    allow: [...(${OPTIONS}.allow ?? []), ...${NEVER_SHIPS}.allow],`,
+    `    depConstraints: [`,
+    `      ...(${OPTIONS}.depConstraints ?? []).map((c) =>`,
+    `        c.onlyDependOnLibsWithTags?.length ? { ...c, onlyDependOnLibsWithTags: [...c.onlyDependOnLibsWithTags, ...${NEVER_SHIPS}.mayUse] } : c,`,
+    `      ),`,
+    `      ${ANY_PROJECT},`,
+    `    ],`,
+    `  },`,
+    `];`,
   ];
 }
 
@@ -186,15 +233,16 @@ function scopedBlocks(): string[] {
     `  files: [${quoted(SSR_SERVER_FILES)}],`,
     `  rules: { '${RULE}': ${ENTRY}(${relaxedWeb}) },`,
     `},`,
-    `// Tests and the tools' own configs never ship: the firewall does not judge them (any project may reach any).`,
+    `// Tests and the tools' own configs never ship (nor does what \`${NEVER_SHIPS}.files\` adds): the firewall does not judge`,
+    `// them, and \`${NEVER_SHIPS}\` says what else they may use.`,
     `{`,
-    `  files: [${quoted(TEST_FILES)}],`,
-    `  rules: { '${RULE}': ${ENTRY}([${ANY_PROJECT}]) },`,
+    `  files: [${quoted(TEST_FILES)}, ...${NEVER_SHIPS}.files],`,
+    `  rules: { '${RULE}': ${NEVER_SHIPS_ENTRY} },`,
     `},`,
     `{`,
     `  files: [${quoted(TOOL_CONFIG_FILES.files)}],`,
     `  ignores: [${quoted(TOOL_CONFIG_FILES.ignores)}],`,
-    `  rules: { '${RULE}': ${ENTRY}([${ANY_PROJECT}]) },`,
+    `  rules: { '${RULE}': ${NEVER_SHIPS_ENTRY} },`,
     `}`,
   ];
 }
@@ -223,8 +271,34 @@ const tableBans = (externals: PlatformExternals): Record<Platform, string[]> => 
   shared: bannedFor('shared', externals),
 });
 
-/** Is the 0.50 firewall already in this config? */
-export const hasPlatformFirewall = (source: string): boolean => new RegExp(`\\b${CONSTRAINTS}\\b`).test(source);
+/**
+ * THE DECLINE MARKER — the comment a root ESLint config carries when the house did not write the firewall, so that it
+ * says so once instead of on every upgrade. In the project's own file, in plain sight (HOUSE.md repeats it); deleting
+ * the line is how a project asks for another try.
+ */
+const DECLINED = '@bespunky/platform-firewall: not installed';
+const RETRY = 'Delete this line to have the next upgrade try again.';
+const declineLines = () => new RegExp(`^[^\\S\\r\\n]*(?://|#)[^\\S\\r\\n]*${DECLINED}\\b([^\\r\\n]*)(?:\\r?\\n)?`, 'gm');
+
+/** The reason the decline marker in `source` gives, or null when it carries none. */
+export function readDecline(source: string): string | null {
+  const rest = declineLines().exec(source)?.[1];
+  if (rest === undefined) return null;
+  return rest.replace(RETRY, '').replace(/^\s*—\s*/, '').replace(/[.\s]+$/, '') || 'no reason given';
+}
+
+export const removeDecline = (source: string): string => source.replace(declineLines(), '');
+
+/** `source` with the marker on top, or null when `file`'s format cannot be trusted to hold a comment (JSON, `.eslintrc`). */
+export function markDecline(source: string, file: string, reason: string): string | null {
+  const comment = /\.[cm]?[jt]s$/.test(file) ? '//' : /\.ya?ml$/.test(file) ? '#' : null;
+  if (!comment) return null;
+  const shebang = /^#![^\n]*\n/.exec(source)?.[0] ?? '';
+  return `${shebang}${comment} ${DECLINED} — ${reason}. ${RETRY}\n${source.slice(shebang.length)}`;
+}
+
+/** Is the 0.50 firewall already in this config? (The decline marker's own words are not it.) */
+export const hasPlatformFirewall = (source: string): boolean => new RegExp(`\\b${CONSTRAINTS}\\b`).test(removeDecline(source));
 
 /** What a writer did to the config — or why it would not touch it (the caller then prints `firewallSnippet`). */
 export type FirewallEdit =
@@ -548,7 +622,7 @@ function spliceFirewall(
   const sf = parse(ts, source, sourcePath);
   const exported = exportedArray(ts, sf);
   if (!exported) return { refused: `it exports no array to extend (${EXTENDABLE})` };
-  for (const name of [OPTIONS, ENTRY]) {
+  for (const name of [OPTIONS, ENTRY, NEVER_SHIPS, NEVER_SHIPS_ENTRY]) {
     if (identifierUsed(ts, sf, name)) return { refused: `it already uses the name \`${name}\`, which the firewall declares` };
   }
   const entries = ruleEntries(ts, sf, source);
@@ -580,7 +654,7 @@ function spliceFirewall(
           const span = removableSpan(source, element.getStart(sf), element.getEnd());
           inner.push({ type: ChangeType.Delete, start: span.start - at, length: span.end - span.start });
           changes.push(
-            `removed Nx's stock catch-all ${ANY_PROJECT} from ${OPTIONS}: it forbade nothing and exempted every untagged project from the firewall (tests and tool configs keep it)`,
+            `removed Nx's stock catch-all ${ANY_PROJECT} from ${OPTIONS}: it forbade nothing and exempted every untagged project from the firewall (the never-ships entry keeps it)`,
           );
         } else if (matchesEveryProject(ts, element)) {
           notes.push(
@@ -778,3 +852,140 @@ const parse = (ts: ClassicTypeScript, source: string, sourcePath: string): TsSou
 
 const lineStart = (source: string, pos: number): number => source.lastIndexOf('\n', pos - 1) + 1;
 const indentOfLineAt = (source: string, pos: number): string => /^[ \t]*/.exec(source.slice(lineStart(source, pos)))![0];
+
+/**
+ * The never-ships policy a config declares — `NEVER_SHIPS.files`, the globs the classifier must treat as never-ships
+ * exactly as lint does — or null when it declares none (a firewall from before 0.58.0, or none at all). The config is
+ * READ, never run, so an unreadable declaration is refused, not guessed at: it throws, naming what to write instead.
+ */
+export function readNeverShips(source: string, sourcePath: string): { files: string[] } | null {
+  const ts = loadTypeScript();
+  if (!ts) {
+    if (!new RegExp(`\\b${NEVER_SHIPS}\\b`).test(source)) return null;
+    throw new Error(`${sourcePath}: it declares \`${NEVER_SHIPS}\`, and no usable TypeScript was found to read it with — the platform classifier would otherwise ignore the globs lint honours.`);
+  }
+  const sf = parse(ts, source, sourcePath);
+  if (!identifierUsed(ts, sf, NEVER_SHIPS)) return null;
+  let declared: TsObjectLiteralExpression | null | undefined;
+  const visit = (node: TsNode): void => {
+    if (declared !== undefined) return;
+    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.name.text === NEVER_SHIPS) {
+      declared = node.initializer && ts.isObjectLiteralExpression(node.initializer) ? node.initializer : null;
+      return;
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(sf);
+  const refuse = (why: string): never => {
+    throw new Error(`${sourcePath}: \`${NEVER_SHIPS}\` ${why} — the platform classifier reads this config without running it. Declare it as \`const ${NEVER_SHIPS} = { files: ['<glob>', …], mayUse: [], allow: [] };\`.`);
+  };
+  // Used but not declared here (imported from another file): lint honours globs this parse cannot see.
+  if (declared === undefined) return refuse('is used but not declared in this file');
+  if (!declared) return refuse('is not an object literal');
+  if ((declared as TsObjectLiteralExpression).properties.some((p) => !ts.isPropertyAssignment(p))) return refuse('has a shorthand, spread or method property');
+  const files = (declared as TsObjectLiteralExpression).properties.find((p): p is TsPropertyAssignment => ts.isPropertyAssignment(p) && keyOf(ts, p) === 'files');
+  if (!files) return { files: [] };
+  if (!ts.isArrayLiteralExpression(files.initializer) || !files.initializer.elements.every((e) => ts.isStringLiteral(e))) return refuse('.files is not an array of string literals');
+  return { files: files.initializer.elements.map((e) => (e as { text: string }).text) };
+}
+
+/**
+ * What a rung freezes to bring an existing firewall to the never-ships policy (0.58.0): the globs of the two blocks the
+ * house shipped, so a block the project changed is told from one it did not; the names it recognises and writes; and
+ * the declaration it adds. Every value comes from the rung, so a later rename here cannot leak into what it writes.
+ */
+export interface NeverShipsShapes {
+  testFiles: readonly string[];
+  toolConfig: { files: readonly string[]; ignores: readonly string[] };
+  names: {
+    /** The rule the blocks configure (`@nx/enforce-module-boundaries`). */
+    rule: string;
+    /** The hoisted entry function the old blocks call with the catch-all (`moduleBoundaries`). */
+    entry: string;
+    /** The policy constant (`NEVER_SHIPS`) — its presence also marks a config as already migrated. */
+    policy: string;
+    /** The never-ships rule entry the blocks take instead (`neverShipsBoundaries`). */
+    neverShipsEntry: string;
+  };
+  declaration: (severity: string) => string[];
+}
+
+/**
+ * Bring an existing firewall to the never-ships policy: declare the policy and its entry after the hoisted entry, and
+ * move the two blocks the house shipped (tests, tool configs — recognised by their exact `files`, `ignores` and the
+ * stock catch-all entry) onto it. A block with the house's globs but another entry, and any other block still using the
+ * catch-all entry, is the project's own: left, and named in `notes` with what to change. Unchanged when the config
+ * already declares the policy.
+ */
+export function adoptNeverShips(source: string, sourcePath: string, shapes: NeverShipsShapes): FirewallEdit {
+  const { rule, entry: entryName, policy, neverShipsEntry } = shapes.names;
+  const ts = loadTypeScript();
+  if (!ts) return { refused: 'no usable TypeScript to read it with' };
+  const sf = parse(ts, source, sourcePath);
+  if (identifierUsed(ts, sf, policy) || identifierUsed(ts, sf, neverShipsEntry)) return { source, changes: [], notes: [] };
+  const statement = sf.statements.find(
+    (s): s is TsVariableStatement => ts.isVariableStatement(s) && s.declarationList.declarations.some((d) => ts.isIdentifier(d.name) && d.name.text === entryName),
+  );
+  const entry = statement?.declarationList.declarations.find((d) => ts.isIdentifier(d.name) && d.name.text === entryName)?.initializer;
+  const severity = entry && /=>\s*\[\s*([^,\s][^,]*?)\s*,\s*\{/.exec(source.slice(entry.getStart(sf), entry.getEnd()))?.[1];
+  if (!statement || !severity) return { refused: `it has no \`${entryName}\` of the shape the firewall hoists (\`const ${entryName} = (platform) => [<severity>, { … }]\`)` };
+
+  const stringsOf = (node: TsNode | undefined): string[] | null =>
+    node && ts.isArrayLiteralExpression(node) && node.elements.every((e) => ts.isStringLiteral(e)) ? node.elements.map((e) => (e as { text: string }).text) : null;
+  const same = (a: readonly string[] | null, b: readonly string[]) => !!a && a.length === b.length && a.every((v, i) => v === b[i]);
+  const named = (globs: string[] | null) => (globs?.length ? `[${quoted(globs.slice(0, 2))}${globs.length > 2 ? ', …' : ''}]` : 'an expression');
+  const edits: StringChange[] = [];
+  const changes: string[] = [];
+  const notes: string[] = [];
+  let testsMoved = false;
+
+  const visit = (node: TsNode): void => {
+    if (ts.isObjectLiteralExpression(node)) {
+      const properties = node.properties.filter((p): p is TsPropertyAssignment => ts.isPropertyAssignment(p));
+      const valueOf = (key: string) => properties.find((p) => keyOf(ts, p) === key)?.initializer;
+      const rules = valueOf('rules');
+      const call = rules && ts.isObjectLiteralExpression(rules)
+        ? (rules.properties.find((p) => ts.isPropertyAssignment(p) && keyOf(ts, p) === rule) as TsPropertyAssignment | undefined)?.initializer
+        : undefined;
+      if (call) {
+        const files = valueOf('files');
+        const globs = stringsOf(files);
+        const ignores = valueOf('ignores');
+        const houseTests = same(globs, shapes.testFiles) && !ignores;
+        const houseTools = same(globs, shapes.toolConfig.files) && same(stringsOf(ignores), shapes.toolConfig.ignores);
+        const anyProject =
+          ts.isCallExpression(call) && ts.isIdentifier(call.expression) && call.expression.text === entryName &&
+          call.arguments.length === 1 && ts.isArrayLiteralExpression(call.arguments[0]) && call.arguments[0].elements.length === 1 && isStockCatchAll(ts, call.arguments[0].elements[0]);
+        const isTests = anyProject && houseTests && properties.length === 2;
+        const isTools = anyProject && houseTools && properties.length === 3;
+        if (isTests || isTools) {
+          edits.push({ type: ChangeType.Delete, start: call.getStart(sf), length: call.getEnd() - call.getStart(sf) }, { type: ChangeType.Insert, index: call.getStart(sf), text: neverShipsEntry });
+          if (isTests) {
+            const last = (files as TsArrayLiteralExpression).elements[(files as TsArrayLiteralExpression).elements.length - 1];
+            edits.push({ type: ChangeType.Insert, index: last.getEnd(), text: `, ...${policy}.files` });
+            testsMoved = true;
+          }
+          changes.push(`the ${isTests ? 'tests' : "tool configs'"} block now takes ${neverShipsEntry}${isTests ? ` and ${policy}.files` : ''}`);
+          return;
+        }
+        if (anyProject || houseTests || houseTools) {
+          notes.push(
+            anyProject
+              ? `the block for files ${named(globs)} still uses the catch-all entry (\`${entryName}([${ANY_PROJECT}])\`) and is not a block the house shipped, so it was left as it is; ` +
+                  `to hold it to the never-ships policy, make its entry \`${neverShipsEntry}\``
+              : `the ${houseTests ? 'tests' : "tool configs'"} block (files ${named(globs)}) has an entry the house did not write, so it was left as it is; ` +
+                  `to hold it to the never-ships policy, make its entry \`${neverShipsEntry}\`${houseTests ? ` and add \`...${policy}.files\` to its files` : ''}`,
+          );
+          return;
+        }
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(sf);
+  if (!changes.length && !notes.length) notes.push(`it has no never-ships block of the house's shape, so \`${policy}\` was declared but nothing uses it yet`);
+  else if (!testsMoved) notes.push(`no block spreads \`${policy}.files\` yet, so globs added there hold nothing as never-ships until one does`);
+  edits.push({ type: ChangeType.Insert, index: statement.getEnd(), text: `\n\n${shapes.declaration(severity).join('\n')}` });
+  changes.unshift(`declared ${policy} (files, mayUse, allow — empty) and ${neverShipsEntry}, the rule entry for files that never ship`);
+  return { source: applyChangesToString(source, edits), changes, notes };
+}

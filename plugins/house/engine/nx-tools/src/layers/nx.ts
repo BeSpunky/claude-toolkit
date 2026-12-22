@@ -28,7 +28,13 @@ export const nx: LayerDescriptor = {
   // The floor's own step: every applied layer's `.gitignore` block (see `gitignore` below and on each layer). The
   // floor runs on every sync, so a layer's ignores arrive with the layer — never contingent on the agent layer.
   generators: {
-    workspace: [{ generator: 'gitignore', args: (ctx) => [`--layers=${[...ctx.active].join(',')}`] }],
+    // The platform firewall is the floor's too: a project with a code checker (a root ESLint config) gets it whatever
+    // else it wears. It runs after the app on a scaffold (the config is the app's) and before the capability layers'
+    // steps, whose own `ensurePlatformFirewall` calls then find it present — a backstop for running one alone.
+    workspace: [
+      { generator: 'gitignore', args: (ctx) => [`--layers=${[...ctx.active].join(',')}`] },
+      { generator: 'platform-firewall' },
+    ],
   },
   docSections: ['nx'],
   // The Nx floor's share of the agent artifacts. Nx Console (`nrwl.angular-console` is its historical id — it is

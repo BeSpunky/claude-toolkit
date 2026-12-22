@@ -39,3 +39,24 @@ export function nxInvocation(tree: Tree, packageManager?: string): NxInvocation 
       : (detectPackageManager(tree) ?? DEFAULT_PACKAGE_MANAGER);
   return { command: PACKAGE_MANAGERS[pm].nx, spawn: ['node_modules/.bin/nx'], nodeHost: true, packageManager: pm };
 }
+
+/**
+ * The exact Nx this workspace runs — installed (node_modules, else the wrapper's installation), else the exact pin it
+ * declares — or undefined when nothing names one: a range is not a version, and is never passed on as one.
+ */
+export function installedNxVersion(tree: Tree): string | undefined {
+  const at = (file: string, pick: (json: any) => unknown): string | undefined => {
+    try {
+      const version = pick(JSON.parse(tree.read(file, 'utf8') ?? ''));
+      return typeof version === 'string' && /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/.test(version) ? version : undefined;
+    } catch {
+      return undefined;
+    }
+  };
+  return (
+    at('node_modules/nx/package.json', (json) => json.version) ??
+    at('.nx/installation/node_modules/nx/package.json', (json) => json.version) ??
+    at('package.json', (json) => json.devDependencies?.nx ?? json.dependencies?.nx) ??
+    at('nx.json', (json) => json.installation?.version)
+  );
+}

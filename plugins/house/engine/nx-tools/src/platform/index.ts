@@ -6,11 +6,13 @@ import { type Platform, setProjectPlatform, platformTag } from './platform';
 import { type Classification, classifyWorkspace, violations } from './classify';
 import { type PlatformExternals, tableExternals, withDeclared } from './externals';
 import { workspaceStacks } from '../adapters/workspace';
-import { addFirewallBans, firewallSnippet, hasPlatformFirewall, insertPlatformFirewall, readDeclaredBans, recordStacks, recordedStacks } from './firewall';
+import { FIREWALL_CONFIG, addFirewallBans, firewallSnippet, hasPlatformFirewall, insertPlatformFirewall, markDecline, readDecline, readDeclaredBans, recordStacks, recordedStacks, removeDecline } from './firewall';
 import { PLATFORM_SYNC, registerPlatformSync } from './sync';
 import { ESLINT_CONFIGS } from '../generators/_utils/lint-inference';
-import { nxInvocation } from '../generators/_utils/nx-host';
+import { installedNxVersion, nxInvocation } from '../generators/_utils/nx-host';
+import { addDevDependencyCommand, detectPackageManager } from '../generators/_utils/package-manager';
 import { reportToUpgrade } from '../generators/_utils/upgrade-report';
+import { declaredSpec } from '../generators/_utils/dependencies';
 
 export * from './platform';
 export { matchesExternal, isNodeBuiltin, type PlatformExternals, type DeclaredBans } from './externals';
@@ -19,6 +21,9 @@ export {
   addFirewallBans,
   upgradePlatformFirewall,
   readDeclaredBans,
+  readNeverShips,
+  adoptNeverShips,
+  type NeverShipsShapes,
   hasPlatformFirewall,
   firewallSnippet,
   bannedFor,
@@ -29,8 +34,7 @@ export {
 export { scopeOf, type FileScope } from './scopes';
 export { registerPlatformSync, PLATFORM_SYNC } from './sync';
 
-/** The root flat ESLint config the firewall lives in. */
-export const FIREWALL_CONFIG = 'eslint.config.mjs';
+export { FIREWALL_CONFIG };
 
 /**
  * The platform-bound packages as THIS workspace declares them: the table (./externals), plus whatever the project's
@@ -53,13 +57,67 @@ export interface ClassifyReport {
   unresolved: string[];
 }
 
+/** The root ESLint configs, the one ESLint reads first: the firewall's home, then the other flat ones, then eslintrc. */
+const rootConfigs = (tree: Tree): string[] =>
+  [FIREWALL_CONFIG, ...ESLINT_CONFIGS.filter((file) => file.startsWith('eslint.config.')), ...ESLINT_CONFIGS]
+    .filter((file, i, all) => all.indexOf(file) === i && tree.exists(file));
+
+/** The decline marker this workspace carries (./firewall), and where — what HOUSE.md repeats. */
+export function firewallDecline(tree: Tree): { file: string; reason: string } | null {
+  for (const file of rootConfigs(tree)) {
+    const reason = readDecline(tree.read(file, 'utf8') ?? '');
+    if (reason !== null) return { file, reason };
+  }
+  return null;
+}
+
+/** A firewall that is there makes a "not installed" line false (pasted by hand, say): it goes. */
+function clearDecline(tree: Tree, who: string): void {
+  for (const file of rootConfigs(tree)) {
+    const source = tree.read(file, 'utf8') ?? '';
+    if (readDecline(source) === null) continue;
+    tree.write(file, removeDecline(source));
+    logger.info(`[${who}] ${file}: removed the "platform firewall: not installed" line — the config carries one.`);
+  }
+}
+
 /**
- * Give this workspace the platform firewall — what any capability that brings a second platform calls (Firebase's
- * Cloud Functions, a database driver that must never reach a browser bundle). Best-effort, and safe on every run:
+ * The firewall is not being written: say so ONCE — on the upgrade's attention list, and as a marker in the config that
+ * keeps later upgrades quiet. A config that cannot safely hold a comment gets no marker, so it is said every time.
+ */
+function declineFirewall(tree: Tree, who: string, file: string, why: string, advice: string, snippet?: string): void {
+  const reason = why.replace(/\s+/g, ' ');
+  const marked = markDecline(tree.read(file, 'utf8') ?? '', file, reason);
+  if (marked !== null) tree.write(file, marked);
+  reportToUpgrade(
+    who,
+    `No platform firewall: ${reason}. Nothing keeps server code out of a browser bundle. ${advice} ` +
+      (marked !== null
+        ? `Marked at the top of ${file}: later upgrades stay quiet while that line is there, so delete it to have one try again.`
+        : `${file} cannot safely hold a comment saying so, so every upgrade repeats this until it is resolved.`),
+  );
+  if (snippet) logger.warn(snippet);
+}
+
+/** The one command that adds @nx/eslint-plugin here, at exactly the workspace's Nx version. */
+function addEslintPluginAdvice(tree: Tree): string {
+  const version = installedNxVersion(tree);
+  if (!version) {
+    return `add @nx/eslint-plugin as a devDependency at exactly this workspace's Nx version (\`${nxInvocation(tree).command} --version\` prints it)`;
+  }
+  const command = addDevDependencyCommand(tree, detectPackageManager(tree) ?? 'npm', `@nx/eslint-plugin@${version}`);
+  return `add it with \`${command}\`${tree.exists('package.json') ? '' : ', which creates the package.json this repo lacks'}`;
+}
+
+/**
+ * Give this workspace the platform firewall — the Nx floor's step (generators/platform-firewall) on every run, and a
+ * backstop in each capability that brings a second platform (Firebase's Cloud Functions, a database driver that must
+ * never reach a browser bundle). Best-effort, and safe on every run:
  *   - no root ESLint config: nothing to write into, so nothing happens — lint is what enforces the firewall;
- *   - a root ESLint config under another name: the firewall has a single home, so none is written, and the log says so;
- *   - a config it cannot edit safely: left alone, the reason put on the upgrade's attention list and a snippet to paste
- *     logged;
+ *   - not written, because the root ESLint config has another name (the firewall has a single home), or neither uses
+ *     @nx/eslint-plugin nor has it declared (its import could not resolve), or cannot be edited safely: said once, with
+ *     what to do, on the upgrade's attention list, and marked in the config (`declineFirewall`) — quiet while the
+ *     marker stays, and HOUSE.md says the firewall is not installed;
  *   - the firewall arriving: it comes over projects nobody classified, so they are classified in the same act
  *     (evidence only, every inference reported, what nothing settles left for a human; when there were any, one line
  *     on the upgrade's attention list says so — lint holds them to it from now on), and the sync generator that
@@ -73,31 +131,52 @@ export interface ClassifyReport {
  */
 export function ensurePlatformFirewall(tree: Tree, who: string): void {
   const nx = nxInvocation(tree).command;
-  if (!tree.exists(FIREWALL_CONFIG)) {
-    const other = ESLINT_CONFIGS.find((file) => tree.exists(file));
-    if (other) {
-      logger.warn(
-        `[${who}] No platform firewall: it is written only into ${FIREWALL_CONFIG}, and this workspace's ESLint config is ${other}, so nothing keeps server code out of a browser bundle. ` +
-          `Add it there by hand, then classify every project (${platformCommand(nx, '<project>')}):\n` +
-          firewallSnippet(platformExternals(tree), nx),
-      );
-    }
-    return;
-  }
-  if (hasPlatformFirewall(tree.read(FIREWALL_CONFIG, 'utf8') ?? '')) {
+  const [config] = rootConfigs(tree);
+  if (!config) return;
+  const source = tree.read(config, 'utf8') ?? '';
+  if (hasPlatformFirewall(source)) {
+    clearDecline(tree, who);
+    // One the project added by hand to a config under another name is its own, and is left to it.
+    if (config !== FIREWALL_CONFIG) return;
     ensureStackBans(tree, who);
     if (registerPlatformSync(tree)) logger.info(`[${who}] nx.json: registered ${PLATFORM_SYNC} as a global sync generator — \`${nx} sync\`, which the firewall's guidance names, classifies new projects.`);
     return;
   }
-  const externals = platformExternals(tree);
-  const edit = insertPlatformFirewall(tree.read(FIREWALL_CONFIG, 'utf8') ?? '', FIREWALL_CONFIG, externals, nx);
-  if ('refused' in edit) {
-    reportToUpgrade(
+  if (firewallDecline(tree)) return;
+  if (config !== FIREWALL_CONFIG) {
+    declineFirewall(
+      tree,
       who,
-      `Did not insert the platform firewall into ${FIREWALL_CONFIG}: ${edit.refused}. Nothing keeps server code out of a browser bundle ` +
-        `until it is added by hand (the snippet follows in the log), then every project classified (${platformCommand(nx, '<project>')}).`,
+      config,
+      `it is written only into ${FIREWALL_CONFIG}, and this workspace's ESLint config is ${config}`,
+      `Add it there by hand (the snippet follows in the log), then classify every project (${platformCommand(nx, '<project>')}).`,
+      firewallSnippet(platformExternals(tree), nx),
     );
-    logger.warn(firewallSnippet(externals, nx));
+    return;
+  }
+  // The firewall is a rule of @nx/eslint-plugin: written into a config that neither uses the plugin nor has it declared,
+  // its import cannot resolve and ESLint cannot load the config at all — worse than no firewall.
+  if (!/['"]@nx\/eslint-plugin['"]/.test(source) && declaredSpec(tree, '@nx/eslint-plugin') === undefined) {
+    declineFirewall(
+      tree,
+      who,
+      config,
+      `${config} does not use @nx/eslint-plugin and the workspace does not declare it, so the firewall's rule could not load; ${addEslintPluginAdvice(tree)}`,
+      'The house adds no dependency on its own.',
+    );
+    return;
+  }
+  const externals = platformExternals(tree);
+  const edit = insertPlatformFirewall(source, FIREWALL_CONFIG, externals, nx);
+  if ('refused' in edit) {
+    declineFirewall(
+      tree,
+      who,
+      config,
+      `it could not be inserted into ${FIREWALL_CONFIG} safely: ${edit.refused}`,
+      `Add it by hand (the snippet follows in the log), then classify every project (${platformCommand(nx, '<project>')}).`,
+      firewallSnippet(externals, nx),
+    );
     return;
   }
   if (!edit.changes.length) return;

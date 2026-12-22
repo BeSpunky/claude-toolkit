@@ -7,7 +7,7 @@ import { execFileSync } from 'node:child_process';
 
 const READ_ONLY = new Set([
   'rev-parse', 'show', 'log', 'merge-base', 'cherry', 'for-each-ref', 'rev-list', 'diff-tree', 'diff',
-  'show-ref', 'cat-file', 'ls-files', 'config', 'worktree', 'patch-id',
+  'show-ref', 'cat-file', 'ls-files', 'config', 'worktree', 'patch-id', '--version',
 ]);
 // Subcommands that are read-only only with these first arguments.
 const READ_ONLY_ARGS = { config: ['--get', '--get-all', '--list'], worktree: ['list'] };
@@ -29,6 +29,12 @@ export class Git {
       throw new Error(`branches.mjs refuses to run a state-changing git command: git ${args.join(' ')}`);
     }
     return execFileSync('git', args, { cwd: this.cwd, env: ENV, encoding: 'utf8', ...(input === undefined ? { stdio: ['ignore', 'pipe', 'pipe'] } : { input, stdio: ['pipe', 'pipe', 'pipe'] }), maxBuffer: 256 * 1024 * 1024 }).replace(/\s+$/, '');
+  }
+
+  /** The installed git as `[major, minor]`, or null when it does not say. */
+  version() {
+    const m = /(\d+)\.(\d+)/.exec(this.try(['--version']) ?? '');
+    return m ? [Number(m[1]), Number(m[2])] : null;
   }
 
   /** Like run(), but null instead of throwing. */

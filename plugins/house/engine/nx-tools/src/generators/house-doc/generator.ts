@@ -31,7 +31,7 @@
 // leave the hook nagging forever with no way to fix it. HOUSE.md is the opposite: root-level, unambiguously
 // committed, generator-owned, rewritten on every sync — and already the file the hook stats to decide
 // whether this is even a house project. One file, one truth, no new gitignore surface.
-import { FIREWALL_CONFIG, hasPlatformFirewall } from '../../platform';
+import { FIREWALL_CONFIG, firewallDecline, hasPlatformFirewall } from '../../platform';
 import { nxInvocation } from '../_utils/nx-host';
 import { findRegion } from '../_utils/house-region';
 import { type Tree, formatFiles } from '@nx/devkit';
@@ -125,6 +125,9 @@ export default async function houseDocGenerator(
   // Whether the config CARRIES the firewall, whichever capability asked for it (`ensurePlatformFirewall`): with no root
   // ESLint config there is none, and the docs must not promise one.
   flags['platform-firewall'] = tree.exists(FIREWALL_CONFIG) && hasPlatformFirewall(tree.read(FIREWALL_CONFIG, 'utf8') ?? '');
+  // …and where the house declined to write one, the config says so and the docs repeat it: the state is never hidden.
+  const declined = flags['platform-firewall'] ? null : firewallDecline(tree);
+  flags['platform-firewall-declined'] = declined !== null;
   // THE PLUGINS THIS PROJECT ENABLES — `plugin-<name>` for each one `.claude/settings.json` turns on. A doc that names
   // a toolkit skill or agent is an instruction to use it, so every such passage is gated on its plugin, and a project
   // that does not enable it is never told to call something it lacks. The settings — not the layers' `claudePlugins`
@@ -175,6 +178,8 @@ export default async function houseDocGenerator(
   flags['house-targets'] = houseProjects.length > 0;
   const tokens: Record<string, string> = {
     ...branches.tokens,
+    FIREWALL_DECLINE_REASON: declined?.reason ?? '',
+    FIREWALL_DECLINE_FILE: declined?.file ?? '',
     DS_ROOT: dsRoot,
     PM: packageManager,
     SERVE: serve,

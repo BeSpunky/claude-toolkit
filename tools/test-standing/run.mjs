@@ -420,6 +420,51 @@ const cases = {
     assert.deepEqual(snapshot(), before, 'read-only');
   },
 
+  'absolute registrations that all resolve here are not reported'() {
+    const r = repo();
+    r.git('worktree', 'add', '-q', path.join(r.dir, '.claude/worktrees/abs'), '-b', 'feat/abs');
+    r.git('worktree', 'add', '-q', path.join(r.dir, '.claude/worktrees/other'), '-b', 'feat/other');
+    assert.deepEqual(JSON.parse(engine(r.dir)).absoluteWorktrees, []);
+  },
+
+  'one registration made on another machine (a path this one cannot reach): every absolute one is reported, a relative one is not, and nothing is repaired'() {
+    const r = repo();
+    r.git('worktree', 'add', '-q', path.join(r.dir, '.claude/worktrees/abs'), '-b', 'feat/abs');
+    r.git('worktree', 'add', '-q', path.join(r.dir, '.claude/worktrees/host'), '-b', 'feat/host');
+    const record = path.join(r.dir, '.git/worktrees/host/gitdir');
+    const elsewhere = '/nonexistent-host/project/.claude/worktrees/host/.git\n';
+    fs.writeFileSync(record, elsewhere);
+    const reported = JSON.parse(engine(r.dir)).absoluteWorktrees;
+    assert.deepEqual(reported, ['.claude/worktrees/abs', '/nonexistent-host/project/.claude/worktrees/host']);
+    assert.equal(fs.readFileSync(record, 'utf8'), elsewhere, 'detect only: never repaired');
+    const git = execFileSync('git', ['--version'], { encoding: 'utf8' }).match(/(\d+)\.(\d+)/);
+    if (Number(git[1]) < 2 || (Number(git[1]) === 2 && Number(git[2]) < 48)) return console.log('    (git < 2.48: relative half skipped)');
+    r.git('worktree', 'add', '-q', '--relative-paths', path.join(r.dir, '.claude/worktrees/rel'), '-b', 'feat/rel');
+    assert.ok(!JSON.parse(engine(r.dir)).absoluteWorktrees.some(where => where.endsWith('/rel')), 'a relative one is not listed');
+  },
+
+  'the repo moved, as a container sees a host\'s: every registration is reported; one whose tree is gone here is git\'s prunable, neither a split nor listed'() {
+    const r = repo();
+    r.git('worktree', 'add', '-q', path.join(r.dir, '.claude/worktrees/abs'), '-b', 'feat/abs');
+    r.git('worktree', 'add', '-q', path.join(r.dir, '.claude/worktrees/gone'), '-b', 'feat/gone');
+    fs.rmSync(path.join(r.dir, '.claude/worktrees/gone'), { recursive: true, force: true });
+    assert.deepEqual(JSON.parse(engine(r.dir)).absoluteWorktrees, [], 'a tree removed here is not a split, and the other resolves');
+    const moved = `${r.dir}-moved`;
+    fs.renameSync(r.dir, moved);
+    try {
+      const reported = JSON.parse(engine(moved)).absoluteWorktrees;
+      assert.equal(reported.length, 2, `both recorded paths are elsewhere now, and both are reported: ${reported}`);
+      const git = execFileSync('git', ['--version'], { encoding: 'utf8' }).match(/(\d+)\.(\d+)/);
+      if (Number(git[1]) < 2 || (Number(git[1]) === 2 && Number(git[2]) < 48)) return console.log('    (git < 2.48: repair half skipped)');
+      // From the side that cannot see the recorded path, only a tree named by its path here is repaired.
+      execFileSync('git', ['worktree', 'repair', '--relative-paths', path.join(moved, '.claude/worktrees/abs')], { cwd: moved, stdio: 'ignore' });
+      // `gone` still records the unreachable path, so the split stands and `abs`, now relative, drops out of it.
+      assert.ok(!JSON.parse(engine(moved)).absoluteWorktrees.some(where => where.endsWith('/abs')), 'the named repair reaches it');
+    } finally {
+      fs.renameSync(moved, r.dir);
+    }
+  },
+
   'a worktree registered under a path this environment cannot see: its branch is read, its checkout named'() {
     const r = repo();
     r.branch('feat/host', { 'docs/features/2026-01-07-host/BRIEF.md': 'x\n' });

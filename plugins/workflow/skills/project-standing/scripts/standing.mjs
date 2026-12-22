@@ -423,6 +423,47 @@ function orphanedCheckouts({ mainRoot, commonDir, registered, branchNamed }) {
   return orphans;
 }
 
+/**
+ * The worktrees whose registration records an ABSOLUTE path (`.git/worktrees/<id>/gitdir`; git 2.48's `--relative-paths`
+ * writes a relative one) — listed only when a split is DETECTED: at least one of them names a path this machine cannot
+ * reach, so it was made on another one (host and container see the repository under different paths). Absolute paths
+ * that all resolve here harm nothing on this machine and are not reported. In a split every absolute one is listed: each
+ * is what an explicit `git worktree prune` on the other side deletes. Named as `whereOf` names a path; one that fails the
+ * charset is not echoed. A registration whose tree is gone from under THIS checkout is neither: it was removed here,
+ * git already lists it `prunable`, and no repair can reach it. Detect only: the fix is
+ * `git worktree repair --relative-paths` on the machine that made the trees (elsewhere it repairs only a tree named by
+ * its path there), a human's to run.
+ */
+function absoluteRegistrations(commonDir, whereOf, topReal) {
+  let ids;
+  try {
+    ids = fs.readdirSync(path.join(commonDir, 'worktrees'), { withFileTypes: true }).filter(entry => entry.isDirectory()).map(entry => entry.name).sort();
+  } catch {
+    return [];
+  }
+  const found = [];
+  let split = false;
+  for (const id of ids) {
+    let recorded;
+    try {
+      recorded = fs.readFileSync(path.join(commonDir, 'worktrees', id, 'gitdir'), 'utf8').trim();
+    } catch {
+      continue;
+    }
+    if (!path.isAbsolute(recorded)) continue;
+    const dir = path.dirname(recorded);
+    const real = realpath(dir);
+    if (real === undefined) {
+      if (dir === topReal || dir.startsWith(topReal + path.sep)) continue;
+      split = true;
+    }
+    const where = whereOf(real ?? dir);
+    if (where !== undefined) found.push(where);
+  }
+
+  return split ? found : [];
+}
+
 const UNDECLARED_LINES = ['main', 'master', 'development', 'develop', 'staging'];
 const BRANCHES_ENGINE = fileURLToPath(new URL('../../branch-and-release/scripts/branches.mjs', import.meta.url));
 
@@ -677,7 +718,7 @@ function shallowBoundaries(commonDir) {
 
 export function derive(projectDir, env = process.env, now = Math.floor(Date.now() / 1000)) {
   const stale = staleDays(env);
-  const base = { version: 1, staleDays: stale, now, repo: null, packages: [], orphans: [] };
+  const base = { version: 1, staleDays: stale, now, repo: null, packages: [], orphans: [], absoluteWorktrees: [] };
   const [top, rawCommonDir] = git(projectDir, ['rev-parse', '--show-toplevel', '--git-common-dir'])?.trim().split('\n') ?? [];
   if (!top) return base;
   const commonDir = path.resolve(projectDir, rawCommonDir);
@@ -744,7 +785,7 @@ export function derive(projectDir, env = process.env, now = Math.floor(Date.now(
   for (const orphan of orphans) {
     if (orphan.reason !== 'no-git-link') trees.push({ project: path.join(orphan.full, sub), where: orphan.path, orphaned: true });
   }
-  const report = { ...base, orphans: orphans.map(({ full, ...orphan }) => orphan) };
+  const report = { ...base, orphans: orphans.map(({ full, ...orphan }) => orphan), absoluteWorktrees: absoluteRegistrations(commonDir, whereOf, topReal) };
 
   const scanned = trees.filter(tree => fs.existsSync(path.join(tree.project, 'docs', 'features')));
   if (!hasFeatures && scanned.length === 0 && refs.length === 0) return { ...report, repo };
