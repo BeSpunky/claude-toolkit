@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "$id": "BeSpunkyExplicitTestTargets",
+  "title": "State every project's test target instead of inferring it",
+  "description": "Convert a workspace once: each project gets, in its own project file, the test target its Nx plugin (@nx/vitest, @nx/jest/plugin) infers today; those plugins leave nx.json; the file-by-file CI targets (test-ci and test-ci--*) go; and .bespunky/house.json records inferTargets.test = false, so projects created later state their test target too. Needs the workspace installed (the plugins read your runner configs). Idempotent.",
+  "type": "object",
+  "properties": {},
+  "additionalProperties": false
+}

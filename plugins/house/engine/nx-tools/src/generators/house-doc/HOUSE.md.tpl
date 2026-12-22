@@ -588,6 +588,8 @@ Libraries here are **publishable by default** — one generator owns the package
 {{NX}} affected -t <target>
 {{/node}}```
 
+**Test targets** are inferred by Nx's plugins from each project's runner config (so is lint). To have every project name its own test target instead, run `{{NX}} g @bespunky/nx-tools:explicit-test-targets` once: it writes each inferred test target into the project's file, unregisters the test plugins, drops the file-by-file `test-ci` targets, and records `"inferTargets": { "test": false }` in `.bespunky/house.json`, so projects the house creates later state theirs too. `--dry-run` shows the changes first.
+
 ## Working with Nx
 
 - Invoke Nx as **`{{NX}}`**{{#node}} — through the workspace's package manager, never a globally installed CLI{{/node}}{{^node}} — the wrapper pins the exact Nx version in `nx.json` (`installation`) and installs it into `.nx/installation` on first use; there is no global or package.json Nx here{{/node}}.

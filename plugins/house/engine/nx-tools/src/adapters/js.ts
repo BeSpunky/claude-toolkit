@@ -16,6 +16,7 @@ import { type GeneratorCallback, type Tree, getProjects, readNxJson, readProject
 import type { StackAdapter } from './stack-adapter';
 import { projectDefinitionFile, updateProjectConfigurationInPlace } from '../generators/_utils/project-files';
 import { workspaceLinking } from '../generators/_utils/linking';
+import { statingTestTarget } from '../generators/_utils/test-targets';
 import { withPlatform, csvTags } from '../platform/platform';
 
 const noop: GeneratorCallback = () => {};
@@ -56,7 +57,7 @@ export const js: StackAdapter = {
       // asked the same question every house generator asks: how does THIS workspace define a project at that root?
       const { libraryGenerator } = await import('@nx/js');
       const callback =
-        (await libraryGenerator(tree, {
+        (await statingTestTarget(tree, options.directory, () => libraryGenerator(tree, {
           name: options.name,
           directory: options.directory,
           importPath: options.importPath,
@@ -68,7 +69,7 @@ export const js: StackAdapter = {
           skipFormat: true,
           tags: withPlatform(csvTags(options.tags), options.platform).join(','),
           useProjectJson: projectDefinitionFile(tree, options.directory).kind === 'project.json',
-        } as Parameters<typeof libraryGenerator>[1])) ?? noop;
+        } as Parameters<typeof libraryGenerator>[1]))) ?? noop;
       // Under `paths` @nx/js's own alias IS the link; under `workspaces` the port completes what @nx/js began
       // (idempotent where @nx/js already wrote it). Same rule as the Angular adapter's.
       const linking = workspaceLinking(tree);
