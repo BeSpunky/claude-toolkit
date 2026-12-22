@@ -45,6 +45,13 @@ const inEveryCell = MATRIX.map(({ layout, link, label }) => ({
   },
 }));
 
+/** A repo whose main line deploys to `production`. */
+const boundToProduction = () => {
+  const tree = wearingAgent({ pm: 'yarn-berry' });
+  tree.write('.bespunky/branches.json', JSON.stringify({ schema: 1, projection: { schema: 1, integration: 'development', production: ['main'], productionPatterns: [], chain: ['development', 'main'], protected: ['development', 'main'], protectedPatterns: [], workBase: 'development', summary: 'development → main', deploys: [{ kind: 'line', line: 'main', ci: { environment: 'production', providers: {} } }] } }, null, 2));
+  return tree;
+};
+
 export default {
   name: 'postgres · the layer\'s generator',
   cases: [
@@ -309,11 +316,7 @@ export default {
     },
     {
       name: 'a line deploying it gets a HUMAN_STEP naming the secret and the command, once, and no value on the command line',
-      setup: () => {
-        const tree = wearingAgent({ pm: 'yarn-berry' });
-        tree.write('.bespunky/branches.json', JSON.stringify({ schema: 1, projection: { schema: 1, integration: 'development', production: ['main'], productionPatterns: [], chain: ['development', 'main'], protected: ['development', 'main'], protectedPatterns: [], workBase: 'development', summary: 'development → main', deploys: [{ kind: 'line', line: 'main', ci: { environment: 'production', providers: {} } }] } }, null, 2));
-        return tree;
-      },
+      setup: () => boundToProduction(),
       once: 'its run is already the two runs: it asserts what the second does not say',
       run: async (tree, ctx) => {
         await generate(tree, ctx);
@@ -326,7 +329,26 @@ export default {
         t.ok(steps.length === 1, `one step for the one environment: ${ctx.logs.join(' | ')}`);
         t.ok(steps[0]?.includes('gh secret set POSTGRES_DEPLOY_URL_PRODUCTION --env production'), steps[0]);
         t.ok(!/--body|-b /.test(steps[0] ?? ''), 'it prompts: the value is on no command line');
+        t.ok(!/HUMAN_STEP: !|! `?gh/.test(steps[0] ?? '') && /in your own terminal/i.test(steps[0] ?? ''), `never by Claude Code's \`!\`, which has no terminal to prompt in: ${steps[0]}`);
+        t.ok(/never paste it into chat/i.test(steps[0] ?? ''), `the value stays out of the chat: ${steps[0]}`);
       },
+    },
+    {
+      name: 'an upgrade from 0.59.0, whose marker recorded the step unprinted, tells it once',
+      once: 'a rung and the generator after it, as one upgrade, then a second upgrade',
+      setup: () => {
+        const tree = boundToProduction();
+        tree.write('.bespunky/ci.json', JSON.stringify({ files: [], cloud: { postgres: { production: { branches: ['main'] } } }, configurations: {} }));
+        return tree;
+      },
+      run: async (tree, ctx) => {
+        await generate(tree, ctx);
+        const ci = () => ctx.load('generators/ci/generator').default(tree, { layers: ['nx', 'agent', 'postgres', 'ci'] });
+        await ctx.load('migrations/0.60.1/retell-ci-setup-steps').default(tree);
+        await ci();
+        await ci();
+      },
+      expect: (_tree, t, ctx) => t.equal(ctx.logs.filter((l) => /HUMAN_STEP: .*POSTGRES_DEPLOY_URL_PRODUCTION/.test(l)).length, 1, ctx.logs.join(' | ')),
     },
     {
       name: 'the layer as a CI provider: a schema stage, its URL from a secret, no OIDC, its own deploy target',

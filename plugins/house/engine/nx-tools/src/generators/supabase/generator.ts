@@ -97,7 +97,7 @@ function moveMigrations(tree: Tree): void {
   if (rewritten.length) logger.info(`[supabase] retargeted ${from} to ${to} in: ${rewritten.join(', ')}`);
   if (sql.length) {
     logger.info(
-      `HUMAN_STEP: if a hosted database already ran these through dbmate, it has no Supabase ledger, and the first deploy would apply them all again. Before it, once per database, in a terminal: ` +
+      `HUMAN_STEP: if a hosted database already ran these through dbmate, it has no Supabase ledger, and the first deploy would apply them all again. Before it, once per database, in your own terminal, never with Claude Code's \`!\` or in chat (the URL holds the password): ` +
         `supabase migration repair --status applied ${sql.map((name) => name.split('_')[0]).join(' ')} --remote="<its URL>" --yes. dbmate's own schema_migrations table stays there, unused: yours to drop.`,
     );
     logger.info('[supabase] Local data on the native server stays where it was, under ~/.local/share/bespunky/postgres, unused: the stack starts from your migrations and seeds. Remove it when you no longer want it.');

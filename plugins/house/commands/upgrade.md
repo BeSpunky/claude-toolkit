@@ -445,11 +445,13 @@ silently and mention it in one clause.
 ### Steps only the human may take — `HUMAN_STEP:`
 
 A generator prints `HUMAN_STEP: <line> — <why>` for something the user must do themselves — today, the `ci` layer's
-cloud setup (`! bash tools/setup-gcp.sh --environment <env>`) whenever the environments it was rendered for changed, and
-its `--rollback` while a removed binding's setup is still recorded.
-**Relay each one verbatim, as a step for the user, and never attempt it yourself**: it grants IAM, which Claude Code
-refuses to agents by design — no `gcloud iam …`, no workaround, no retry. Say what to paste back (the `gh variable
-set …` lines it prints; you may run those once pasted — they are not secrets). It is not a boundary — it does not
+cloud setup (`! bash tools/setup-gcp.sh --environment <env>`) whenever the environments it was last told for changed, and
+its `--rollback` while a removed binding's setup is still recorded; and a deploy secret to set (`gh secret set …`).
+**Relay each one verbatim, as a step for the user, and never attempt it yourself.** The cloud setup grants IAM, which
+Claude Code refuses to agents by design — no `gcloud iam …`, no workaround, no retry. Say what to paste back (the `gh
+variable set …` lines it prints; you may run those once pasted — they are not secrets). **A secret is the opposite: the
+user types it at gh's prompt in their own terminal.** Never hand that line over with a `!` (it has no terminal, so gh
+stores an empty secret or hangs), never ask for the value, and nothing is pasted back. Neither is a boundary — they do not
 count against the one `UPGRADE_NEXT` below. A `[ci] No deploy workflow: …` warning is not a human step: relay its
 reason (usually *declare a `ci` binding through the branch-and-release skill*) and offer to do that.
 

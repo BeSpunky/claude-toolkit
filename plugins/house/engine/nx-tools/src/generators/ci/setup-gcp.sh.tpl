@@ -134,7 +134,7 @@ if [ -z "$PROJECT" ]; then
   case "$RESOLVED" in
     alias"$TAB"*) PROJECT="${RESOLVED#*"$TAB"}" ;;
     id"$TAB"*) PROJECT="${RESOLVED#*"$TAB"}" ;;
-    *) die "the binding's Firebase target '$TARGET' is neither an alias nor a project id in .firebaserc — add it (npx firebase use --add) or pass --project <gcp-project-id>" ;;
+    *) die "the binding's Firebase target '$TARGET' is neither an alias nor a project id in .firebaserc — add it in your own terminal (it prompts, so not with Claude Code's \`!\`): npx firebase use --add, or pass --project <gcp-project-id>" ;;
   esac
 fi
 if [ -n "$R_PROJECT" ] && [ "$PROJECT" != "$R_PROJECT" ]; then
@@ -150,7 +150,7 @@ case "$REPO" in */*) ;; *) die "--repo must be owner/repo (got '$REPO')" ;; esac
 if [ -z "$REPO_ID" ]; then REPO_ID="$R_REPO_ID"; fi
 if [ -z "$REPO_ID" ] && command -v gh >/dev/null; then REPO_ID="$(gh api "repos/$REPO" --jq .id 2>/dev/null || true)"; fi
 if [ -z "$REPO_ID" ]; then
-  if [ "$DRY" = 1 ]; then REPO_ID='<REPO_ID>'; else die "cannot read $REPO's numeric id (the trust condition pins it — a name can be re-registered) — log gh in (gh auth login) or pass --repo-id \$(gh api repos/$REPO --jq .id)"; fi
+  if [ "$DRY" = 1 ]; then REPO_ID='<REPO_ID>'; else die "cannot read $REPO's numeric id (the trust condition pins it — a name can be re-registered) — log gh in, in your own terminal (it prompts, so not with Claude Code's \`!\`): gh auth login, or pass --repo-id \$(gh api repos/$REPO --jq .id)"; fi
 fi
 [ -z "$R_REPO_ID" ] || [ "$REPO_ID" = "$R_REPO_ID" ] || die "the record says '$ENVIRONMENT' trusts repository id $R_REPO_ID, not $REPO_ID — roll it back first"
 
@@ -196,7 +196,7 @@ uses() { case " $USES " in *" $1 "*) return 0 ;; *) return 1 ;; esac; }
 # ── running gcloud ────────────────────────────────────────────────────────────────────────────────────────────────
 HAVE_GCLOUD=0
 if command -v gcloud >/dev/null && gcloud auth list --filter=status:ACTIVE --format='value(account)' 2>/dev/null | grep -q .; then HAVE_GCLOUD=1; fi
-[ "$HAVE_GCLOUD" = 1 ] || [ "$DRY" = 1 ] || die "gcloud is not installed or not logged in — run: gcloud auth login  (as an account that may grant IAM in $PROJECT)"
+[ "$HAVE_GCLOUD" = 1 ] || [ "$DRY" = 1 ] || die "gcloud is not installed or not logged in — in your own terminal (it prompts, so not with Claude Code's \`!\`): gcloud auth login  (as an account that may grant IAM in $PROJECT)"
 act() {   # a change: printed, and run unless --dry-run
   printf '  + gcloud'; printf ' %q' "$@"; printf '\n'
   [ "$DRY" = 1 ] || gcloud "$@" --quiet >/dev/null
@@ -394,7 +394,7 @@ if uses functions; then
     if [ "$DRY" = 1 ] && [ "$HAVE_GCLOUD" = 0 ] || probe secrets describe "$secret" --project="$PROJECT" >/dev/null; then
       grant runtime "secret:$secret" roles/secretmanager.secretAccessor "serviceAccount:$COMPUTE" "the functions read $secret at run time (granted on THIS secret only — the CLI checks the secret's own policy)"
     else
-      SKIPPED="$SKIPPED  - secret $secret does not exist in $PROJECT yet: push it (nx run <functions>:push-secrets, or npx firebase functions:secrets:set $secret -P $TARGET), then re-run this
+      SKIPPED="$SKIPPED  - secret $secret does not exist in $PROJECT yet: push it (nx run <functions>:push-secrets, or, in your own terminal since it asks for the value, never with Claude Code's \`!\`: npx firebase functions:secrets:set $secret -P $TARGET), then re-run this
 "
     fi
   done

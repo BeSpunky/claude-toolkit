@@ -88,6 +88,19 @@ const withFakes = (layers, byLayer) => async (tree, ctx) => {
 const { targetLabel: _label, deployOptions: _options, ...targetless } = fakedb;
 /** Sharing `@acme/db:deploy` with `fakedb`, as a provider built on it would. Only `js` requires `nx`, so `js` can replace `nx`'s. */
 const overdb = { ...fakedb, id: 'overdb', targetLabel: 'overdb project ref', deploySignals: [/\boverdb\s+push\b/], deployEnv: { OVERDB_TOKEN: '${{ secrets.OVERDB_TOKEN }}' }, deployOptions: (target) => ({ args: `--over=${target}` }), authSteps: () => "- name: Check the overdb token\n  run: 'true'\n" };
+/** A pipeline of the project's own, beside which the house writes no workflow. */
+const OWN_WF = '.github/workflows/ship.yml';
+const OWN_PIPELINE = 'on: push\njobs:\n  d:\n    steps:\n      - run: npx nx affected -t deploy\n';
+/** The human steps each of these runs told, in order. */
+const toldPerRun = async (tree, ctx, runs) => {
+  const told = [];
+  for (const run of runs) {
+    const mark = ctx.logs.length;
+    await run(tree, ctx);
+    told.push(ctx.logs.slice(mark).flatMap((l) => l.match(/HUMAN_STEP: (.*)/)?.[1] ?? []));
+  }
+  return told;
+};
 const BOTH = ['nx', 'node', 'js', 'firebase', 'ci'];
 const FAKE_ONLY = ['nx', 'node', 'js', 'ci'];
 const FIREBASE_ONLY = ['nx', 'node', 'firebase', 'ci'];
@@ -678,6 +691,93 @@ export default {
         t.equal(t.json('db/project.json').targets.deploy.configurations['ci-production'], { args: '--over=over-ref' });
         t.ok(ctx.logs.slice(ctx.mark).some((l) => /HUMAN_STEP: roll back production/.test(l)), ctx.logs.join(' | '));
         t.has('tools/fakedb-setup.txt', 'production retired');
+      },
+    },
+    {
+      name: 'a set-up step only the house workflow uses waits while the project deploys from its own, and is told, once, when the house takes over',
+      once: 'runs across the project deleting its own workflow',
+      setup: () => {
+        const tree = fixture(lines(['main', 'production', {}]))();
+        tree.write(OWN_WF, OWN_PIPELINE);
+        return tree;
+      },
+      run: async (tree, ctx) => {
+        const upgrade = withFake(FAKE_ONLY, { ...targetless, humanStep: (env) => `set the secret of ${env.name}` });
+        ctx.told = await toldPerRun(tree, ctx, [upgrade, () => (tree.delete(OWN_WF), upgrade(tree, ctx)), upgrade]);
+      },
+      expect: (tree, t, ctx) => {
+        t.equal(ctx.told, [[], ['set the secret of production'], []], 'nothing reads it yet; then it is owed; then it was told');
+        t.equal(t.json('.bespunky/ci.json').cloud.fakedb, { production: { branches: ['main'] } }, 'and recorded');
+      },
+    },
+    {
+      name: 'a step not told leaves the record at what was last told, so a change made meanwhile is still told',
+      once: 'runs across a pipeline swap and a model change',
+      setup: fixture(lines(['main', 'production', {}])),
+      run: async (tree, ctx) => {
+        const upgrade = withFake(FAKE_ONLY, { ...targetless, humanStep: (env) => `set the secret of ${env.name} (${env.branches.join()})` });
+        ctx.told = await toldPerRun(tree, ctx, [
+          upgrade,
+          () => {
+            tree.write(OWN_WF, OWN_PIPELINE);
+            declare(tree, lines(['development', 'production', {}]));
+            return upgrade(tree, ctx);
+          },
+          () => (tree.delete(OWN_WF), upgrade(tree, ctx)),
+        ]);
+      },
+      expect: (tree, t, ctx) => t.equal(ctx.told, [['set the secret of production (main)'], [], ['set the secret of production (development)']]),
+    },
+    {
+      name: 'a pipeline of the project\'s own coming and going changes nothing that was told, so nothing is told again',
+      once: 'runs across a pipeline arriving and leaving',
+      setup: fixture(lines(['main', 'production', {}])),
+      run: async (tree, ctx) => {
+        const upgrade = withFake(FAKE_ONLY, { ...targetless, humanStep: (env) => `set the secret of ${env.name}` });
+        ctx.told = await toldPerRun(tree, ctx, [upgrade, () => (tree.write(OWN_WF, OWN_PIPELINE), upgrade(tree, ctx)), () => (tree.delete(OWN_WF), upgrade(tree, ctx))]);
+      },
+      expect: (tree, t, ctx) => t.equal(ctx.told, [['set the secret of production'], [], []]),
+    },
+    {
+      name: 'a rollback that runs a tool of the provider waits until that tool is the house\'s',
+      once: 'runs across the project moving its own file aside',
+      setup: () => {
+        const tree = fixture(PROJECTION)();
+        tree.write('tools/fakedb-setup.txt', 'theirs');
+        tree.write('.bespunky/ci.json', JSON.stringify({ files: [], cloud: { fakedb: { production: { branches: ['main'] } } }, configurations: {} }));
+        return tree;
+      },
+      run: async (tree, ctx) => {
+        const upgrade = withFake(FAKE_ONLY, { ...targetless, isSetUp: () => true, files: () => [{ path: 'tools/fakedb-setup.txt', content: 'house' }], retireStep: (env) => `undo ${env.name}` });
+        ctx.told = await toldPerRun(tree, ctx, [upgrade, () => (tree.delete('tools/fakedb-setup.txt'), upgrade(tree, ctx))]);
+      },
+      expect: (tree, t, ctx) => t.equal(ctx.told, [[], ['undo production']]),
+    },
+    {
+      name: 'a step that runs a tool of the provider waits until that tool is the house\'s, never sending anyone to a file of the project\'s',
+      once: 'runs across the project moving its own file aside',
+      setup: () => {
+        const tree = fixture(lines(['main', 'production', {}]))();
+        tree.write('tools/fakedb-setup.txt', 'theirs');
+        return tree;
+      },
+      run: async (tree, ctx) => {
+        const upgrade = withFake(FAKE_ONLY, { ...targetless, files: () => [{ path: 'tools/fakedb-setup.txt', content: 'house' }], humanStep: (env) => `run the tool for ${env.name}` });
+        ctx.told = await toldPerRun(tree, ctx, [upgrade, () => (tree.delete('tools/fakedb-setup.txt'), upgrade(tree, ctx))]);
+      },
+      expect: (tree, t, ctx) => t.equal(ctx.told, [[], ['run the tool for production']]),
+    },
+    {
+      name: 'a rollback is told whoever deploys: what was set up is live, with no house file in the repo at all',
+      once: 'runs across a removed binding',
+      setup: fixture(lines(['main', 'production', {}])),
+      run: async (tree, ctx) => {
+        const upgrade = withFake(FAKE_ONLY, { ...targetless, isSetUp: () => true, retireStep: (env) => `undo ${env.name}` });
+        ctx.told = await toldPerRun(tree, ctx, [upgrade, () => (declare(tree, PROJECTION), upgrade(tree, ctx)), upgrade]);
+      },
+      expect: (tree, t, ctx) => {
+        t.equal(t.json('.bespunky/ci.json').files, [], 'nothing of the house is left');
+        t.equal(ctx.told, [[], ['undo production'], ['undo production']], 'on every upgrade until it is done');
       },
     },
     {

@@ -6,7 +6,7 @@
 // and no Management API reach; `supabase link` would also rewrite supabase.lock with hosted versions, on a runner, for nothing.
 import { type Tree, readProjectConfiguration } from '@nx/devkit';
 import type { CiDeployProvider, CiEnvironment } from '../../layers/descriptor';
-import { environmentSecretSuffix } from '../_utils/deploy-contract';
+import { environmentSecretSuffix, setSecretInTerminal } from '../_utils/deploy-contract';
 import { postgresDeploySecret, POSTGRES_DEPLOY_VAR } from '../postgres/ci-provider';
 import { postgresHome } from '../postgres/home';
 import { SUPABASE_CLI_DOWNLOADS, SUPABASE_CLI_VERSION } from '../_utils/versions';
@@ -47,8 +47,8 @@ export const supabaseCiProvider: CiDeployProvider = {
       '',
     ].join('\n'),
   humanStep: (env: CiEnvironment) =>
-    `! gh secret set ${postgresDeploySecret(env.name)} --env ${env.name} — '${env.name}' (branches ${env.branches.join(', ')}) pushes migrations to the database this secret names, and its deploy fails until it is set. ` +
-    `It prompts for a URL that reaches the database for migrations: hosted Supabase's direct host is IPv6 unless you bought the add-on, and GitHub's runners are IPv4, so give it the SESSION pooler (port 5432), never the transaction pooler (6543). A HUMAN runs it: never paste the URL into chat. ` +
-    `If this project ships Edge Functions, also: gh secret set ${supabaseTokenSecret(env.name)} --env ${env.name} (a Supabase access token), and name the project ref on the line (ci.providers.supabase in the branch model). ` +
+    `${setSecretInTerminal(postgresDeploySecret(env.name), env.name)} — '${env.name}' (branches ${env.branches.join(', ')}) pushes migrations to the database this secret names, and its deploy fails until it is set. ` +
+    `The value is a URL that reaches the database for migrations: hosted Supabase's direct host is IPv6 unless you bought the add-on, and GitHub's runners are IPv4, so give it the SESSION pooler (port 5432), never the transaction pooler (6543). Never paste it into chat. ` +
+    `If this project ships Edge Functions, also, ${setSecretInTerminal(supabaseTokenSecret(env.name), env.name)} (a Supabase access token, never in chat either), and name the project ref on the line (ci.providers.supabase in the branch model). ` +
     `If GitHub has no such environment yet: gh api --method PUT repos/{owner}/{repo}/environments/${env.name}`,
 };
