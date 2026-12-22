@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Harbor ships</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --paper:#F5F3EE; --card:#FFFFFF; --ink:#18212B; --ink2:#4A5563; --mute:#7C8591;
+  --line:#E6E2DA; --line2:#CFC9BE;
+  --ship:#2E6B5E; --ship-soft:#E1EEE9;
+  --wait:#3C5D7C; --wait-soft:#E6EDF4;
+  --hold:#B0661A; --hold-soft:#F8EBDA; --hold-ink:#6E3F0D;
+  --plot:280px; --bw:24px; --bh:6px;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans',system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.wrap{max-width:1360px;margin:0 auto;padding:26px 40px 64px}
+
+/* header */
+header.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.brand small{color:var(--mute);font-weight:400;font-size:13px;margin-left:2px}
+.clock{font-family:var(--mono);font-size:12.5px;color:var(--ink2)}
+.clock span{color:var(--mute)}
+
+.intro{padding:28px 0 22px}
+h1{font-size:30px;font-weight:500;letter-spacing:-.015em}
+.lede{font-size:16.5px;color:var(--ink2);max-width:760px;margin-top:8px}
+.lede b{color:var(--ink);font-weight:500}
+.lede .h{color:var(--hold-ink)}
+
+/* answers */
+.answers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ans{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;position:relative;transition:border-color .3s,background .3s}
+.ans h3{font-size:12.5px;font-weight:500;color:var(--mute)}
+.ans .big{font-size:26px;font-weight:500;margin-top:6px;letter-spacing:-.01em;line-height:1.15}
+.ans .big small{font-size:14px;color:var(--ink2);font-weight:400;margin-left:5px;letter-spacing:0}
+.ans .sub{font-size:12.5px;color:var(--ink2);margin-top:7px}
+.ans .sub + .sub{margin-top:2px}
+.ans.held{border-color:var(--hold);background:#FFFBF5}
+.ans.held .big{color:var(--hold-ink)}
+
+/* rhythm */
+.rhythm{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:16px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px 16px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.sec-head h2{font-size:15px;font-weight:600}
+.sec-head p{font-size:12.5px;color:var(--mute);margin-top:2px;max-width:520px}
+.stat{text-align:right;font-size:12.5px;color:var(--ink2);white-space:nowrap}
+.stat b{font-family:var(--mono);font-weight:500;color:var(--ink)}
+.m-only{display:none}
+
+.weeks{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));margin-top:14px}
+.wk{display:flex;flex-direction:column;cursor:pointer;outline:none;border-radius:8px}
+.wk-plot{height:var(--plot);display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid var(--line2);padding:0 3px;position:relative;transition:background .2s}
+.wk + .wk .wk-plot::before{content:'';position:absolute;left:0;top:24px;bottom:0;border-left:1px dashed var(--line)}
+.wk-bar{display:flex;flex-direction:column;align-items:center;gap:7px}
+.wk-count{text-align:center;line-height:1.15}
+.wk-count b{display:block;font:500 13px var(--mono)}
+.wk-count span{font-size:10px;color:var(--mute)}
+.wk-count em{display:block;font-style:normal;font-size:10px;color:var(--ink2);margin-top:3px}
+.stack{display:flex;flex-direction:column-reverse;gap:2px}
+.blk{width:var(--bw);height:var(--bh);border-radius:1.5px;background:var(--ship);animation:rise .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(5px)}}
+.wk-date{text-align:center;font-size:12px;margin-top:8px}
+.wk-date span{display:block;font-size:9.5px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase}
+.wk-ver{text-align:center;font:11px var(--mono);color:var(--ink2);margin-top:1px}
+.wk.skipped .wk-ver{font-family:inherit;color:var(--mute);font-size:10.5px}
+.skip{width:100%;border:1px dashed var(--line2);border-radius:6px;padding:9px 5px;text-align:center;font-size:10.5px;line-height:1.3;color:var(--ink2);background:repeating-linear-gradient(135deg,transparent 0 5px,rgba(0,0,0,.022) 5px 10px)}
+.skip b{display:block;font-size:11px;color:var(--ink);font-weight:600;margin-bottom:2px}
+.skip.fail{border-color:#D9B98F}
+.skip.fail b{color:var(--hold-ink)}
+.wk:hover .wk-plot,.wk:focus-visible .wk-plot{background:linear-gradient(to top,rgba(46,107,94,.07),rgba(46,107,94,0) 85%)}
+.wk.sel .wk-plot{background:linear-gradient(to top,rgba(46,107,94,.10),rgba(46,107,94,0) 85%)}
+.wk.sel .wk-date{font-weight:600}
+.wk.sel .wk-ver{color:var(--ink)}
+.detail{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2);min-height:44px}
+.detail b{color:var(--ink);font-weight:600}
+
+/* this week / gate */
+.nowp{transition:border-color .35s}
+.nowp.held{border-color:var(--hold)}
+.switch{all:unset;display:inline-flex;align-items:center;gap:9px;cursor:pointer;font-size:13px;font-weight:500;padding:5px 11px 5px 5px;border:1px solid var(--line2);border-radius:999px;background:var(--paper);white-space:nowrap;flex:none;transition:border-color .3s,background .3s}
+.switch:focus-visible{outline:2px solid var(--wait);outline-offset:2px}
+.track{width:34px;height:20px;border-radius:999px;background:var(--line2);position:relative;transition:background .3s}
+.knob{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .3s cubic-bezier(.3,.7,.2,1)}
+.sw-state{font:500 11px var(--mono);color:var(--mute);min-width:20px}
+.switch[aria-checked=true]{border-color:var(--hold);background:var(--hold-soft)}
+.switch[aria-checked=true] .track{background:var(--hold)}
+.switch[aria-checked=true] .knob{transform:translateX(14px)}
+.switch[aria-checked=true] .sw-state{color:var(--hold-ink)}
+.hold-note{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.held .hold-note{grid-template-rows:1fr}
+.hold-note>div{overflow:hidden}
+.hold-note p{margin-top:12px;padding:10px 12px;background:var(--hold-soft);border-radius:8px;font-size:12.5px;color:var(--hold-ink)}
+
+.gp{position:relative;height:calc(var(--plot) + 40px);margin-top:12px}
+.gp-plot{position:absolute;left:0;right:0;top:40px;bottom:0;border-bottom:1px solid var(--line2)}
+.gp-sep{position:absolute;top:0;bottom:0;border-left:1px dashed var(--line)}
+.gp-wkend{position:absolute;top:0;bottom:0;background:rgba(0,0,0,.018)}
+.gp-since{position:absolute;top:0;bottom:0;background:var(--wait-soft);opacity:.6;transition:width .6s}
+.gp-last{position:absolute;top:0;bottom:0;border-left:2px solid var(--ship)}
+.gp-last span{position:absolute;top:4px;left:7px;font-size:10.5px;line-height:1.3;color:var(--ship);white-space:nowrap}
+.gp-last span b{font-weight:600}
+.gp-last span i{font-style:normal;color:var(--ink2)}
+.pile{position:absolute;bottom:0;display:flex;flex-direction:column;align-items:flex-end;gap:6px;transition:right .6s}
+.pile-label{text-align:right;line-height:1.15;white-space:nowrap}
+.pile-label b{display:block;font:500 16px var(--mono);color:var(--wait)}
+.pile-label span{font-size:10.5px;color:var(--ink2)}
+.pile-cols{display:flex;flex-direction:row-reverse;gap:3px;align-items:flex-end}
+.pcol{display:flex;flex-direction:column-reverse;gap:2px}
+.pblk{width:var(--bw);height:var(--bh);border-radius:1.5px;background:var(--wait);cursor:pointer;transition:background .2s,box-shadow .2s}
+.pblk.rise{animation:rise .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+.pblk.drop{animation:drop .7s cubic-bezier(.25,.8,.25,1) both}
+@keyframes drop{0%{opacity:0;transform:translate(-40px,-50px)}70%{opacity:1;transform:translate(0,1px)}100%{transform:none}}
+.pblk.hl,.pblk:hover{background:var(--ink);box-shadow:0 0 0 2px var(--card),0 0 0 3px var(--ink)}
+.held .pblk{background:#4E6A86}
+
+.gate{position:absolute;top:0;bottom:0;width:0;transition:left .6s}
+.gate-tag{position:absolute;top:0;left:0;transform:translateX(-50%);text-align:center;font-size:11px;line-height:1.25;white-space:nowrap}
+.gate-tag b{font-weight:600}
+.gate-tag .gs{color:var(--mute);display:inline-flex;align-items:center;gap:3px}
+.held .gate-tag .gs{color:var(--hold-ink);font-weight:500}
+.gate-tag svg{display:none;width:10px;height:10px}
+.held .gate-tag svg{display:inline}
+.gate-wall{position:absolute;top:40px;bottom:0;left:-1px;width:2px;border-radius:2px;background:repeating-linear-gradient(to bottom,var(--ink) 0 7px,transparent 7px 12px);transition:all .4s cubic-bezier(.3,.7,.2,1)}
+.held .gate-wall{left:-4px;width:8px;background:var(--hold);box-shadow:0 0 0 3px rgba(176,102,26,.14)}
+
+.path{position:absolute;bottom:14px;height:0;border-top:1.5px dashed var(--wait);transition:all .4s}
+.path::after{content:'';position:absolute;right:-1px;top:-5px;border:4px solid transparent;border-left:6px solid var(--wait);border-right:0}
+.path span{position:absolute;bottom:5px;left:2px;right:0;font-size:10.5px;color:var(--ink2);line-height:1.25}
+.held .path{border-top-color:var(--hold);opacity:.55}
+.held .path::after{display:none}
+.ghost{position:absolute;bottom:0;width:var(--bw);transform:translateX(-50%);border:1.5px dashed var(--wait);border-bottom:none;border-radius:3px 3px 0 0;background:var(--wait-soft);transition:height .5s,border-color .3s}
+.held .ghost{border-color:var(--hold);background:repeating-linear-gradient(135deg,var(--hold-soft) 0 4px,#fff 4px 8px)}
+.next-lbl{position:absolute;right:0;text-align:right;font-size:10.5px;line-height:1.3;color:var(--ink2);transition:bottom .5s;white-space:nowrap}
+.next-lbl b{display:block;color:var(--wait);font-weight:600;font-size:11px}
+.held .next-lbl b{color:var(--hold-ink)}
+
+.gp-days{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin-top:7px}
+.gp-days div{text-align:center;font-size:9.5px;color:var(--mute);line-height:1.2;letter-spacing:.06em;text-transform:uppercase}
+.gp-days div b{display:block;font-size:12px;color:var(--ink2);font-weight:500;letter-spacing:0;text-transform:none}
+.gp-days .today b{color:var(--ink);font-weight:600}
+.gp-days .rel b{color:var(--wait);font-weight:600}
+
+/* queue */
+.queue{margin-top:16px}
+.q-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.q-list{columns:2;column-gap:36px;margin-top:8px}
+.q-day h4{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--ink);padding:12px 4px 6px;border-bottom:1px solid var(--line);break-after:avoid}
+.q-day h4 span{font-weight:400;color:var(--mute)}
+.q-row{display:grid;grid-template-columns:12px minmax(0,1fr) auto 96px;gap:10px;align-items:center;padding:7px 4px;border-bottom:1px solid #F1EEE8;font-size:13px;border-radius:4px;break-inside:avoid;cursor:default;transition:background .2s}
+.q-row .mk{width:12px;height:5px;border-radius:1px;background:var(--wait)}
+.q-row .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.q-row .k{font-size:10.5px;color:var(--ink2);border:1px solid var(--line2);border-radius:4px;padding:0 6px;line-height:17px}
+.q-row .meta{font:11.5px var(--mono);color:var(--mute);white-space:nowrap;text-align:right}
+.q-row.hl{background:var(--wait-soft)}
+.q-row.new{animation:flash 2.4s ease}
+@keyframes flash{0%,30%{background:var(--hold-soft)}100%{background:transparent}}
+.q-row.new .meta::before{content:'just landed · ';color:var(--hold-ink);font-family:'IBM Plex Sans',sans-serif}
+
+.tip{position:fixed;z-index:30;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;line-height:1.35;padding:7px 10px;border-radius:6px;max-width:250px;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
+.tip.on{opacity:1;transform:none}
+.tip small{display:block;color:#C3CCD6;font-size:11px;margin-top:2px}
+
+@media (max-width:1180px){
+  .rhythm{grid-template-columns:1fr}
+  .nowp{order:-1}
+}
+@media (max-width:820px){
+  :root{--plot:236px;--bw:20px;--bh:5px}
+  .wrap{padding:14px 14px 48px}
+  .brand small{display:none}
+  .clock{font-size:11.5px}
+  .intro{padding:20px 0 16px}
+  h1{font-size:24px}
+  .lede{font-size:14.5px}
+  .answers{grid-template-columns:1fr 1fr;gap:10px}
+  .ans{padding:12px 13px}
+  .ans .big{font-size:20px}
+  .ans .big small{font-size:12px;margin-left:3px}
+  .ans .sub{font-size:11.5px}
+  .panel{padding:15px 14px 14px}
+  .sec-head{flex-wrap:wrap}
+  .stat{text-align:left;white-space:normal}
+  .d-only{display:none}.m-only{display:inline}
+  .weeks{display:flex;flex-direction:column-reverse;margin-top:8px}
+  .wk{display:grid;grid-template-columns:70px minmax(0,1fr);grid-template-areas:"date plot" "ver plot";align-items:center;padding:7px 2px;border-bottom:1px solid var(--line);border-radius:0}
+  .wk:last-child{border-top:1px solid var(--line)}
+  .wk-plot{grid-area:plot;height:auto;border:none;justify-content:flex-start;padding:0}
+  .wk + .wk .wk-plot::before{display:none}
+  .wk-date{grid-area:date;text-align:left;margin:0;font-size:12.5px;align-self:end}
+  .wk-date span{display:inline;margin-right:4px}
+  .wk-ver{grid-area:ver;text-align:left;margin:0;align-self:start}
+  .wk-bar{flex-direction:row;align-items:center;gap:8px}
+  .stack{flex-direction:row}
+  .blk{width:5px;height:16px}
+  .wk-count{order:2;text-align:left}
+  .wk-count b{display:inline;margin-right:3px}
+  .skip{width:auto;text-align:left;padding:5px 9px}
+  .skip b{display:inline;margin-right:4px}
+  .wk:hover .wk-plot,.wk.sel .wk-plot,.wk:focus-visible .wk-plot{background:none}
+  .wk.sel{background:var(--ship-soft)}
+  .switch{font-size:12.5px}
+  .q-list{columns:1}
+  .q-row{grid-template-columns:12px minmax(0,1fr) auto;row-gap:1px}
+  .q-row .t{white-space:normal}
+  .q-row .meta{grid-column:2 / span 2;text-align:left;font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#18212B"/><path d="M6 15.5c2.3 0 2.3 2 4.7 2s2.3-2 4.6-2 2.4 2 4.7 2" fill="none" stroke="#F5F3EE" stroke-width="1.6" stroke-linecap="round"/><path d="M13 6v8M9.5 9.5h7" fill="none" stroke="#9CC7BB" stroke-width="1.6" stroke-linecap="round"/></svg>
+      Harbor <small>Billing for small teams</small>
+    </div>
+    <div class="clock"><span>Now</span> <b id="clock" style="font-weight:500">Tue 15 Dec 2026, 10:42</b></div>
+  </header>
+
+  <section class="intro">
+    <h1>How Harbor ships</h1>
+    <p class="lede" id="lede"></p>
+  </section>
+
+  <section class="answers" aria-label="At a glance">
+    <div class="ans" id="aLast">
+      <h3>Last shipped</h3>
+      <div class="big">Fri 11 Dec<small>15:04</small></div>
+      <div class="sub" id="aLastSub"></div>
+    </div>
+    <div class="ans">
+      <h3>How regular</h3>
+      <div class="big">10 of 12<small>Fridays</small></div>
+      <div class="sub">Every Friday, out by 15:10.</div>
+      <div class="sub">Skipped 23 Oct (checks failed) and 27 Nov (nothing landed).</div>
+    </div>
+    <div class="ans" id="aNext">
+      <h3>Next release</h3>
+      <div class="big" id="aNextBig"></div>
+      <div class="sub" id="aNextSub"></div>
+    </div>
+    <div class="ans">
+      <h3>Waiting to go out</h3>
+      <div class="big"><span id="aWaitN" class="mono">23</span><small>changes</small></div>
+      <div class="sub">Landed since Fri 11 Dec, 15:04.</div>
+      <div class="sub" id="aKinds"></div>
+    </div>
+  </section>
+
+  <section class="rhythm">
+    <div class="panel past">
+      <div class="sec-head">
+        <div>
+          <h2>Last 12 weeks</h2>
+          <p><span class="d-only">One column is one week, ending on its Friday.</span><span class="m-only">One row is one week, newest first.</span> Each bar is that Friday’s release; each block in it is one change that went out.</p>
+        </div>
+        <div class="stat"><b>127</b> changes in <b>10</b> releases<br>average <b>12.7</b> changes per release</div>
+      </div>
+      <div class="weeks" id="weeks"></div>
+      <p class="detail" id="detail"></p>
+    </div>
+
+    <div class="panel nowp" id="nowp">
+      <div class="sec-head">
+        <div>
+          <h2>This week</h2>
+          <p>One column is one day. Changes wait at the gate until Friday’s release.</p>
+        </div>
+        <button class="switch" id="hold" role="switch" aria-checked="false">
+          <span class="track"><span class="knob"></span></span>
+          <span>Hold releases</span><span class="sw-state" id="swState">Off</span>
+        </button>
+      </div>
+      <div class="hold-note"><div><p id="holdNote"></p></div></div>
+      <div class="gp" id="gp">
+        <div class="gp-plot" id="gpPlot"></div>
+        <div class="gate" id="gate">
+          <div class="gate-tag"><b>Now</b> · <span id="gateTime">Tue 10:42</span><br>
+            <span class="gs"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1.5" y="4.5" width="7" height="5" rx="1" fill="currentColor"/><path d="M3 4.5V3a2 2 0 0 1 4 0v1.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span id="gateState">gate open</span></span>
+          </div>
+          <div class="gate-wall"></div>
+        </div>
+      </div>
+      <div class="gp-days" id="gpDays"></div>
+    </div>
+  </section>
+
+  <section class="panel queue">
+    <div class="q-head">
+      <div class="sec-head"><div>
+        <h2>Waiting at the gate · <span class="mono" id="qN">23</span> changes</h2>
+        <p>Everything that landed since v4.21 went out. Each row is one block in the pile at the gate, newest first.</p>
+      </div></div>
+    </div>
+    <div class="q-list" id="qList"></div>
+  </section>
+</div>
+<div class="tip" id="tip"></div>
+
+<script>
+(function(){
+const DAY = 864e5;
+const D = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const at = (m,d,h=0,mi=0) => new Date(2026,m,d,h,mi).getTime();
+
+const SIM0 = at(11,15,10,42), REAL0 = Date.now();
+let skew = 0;
+const now = () => SIM0 + (Date.now() - REAL0) + skew;
+
+const W0 = at(11,11), WSPAN = 8*DAY;
+const LAST = at(11,11,15,4), NEXT = at(11,18,15,0);
+const pct = t => (t - W0) / WSPAN * 100;
+const CAP = 30;
+const mq = matchMedia('(max-width:820px)');
+const step = () => mq.matches ? 7 : 8;
+
+const two = n => String(n).padStart(2,'0');
+const hm = t => { const d = new Date(t); return two(d.getHours())+':'+two(d.getMinutes()); };
+const dayName = t => D[new Date(t).getDay()];
+const fmtDay = t => { const d = new Date(t); return `${D[d.getDay()]} ${d.getDate()} ${M[d.getMonth()]}`; };
+function dur(ms, short){
+  const m = Math.max(0, Math.floor(ms/6e4)), d = Math.floor(m/1440), h = Math.floor(m%1440/60), mi = m%60;
+  if (short) return d ? `${d} d ${h} h` : h ? `${h} h ${mi} min` : `${mi} min`;
+  const p = [];
+  if (d) p.push(d + (d===1?' day':' days'));
+  if (h) p.push(h + (h===1?' hour':' hours'));
+  if (!d) p.push(mi + ' min');
+  return p.slice(0,2).join(', ');
+}
+const $ = id => document.getElementById(id);
+
+/* ---------- past 12 weeks ---------- */
+const weeks = [
+  {t:at(8,25), v:'4.12', n:12, out:'15:03', roll:6},
+  {t:at(9,2),  v:'4.13', n:9,  out:'15:01', roll:5},
+  {t:at(9,9),  v:'4.14', n:14, out:'15:06', roll:8},
+  {t:at(9,16), v:'4.15', n:11, out:'15:02', roll:6},
+  {t:at(9,23), skip:"Couldn't go out: checks failed", fail:true,
+   why:"no release — it couldn’t go out because checks failed (the payments test suite). Its 14 waiting changes went out a week later in v4.16."},
+  {t:at(9,30), v:'4.16', n:22, carried:14, out:'15:09', roll:11},
+  {t:at(10,6), v:'4.17', n:10, out:'15:02', roll:5},
+  {t:at(10,13),v:'4.18', n:13, out:'15:04', roll:7},
+  {t:at(10,20),v:'4.19', n:8,  out:'15:01', roll:5},
+  {t:at(10,27),skip:'Nothing landed',
+   why:"no release — nothing landed that week (team offsite), so there was nothing to send."},
+  {t:at(11,4), v:'4.20', n:16, out:'15:05', roll:8},
+  {t:at(11,11),v:'4.21', n:12, out:'15:04', roll:7},
+];
+const weeksEl = $('weeks');
+weeksEl.innerHTML = weeks.map((w,i) => {
+  const d = new Date(w.t), date = `<div class="wk-date"><span>Fri</span>${d.getDate()} ${M[d.getMonth()]}</div>`;
+  if (w.skip) return `<div class="wk skipped" tabindex="0" role="button" data-i="${i}">
+      <div class="wk-plot"><div class="skip${w.fail?' fail':''}"><b>Skipped</b>${w.skip}</div></div>
+      ${date}<div class="wk-ver">no release</div></div>`;
+  const blocks = Array.from({length:w.n}, (_,j) => `<i class="blk" style="--d:${(i*55+j*14)}ms"></i>`).join('');
+  return `<div class="wk" tabindex="0" role="button" data-i="${i}">
+      <div class="wk-plot"><div class="wk-bar">
+        <div class="wk-count"><b>${w.n}</b><span>changes</span>${w.carried?`<em>incl. ${w.carried} held over</em>`:''}</div>
+        <div class="stack">${blocks}</div>
+      </div></div>
+      ${date}<div class="wk-ver">v${w.v}</div></div>`;
+}).join('');
+
+function prevRelease(i){ for (let k=i-1;k>=0;k--) if (!weeks[k].skip) return weeks[k]; return null; }
+function describe(i){
+  const w = weeks[i];
+  if (w.skip) return `<b>${fmtDay(w.t)}</b> · ${w.why}`;
+  const p = prevRelease(i);
+  const gap = p ? Math.round((w.t - p.t)/DAY) : null;
+  let s = `<b>${fmtDay(w.t)} · v${w.v}</b> went out at ${w.out} with <b>${w.n} changes</b>`;
+  if (w.carried) s += ` (${w.carried} of them held over from 23 Oct)`;
+  s += `, fully rolled out in ${w.roll} min.`;
+  if (gap) s += gap === 7 ? ` That was 7 days after v${p.v}, right on schedule.` : ` That was ${gap} days after v${p.v} — one Friday was skipped.`;
+  if (i === weeks.length-1) s += ' This is the latest release.';
+  return s;
+}
+let sel = weeks.length-1;
+function select(i){
+  sel = i;
+  weeksEl.querySelectorAll('.wk').forEach(el => el.classList.toggle('sel', +el.dataset.i === i));
+  $('detail').innerHTML = describe(i);
+}
+weeksEl.addEventListener('mouseover', e => { const w = e.target.closest('.wk'); if (w) $('detail').innerHTML = describe(+w.dataset.i); });
+weeksEl.addEventListener('mouseleave', () => { $('detail').innerHTML = describe(sel); });
+weeksEl.addEventListener('click', e => { const w = e.target.closest('.wk'); if (w) select(+w.dataset.i); });
+weeksEl.addEventListener('keydown', e => { const w = e.target.closest('.wk'); if (w && (e.key==='Enter'||e.key===' ')) { e.preventDefault(); select(+w.dataset.i); } });
+weeksEl.addEventListener('focusin', e => { const w = e.target.closest('.wk'); if (w) $('detail').innerHTML = describe(+w.dataset.i); });
+select(sel);
+
+/* ---------- waiting changes ---------- */
+const seed = [
+  [11,'16:12','Fix currency rounding on partial refunds','Fix','Jonas'],
+  [11,'17:40','Upgrade the PDF renderer','Chore','Ade'],
+  [13,'20:05','Add Polish and Czech translations','Feature','Lea'],
+  [14,'09:14','Retry failed webhook deliveries','Fix','Priya'],
+  [14,'09:51','Export invoices as CSV with tax breakdown','Feature','Maya'],
+  [14,'10:30','Remember last-used payment terms','Improvement','Tomás'],
+  [14,'11:08','Show VAT number on receipts','Feature','Noor'],
+  [14,'11:46','Fix timezone of scheduled reminders','Fix','Sam'],
+  [14,'13:20','Onboarding checklist for new teams','Feature','Lea'],
+  [14,'14:02','Faster customer search on large accounts','Improvement','Priya'],
+  [14,'14:55','Remove legacy v1 API endpoints','Chore','Jonas'],
+  [14,'15:37','Bulk-archive old drafts','Feature','Maya'],
+  [14,'16:20','Fix duplicate email on plan change','Fix','Ade'],
+  [14,'17:12','Clearer message when a card is declined','Improvement','Noor'],
+  [14,'18:30','Keyboard shortcuts in the line-item table','Feature','Tomás'],
+  [15,'08:05','Rotate signing keys automatically','Chore','Sam'],
+  [15,'08:31','Dark mode for the invoice editor','Feature','Lea'],
+  [15,'08:58','Dashboard loads 40% faster','Improvement','Priya'],
+  [15,'09:20','Fix header overlap on small screens','Fix','Maya'],
+  [15,'09:44','Audit log shows who changed a due date','Feature','Jonas'],
+  [15,'10:02','Pause a recurring invoice','Feature','Noor'],
+  [15,'10:19','Friendlier empty state for new accounts','Improvement','Ade'],
+  [15,'10:31','Fix CSV import with semicolon separators','Fix','Tomás'],
+];
+const pool = [
+  ['Fix typo in the overdue reminder email','Fix','Sam'],
+  ['Cache exchange rates for one hour','Improvement','Priya'],
+  ['Sort invoices by “Paid on” date','Feature','Maya'],
+  ['Fix clipped tooltip on the overdue badge','Fix','Noor'],
+  ['Update privacy policy link in footer','Chore','Ade'],
+  ['Notes field on credit notes','Feature','Lea'],
+  ['Fix rounding in yearly totals','Fix','Jonas'],
+  ['Show sync status for bank feeds','Improvement','Tomás'],
+  ['Upgrade the test runner','Chore','Sam'],
+  ['Copy an invoice link in one click','Feature','Maya'],
+  ['Fix missing logo on reminder PDFs','Fix','Priya'],
+  ['Group line items by project','Feature','Noor'],
+  ['Shorter session timeout warning','Improvement','Lea'],
+  ['Fix date picker on Safari','Fix','Ade'],
+];
+let uid = 0;
+const items = seed.map(([d,t,title,kind,who]) => { const [h,mi] = t.split(':'); return {id:++uid, t:at(11,d,+h,+mi), title, kind, who}; });
+
+const PLURAL = {Feature:'features', Fix:'fixes', Improvement:'improvements', Chore:'chores'};
+function kinds(){
+  const c = {}; items.forEach(i => c[i.kind] = (c[i.kind]||0)+1);
+  return ['Feature','Fix','Improvement','Chore'].filter(k=>c[k]).map(k => `${c[k]} ${c[k]===1?k.toLowerCase():PLURAL[k]}`).join(' · ');
+}
+
+/* gate plot scaffold */
+const plot = $('gpPlot');
+let scaffold = '';
+for (let k=0;k<8;k++){
+  if (k===1||k===2) scaffold += `<div class="gp-wkend" style="left:${k*12.5}%;width:12.5%"></div>`;
+  if (k>0) scaffold += `<div class="gp-sep" style="left:${k*12.5}%"></div>`;
+}
+scaffold += `<div class="gp-since" id="since" style="left:${pct(LAST)}%"></div>
+  <div class="gp-last" style="left:${pct(LAST)}%"><span><b>v4.21 went out</b><br>Fri 11 Dec, 15:04<br><i id="sinceTxt"></i></span></div>
+  <div class="pile" id="pile"><div class="pile-label"><b id="pileN">23</b><span>changes waiting</span></div><div class="pile-cols" id="pileCols"></div></div>
+  <div class="path" id="path"><span id="pathTxt"></span></div>
+  <div class="ghost" id="ghost" style="left:${pct(NEXT)}%"></div>
+  <div class="next-lbl" id="nextLbl"></div>`;
+plot.innerHTML = scaffold;
+$('gpDays').innerHTML = Array.from({length:8}, (_,k) => {
+  const t = W0 + k*DAY, d = new Date(t);
+  const cls = k===4 ? 'today' : k===7 ? 'rel' : '';
+  return `<div class="${cls}">${D[d.getDay()]}<b>${d.getDate()}</b></div>`;
+}).join('');
+
+let firstPile = true;
+function renderPile(newId){
+  const cols = [];
+  items.forEach((it,i) => (cols[Math.floor(i/CAP)] ||= []).push(it));
+  $('pileCols').innerHTML = cols.map(c => `<div class="pcol">${c.map((it,j) => {
+    const cls = firstPile ? ' rise' : it.id===newId ? ' drop' : '';
+    return `<span class="pblk${cls}" data-id="${it.id}" style="--d:${400 + items.indexOf(it)*35}ms"></span>`;
+  }).join('')}</div>`).join('');
+  firstPile = false;
+}
+
+function renderQueue(newId){
+  const sorted = [...items].sort((a,b) => b.t - a.t);
+  const groups = [];
+  sorted.forEach(it => {
+    const key = fmtDay(it.t);
+    let g = groups[groups.length-1];
+    if (!g || g.key !== key) groups.push(g = {key, list:[]});
+    g.list.push(it);
+  });
+  $('qList').innerHTML = groups.map(g => `<div class="q-day"><h4>${g.key}<span>${g.list.length} ${g.list.length===1?'change':'changes'}</span></h4>${
+    g.list.map(it => `<div class="q-row${it.id===newId?' new':''}" data-id="${it.id}"><i class="mk"></i><span class="t">${it.title}</span><span class="k">${it.kind}</span><span class="meta">${it.who} · ${hm(it.t)}</span></div>`).join('')
+  }</div>`).join('');
+}
+
+/* ---------- state ---------- */
+let held = false, heldAt = 0, timer = null, poolIdx = 0;
+const nowp = $('nowp');
+
+function renderStatus(){
+  const t = now(), n = items.length, p = pct(t);
+  const sinceLast = dur(t - LAST), toNext = dur(NEXT - t);
+  const landedSinceHold = held ? items.filter(i => i.t >= heldAt).length : 0;
+
+  $('clock').textContent = `${fmtDay(t)} 2026, ${hm(t)}`;
+  $('gateTime').textContent = `${dayName(t)} ${hm(t)}`;
+  $('gateState').textContent = held ? 'gate shut' : 'gate open';
+  $('gate').style.left = p + '%';
+  $('since').style.width = (p - pct(LAST)) + '%';
+  $('sinceTxt').textContent = dur(t - LAST, true) + ' ago';
+  $('pile').style.right = `calc(${100-p}% + 6px)`;
+  $('pileN').textContent = n;
+  const gh = Math.min(n, CAP) * step() - 2;
+  $('ghost').style.height = gh + 'px';
+  $('nextLbl').style.bottom = (gh + 8) + 'px';
+  $('nextLbl').innerHTML = held ? `<b>v4.22 on hold</b>was due Fri 15:00` : `<b>v4.22 goes out</b>Fri 18 Dec, 15:00`;
+  const path = $('path');
+  path.style.left = `calc(${p}% + 9px)`;
+  path.style.right = `calc(${100-pct(NEXT)}% + 16px)`;
+  $('pathTxt').textContent = held ? 'held — nothing goes out' : `out in ${dur(NEXT - t, true)}`;
+
+  $('aLastSub').textContent = `v4.21 · 12 changes · ${sinceLast} ago`;
+  const aNext = $('aNext');
+  aNext.classList.toggle('held', held);
+  if (held){
+    $('aNextBig').innerHTML = 'On hold';
+    $('aNextSub').textContent = `Was due Fri 18 Dec, 15:00 as v4.22. Held since ${hm(heldAt)}.`;
+  } else {
+    $('aNextBig').innerHTML = 'Fri 18 Dec<small>15:00</small>';
+    $('aNextSub').textContent = `In ${toNext} · v4.22`;
+  }
+  $('aWaitN').textContent = n;
+  $('aKinds').textContent = kinds();
+  $('qN').textContent = n;
+
+  $('lede').innerHTML = held
+    ? `Harbor ships on Friday afternoons, <b class="h">but releases are on hold.</b> The last one went out ${sinceLast} ago. Nothing goes out until the hold is lifted, and <b>${n} changes</b> are waiting.`
+    : `Harbor ships on Friday afternoons. The last release went out <b>${sinceLast} ago</b>; the next goes out <b>this Friday at 15:00</b>, in ${toNext}, carrying <b>${n} changes</b>.`;
+
+  $('holdNote').textContent = held
+    ? `On hold since ${hm(heldAt)}. Changes keep landing and wait behind the gate${landedSinceHold ? ` — ${landedSinceHold} ${landedSinceHold===1?'has':'have'} landed since` : ''}. Turn the hold off to send them out Friday at 15:00.`
+    : '';
+}
+
+function arrive(){
+  if (poolIdx >= pool.length){ clearInterval(timer); timer = null; return; }
+  skew += (9 + Math.floor(Math.random()*18)) * 6e4;   /* time keeps passing while the gate is shut */
+  const [title, kind, who] = pool[poolIdx++];
+  const it = {id:++uid, t:now(), title, kind, who};
+  items.push(it);
+  renderPile(it.id); renderQueue(it.id); renderStatus();
+}
+
+$('hold').addEventListener('click', () => {
+  held = !held;
+  const b = $('hold');
+  b.setAttribute('aria-checked', held);
+  $('swState').textContent = held ? 'On' : 'Off';
+  nowp.classList.toggle('held', held);
+  if (held){
+    heldAt = now();
+    clearInterval(timer);
+    setTimeout(() => { if (held && !timer){ arrive(); timer = setInterval(arrive, 3200); } }, 1300);
+  } else {
+    clearInterval(timer); timer = null;
+  }
+  renderStatus();
+});
+
+/* ---------- linking blocks and rows ---------- */
+const tip = $('tip');
+function findItem(id){ return items.find(i => i.id === +id); }
+function hl(id, on){
+  document.querySelectorAll(`[data-id="${id}"]`).forEach(el => el.classList.toggle('hl', on));
+}
+function showTip(el){
+  const it = findItem(el.dataset.id); if (!it) return;
+  tip.innerHTML = `${it.title}<small>${it.kind} · ${it.who} · landed ${fmtDay(it.t)}, ${hm(it.t)}</small>`;
+  const r = el.getBoundingClientRect();
+  tip.classList.add('on');
+  const tw = tip.offsetWidth, th = tip.offsetHeight;
+  let x = r.left + r.width/2 - tw/2; x = Math.max(8, Math.min(innerWidth - tw - 8, x));
+  let y = r.top - th - 10; if (y < 8) y = r.bottom + 10;
+  tip.style.left = x + 'px'; tip.style.top = y + 'px';
+}
+function hideTip(){ tip.classList.remove('on'); }
+const pileCols = $('pileCols');
+let current = null;
+pileCols.addEventListener('mouseover', e => { const b = e.target.closest('.pblk'); if (!b) return; if (current) hl(current,false); current = b.dataset.id; hl(current,true); showTip(b); });
+pileCols.addEventListener('mouseleave', () => { if (current) hl(current,false); current = null; hideTip(); });
+pileCols.addEventListener('click', e => { const b = e.target.closest('.pblk'); if (!b) return; e.stopPropagation(); if (current) hl(current,false); current = b.dataset.id; hl(current,true); showTip(b); });
+document.addEventListener('click', () => { if (current) hl(current,false); current = null; hideTip(); });
+addEventListener('scroll', hideTip, {passive:true});
+const qList = $('qList');
+qList.addEventListener('mouseover', e => { const r = e.target.closest('.q-row'); if (!r) return; if (current) hl(current,false); current = r.dataset.id; hl(current,true); });
+qList.addEventListener('mouseleave', () => { if (current) hl(current,false); current = null; });
+
+/* ---------- boot ---------- */
+renderPile(); renderQueue(); renderStatus();
+mq.addEventListener('change', renderStatus);
+setInterval(renderStatus, 15000);
+})();
+</script>
+</body>
+</html>

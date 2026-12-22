@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projects — Light Column</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: 226, 238, 255;
+    --bg: #04060a;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    background: var(--bg);
+    color: rgb(var(--ink));
+    font-family: "Inter Tight", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage { position: fixed; inset: 0; }
+  #stage canvas { display: block; width: 100%; height: 100%; cursor: grab; outline: none; }
+  #stage canvas:active { cursor: grabbing; }
+
+  /* atmosphere layers */
+  .vignette {
+    position: fixed; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 70% 85% at var(--axis, 44%) 48%, transparent 40%, rgba(2,3,6,0.55) 78%, rgba(1,2,4,0.9) 100%);
+  }
+  .grain {
+    position: fixed; inset: -50%; pointer-events: none; opacity: 0.05; mix-blend-mode: screen;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    animation: grain 1.2s steps(4) infinite;
+  }
+  @keyframes grain {
+    0% { transform: translate(0,0); } 25% { transform: translate(-3%,2%); }
+    50% { transform: translate(2%,-2%); } 75% { transform: translate(-1%,-3%); } 100% { transform: translate(0,0); }
+  }
+
+  /* label overlay */
+  #leaders, #labels { position: fixed; inset: 0; pointer-events: none; }
+  #leaders { width: 100%; height: 100%; overflow: visible; }
+  #leaders line { stroke: rgb(var(--ink)); stroke-width: 1; vector-effect: non-scaling-stroke; }
+
+  .lbl {
+    position: absolute; left: 0; top: 0;
+    transform-origin: 0 50%;
+    white-space: nowrap;
+    pointer-events: auto;
+    cursor: default;
+    padding: 2px 6px 2px 2px;
+    will-change: transform, opacity;
+    font-size: var(--fs, 13px);
+    letter-spacing: 0.01em;
+    font-weight: 400;
+    color: rgb(var(--ink));
+    opacity: 0;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+  }
+  .lbl .nm { transition: letter-spacing 0.5s ease; }
+  .lbl .meta {
+    display: inline-block;
+    margin-left: 0.9em;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.78em;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    color: rgba(var(--ink), 0.6);
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+  .lbl.hot .meta, .lbl:focus-visible .meta { opacity: 1; transform: none; }
+  .lbl.hot .nm { letter-spacing: 0.03em; }
+
+  .mark {
+    position: absolute; left: 0; top: 0;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 10px; font-weight: 300;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(var(--ink), 0.38);
+    white-space: nowrap;
+    transform-origin: 100% 50%;
+    opacity: 0;
+    transition: opacity 1.4s ease;
+  }
+
+  header {
+    position: fixed; left: clamp(20px, 3.2vw, 48px); top: clamp(20px, 4vh, 40px);
+    pointer-events: none;
+    opacity: 0; animation: rise 1.6s 0.6s ease forwards;
+  }
+  header .eyebrow {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase;
+    color: rgba(var(--ink), 0.42);
+  }
+  header h1 {
+    margin: 10px 0 6px; font-weight: 300; font-size: 22px; letter-spacing: 0.01em;
+    color: rgba(var(--ink), 0.92);
+  }
+  header p {
+    margin: 0; font-size: 12.5px; font-weight: 300; line-height: 1.55; max-width: 26ch;
+    color: rgba(var(--ink), 0.46);
+  }
+
+  .hint {
+    position: fixed; left: 50%; bottom: clamp(18px, 4vh, 34px); transform: translateX(-50%);
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(var(--ink), 0.34);
+    pointer-events: none; white-space: nowrap;
+    opacity: 0; animation: rise 1.6s 2.6s ease forwards;
+    transition: opacity 1.2s ease;
+  }
+  .hint.gone { opacity: 0 !important; animation: none; }
+  .hint i { font-style: normal; margin: 0 0.9em; opacity: 0.5; }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes riseHint { from { opacity: 0; } to { opacity: 1; } }
+  .hint { animation-name: riseHint; }
+
+  @media (max-width: 700px) {
+    header h1 { font-size: 18px; margin-top: 8px; }
+    header p { font-size: 11.5px; max-width: 22ch; }
+    .mark { font-size: 9px; letter-spacing: 0.14em; }
+    .lbl .meta { position: absolute; left: 2px; top: 100%; margin: 2px 0 0; }
+  }
+  .lbl.hot { background: rgba(4,6,10,0.72); border-radius: 3px; }
+
+  .fallback {
+    position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
+    color: rgba(var(--ink), 0.5); font-size: 13px; letter-spacing: 0.04em;
+  }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+  <div id="stage"></div>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+  <svg id="leaders" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div id="labels"></div>
+
+  <header>
+    <div class="eyebrow">Portfolio</div>
+    <h1>Thirty-one projects</h1>
+    <p>Nearest the light, most recently touched. The ones that need you have stepped forward.</p>
+  </header>
+  <div class="hint" id="hint">Drag to orbit<i>/</i>Scroll to zoom</div>
+  <div class="fallback" id="fallback">This view needs WebGL.</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+/* ------------------------------------------------------------------ data */
+const PROJECTS = [
+  { name: 'helios-api',      age: '2 hours ago' },
+  { name: 'northwind-web',   age: '5 hours ago' },
+  { name: 'tessera',         age: 'yesterday' },
+  { name: 'quill-cms',       age: 'yesterday' },
+  { name: 'ferro-sync',      age: '2 days ago',  need: 'three reviews waiting on you' },
+  { name: 'lumen-ui',        age: '3 days ago' },
+  { name: 'parcel-ledger',   age: '4 days ago' },
+  { name: 'orbit-auth',      age: '6 days ago' },
+  { name: 'kestrel-cli',     age: 'last week' },
+  { name: 'driftwood',       age: '9 days ago' },
+  { name: 'sable-search',    age: '12 days ago' },
+  { name: 'atlas-maps',      age: '2 weeks ago' },
+  { name: 'marrow-db',       age: '2 weeks ago' },
+  { name: 'pinecone-jobs',   age: '3 weeks ago' },
+  { name: 'cinder',          age: '3 weeks ago' },
+  { name: 'halyard-ops',     age: 'a month ago' },
+  { name: 'vellum-docs',     age: 'a month ago' },
+  { name: 'brook-mail',      age: '5 weeks ago' },
+  { name: 'osprey-mobile',   age: '6 weeks ago', need: 'release held for your sign-off' },
+  { name: 'tallow',          age: '2 months ago' },
+  { name: 'juniper-forms',   age: '2 months ago' },
+  { name: 'ember-metrics',   age: '2 months ago' },
+  { name: 'saltmarsh',       age: '3 months ago' },
+  { name: 'rook-scheduler',  age: '3 months ago' },
+  { name: 'gannet-pay',      age: '4 months ago', need: 'certificate expires in 6 days' },
+  { name: 'linden-wiki',     age: '4 months ago' },
+  { name: 'ochre-themes',    age: '5 months ago' },
+  { name: 'basalt-infra',    age: '6 months ago' },
+  { name: 'wren-bot',        age: '7 months ago' },
+  { name: 'mica-sandbox',    age: '8 months ago' },
+  { name: 'fathom-legacy',   age: '11 months ago' },
+];
+const N = PROJECTS.length;
+
+/* --------------------------------------------------------------- geometry */
+const APERTURE_Y = 10.03;
+const PLINTH_H = 1.0;
+const BEAM_LEN = APERTURE_Y - PLINTH_H;
+const R_TOP = 0.26, R_BOT = 0.92;
+const LABEL_TOP = 9.2, LABEL_BOT = 1.6;
+const TARGET = new THREE.Vector3(0, 5.25, 0);
+const LIGHT = new THREE.Color(0.80, 0.89, 1.0);
+const APERTURE = new THREE.Vector3(0, APERTURE_Y, 0);
+
+/* --------------------------------------------------------------- renderer */
+const stage = document.getElementById('stage');
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+} catch (e) {
+  document.getElementById('fallback').style.display = 'flex';
+  throw e;
+}
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+stage.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x04060a);
+scene.fog = new THREE.Fog(0x04060a, 16, 42);
+
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 200);
+
+/* ------------------------------------------------------------ the room */
+scene.add(new THREE.HemisphereLight(0x1c2838, 0x000000, 0.55));
+
+const floor = new THREE.Mesh(
+  new THREE.PlaneGeometry(120, 120),
+  new THREE.MeshStandardMaterial({ color: 0x0a0d12, roughness: 0.62, metalness: 0.25 })
+);
+floor.rotation.x = -Math.PI / 2;
+scene.add(floor);
+
+// plinth
+const plinthMat = new THREE.MeshStandardMaterial({ color: 0x161a21, roughness: 0.48, metalness: 0.35 });
+const plinth = new THREE.Mesh(new THREE.CylinderGeometry(1.22, 1.34, PLINTH_H, 96, 1), plinthMat);
+plinth.position.y = PLINTH_H / 2;
+scene.add(plinth);
+const plinthFoot = new THREE.Mesh(new THREE.CylinderGeometry(1.42, 1.46, 0.05, 96), plinthMat);
+plinthFoot.position.y = 0.025;
+scene.add(plinthFoot);
+const plinthLip = new THREE.Mesh(
+  new THREE.TorusGeometry(1.22, 0.009, 8, 160),
+  new THREE.MeshBasicMaterial({ color: 0x9fbbe0, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false })
+);
+plinthLip.rotation.x = Math.PI / 2;
+plinthLip.position.y = PLINTH_H + 0.002;
+scene.add(plinthLip);
+
+// emitter
+const metal = new THREE.MeshStandardMaterial({ color: 0x1a1e25, roughness: 0.32, metalness: 0.85 });
+const housing = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.9, 0.42, 96), metal);
+housing.position.y = APERTURE_Y + 0.21 + 0.005;
+scene.add(housing);
+const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.5, 0.16, 64), metal);
+cap.position.y = APERTURE_Y + 0.5;
+scene.add(cap);
+const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 14, 12), metal);
+rod.position.y = APERTURE_Y + 7.5;
+scene.add(rod);
+// the aperture: a short barrel under the housing, a bright lens at its top
+const throat = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.31, 0.31, 0.14, 64, 1, true),
+  new THREE.MeshStandardMaterial({ color: 0x14171d, roughness: 0.45, metalness: 0.8, side: THREE.DoubleSide })
+);
+throat.position.y = APERTURE_Y - 0.07;
+scene.add(throat);
+const lens = new THREE.Mesh(
+  new THREE.CircleGeometry(0.3, 64),
+  new THREE.MeshBasicMaterial({ color: 0xf4f9ff, toneMapped: false })
+);
+lens.rotation.x = Math.PI / 2;
+lens.position.y = APERTURE_Y - 0.002;
+scene.add(lens);
+const apertureLip = new THREE.Mesh(new THREE.TorusGeometry(0.31, 0.022, 16, 96), metal);
+apertureLip.rotation.x = Math.PI / 2;
+apertureLip.position.y = APERTURE_Y - 0.14;
+scene.add(apertureLip);
+const rimLine = new THREE.Mesh(
+  new THREE.TorusGeometry(0.9, 0.006, 8, 160),
+  new THREE.MeshBasicMaterial({ color: 0x7d9cc6, transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending, depthWrite: false })
+);
+rimLine.rotation.x = Math.PI / 2;
+rimLine.position.y = APERTURE_Y + 0.004;
+scene.add(rimLine);
+
+// the one source, as real light on solid things
+const spot = new THREE.SpotLight(0xd6e6ff, 140, 0, 0.108, 0.55, 1.5);
+spot.position.copy(APERTURE);
+spot.target.position.set(0, 0, 0);
+scene.add(spot, spot.target);
+const bounce = new THREE.PointLight(0xb8d0f4, 10, 10, 2);   // light thrown off the plinth top onto the floor
+bounce.position.set(0, PLINTH_H + 0.28, 0);
+scene.add(bounce);
+const underGlow = new THREE.PointLight(0xcfe0ff, 0.9, 2.2, 2); // catches the underside of the housing
+underGlow.position.set(0, APERTURE_Y - 0.35, 0);
+scene.add(underGlow);
+
+/* ---------------------------------------------------------- glow sprite */
+function glowTexture() {
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const g = c.getContext('2d');
+  const grd = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  grd.addColorStop(0, 'rgba(255,255,255,1)');
+  grd.addColorStop(0.18, 'rgba(255,255,255,0.55)');
+  grd.addColorStop(0.45, 'rgba(255,255,255,0.12)');
+  grd.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = grd; g.fillRect(0, 0, 128, 128);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const glowTex = glowTexture();
+function glow(scale, opacity, y) {
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: glowTex, color: LIGHT, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false
+  }));
+  s.scale.setScalar(scale); s.position.y = y; scene.add(s); return s;
+}
+const apertureGlow = glow(1.5, 0.9, APERTURE_Y - 0.16);
+const apertureHalo = glow(5.5, 0.12, APERTURE_Y - 0.2);
+const landingGlow = glow(3.2, 0.18, PLINTH_H + 0.12);
+
+/* ------------------------------------------------------- the beam itself */
+const beamVert = /* glsl */`
+  varying vec2 vUv; varying vec3 vN; varying vec3 vW;
+  void main() {
+    vUv = uv;
+    vN = normalize(mat3(modelMatrix) * normal);
+    vec4 w = modelMatrix * vec4(position, 1.0);
+    vW = w.xyz;
+    gl_Position = projectionMatrix * viewMatrix * w;
+  }`;
+const beamFrag = /* glsl */`
+  uniform vec3 uColor; uniform float uIntensity, uSharp, uTime, uPulse, uLen, uReveal;
+  varying vec2 vUv; varying vec3 vN; varying vec3 vW;
+  void main() {
+    float t = 1.0 - vUv.y;                       // 0 at the aperture, 1 at the plinth
+    vec3 V = normalize(cameraPosition - vW);
+    float facing = abs(dot(normalize(vN), V));
+    float soft = pow(facing, uSharp);            // soft edges: thin at the silhouette, dense through the core
+    float d = t * uLen + 0.25;
+    float fall = 1.0 / (1.0 + 0.055 * d * d);    // falls off with distance from the source
+    float a = atan(vW.z, vW.x);
+    float drift = 0.9 + 0.1 * sin(a * 5.0 + uTime * 0.12 + t * 4.0) * sin(a * 2.0 - uTime * 0.09 + t * 1.7);
+    float pulse = exp(-pow((t - uPulse) / 0.04, 2.0)) * 0.22;
+    float top = smoothstep(0.0, 0.02, t);
+    float land = 1.0 + smoothstep(0.93, 1.0, t) * 0.35;   // a touch denser where it meets the plinth
+    float reveal = 1.0 - smoothstep(uReveal - 0.07, uReveal, t);
+    float al = uIntensity * soft * fall * drift * (1.0 + pulse) * top * land * reveal;
+    gl_FragColor = vec4(uColor, al);
+  }`;
+const beamUniformsShared = {
+  uTime: { value: 0 }, uPulse: { value: -1 }, uLen: { value: BEAM_LEN }, uReveal: { value: 0 },
+};
+function beamCone(rTop, rBot, intensity, sharp) {
+  const geo = new THREE.CylinderGeometry(rTop, rBot, BEAM_LEN, 96, 1, true);
+  const mat = new THREE.ShaderMaterial({
+    vertexShader: beamVert, fragmentShader: beamFrag,
+    uniforms: {
+      ...beamUniformsShared,
+      uColor: { value: LIGHT.clone() },
+      uIntensity: { value: intensity },
+      uSharp: { value: sharp },
+    },
+    transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
+  });
+  const m = new THREE.Mesh(geo, mat);
+  m.position.y = PLINTH_H + BEAM_LEN / 2;
+  m.renderOrder = 2;
+  scene.add(m);
+  return m;
+}
+const beams = [
+  beamCone(R_TOP * 2.0, R_BOT * 1.65, 0.06, 1.4),   // faint halo in the air
+  beamCone(R_TOP, R_BOT, 0.30, 2.0),                // the column
+  beamCone(R_TOP * 0.35, R_BOT * 0.32, 0.34, 1.2),  // the core
+];
+
+/* ------------------------------------------------- dust drifting in the beam */
+const DUST = 340;
+const dustGeo = new THREE.BufferGeometry();
+dustGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(DUST * 3), 3));
+const seeds = new Float32Array(DUST * 4);
+for (let i = 0; i < DUST * 4; i++) seeds[i] = Math.random();
+dustGeo.setAttribute('aSeed', new THREE.BufferAttribute(seeds, 4));
+const dustMat = new THREE.ShaderMaterial({
+  uniforms: {
+    uTime: beamUniformsShared.uTime, uReveal: beamUniformsShared.uReveal,
+    uPR: { value: renderer.getPixelRatio() }, uTop: { value: APERTURE_Y }, uLen: { value: BEAM_LEN },
+    uRT: { value: R_TOP }, uRB: { value: R_BOT }, uColor: { value: LIGHT.clone() },
+  },
+  vertexShader: /* glsl */`
+    attribute vec4 aSeed;
+    uniform float uTime, uPR, uTop, uLen, uRT, uRB, uReveal;
+    varying float vA;
+    void main() {
+      float t = fract(aSeed.x + uTime * 0.0055 * (0.4 + aSeed.y));
+      float r = mix(uRT, uRB, t) * sqrt(aSeed.z) * 0.95;
+      float ang = aSeed.w * 6.28318 + uTime * 0.04 * (aSeed.y - 0.5);
+      vec3 p = vec3(cos(ang) * r, uTop - t * uLen, sin(ang) * r);
+      vec4 mv = modelViewMatrix * vec4(p, 1.0);
+      gl_PointSize = (1.1 + aSeed.y * 1.9) * uPR * (14.0 / -mv.z);
+      gl_Position = projectionMatrix * mv;
+      float d = t * uLen + 0.25;
+      float fall = 1.0 / (1.0 + 0.05 * d * d);
+      float tw = 0.55 + 0.45 * sin(uTime * (0.5 + aSeed.z) + aSeed.w * 40.0);
+      vA = fall * tw * 0.85
+         * (1.0 - smoothstep(uReveal - 0.07, uReveal, t))
+         * smoothstep(0.0, 0.04, t) * (1.0 - smoothstep(0.95, 1.0, t));
+    }`,
+  fragmentShader: /* glsl */`
+    uniform vec3 uColor; varying float vA;
+    void main() {
+      float m = smoothstep(0.5, 0.0, length(gl_PointCoord - 0.5));
+      gl_FragColor = vec4(uColor, m * vA);
+    }`,
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+});
+const dust = new THREE.Points(dustGeo, dustMat);
+dust.frustumCulled = false;
+dust.renderOrder = 3;
+scene.add(dust);
+
+/* ------------------------------------- where the light lands: plinth & floor */
+const landing = new THREE.Mesh(
+  new THREE.CircleGeometry(1.22, 96),
+  new THREE.ShaderMaterial({
+    uniforms: { uR: { value: R_BOT }, uReveal: beamUniformsShared.uReveal, uTime: beamUniformsShared.uTime },
+    vertexShader: `varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+    fragmentShader: /* glsl */`
+      uniform float uR, uReveal, uTime; varying vec2 vP;
+      void main() {
+        float r = length(vP) / uR;
+        float disc = smoothstep(1.08, 0.82, r) * 0.42;
+        float core = exp(-r * r * 5.0) * 0.5;
+        float on = smoothstep(0.96, 1.0, uReveal);
+        float a = (disc + core) * on * (0.97 + 0.03 * sin(uTime * 0.7));
+        gl_FragColor = vec4(vec3(0.83, 0.91, 1.0), a);
+      }`,
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  })
+);
+landing.rotation.x = -Math.PI / 2;
+landing.position.y = PLINTH_H + 0.003;
+scene.add(landing);
+
+const pool = new THREE.Mesh(
+  new THREE.PlaneGeometry(16, 16),
+  new THREE.ShaderMaterial({
+    uniforms: { uReveal: beamUniformsShared.uReveal },
+    vertexShader: `varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+    fragmentShader: /* glsl */`
+      uniform float uReveal; varying vec2 vP;
+      void main() {
+        float r = length(vP);
+        float spill = exp(-pow(max(r - 1.35, 0.0) / 1.9, 1.6)) * 0.16;   // the pool around the plinth
+        float rim = exp(-pow((r - 1.5) / 0.16, 2.0)) * 0.07;              // brighter right at its foot
+        float on = smoothstep(0.96, 1.0, uReveal);
+        gl_FragColor = vec4(vec3(0.74, 0.85, 1.0), (spill + rim) * on);
+      }`,
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  })
+);
+pool.rotation.x = -Math.PI / 2;
+pool.position.y = 0.004;
+scene.add(pool);
+
+/* --------------------------------------------------- beads on the beam */
+const beadGeo = new THREE.BufferGeometry();
+const beadPos = new Float32Array(N * 3);
+const beadB = new Float32Array(N);
+const beadS = new Float32Array(N);
+beadGeo.setAttribute('position', new THREE.BufferAttribute(beadPos, 3));
+beadGeo.setAttribute('aB', new THREE.BufferAttribute(beadB, 1));
+beadGeo.setAttribute('aS', new THREE.BufferAttribute(beadS, 1));
+const beadMat = new THREE.ShaderMaterial({
+  uniforms: { uPR: { value: renderer.getPixelRatio() }, uColor: { value: LIGHT.clone() } },
+  vertexShader: /* glsl */`
+    attribute float aB; attribute float aS; uniform float uPR; varying float vB;
+    void main() {
+      vB = aB;
+      vec4 mv = modelViewMatrix * vec4(position, 1.0);
+      gl_PointSize = aS * uPR * (15.0 / -mv.z);
+      gl_Position = projectionMatrix * mv;
+    }`,
+  fragmentShader: /* glsl */`
+    uniform vec3 uColor; varying float vB;
+    void main() {
+      float r = length(gl_PointCoord - 0.5) * 2.0;
+      float m = exp(-r * r * 22.0) + 0.28 * exp(-r * r * 5.0);
+      gl_FragColor = vec4(uColor, m * vB);
+    }`,
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+});
+const beads = new THREE.Points(beadGeo, beadMat);
+beads.frustumCulled = false;
+beads.renderOrder = 4;
+scene.add(beads);
+
+// threads from the beam to the projects that stepped forward
+const NEED = PROJECTS.map((p, i) => (p.need ? i : -1)).filter(i => i >= 0);
+const tetherPos = new Float32Array(NEED.length * 6);
+const tetherGeo = new THREE.BufferGeometry();
+tetherGeo.setAttribute('position', new THREE.BufferAttribute(tetherPos, 3));
+const tethers = new THREE.LineSegments(tetherGeo, new THREE.LineBasicMaterial({
+  color: LIGHT, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false
+}));
+tethers.frustumCulled = false;
+scene.add(tethers);
+
+/* ------------------------------------------------------------- labels */
+const svgNS = 'http://www.w3.org/2000/svg';
+const leaders = document.getElementById('leaders');
+const labelLayer = document.getElementById('labels');
+
+const touchOnly = window.matchMedia('(hover: none)');
+const items = PROJECTS.map((p, i) => {
+  const el = document.createElement('div');
+  el.className = 'lbl';
+  el.tabIndex = 0;
+  const meta = p.need ? `${p.age} — ${p.need}` : p.age;
+  el.innerHTML = `<span class="nm"></span><span class="meta"></span>`;
+  el.querySelector('.nm').textContent = p.name;
+  el.querySelector('.meta').textContent = meta;
+  el.setAttribute('aria-label', `${p.name}, last touched ${meta}`);
+  labelLayer.appendChild(el);
+  const line = document.createElementNS(svgNS, 'line');
+  leaders.appendChild(line);
+  const y = LABEL_TOP - i * (LABEL_TOP - LABEL_BOT) / (N - 1);
+  const it = {
+    p, i, el, line, y,
+    t: (APERTURE_Y - y) / BEAM_LEN,
+    need: !!p.need,
+    lift: 0, hot: 0, hotTarget: 0,
+    phase: Math.random() * Math.PI * 2,
+    world: new THREE.Vector3(),
+    sx: 0, sy: 0, ty: 0, scale: 1, h: 16, op: 0, light: 0,
+  };
+  el.addEventListener('pointerenter', () => setHot(it, true));
+  el.addEventListener('pointerleave', () => setHot(it, false));
+  el.addEventListener('focus', () => setHot(it, true));
+  el.addEventListener('blur', () => setHot(it, false));
+  el.addEventListener('click', () => { if (touchOnly.matches) setHot(it, !it.hotTarget); });
+  return it;
+});
+function setHot(it, on) {
+  if (on) items.forEach(o => { if (o !== it) { o.hotTarget = 0; o.el.classList.remove('hot'); } });
+  it.hotTarget = on ? 1 : 0;
+  it.el.classList.toggle('hot', on);
+}
+
+const markNow = document.createElement('div');
+markNow.className = 'mark'; markNow.textContent = 'This week';
+const markOld = document.createElement('div');
+markOld.className = 'mark'; markOld.textContent = 'Months';
+labelLayer.append(markNow, markOld);
+
+/* ---------------------------------------------------------- controls */
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.copy(TARGET);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.enablePan = false;
+controls.rotateSpeed = 0.55;
+controls.zoomSpeed = 0.7;
+controls.minPolarAngle = 0.98;
+controls.maxPolarAngle = 1.74;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 0.22;
+
+let lastInteract = -1e9;
+const hint = document.getElementById('hint');
+controls.addEventListener('start', () => {
+  controls.autoRotate = false;
+  lastInteract = performance.now();
+  hint.classList.add('gone');
+});
+renderer.domElement.addEventListener('pointerdown', () => items.forEach(o => { if (o.hotTarget) setHot(o, false); }));
+controls.addEventListener('end', () => { lastInteract = performance.now(); });
+
+/* ------------------------------------------------------------- layout */
+let W = 1, H = 1, compact = false, fontBase = 13, refDist = 15;
+function layout() {
+  W = window.innerWidth; H = window.innerHeight;
+  compact = W < 700;
+  const axisFrac = compact ? 0.3 : 0.43;
+  document.documentElement.style.setProperty('--axis', `${axisFrac * 100}%`);
+  fontBase = compact ? 11.5 : 13;
+  renderer.setSize(W, H);
+  camera.aspect = W / H;
+  // place the beam left of centre so the labels have room to its right
+  camera.setViewOffset(W, H, W * (0.5 - axisFrac), compact ? -H * 0.05 : -H * 0.01, W, H);
+  refDist = compact ? 18 : 16.5;
+  controls.minDistance = refDist * 0.55;
+  controls.maxDistance = refDist * 1.55;
+  camera.updateProjectionMatrix();
+  leaders.setAttribute('viewBox', `0 0 ${W} ${H}`);
+}
+function placeCamera() {
+  const az = 0.55, pol = 1.36;
+  const d = refDist;
+  camera.position.set(
+    TARGET.x + d * Math.sin(pol) * Math.sin(az),
+    TARGET.y + d * Math.cos(pol),
+    TARGET.z + d * Math.sin(pol) * Math.cos(az)
+  );
+  camera.lookAt(TARGET);
+}
+layout(); placeCamera();
+window.addEventListener('resize', () => {
+  const wasCompact = compact;
+  layout();
+  if (wasCompact !== compact) {
+    // keep the viewing angle, adopt the new comfortable distance
+    const off = camera.position.clone().sub(TARGET).setLength(refDist);
+    camera.position.copy(TARGET).add(off);
+  }
+});
+
+/* ---------------------------------------------------------- the loop */
+const clock = new THREE.Clock();
+const tmp = new THREE.Vector3();
+const toCam = new THREE.Vector3();
+const right = new THREE.Vector3();
+const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+function illumination(p) {
+  const d = p.distanceTo(APERTURE);
+  return 1 / (1 + 0.075 * d * d);     // one source, inverse-square-ish
+}
+
+function frame() {
+  const dt = Math.min(clock.getDelta(), 0.05);
+  const time = clock.elapsedTime;
+
+  if (!controls.autoRotate && performance.now() - lastInteract > 9000) controls.autoRotate = true;
+  controls.update();
+
+  // reveal: light descends from the aperture
+  const reveal = smooth(0.25, 2.9, time) * 1.08;
+  beamUniformsShared.uReveal.value = reveal;
+  beamUniformsShared.uTime.value = time;
+  // a slow breath travelling down the column, every few seconds
+  const pulseT = ((time - 3.2) % 7.5) / 7.5;
+  const pulse = time > 3.2 ? pulseT * 1.25 - 0.1 : -1;
+  beamUniformsShared.uPulse.value = pulse;
+
+  const landOn = smooth(0.94, 1.02, reveal);
+  landingGlow.material.opacity = 0.18 * landOn;
+  apertureGlow.material.opacity = 0.9 * smooth(0.0, 0.6, time) * (0.97 + 0.03 * Math.sin(time * 1.3));
+  apertureHalo.material.opacity = 0.12 * smooth(0.0, 1.0, time);
+  spot.intensity = 140 * landOn;
+  bounce.intensity = 10 * landOn;
+
+  // directions relative to the viewer, in the floor plane
+  toCam.copy(camera.position).sub(TARGET); toCam.y = 0; toCam.normalize();
+  right.set(toCam.z, 0, -toCam.x);                    // screen-right, flattened
+
+  const camDist = camera.position.distanceTo(TARGET);
+  let tIdx = 0;
+
+  for (const it of items) {
+    const appear = smooth(it.t - 0.02, it.t + 0.08, reveal);
+    const liftTarget = it.need ? smooth(3.2, 4.6, time) : 0;
+    it.lift += (liftTarget - it.lift) * Math.min(1, dt * 2.2);
+    it.hot += (it.hotTarget - it.hot) * Math.min(1, dt * 8);
+
+    const breathe = it.need ? Math.sin(time * 0.75 + it.phase) * 0.06 : 0;
+    it.world.set(0, it.y, 0)
+      .addScaledVector(toCam, (1.35 + breathe) * it.lift)
+      .addScaledVector(right, 0.3 * it.lift);
+    it.world.y += 0.04 * it.lift;
+
+    // light: from the one source, plus the pulse passing by
+    const pulseNear = Math.exp(-Math.pow((it.t - pulse) / 0.05, 2)) * 0.1;
+    it.light = illumination(it.world);
+    const lit = Math.pow(it.light, 0.78);
+    it.op = appear * Math.min(1, 0.26 + 0.74 * lit + pulseNear + it.hot * 0.5);
+
+    // project
+    tmp.copy(it.world).project(camera);
+    it.sx = (tmp.x * 0.5 + 0.5) * W;
+    it.sy = (-tmp.y * 0.5 + 0.5) * H;
+    const dist = camera.position.distanceTo(it.world);
+    it.scale = Math.min(1.55, Math.max(0.62, refDist / dist));
+    it.h = fontBase * it.scale * 1.32;
+    it.ty = it.sy;
+
+    // bead
+    beadPos[it.i * 3] = it.world.x; beadPos[it.i * 3 + 1] = it.world.y; beadPos[it.i * 3 + 2] = it.world.z;
+    beadB[it.i] = appear * (0.25 + 0.95 * lit + it.hot * 0.6 + pulseNear * 2);
+    beadS[it.i] = (it.need ? 5.2 : 4.0) + it.hot * 3.0;
+
+    if (it.need) {
+      const k = tIdx * 6;
+      tetherPos[k] = 0; tetherPos[k + 1] = it.y; tetherPos[k + 2] = 0;
+      tetherPos[k + 3] = it.world.x; tetherPos[k + 4] = it.world.y; tetherPos[k + 5] = it.world.z;
+      tIdx++;
+    }
+  }
+  tethers.material.opacity = 0.28 * smooth(3.2, 4.6, time);
+  beadGeo.attributes.position.needsUpdate = true;
+  beadGeo.attributes.aB.needsUpdate = true;
+  beadGeo.attributes.aS.needsUpdate = true;
+  tetherGeo.attributes.position.needsUpdate = true;
+
+  // keep the column legible from any angle: relax overlaps, preserving order
+  for (let pass = 0; pass < 10; pass++) {
+    let moved = false;
+    for (let k = 1; k < N; k++) {
+      const a = items[k - 1], b = items[k];
+      const need = (a.h + b.h) / 2 - (b.ty - a.ty);
+      if (need > 0.5) { a.ty -= need / 2; b.ty += need / 2; moved = true; }
+    }
+    if (!moved) break;
+  }
+
+  for (const it of items) {
+    const lead = (it.need ? 38 : 24) * Math.min(1.25, it.scale);
+    const tx = it.sx + lead;
+    it.el.style.transform = `translate(${tx.toFixed(1)}px, ${it.ty.toFixed(1)}px) translateY(-50%) scale(${it.scale.toFixed(3)})`;
+    it.el.style.setProperty('--fs', `${fontBase}px`);
+    it.el.style.opacity = it.op.toFixed(3);
+    const g = (it.light * 0.9 + it.hot * 0.4);
+    it.el.style.textShadow = `0 0 ${(6 + 10 * g).toFixed(1)}px rgba(170,205,255,${(0.55 * g).toFixed(3)})`;
+    it.el.style.zIndex = it.need ? 3 : (it.hotTarget ? 4 : 1);
+
+    it.line.setAttribute('x1', (it.sx + 4).toFixed(1));
+    it.line.setAttribute('y1', it.sy.toFixed(1));
+    it.line.setAttribute('x2', (tx - 3).toFixed(1));
+    it.line.setAttribute('y2', it.ty.toFixed(1));
+    it.line.setAttribute('stroke-opacity', (it.op * (0.22 + it.hot * 0.3)).toFixed(3));
+  }
+
+  // quiet orientation marks to the left of the column
+  const first = items[0], last = items[N - 1];
+  tmp.set(0, first.y, 0).project(camera);
+  markNow.style.transform = `translate(calc(${((tmp.x * 0.5 + 0.5) * W - 20).toFixed(1)}px - 100%), ${((-tmp.y * 0.5 + 0.5) * H).toFixed(1)}px) translateY(-50%)`;
+  tmp.set(0, last.y, 0).project(camera);
+  markOld.style.transform = `translate(calc(${((tmp.x * 0.5 + 0.5) * W - 20).toFixed(1)}px - 100%), ${((-tmp.y * 0.5 + 0.5) * H).toFixed(1)}px) translateY(-50%)`;
+  const markOn = smooth(2.6, 3.6, time);
+  markNow.style.opacity = (0.9 * markOn).toFixed(3);
+  markOld.style.opacity = (0.6 * markOn).toFixed(3);
+
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

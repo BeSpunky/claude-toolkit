@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tally Invoicing · How it ships</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4f2ec;
+    --card:#fffdf8;
+    --ink:#1c2430;
+    --ink-2:#3d4552;
+    --muted:#77736a;
+    --line:#e4dfd3;
+    --line-2:#efebe2;
+    --ship:#2f6e72;
+    --ship-soft:#dcebea;
+    --wait:#c88a2c;
+    --wait-soft:#f6e9d2;
+    --skip:#a9553a;
+    --hold:#7a3b2e;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--paper);color:var(--ink)}
+  body{font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+  .page{max-width:1240px;margin:0 auto;padding:40px 40px 64px}
+  header.top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+  .eyebrow{font-size:13px;color:var(--muted);letter-spacing:.02em;margin:0 0 4px}
+  h1{font-size:30px;line-height:1.15;font-weight:600;letter-spacing:-.015em;margin:0}
+  .asof{font-size:13.5px;color:var(--muted);text-align:right}
+  .asof b{color:var(--ink);font-weight:600}
+  .live{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ship);margin-right:7px;vertical-align:1px;animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 1px 0 rgba(28,36,48,.03),0 8px 24px -18px rgba(28,36,48,.25)}
+
+  /* Four answers */
+  .answers{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+  .answer{padding:20px 22px 22px;position:relative;overflow:hidden}
+  .answer .q{font-size:12.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin:0 0 10px}
+  .answer .a{font-size:27px;line-height:1.15;font-weight:600;letter-spacing:-.015em;margin:0 0 8px}
+  .answer .a small{font-size:16px;font-weight:500;color:var(--ink-2);letter-spacing:0}
+  .answer .d{font-size:14px;color:var(--ink-2);margin:0}
+  .answer .d + .d{margin-top:6px;color:var(--muted);font-size:13px}
+  .answer::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--line)}
+  .answer.ship::before{background:var(--ship)}
+  .answer.wait::before{background:var(--wait)}
+  .answer.next::before{background:var(--ink)}
+  .answer.next.is-held::before{background:var(--hold)}
+  .answer.next .a{transition:color .4s}
+  .answer.next.is-held .a{color:var(--hold)}
+  .skipnote{color:var(--skip)}
+
+  /* Rhythm */
+  .rhythm{padding:24px 28px 18px;margin-bottom:20px}
+  .sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+  h2{font-size:18px;font-weight:600;margin:0;letter-spacing:-.005em}
+  .sec-sub{font-size:13.5px;color:var(--muted);margin:2px 0 10px;max-width:760px}
+  .chart{width:100%;position:relative}
+  .chart svg{display:block;overflow:visible}
+
+  .chart text{font-family:Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+  .t-date{font-size:11.5px;font-weight:600;fill:var(--ink)}
+  .t-sub{font-size:10.5px;fill:var(--muted)}
+  .t-skip{font-size:10.5px;fill:var(--skip);font-weight:500}
+  .t-count{font-size:11.5px;font-weight:600;fill:var(--ship)}
+  .t-gap{font-size:10.5px;fill:var(--muted);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
+  .t-gap.long{fill:var(--skip);font-weight:500}
+  .t-gap.open{fill:var(--ink);font-weight:600}
+  .t-now{font-size:12px;font-weight:700;fill:var(--ink)}
+  .t-nowsub{font-size:11px;fill:var(--ink-2)}
+  .t-wait{font-size:11.5px;font-weight:600;fill:#9a6417}
+  .t-next{font-size:11.5px;font-weight:600;fill:var(--ink)}
+  .t-nextsub{font-size:10.5px;fill:var(--muted)}
+  .held .t-next{fill:var(--hold)}
+  .grid{stroke:var(--line-2);stroke-width:1}
+  .axis{stroke:#cfc9bb;stroke-width:1.25}
+  .tick{stroke:#b9b2a2;stroke-width:1.25}
+  .gapline{stroke:#d8d2c4;stroke-width:1}
+  .gapline.long{stroke:#e2b9a8}
+  .gapline.open{stroke:var(--ink-2);stroke-dasharray:2 3}
+  .nowline{stroke:var(--ink);stroke-width:1;stroke-dasharray:2 3;opacity:.55}
+  .nextline{stroke:var(--muted);stroke-width:1;stroke-dasharray:2 3;opacity:.6}
+  .b-ship{fill:var(--ship)}
+  .b-ship:hover{fill:#1f5154}
+  .b-wait{fill:var(--wait);transition:fill .2s}
+  .b-wait.hl{fill:var(--ink)}
+  .b-wait.late{fill:#dba85a}
+  .slot{fill:none;stroke:var(--ink-2);stroke-width:1.2;stroke-dasharray:3 3}
+  .held .slot{stroke:var(--hold);opacity:.6}
+  .flow{fill:none;stroke:var(--wait);stroke-width:2;stroke-dasharray:3 4;animation:flow 1.1s linear infinite}
+  .held .flow{animation-play-state:paused;opacity:.2}
+  @keyframes flow{to{stroke-dashoffset:-14}}
+  .leaf{transform-box:fill-box;transition:transform .8s cubic-bezier(.3,.75,.2,1),opacity .5s}
+  .leaf-h{transform-origin:50% 100%;transform:scaleY(.08)}
+  .leaf-v{transform-origin:0 50%;transform:scaleX(.04)}
+  .held .leaf-h{transform:scaleY(1)}
+  .held .leaf-v{transform:scaleX(1)}
+  .post{fill:var(--ink)}
+  .fresh{transform-box:fill-box;animation:drop .7s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes drop{from{transform:translateY(-16px);opacity:0}to{transform:none;opacity:1}}
+
+  /* Waiting */
+  .waiting{display:grid;grid-template-columns:360px 1fr;gap:20px;align-items:start}
+  .gate{padding:24px 24px 22px;position:sticky;top:20px}
+  .gate .q{font-size:12.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin:0 0 10px}
+  .state{display:flex;align-items:center;gap:12px;margin:0 0 6px}
+  .state .word{font-size:26px;font-weight:600;letter-spacing:-.015em;transition:color .4s}
+  .held-page .state .word{color:var(--hold)}
+  .gate-icon{width:38px;height:30px;flex:none}
+  .gate-icon .bar{transform-box:fill-box;transform-origin:2px 50%;transition:transform .7s cubic-bezier(.3,.75,.2,1)}
+  .gate-icon .bar{transform:rotate(-62deg)}
+  .held-page .gate-icon .bar{transform:rotate(0deg)}
+  .gate p.detail{margin:0 0 18px;color:var(--ink-2);font-size:14px;min-height:63px}
+  .switch{all:unset;cursor:pointer;display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#faf8f2;transition:background .3s,border-color .3s}
+  .switch:hover{border-color:#cfc7b5}
+  .switch:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .switch .track{width:46px;height:26px;border-radius:13px;background:#d6d0c2;position:relative;flex:none;transition:background .3s}
+  .switch .thumb{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .3s cubic-bezier(.3,.75,.2,1)}
+  .switch[aria-checked="true"]{background:#f7ece8;border-color:#e0c4ba}
+  .switch[aria-checked="true"] .track{background:var(--hold)}
+  .switch[aria-checked="true"] .thumb{transform:translateX(20px)}
+  .switch .lbl{display:flex;flex-direction:column;line-height:1.3}
+  .switch .lbl b{font-weight:600;font-size:15px}
+  .switch .lbl span{font-size:12.5px;color:var(--muted)}
+  .facts{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--line-2)}
+  .facts li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line-2);font-size:13.5px}
+  .facts li span:first-child{color:var(--muted)}
+  .facts li span:last-child{font-weight:500;text-align:right}
+  .demo{font-size:12px;color:var(--muted);margin:12px 0 0;opacity:0;transition:opacity .4s}
+  .held-page .demo{opacity:1}
+
+  .list{padding:24px 28px 20px}
+  .list .sec-sub{margin-bottom:16px}
+  .groups{columns:2 300px;column-gap:36px}
+  .group{break-inside:avoid;margin:0 0 18px}
+  .group h4{margin:0 0 4px;font-size:12.5px;font-weight:600;color:var(--muted);display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:6px}
+  .group ul{list-style:none;margin:0;padding:0}
+  .group li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:6px 6px;margin:0 -6px;border-radius:7px;font-size:14px;cursor:default;transition:background .15s}
+  .group li:hover{background:var(--wait-soft)}
+  .group li .m{font-size:12px;color:var(--muted);white-space:nowrap}
+  .group li .k{display:inline-block;min-width:52px}
+  .group li.new{animation:fadein .8s ease both}
+  .group li .tag{font-size:11px;font-weight:600;color:var(--hold);margin-left:6px;white-space:nowrap}
+  @keyframes fadein{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+  footer{margin-top:28px;font-size:12.5px;color:var(--muted);text-align:center}
+
+  @media (max-width:1100px){
+    .answers{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:860px){
+    .waiting{grid-template-columns:1fr}
+    .gate{position:static}
+  }
+  @media (max-width:640px){
+    .page{padding:22px 16px 40px}
+    h1{font-size:24px}
+    header.top{margin-bottom:18px}
+    .asof{text-align:left}
+    .answers{grid-template-columns:1fr;gap:10px;margin-bottom:14px}
+    .answer{padding:16px 18px 16px}
+    .answer .a{font-size:23px}
+    .rhythm{padding:18px 16px 12px;margin-bottom:14px}
+    .list{padding:18px 16px 12px}
+    .gate{padding:20px 18px}
+    .gate p.detail{min-height:0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="page" id="page">
+  <header class="top">
+    <div>
+      <p class="eyebrow">Tally Invoicing · web app</p>
+      <h1>How it ships</h1>
+    </div>
+    <div class="asof"><span class="live"></span>Now: <b id="clock">Tue 15 Dec, 14:20</b> · all times GMT</div>
+  </header>
+
+  <section class="answers" aria-label="At a glance">
+    <article class="card answer ship">
+      <p class="q">Last shipped</p>
+      <p class="a">Fri 4 Dec <small>· <span id="ago">11 days</span> ago</small></p>
+      <p class="d">Version 2.40 went out at 10:30 with 17 pieces of work.</p>
+      <p class="d skipnote">Fri 11 Dec did not go out: checks failed.</p>
+    </article>
+    <article class="card answer ship">
+      <p class="q">How regular</p>
+      <p class="a">10 of 12 Fridays</p>
+      <p class="d">Weekly, always between 10:30 and 11:05. Usual gap: 7 days.</p>
+      <p class="d">Skipped: 30 Oct (nothing landed) · 11 Dec (checks failed).</p>
+    </article>
+    <article class="card answer next" id="nextCard">
+      <p class="q">Next release</p>
+      <p class="a" id="nextBig">Fri 18 Dec, 10:30</p>
+      <p class="d" id="nextSub">In 2 days 20 h 10 min.</p>
+      <p class="d" id="nextSub2">Checks are passing again since Mon 14 Dec.</p>
+    </article>
+    <article class="card answer wait">
+      <p class="q">Waiting to go out</p>
+      <p class="a"><span id="waitN">23</span> <small>pieces of work</small></p>
+      <p class="d" id="waitMix">13 features, 7 fixes, 3 upkeep.</p>
+      <p class="d" id="waitOld">Landed since Fri 4 Dec. Oldest has waited 10 days.</p>
+    </article>
+  </section>
+
+  <section class="card rhythm" aria-labelledby="rh">
+    <div class="sec-head">
+      <h2 id="rh">The last 12 Fridays, on a calendar</h2>
+    </div>
+    <p class="sec-sub">Left to right is time: each Friday is 7 days from the next. Each small block is one piece of work: teal went out in that release, amber is landed and waiting at today’s gate.</p>
+    <div class="chart" id="chart"></div>
+  </section>
+
+  <section class="waiting">
+    <aside class="card gate" aria-labelledby="gq">
+      <p class="q" id="gq">Release gate · today</p>
+      <div class="state">
+        <svg class="gate-icon" viewBox="0 0 38 30" aria-hidden="true">
+          <rect x="1" y="6" width="4" height="24" rx="1.5" fill="#1c2430"/>
+          <g class="bar"><rect x="3" y="9" width="34" height="5" rx="2.5" fill="#1c2430"/><rect x="11" y="9" width="5" height="5" fill="#fffdf8"/><rect x="22" y="9" width="5" height="5" fill="#fffdf8"/></g>
+          <rect x="0" y="28" width="38" height="2" rx="1" fill="#cfc9bb"/>
+        </svg>
+        <span class="word" id="gateWord">Open</span>
+      </div>
+      <p class="detail" id="gateDetail">Everything waiting goes out together on Fri 18 Dec at 10:30, in 2 days 20 h.</p>
+      <button class="switch" id="hold" role="switch" aria-checked="false">
+        <span class="track"><span class="thumb"></span></span>
+        <span class="lbl"><b id="holdLbl">Hold the release</b><span id="holdSub">Shuts the gate. Work keeps landing behind it.</span></span>
+      </button>
+      <p class="demo">Preview: new work arrives every few seconds while held, to show the pile growing.</p>
+      <ul class="facts">
+        <li><span>Behind the gate</span><span id="fN">23 pieces of work</span></li>
+        <li><span>Landed while held</span><span id="fHeld">0 pieces</span></li>
+        <li><span>Release window</span><span>Fridays, 10:30 GMT</span></li>
+        <li><span>Average release</span><span>12.4 pieces of work</span></li>
+        <li><span>Checks on waiting work</span><span>Passing · last run 13:58</span></li>
+      </ul>
+    </aside>
+
+    <section class="card list" aria-labelledby="wl">
+      <div class="sec-head"><h2 id="wl">What is waiting to go out</h2><span class="sec-sub" style="margin:0" id="listCount">23 pieces of work</span></div>
+      <p class="sec-sub">Everything that has landed since the last release, newest first. Point at a row to find its block at the gate.</p>
+      <div class="groups" id="groups"></div>
+    </section>
+  </section>
+
+  <footer>Release history covers Fri 25 Sep to Fri 11 Dec 2026 · times in GMT</footer>
+</div>
+
+<script>
+(function(){
+  const DAY = 864e5;
+  const WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const d = (m, day, h, min) => new Date(2026, m, day, h || 0, min || 0);
+  const pad = n => String(n).padStart(2, '0');
+  const fmtDay = t => `${WD[t.getDay()]} ${t.getDate()} ${MO[t.getMonth()]}`;
+  const hm = t => `${pad(t.getHours())}:${pad(t.getMinutes())}`;
+  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+
+  const NOW0 = d(11, 15, 14, 20);
+  const NEXT = d(11, 18, 10, 30);
+  const START = Date.now();
+  const now = () => new Date(NOW0.getTime() + (Date.now() - START));
+
+  const FRIDAYS = [
+    { t: d(8, 25, 10, 32), v: '2.31', n: 12 },
+    { t: d(9, 2, 10, 30),  v: '2.32', n: 14 },
+    { t: d(9, 9, 10, 41),  v: '2.33', n: 11 },
+    { t: d(9, 16, 10, 30), v: '2.34', n: 16 },
+    { t: d(9, 23, 10, 35), v: '2.35', n: 9 },
+    { t: d(9, 30, 10, 30), skip: 'nothing landed', long: 'No release: nothing landed that week' },
+    { t: d(10, 6, 10, 30), v: '2.36', n: 7 },
+    { t: d(10, 13, 10, 33), v: '2.37', n: 13 },
+    { t: d(10, 20, 10, 30), v: '2.38', n: 15 },
+    { t: d(10, 27, 11, 5), v: '2.39', n: 10 },
+    { t: d(11, 4, 10, 30), v: '2.40', n: 17 },
+    { t: d(11, 11, 10, 30), skip: 'checks failed', long: "Couldn't go out: checks failed (payments test timed out)" },
+  ];
+  const RELEASES = FRIDAYS.filter(f => !f.skip);
+  const LAST = RELEASES[RELEASES.length - 1];
+  const T0 = new Date(FRIDAYS[0].t.getTime() - 2.4 * DAY);
+  const T1 = new Date(NEXT.getTime() + 2 * DAY);
+
+  const waiting = [
+    [d(11,4,15,40),'Export invoices as CSV','Feature'],
+    [d(11,7,9,12),'Fix date picker skipping the 31st','Fix'],
+    [d(11,7,11,30),'Faster search on the Clients page','Feature'],
+    [d(11,7,16,5),'Remember the last-used currency','Feature'],
+    [d(11,8,10,20),'Retry failed bank syncs automatically','Feature'],
+    [d(11,8,14,2),'New empty state for Projects','Feature'],
+    [d(11,8,17,45),'Fix rounding on VAT totals','Fix'],
+    [d(11,9,9,50),'Keyboard shortcut to add an expense','Feature'],
+    [d(11,9,13,15),'Update the payment provider SDK','Upkeep'],
+    [d(11,9,16,40),'Bulk-archive old quotes','Feature'],
+    [d(11,10,10,5),'Fix overlapping chart labels on phones','Fix'],
+    [d(11,10,11,55),'Due-date reminders in the inbox','Feature'],
+    [d(11,10,14,30),'Shorten session timeout to 12 hours','Upkeep'],
+    [d(11,10,16,10),'Clearer message when a card is declined','Fix'],
+    [d(11,14,9,25),'Fix the payments test that timed out','Fix'],
+    [d(11,14,11,0),'Printable receipts in A4 and Letter','Feature'],
+    [d(11,14,13,40),'Read-only role for accountants','Feature'],
+    [d(11,14,15,20),'Fix duplicate password-reset emails','Fix'],
+    [d(11,14,17,5),'Load the Reports page on demand','Feature'],
+    [d(11,15,9,10),'Settings translated into German','Feature'],
+    [d(11,15,10,35),'Filter the audit log by person','Feature'],
+    [d(11,15,11,50),'Fix time zone on recurring invoices','Fix'],
+    [d(11,15,13,30),'Upgrade the build tooling','Upkeep'],
+  ].map(([t, title, kind]) => ({ t, title, kind, held: false }));
+
+  const POOL = [
+    ['Fix typo on the Billing settings page','Fix'],
+    ['Tooltip explaining tax codes','Feature'],
+    ['Sort clients by last invoice date','Feature'],
+    ['Fix column order in CSV export','Fix'],
+    ['Faster PDF generation','Feature'],
+    ['Show bank sync status in the header','Feature'],
+    ['Fix avatar upload in Safari','Fix'],
+    ['Copy-link button on invoices','Feature'],
+    ['Upgrade the charting library','Upkeep'],
+    ['Fix currency symbol in reminder emails','Fix'],
+    ['Confirm before archiving a client','Feature'],
+    ['Smaller download for the Settings page','Upkeep'],
+    ['Fix focus outline on dialogs','Fix'],
+    ['Weekly summary email','Feature'],
+    ['Fix stale data after signing out','Fix'],
+    ['Default payment terms per client','Feature'],
+    ['Remove retired feature switches','Upkeep'],
+  ];
+  const CAP = 40;
+
+  let held = false, heldSince = null, heldCount = 0, timer = null, freshIdx = -1;
+  const $ = id => document.getElementById(id);
+  const chart = $('chart');
+  const page = $('page');
+
+  /* ---------- chart: wide (time runs left to right) ---------- */
+  function wide(W){
+    const ML = 26, MR = 128, TOP = 58, BW = 12, BH = 8, ST = 10;
+    const n = waiting.length, rows = Math.ceil(n / 3);
+    const plotH = Math.max(17, rows) * ST + 36;
+    const ay = TOP + plotH;
+    const H = ay + 86;
+    const x = t => ML + (t - T0) / (T1 - T0) * (W - ML - MR);
+    const nowT = now(), xn = x(nowT), xx = x(NEXT);
+    let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Releases on each of the last 12 Fridays, the work waiting at today's gate, and the next release on Friday 18 December">`;
+
+    FRIDAYS.forEach(f => { const cx = x(f.t); s += `<line class="grid" x1="${cx}" x2="${cx}" y1="${TOP + 14}" y2="${ay}"/>`; });
+    s += `<line class="axis" x1="${ML - 10}" x2="${W - 8}" y1="${ay}" y2="${ay}"/>`;
+
+    FRIDAYS.forEach(f => {
+      const cx = x(f.t);
+      s += `<line class="tick" x1="${cx}" x2="${cx}" y1="${ay}" y2="${ay + 6}"/>`;
+      s += `<text class="t-date" x="${cx}" y="${ay + 22}" text-anchor="middle">${fmtDay(f.t)}</text>`;
+      if (f.skip) {
+        s += `<circle cx="${cx}" cy="${ay}" r="3.5" fill="var(--card)" stroke="var(--skip)" stroke-width="1.4"><title>${fmtDay(f.t)}: ${f.long}</title></circle>`;
+        s += `<text class="t-skip" x="${cx}" y="${ay + 37}" text-anchor="middle">No release</text>`;
+        s += `<text class="t-skip" x="${cx}" y="${ay + 50}" text-anchor="middle">${f.skip}</text>`;
+      } else {
+        s += `<g><title>Version ${f.v}, ${fmtDay(f.t)} at ${hm(f.t)}: ${f.n} pieces of work shipped</title>`;
+        for (let i = 0; i < f.n; i++) s += `<rect class="b-ship" x="${cx - BW / 2}" y="${ay - 3 - BH - i * ST}" width="${BW}" height="${BH}" rx="1.5"/>`;
+        s += `</g>`;
+        s += `<text class="t-count" x="${cx}" y="${ay - 3 - f.n * ST - 7}" text-anchor="middle">${f.n} pieces</text>`;
+        s += `<text class="t-sub" x="${cx}" y="${ay + 37}" text-anchor="middle">v${f.v} · ${hm(f.t)}</text>`;
+      }
+    });
+
+    // gaps between releases
+    const gy = ay + 72;
+    for (let i = 1; i < RELEASES.length; i++) {
+      const a = RELEASES[i - 1], b = RELEASES[i];
+      const days = Math.round((b.t - a.t) / DAY), cls = days > 7 ? ' long' : '';
+      const x1 = x(a.t) + 6, x2 = x(b.t) - 6;
+      s += `<line class="gapline${cls}" x1="${x1}" x2="${x2}" y1="${gy}" y2="${gy}"/><line class="gapline${cls}" x1="${x1}" x2="${x1}" y1="${gy - 3}" y2="${gy + 3}"/><line class="gapline${cls}" x1="${x2}" x2="${x2}" y1="${gy - 3}" y2="${gy + 3}"/>`;
+      s += `<text class="t-gap${cls}" x="${(x1 + x2) / 2}" y="${gy + 3.5}" text-anchor="middle">${days} days</text>`;
+    }
+    { const x1 = x(LAST.t) + 6, x2 = xn - 2, days = Math.floor((nowT - LAST.t) / DAY);
+      s += `<line class="gapline open" x1="${x1}" x2="${x2}" y1="${gy}" y2="${gy}"/><line class="gapline" x1="${x1}" x2="${x1}" y1="${gy - 3}" y2="${gy + 3}"/>`;
+      s += `<text class="t-gap open" x="${(x1 + x2) / 2}" y="${gy + 3.5}" text-anchor="middle">${days} days so far</text>`; }
+
+    // now line + flag
+    s += `<line class="nowline" x1="${xn}" x2="${xn}" y1="${TOP - 18}" y2="${ay}"/>`;
+    s += `<text class="t-now" x="${xn + 4}" y="${TOP - 38}" text-anchor="end">Now</text>`;
+    s += `<text class="t-nowsub" x="${xn + 4}" y="${TOP - 23}" text-anchor="end" data-clock>${fmtDay(nowT)} · ${hm(nowT)}</text>`;
+
+    // pile behind the gate
+    const pr = xn - 6, px0 = pr - (3 * BW + 4);
+    s += `<g>`;
+    waiting.forEach((w, i) => {
+      const c = i % 3, r = Math.floor(i / 3);
+      s += `<rect class="b-wait${w.held ? ' late' : ''}${i === freshIdx ? ' fresh' : ''}" data-i="${i}" x="${px0 + c * (BW + 2)}" y="${ay - 3 - BH - r * ST}" width="${BW}" height="${BH}" rx="1.5"><title>${w.title} · ${w.kind} · landed ${fmtDay(w.t)}, ${hm(w.t)}</title></rect>`;
+    });
+    s += `</g>`;
+    s += `<text class="t-wait" x="${pr}" y="${ay - 3 - rows * ST - 7}" text-anchor="end">${n} waiting</text>`;
+
+    // the gate
+    const gh = Math.max(rows * ST + 22, 64);
+    s += `<rect class="post" x="${xn - 3}" y="${ay - 6}" width="8" height="6" rx="1"/>`;
+    s += `<rect class="leaf leaf-h" x="${xn - 1}" y="${ay - gh}" width="4" height="${gh}" rx="2" fill="var(--hold)"><title>Release gate</title></rect>`;
+
+    // road to Friday
+    s += `<path class="flow" d="M${xn + 6} ${ay - 12} L${xx - 9} ${ay - 12}"/>`;
+    s += `<line class="nextline" x1="${xx}" x2="${xx}" y1="${TOP - 18}" y2="${ay}"/>`;
+    s += `<text class="t-next" x="${xx - 4}" y="${TOP - 38}">${held ? 'Next release · on hold' : 'Next release'}</text>`;
+    s += `<text class="t-nextsub" x="${xx - 4}" y="${TOP - 23}">${fmtDay(NEXT)} · 10:30</text>`;
+    s += `<rect class="slot" x="${xx - BW / 2 - 2}" y="${ay - 31}" width="${BW + 4}" height="28" rx="2"/>`;
+    s += `<text class="t-nextsub" x="${xx + 12}" y="${ay - 20}">${held ? 'held' : n + ' pieces'}</text>`;
+    s += `<text class="t-nextsub" x="${xx + 12}" y="${ay - 7}">${held ? 'won’t ship' : 'due to ship'}</text>`;
+    s += `<line class="tick" x1="${xx}" x2="${xx}" y1="${ay}" y2="${ay + 6}"/>`;
+    s += `<text class="t-date" x="${xx}" y="${ay + 22}" text-anchor="middle">${fmtDay(NEXT)}</text>`;
+    s += `<text class="t-sub" x="${xx}" y="${ay + 37}" text-anchor="middle">due 10:30</text>`;
+    return s + `</svg>`;
+  }
+
+  /* ---------- chart: narrow (time runs top to bottom) ---------- */
+  function narrow(W){
+    const AX = 70, TOP = 14, PXD = 9, BW = 7, BH = 14, SX = 9;
+    const y = t => TOP + (t - T0) / DAY * PXD;
+    const H = Math.round(y(T1)) + 10;
+    const n = waiting.length, cols = Math.ceil(n / 2);
+    const nowT = now(), yn = y(nowT), yx = y(NEXT);
+    let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Releases on each of the last 12 Fridays, the work waiting at today's gate, and the next release on Friday 18 December">`;
+    s += `<line class="axis" x1="${AX}" x2="${AX}" y1="${TOP - 6}" y2="${H - 4}"/>`;
+
+    FRIDAYS.forEach(f => {
+      const cy = y(f.t);
+      s += `<line class="grid" x1="${AX}" x2="${W}" y1="${cy}" y2="${cy}"/>`;
+      s += `<line class="tick" x1="${AX - 5}" x2="${AX}" y1="${cy}" y2="${cy}"/>`;
+      s += `<text class="t-date" x="${AX - 10}" y="${cy + 4}" text-anchor="end">${fmtDay(f.t)}</text>`;
+      if (f.skip) {
+        s += `<circle cx="${AX}" cy="${cy}" r="3.5" fill="var(--card)" stroke="var(--skip)" stroke-width="1.4"/>`;
+        s += `<text class="t-skip" x="${AX + 10}" y="${cy - 2}"><title>${f.long}</title>No release · ${f.skip}</text>`;
+      } else {
+        s += `<g><title>Version ${f.v}, ${fmtDay(f.t)} at ${hm(f.t)}: ${f.n} pieces of work shipped</title>`;
+        for (let i = 0; i < f.n; i++) s += `<rect class="b-ship" x="${AX + 5 + i * SX}" y="${cy - BH / 2}" width="${BW}" height="${BH}" rx="1.5"/>`;
+        s += `</g>`;
+        const lx = AX + 5 + f.n * SX + 6;
+        s += `<text class="t-count" x="${lx}" y="${cy - 1}">${f.n} pieces</text>`;
+        s += `<text class="t-sub" x="${lx}" y="${cy + 11}">v${f.v} · ${hm(f.t)}</text>`;
+      }
+    });
+
+    for (let i = 1; i < RELEASES.length; i++) {
+      const a = RELEASES[i - 1], b = RELEASES[i];
+      const days = Math.round((b.t - a.t) / DAY), cls = days > 7 ? ' long' : '';
+      const ym = (y(a.t) + y(b.t)) / 2;
+      s += `<text class="t-gap${cls}" x="${AX - 10}" y="${ym + 3.5}" text-anchor="end">${days} days</text>`;
+    }
+    { const ym = (y(LAST.t) + yn) / 2, days = Math.floor((nowT - LAST.t) / DAY);
+      s += `<text class="t-gap open" x="${AX - 10}" y="${ym + 3.5}" text-anchor="end">${days} days</text>`; }
+
+    // now
+    s += `<text class="t-now" x="${AX - 10}" y="${yn + 5}" text-anchor="end">Now</text>`;
+    s += `<text class="t-nowsub" x="${AX - 10}" y="${yn + 18}" text-anchor="end" data-clock-short>${hm(nowT)}</text>`;
+    s += `<line class="tick" x1="${AX - 5}" x2="${AX}" y1="${yn}" y2="${yn}" style="stroke:var(--ink)"/>`;
+
+    waiting.forEach((w, i) => {
+      const c = Math.floor(i / 2), r = i % 2;
+      s += `<rect class="b-wait${w.held ? ' late' : ''}${i === freshIdx ? ' fresh' : ''}" data-i="${i}" x="${AX + 5 + c * SX}" y="${yn - 4 - BH - r * (BH + 2)}" width="${BW}" height="${BH}" rx="1.5"><title>${w.title} · ${w.kind} · landed ${fmtDay(w.t)}, ${hm(w.t)}</title></rect>`;
+    });
+    const pe = AX + 5 + cols * SX;
+    s += `<text class="t-wait" x="${pe + 6}" y="${yn - 12}">${n} waiting</text>`;
+    s += `<rect class="post" x="${AX - 2}" y="${yn - 3}" width="6" height="7" rx="1"/>`;
+    s += `<rect class="leaf leaf-v" x="${AX}" y="${yn - 1}" width="${Math.max(pe - AX + 8, 70)}" height="4" rx="2" fill="var(--hold)"><title>Release gate</title></rect>`;
+
+    s += `<path class="flow" d="M${AX + 11} ${yn + 6} L${AX + 11} ${yx - 9}"/>`;
+    s += `<line class="tick" x1="${AX - 5}" x2="${AX}" y1="${yx}" y2="${yx}"/>`;
+    s += `<text class="t-date" x="${AX - 10}" y="${yx + 4}" text-anchor="end">${fmtDay(NEXT)}</text>`;
+    s += `<rect class="slot" x="${AX + 5}" y="${yx - 7}" width="26" height="14" rx="2"/>`;
+    s += `<text class="t-next" x="${AX + 40}" y="${yx - 1}">${held ? 'Next release · on hold' : 'Next release · 10:30'}</text>`;
+    s += `<text class="t-nextsub" x="${AX + 40}" y="${yx + 12}">${held ? 'won’t ship while held' : n + ' pieces due to ship'}</text>`;
+    return s + `</svg>`;
+  }
+
+  let lastW = 0;
+  function renderChart(){
+    const W = Math.floor(chart.clientWidth);
+    if (!W) return;
+    lastW = W;
+    chart.innerHTML = W >= 820 ? wide(W) : narrow(W);
+  }
+
+  /* ---------- the waiting list ---------- */
+  function renderList(){
+    const byDay = new Map();
+    waiting.map((w, i) => ({ ...w, i })).sort((a, b) => b.t - a.t).forEach(w => {
+      const k = fmtDay(w.t);
+      if (!byDay.has(k)) byDay.set(k, []);
+      byDay.get(k).push(w);
+    });
+    let h = '';
+    byDay.forEach((items, day) => {
+      h += `<div class="group"><h4><span>Landed ${day}</span><span>${plural(items.length, 'piece')}</span></h4><ul>`;
+      items.forEach(w => {
+        h += `<li data-i="${w.i}"${w.i === freshIdx ? ' class="new"' : ''}><span>${w.title}${w.held ? '<span class="tag">while held</span>' : ''}</span><span class="m"><span class="k">${w.kind}</span>${hm(w.t)}</span></li>`;
+      });
+      h += `</ul></div>`;
+    });
+    $('groups').innerHTML = h;
+  }
+
+  $('groups').addEventListener('mouseover', e => {
+    const li = e.target.closest('li[data-i]');
+    chart.querySelectorAll('.b-wait.hl').forEach(r => r.classList.remove('hl'));
+    if (li) chart.querySelectorAll(`.b-wait[data-i="${li.dataset.i}"]`).forEach(r => r.classList.add('hl'));
+  });
+  $('groups').addEventListener('mouseleave', () => chart.querySelectorAll('.b-wait.hl').forEach(r => r.classList.remove('hl')));
+
+  /* ---------- words ---------- */
+  function until(ms){
+    const dd = Math.floor(ms / DAY), h = Math.floor(ms % DAY / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+    return { long: `${plural(dd, 'day')} ${h} h ${m} min`, short: `${plural(dd, 'day')} ${h} h` };
+  }
+  function renderWords(){
+    const t = now(), u = until(NEXT - t), n = waiting.length;
+    $('clock').textContent = `${fmtDay(t)}, ${hm(t)}`;
+    chart.querySelectorAll('[data-clock]').forEach(el => el.textContent = `${fmtDay(t)} · ${hm(t)}`);
+    chart.querySelectorAll('[data-clock-short]').forEach(el => el.textContent = hm(t));
+    $('ago').textContent = plural(Math.floor((t - LAST.t) / DAY), 'day');
+
+    const mix = { Feature: 0, Fix: 0, Upkeep: 0 };
+    waiting.forEach(w => mix[w.kind]++);
+    $('waitN').textContent = n;
+    $('waitMix').textContent = `${plural(mix.Feature, 'feature')}, ${plural(mix.Fix, 'fix').replace('fixs', 'fixes')}, ${mix.Upkeep} upkeep.` + (heldCount ? ` ${heldCount} landed while held.` : '');
+    $('waitOld').textContent = `Landed since Fri 4 Dec. Oldest has waited ${plural(Math.floor((t - waiting[0].t) / DAY), 'day')}.`;
+    $('fN').textContent = plural(n, 'piece') + ' of work';
+    $('fHeld').textContent = plural(heldCount, 'piece');
+    $('listCount').textContent = plural(n, 'piece') + ' of work';
+
+    const card = $('nextCard');
+    card.classList.toggle('is-held', held);
+    if (held) {
+      $('nextBig').textContent = 'On hold';
+      $('nextSub').textContent = 'Was due Fri 18 Dec at 10:30. Nothing goes out while the gate is shut.';
+      $('nextSub2').textContent = `Held since ${hm(heldSince)} today.`;
+      $('gateWord').textContent = 'Held';
+      $('gateDetail').textContent = `Shut since ${hm(heldSince)}. Friday’s release will not go out. ${plural(n, 'piece')} of work now wait behind the gate, and new work keeps joining them.`;
+      $('holdLbl').textContent = 'Release is on hold';
+      $('holdSub').textContent = 'Switch off to reopen the gate for Friday.';
+    } else {
+      $('nextBig').textContent = 'Fri 18 Dec, 10:30';
+      $('nextSub').textContent = `In ${u.long}.`;
+      $('nextSub2').textContent = 'Checks are passing again since Mon 14 Dec.';
+      $('gateWord').textContent = 'Open';
+      $('gateDetail').textContent = `Everything waiting, ${plural(n, 'piece')} of work, goes out together on Fri 18 Dec at 10:30, in ${u.short}.`;
+      $('holdLbl').textContent = 'Hold the release';
+      $('holdSub').textContent = 'Shuts the gate. Work keeps landing behind it.';
+    }
+  }
+
+  /* ---------- hold ---------- */
+  function land(){
+    if (!held || waiting.length >= CAP || heldCount >= POOL.length) return;
+    const [title, kind] = POOL[heldCount];
+    waiting.push({ t: now(), title, kind, held: true });
+    heldCount++;
+    freshIdx = waiting.length - 1;
+    renderChart(); renderList(); renderWords();
+  }
+  $('hold').addEventListener('click', () => {
+    held = !held;
+    $('hold').setAttribute('aria-checked', String(held));
+    page.classList.toggle('held-page', held);
+    if (held) {
+      heldSince = now();
+      timer = setInterval(land, 2600);
+      setTimeout(land, 1400);
+    } else {
+      clearInterval(timer); timer = null;
+    }
+    freshIdx = -1;
+    // Redraw in the previous gate state, then flip it so the gate visibly moves.
+    renderChart();
+    void chart.getBoundingClientRect();
+    chart.classList.toggle('held', held);
+    renderWords();
+  });
+
+  new ResizeObserver(() => { if (Math.floor(chart.clientWidth) !== lastW) renderChart(); }).observe(chart);
+  renderChart(); renderList(); renderWords();
+  setInterval(renderWords, 15000);
+})();
+</script>
+</body>
+</html>

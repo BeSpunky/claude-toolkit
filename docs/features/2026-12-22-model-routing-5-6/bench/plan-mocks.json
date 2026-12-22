@@ -1,0 +1,7 @@
+{
+  "repeats": 6,
+  "groups": [
+    { "tasks": ["v-soft-light", "v-cloud-plane", "v-light-axis", "v-rose-home", "v-coupon-drag", "v-ship-rhythm", "v-crane-icon"],
+      "cells": ["opus:medium"] }
+  ]
+}

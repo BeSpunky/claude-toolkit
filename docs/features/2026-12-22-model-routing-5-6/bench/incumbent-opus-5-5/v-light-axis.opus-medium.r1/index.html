@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atrium — 31 projects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: 232, 242, 255;
+    --dim: 150, 166, 186;
+    --label-size: 13px;
+    --meta-size: 10px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    background: #050608;
+    color: rgb(var(--ink));
+    font-family: "Inter Tight", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage {
+    position: fixed; inset: 0;
+    touch-action: none;
+    cursor: grab;
+  }
+  #stage:active { cursor: grabbing; }
+  #stage canvas { display: block; }
+  #labels {
+    position: absolute; inset: 0;
+    pointer-events: none;
+  }
+
+  /* ---------- labels ---------- */
+  .anchor { width: 0; height: 0; pointer-events: none; }
+  .label {
+    position: absolute;
+    top: 0;
+    display: flex; align-items: center; gap: 9px;
+    white-space: nowrap;
+    pointer-events: auto;
+    cursor: default;
+    transform-origin: 0 50%;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+    will-change: transform;
+  }
+  .label.right { left: 0; }
+  .label.left  { right: 0; flex-direction: row-reverse; transform-origin: 100% 50%; }
+  .label .inner {
+    display: flex; flex-direction: column;
+  }
+  .label.left .inner { align-items: flex-end; text-align: right; }
+  .label .tick {
+    width: 14px; height: 1px;
+    background: rgba(var(--ink), .5);
+    transition: width .5s cubic-bezier(.2,.7,.2,1);
+  }
+  .label .name {
+    font-size: var(--label-size);
+    font-weight: 400;
+    letter-spacing: .04em;
+    line-height: 1.1;
+    color: rgb(var(--ink));
+    transition: letter-spacing .5s ease;
+  }
+  .label .meta {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: var(--meta-size);
+    font-weight: 300;
+    letter-spacing: .06em;
+    color: rgba(var(--dim), .95);
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height .45s ease, opacity .45s ease, margin .45s ease;
+  }
+  .label:hover .meta, .label.focus .meta {
+    max-height: 2.4em; opacity: 1; margin-top: 3px;
+  }
+  .label:hover .tick, .label.focus .tick { width: 26px; }
+  .label:hover .name, .label.focus .name { letter-spacing: .07em; }
+  .label.lifted .name { font-weight: 500; }
+
+  /* ---------- chrome ---------- */
+  .chrome {
+    position: fixed; pointer-events: none;
+    font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+    color: rgba(var(--dim), .7);
+    opacity: 0; transition: opacity 2s ease 1.2s;
+  }
+  body.ready .chrome { opacity: 1; }
+  .brand { top: 28px; left: 32px; display: flex; flex-direction: column; gap: 6px; }
+  .brand b { font-weight: 500; color: rgba(var(--ink), .85); letter-spacing: .32em; }
+  .brand span { font-family: "JetBrains Mono", monospace; letter-spacing: .1em; text-transform: none; font-size: 11px; }
+  .legend {
+    right: 32px; top: 28px; text-align: right;
+    display: flex; flex-direction: column; gap: 6px; align-items: flex-end;
+    text-transform: none; letter-spacing: .04em; font-size: 12px;
+    color: rgba(var(--dim), .65);
+  }
+  .legend i {
+    display: block; width: 1px; height: 46px; margin: 4px 0;
+    background: linear-gradient(rgba(var(--ink), .9), rgba(var(--ink), .08));
+  }
+  .hint {
+    bottom: 26px; left: 50%; transform: translateX(-50%);
+    font-family: "JetBrains Mono", monospace; text-transform: none;
+    letter-spacing: .08em; font-size: 11px;
+    transition: opacity 1.6s ease;
+  }
+  body.ready.touched .hint { opacity: 0; transition-delay: 0s; }
+  .vignette {
+    position: fixed; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 75% 70% at 50% 48%, transparent 55%, rgba(0,0,0,.55) 100%);
+  }
+  .fallback {
+    position: fixed; inset: 0; display: none; place-items: center;
+    color: rgba(var(--dim), .8); font-size: 13px; letter-spacing: .05em;
+  }
+
+  @media (max-width: 640px) {
+    :root { --label-size: 11px; --meta-size: 9px; }
+    .brand { top: 18px; left: 18px; }
+    .legend { right: 18px; top: 18px; font-size: 11px; }
+    .legend i { height: 34px; }
+    .label { gap: 6px; }
+    .label .tick { width: 9px; }
+    .hint { bottom: 22px; white-space: nowrap; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .label, .chrome { transition: none; }
+  }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="stage"><div id="labels"></div></div>
+<div class="vignette"></div>
+
+<div class="chrome brand"><b>Atrium</b><span>31 projects · sorted by last touch</span></div>
+<div class="chrome legend">this week<i></i>months ago</div>
+<div class="chrome hint">drag to orbit · scroll to zoom</div>
+<div class="fallback">This view needs WebGL.</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+/* ------------------------------------------------------------------ data */
+const PROJECTS = [
+  ['Lumen API',   'today'],        ['Northwind',  'today'],
+  ['Harbor CLI',  'yesterday'],    ['Quill',      '2 days ago'],
+  ['Tessellate',  '3 days ago'],   ['Ferrous',    '4 days ago'],
+  ['Atlas Sync',  '5 days ago'],   ['Kestrel',    '6 days ago'],
+  ['Brightline',  '1 week ago'],   ['Parcel Ops', '9 days ago'],
+  ['Monograph',   '11 days ago'],  ['Driftwood',  '2 weeks ago'],
+  ['Cinder',      '2 weeks ago'],  ['Halcyon',    '17 days ago'],
+  ['Relay Mail',  '3 weeks ago'],  ['Marlow',     '3 weeks ago'],
+  ['Orbitkit',    '4 weeks ago'],  ['Sable Pay',  '5 weeks ago'],
+  ['Fernweh',     '6 weeks ago'],  ['Inkwell',    '7 weeks ago'],
+  ['Tidepool',    '2 months ago'], ['Granite DB', '2 months ago'],
+  ['Pylon',       '10 weeks ago'], ['Wayfarer',   '3 months ago'],
+  ['Copperleaf',  '3 months ago'], ['Nimbus Docs','4 months ago'],
+  ['Lattice',     '4 months ago'], ['Old Mill',   '5 months ago'],
+  ['Foghorn',     '6 months ago'], ['Juniper',    '7 months ago'],
+  ['Starling',    '9 months ago'],
+];
+const NEEDS_YOU = {
+  3:  'a review has waited 2 days',
+  13: 'release is blocked on your sign-off',
+  22: 'certificate renews in 6 days',
+};
+
+/* ------------------------------------------------------------------ geometry constants */
+const TOP = 11.3;        // aperture height
+const BASE = 0.72;       // plinth top
+const R_TOP = 0.36;      // beam radius at aperture
+const R_BOT = 1.12;      // beam radius at plinth
+const beamR = y => R_TOP + (R_BOT - R_TOP) * (TOP - y) / (TOP - BASE);
+const LIGHT = new THREE.Color('#d6ecff');
+const TARGET = new THREE.Vector3(0, 5.7, 0);
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ------------------------------------------------------------------ renderer */
+const stage = document.getElementById('stage');
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+} catch (e) {
+  document.querySelector('.fallback').style.display = 'grid';
+  throw e;
+}
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+stage.prepend(renderer.domElement);
+
+const labelRenderer = new CSS2DRenderer({ element: document.getElementById('labels') });
+labelRenderer.setSize(innerWidth, innerHeight);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#040507');
+scene.fog = new THREE.FogExp2('#040507', 0.028);
+
+const camera = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 0.1, 200);
+
+function framing() {
+  const a = innerWidth / innerHeight;
+  if (a < 0.8) { camera.fov = 44; return 21.5; }
+  if (a < 1.2) { camera.fov = 40; return 20; }
+  camera.fov = 36; return 20;
+}
+let REF_DIST = framing();
+camera.position.set(
+  TARGET.x + Math.sin(0.5) * REF_DIST * 0.995,
+  TARGET.y + 1.2,
+  TARGET.z + Math.cos(0.5) * REF_DIST * 0.995
+);
+camera.updateProjectionMatrix();
+
+const controls = new OrbitControls(camera, stage);
+controls.target.copy(TARGET);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.enablePan = false;
+controls.rotateSpeed = 0.55;
+controls.zoomSpeed = 0.7;
+controls.minDistance = 7;
+controls.maxDistance = 34;
+controls.minPolarAngle = 0.55;
+controls.maxPolarAngle = 1.66;
+controls.autoRotate = !reduceMotion;
+controls.autoRotateSpeed = 0.22;
+let idleTimer;
+controls.addEventListener('start', () => {
+  controls.autoRotate = false;
+  document.body.classList.add('touched');
+  clearTimeout(idleTimer);
+});
+controls.addEventListener('end', () => {
+  clearTimeout(idleTimer);
+  if (!reduceMotion) idleTimer = setTimeout(() => (controls.autoRotate = true), 9000);
+});
+stage.addEventListener('wheel', () => document.body.classList.add('touched'), { passive: true });
+
+/* ------------------------------------------------------------------ helper textures */
+function radialTexture(stops, size = 256) {
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  const g = c.getContext('2d');
+  const grd = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+  stops.forEach(([o, a]) => grd.addColorStop(o, `rgba(255,255,255,${a})`));
+  g.fillStyle = grd;
+  g.fillRect(0, 0, size, size);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+const softDot = radialTexture([[0, 1], [0.25, 0.55], [0.6, 0.12], [1, 0]]);
+const poolTex = radialTexture([[0, 0.9], [0.35, 0.55], [0.7, 0.14], [1, 0]]);
+
+/* ------------------------------------------------------------------ room */
+const floor = new THREE.Mesh(
+  new THREE.CircleGeometry(60, 96),
+  new THREE.MeshStandardMaterial({ color: '#0c0e12', roughness: 0.72, metalness: 0.15 })
+);
+floor.rotation.x = -Math.PI / 2;
+floor.receiveShadow = true;
+scene.add(floor);
+
+const wall = new THREE.Mesh(
+  new THREE.CylinderGeometry(26, 26, 40, 96, 1, true),
+  new THREE.MeshStandardMaterial({ color: '#07080b', roughness: 0.95, side: THREE.BackSide })
+);
+wall.position.y = 20;
+scene.add(wall);
+
+scene.add(new THREE.HemisphereLight('#1a2230', '#020203', 0.35));
+
+/* ------------------------------------------------------------------ emitter */
+const metal = new THREE.MeshStandardMaterial({ color: '#1a1d22', roughness: 0.38, metalness: 0.85 });
+const emitter = new THREE.Group();
+scene.add(emitter);
+
+const housing = new THREE.Mesh(new THREE.CylinderGeometry(0.78, 0.92, 0.62, 64), metal);
+housing.position.y = TOP + 0.36;
+emitter.add(housing);
+
+const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.78, 0.18, 64), metal);
+cap.position.y = TOP + 0.76;
+emitter.add(cap);
+
+const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 22, 12), metal);
+rod.position.y = TOP + 11.8;
+emitter.add(rod);
+
+// the aperture: a recessed iris ring around a bright opening
+const iris = new THREE.Mesh(
+  new THREE.RingGeometry(R_TOP + 0.015, 0.84, 64),
+  new THREE.MeshStandardMaterial({ color: '#0d0f12', roughness: 0.3, metalness: 0.9, side: THREE.DoubleSide })
+);
+iris.rotation.x = Math.PI / 2;
+iris.position.y = TOP + 0.04;
+emitter.add(iris);
+
+const lip = new THREE.Mesh(
+  new THREE.TorusGeometry(R_TOP + 0.03, 0.022, 16, 96),
+  new THREE.MeshBasicMaterial({ color: LIGHT.clone().multiplyScalar(1.4), toneMapped: false })
+);
+lip.rotation.x = Math.PI / 2;
+lip.position.y = TOP + 0.03;
+emitter.add(lip);
+
+const opening = new THREE.Mesh(
+  new THREE.CircleGeometry(R_TOP, 64),
+  new THREE.MeshBasicMaterial({ color: new THREE.Color('#f4fbff').multiplyScalar(2.2), toneMapped: false, side: THREE.DoubleSide })
+);
+opening.rotation.x = Math.PI / 2;
+opening.position.y = TOP + 0.07;
+emitter.add(opening);
+
+const halo = new THREE.Sprite(new THREE.SpriteMaterial({
+  map: softDot, color: LIGHT, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.55,
+}));
+halo.scale.set(2.6, 1.3, 1);
+halo.position.y = TOP - 0.05;
+emitter.add(halo);
+
+/* ------------------------------------------------------------------ the beam */
+const BEAM_H = TOP - BASE;
+const beamVert = /* glsl */`
+  varying vec3 vN;
+  varying vec3 vView;
+  varying float vT;
+  varying float vAng;
+  void main() {
+    vN = normalize(normalMatrix * normal);
+    vec4 mv = modelViewMatrix * vec4(position, 1.0);
+    vView = mv.xyz;
+    vT = clamp((${(BEAM_H / 2).toFixed(4)} - position.y) / ${BEAM_H.toFixed(4)}, 0.0, 1.0);
+    vAng = atan(position.z, position.x);
+    gl_Position = projectionMatrix * mv;
+  }
+`;
+const beamFrag = /* glsl */`
+  uniform vec3 uColor;
+  uniform float uOpacity;
+  uniform float uTime;
+  uniform float uReveal;
+  uniform float uEdgePow;
+  varying vec3 vN;
+  varying vec3 vView;
+  varying float vT;
+  varying float vAng;
+  void main() {
+    vec3 V = normalize(-vView);
+    float facing = abs(dot(normalize(vN), V));
+    float body = pow(facing, uEdgePow);
+    float fall = 1.0 / (1.0 + 4.2 * vT * vT);
+    fall *= 0.82 + 0.18 * smoothstep(0.9, 1.0, vT) + 0.18 * (1.0 - smoothstep(0.0, 0.06, vT));
+    float s1 = sin(vAng * 7.0 + vT * 5.0 - uTime * 0.21);
+    float s2 = sin(vAng * 13.0 - vT * 9.0 + uTime * 0.13);
+    float streak = 0.86 + 0.08 * s1 + 0.06 * s2;
+    float reveal = 1.0 - smoothstep(uReveal - 0.08, uReveal, vT);
+    float a = uOpacity * body * fall * streak * reveal;
+    gl_FragColor = vec4(uColor * a, a);
+  }
+`;
+function beamLayer(rTop, rBot, opacity, edgePow) {
+  const mat = new THREE.ShaderMaterial({
+    vertexShader: beamVert,
+    fragmentShader: beamFrag,
+    uniforms: {
+      uColor: { value: LIGHT.clone() },
+      uOpacity: { value: opacity },
+      uTime: { value: 0 },
+      uReveal: { value: 0 },
+      uEdgePow: { value: edgePow },
+    },
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    side: THREE.DoubleSide,
+  });
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBot, BEAM_H, 96, 48, true), mat);
+  m.position.y = BASE + BEAM_H / 2;
+  m.renderOrder = 2;
+  scene.add(m);
+  return mat;
+}
+const beamMats = [
+  beamLayer(R_TOP, R_BOT, 0.16, 2.2),             // outer volume
+  beamLayer(R_TOP * 0.62, R_BOT * 0.55, 0.12, 3.0), // denser core
+  beamLayer(R_TOP * 1.35, R_BOT * 1.5, 0.035, 1.4), // scattered haze
+];
+
+// dust drifting through the light
+const DUST = 520;
+const dustPos = new Float32Array(DUST * 3);
+const dustSeed = [];
+for (let i = 0; i < DUST; i++) {
+  const y = BASE + Math.random() * BEAM_H;
+  const a = Math.random() * Math.PI * 2;
+  const r = Math.sqrt(Math.random()) * beamR(y) * 0.95;
+  dustSeed.push({ a, rf: r / beamR(y), y, v: 0.03 + Math.random() * 0.07, w: (Math.random() - 0.5) * 0.25 });
+  dustPos.set([Math.cos(a) * r, y, Math.sin(a) * r], i * 3);
+}
+const dustGeo = new THREE.BufferGeometry();
+dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+const dustMat = new THREE.PointsMaterial({
+  map: softDot, color: LIGHT, size: 0.055, sizeAttenuation: true, transparent: true,
+  opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false,
+});
+scene.add(new THREE.Points(dustGeo, dustMat));
+
+/* ------------------------------------------------------------------ plinth + pool */
+const plinthMat = new THREE.MeshStandardMaterial({ color: '#1a1d22', roughness: 0.42, metalness: 0.35 });
+const plinth = new THREE.Mesh(new THREE.CylinderGeometry(1.28, 1.4, BASE - 0.06, 96), plinthMat);
+plinth.position.y = (BASE - 0.06) / 2;
+plinth.castShadow = true;
+plinth.receiveShadow = true;
+scene.add(plinth);
+
+const plinthTop = new THREE.Mesh(
+  new THREE.CylinderGeometry(1.2, 1.28, 0.06, 96),
+  new THREE.MeshStandardMaterial({ color: '#2a2e35', roughness: 0.25, metalness: 0.4 })
+);
+plinthTop.position.y = BASE - 0.03;
+plinthTop.castShadow = true;
+plinthTop.receiveShadow = true;
+scene.add(plinthTop);
+
+const landing = new THREE.Mesh(
+  new THREE.CircleGeometry(R_BOT * 1.12, 96),
+  new THREE.MeshBasicMaterial({ map: poolTex, color: LIGHT, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false })
+);
+landing.rotation.x = -Math.PI / 2;
+landing.position.y = BASE + 0.004;
+scene.add(landing);
+
+const floorGlow = new THREE.Mesh(
+  new THREE.CircleGeometry(4.6, 96),
+  new THREE.MeshBasicMaterial({ map: poolTex, color: LIGHT, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false })
+);
+floorGlow.rotation.x = -Math.PI / 2;
+floorGlow.position.y = 0.004;
+scene.add(floorGlow);
+
+// the one real source: a spot from the aperture, shadowed by the plinth
+const spot = new THREE.SpotLight(LIGHT, 0, 0, Math.atan(3.4 / TOP), 0.85, 1.6);
+spot.position.set(0, TOP, 0);
+spot.target.position.set(0, 0, 0);
+spot.castShadow = true;
+spot.shadow.mapSize.set(1024, 1024);
+spot.shadow.camera.near = 1;
+spot.shadow.camera.far = 16;
+spot.shadow.bias = -0.0004;
+spot.shadow.radius = 6;
+scene.add(spot, spot.target);
+
+// bounce off the plinth top, so its rim and the floor near it catch a little
+const bounce = new THREE.PointLight(LIGHT, 0, 9, 2);
+bounce.position.set(0, BASE + 0.35, 0);
+scene.add(bounce);
+
+/* ------------------------------------------------------------------ hover ring on the beam */
+const ring = new THREE.Mesh(
+  new THREE.RingGeometry(1, 1.035, 128),
+  new THREE.MeshBasicMaterial({ color: LIGHT, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })
+);
+ring.rotation.x = -Math.PI / 2;
+scene.add(ring);
+let ringTarget = 0, ringY = TOP;
+
+/* ------------------------------------------------------------------ labels */
+const labelsGroup = new THREE.Group();
+scene.add(labelsGroup);
+
+const Y_FIRST = TOP - 0.72;
+const Y_LAST = BASE + 0.5;
+const STEP = (Y_FIRST - Y_LAST) / (PROJECTS.length - 1);
+
+const leaderMat = new THREE.LineBasicMaterial({ color: LIGHT, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
+
+const labels = PROJECTS.map(([name, age], i) => {
+  const y = Y_FIRST - i * STEP;
+  const side = i % 2 === 0 ? 1 : -1;
+  const lifted = i in NEEDS_YOU;
+  const d = TOP - y;
+  const lit = 1 / (1 + 0.05 * d * d);          // inverse-square-ish falloff from the aperture
+
+  const anchor = document.createElement('div');
+  anchor.className = 'anchor';
+  const el = document.createElement('div');
+  el.className = `label ${side > 0 ? 'right' : 'left'}${lifted ? ' lifted' : ''}`;
+  el.innerHTML = `<span class="tick"></span><span class="inner"><span class="name"></span><span class="meta"></span></span>`;
+  el.querySelector('.name').textContent = name;
+  el.querySelector('.meta').textContent = lifted ? `${NEEDS_YOU[i]}` : `last touched ${age}`;
+  const op = 0.26 + 0.74 * Math.pow(lit, 0.9);
+  const glow = (a) => `0 0 ${(4 + 14 * lit).toFixed(1)}px rgba(200,228,255,${(a * lit).toFixed(3)})`;
+  el.querySelector('.name').style.textShadow = glow(0.6);
+  el.querySelector('.tick').style.opacity = (0.25 + 0.75 * lit).toFixed(3);
+  anchor.appendChild(el);
+
+  const obj = new CSS2DObject(anchor);
+  labelsGroup.add(obj);
+
+  let leader = null;
+  if (lifted) {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(6), 3));
+    leader = new THREE.Line(g, leaderMat);
+    leader.frustumCulled = false;
+    scene.add(leader);
+  }
+
+  const L = { i, y, side, lifted, lit, op, el, obj, leader, lift: 0, hover: 0, phase: Math.random() * Math.PI * 2 };
+  el.addEventListener('pointerenter', () => { L.hovering = true; ringY = y; ringTarget = 1; });
+  el.addEventListener('pointerleave', () => { L.hovering = false; ringTarget = 0; });
+  el.addEventListener('pointerdown', (e) => {
+    // touch: tap a label to reveal its line; tap again to hide
+    if (e.pointerType !== 'mouse') {
+      const on = !el.classList.contains('focus');
+      labels.forEach(o => o.el.classList.remove('focus'));
+      el.classList.toggle('focus', on);
+      ringY = y; ringTarget = on ? 1 : 0;
+    }
+  });
+  return L;
+});
+
+/* ------------------------------------------------------------------ frame loop */
+const clock = new THREE.Clock();
+const tmp = new THREE.Vector3();
+const right = new THREE.Vector3();
+const toCam = new THREE.Vector3();
+const up = new THREE.Vector3(0, 1, 0);
+const easeOut = t => 1 - Math.pow(1 - t, 3);
+let started = false;
+
+function frame() {
+  const dt = Math.min(clock.getDelta(), 0.05);
+  const t = clock.elapsedTime;
+
+  // intro: the aperture opens, the light falls, then the names appear
+  const open = reduceMotion ? 1 : easeOut(Math.min(t / 2.6, 1));
+  const reveal = reduceMotion ? 1.2 : Math.min(Math.max((t - 0.3) / 2.2, 0), 1) * 1.12;
+  const breathe = reduceMotion ? 1 : 1 + 0.035 * Math.sin(t * 0.6) + 0.015 * Math.sin(t * 1.7);
+
+  opening.scale.setScalar(0.05 + 0.95 * open);
+  halo.material.opacity = 0.55 * open * breathe;
+  beamMats.forEach(m => {
+    m.uniforms.uTime.value = t;
+    m.uniforms.uReveal.value = reveal;
+  });
+  beamMats[0].uniforms.uOpacity.value = 0.16 * breathe;
+  const landed = Math.min(Math.max((reveal - 0.95) / 0.17, 0), 1);
+  spot.intensity = 260 * open * (0.25 + 0.75 * landed) * breathe;
+  bounce.intensity = 1.6 * landed * breathe;
+  landing.material.opacity = 0.42 * landed * breathe;
+  floorGlow.material.opacity = 0.06 * landed;
+  dustMat.opacity = 0.45 * open;
+
+  if (!started && t > 0.9) {
+    started = true;
+    document.body.classList.add('ready');
+    labels.forEach(L => setTimeout(() => (L.el.style.opacity = L.op.toFixed(3)), (reduceMotion ? 0 : 200 + L.i * 55)));
+  }
+
+  // dust: slow fall and swirl, wrapped inside the cone
+  const pos = dustGeo.attributes.position.array;
+  for (let i = 0; i < DUST; i++) {
+    const s = dustSeed[i];
+    if (!reduceMotion) {
+      s.y -= s.v * dt;
+      s.a += s.w * dt;
+      if (s.y < BASE + 0.05) s.y = TOP - 0.05;
+    }
+    const r = s.rf * beamR(s.y);
+    pos[i * 3] = Math.cos(s.a) * r;
+    pos[i * 3 + 1] = s.y;
+    pos[i * 3 + 2] = Math.sin(s.a) * r;
+  }
+  dustGeo.attributes.position.needsUpdate = true;
+
+  controls.update();
+
+  // camera-relative axes, flattened to the floor so labels stay level
+  right.setFromMatrixColumn(camera.matrixWorld, 0).setY(0).normalize();
+  toCam.copy(camera.position).sub(controls.target).setY(0).normalize();
+
+  for (const L of labels) {
+    const r = beamR(L.y);
+    const liftGoal = L.lifted && started ? 1 : 0;
+    L.lift += (liftGoal - L.lift) * Math.min(dt * 1.4, 1);
+    const lift = easeOut(L.lift);
+    const bob = L.lifted && !reduceMotion ? Math.sin(t * 0.7 + L.phase) * 0.035 : 0;
+
+    // on the beam's edge, on its side; the three that need you lean out toward the viewer
+    tmp.set(0, L.y + bob * lift, 0)
+      .addScaledVector(right, L.side * (r + 0.16 + 0.55 * lift))
+      .addScaledVector(toCam, 2.1 * lift);
+    L.obj.position.copy(tmp);
+
+    // perspective scale, so depth reads and the lifted ones come forward
+    const dist = camera.position.distanceTo(tmp);
+    L.hover += ((L.hovering ? 1 : 0) - L.hover) * Math.min(dt * 8, 1);
+    const s = THREE.MathUtils.clamp(REF_DIST / dist, 0.62, 1.6) * (1 + 0.05 * L.hover);
+    L.el.style.transform = `translateY(-50%) scale(${s.toFixed(4)})`;
+
+    if (L.leader) {
+      const p = L.leader.geometry.attributes.position.array;
+      const ex = right.x * L.side * r, ez = right.z * L.side * r;
+      p[0] = ex; p[1] = L.y; p[2] = ez;
+      p[3] = tmp.x - right.x * L.side * 0.06; p[4] = tmp.y; p[5] = tmp.z - right.z * L.side * 0.06;
+      L.leader.geometry.attributes.position.needsUpdate = true;
+    }
+  }
+  leaderMat.opacity = 0.32 * easeOut(labels.find(l => l.lifted).lift);
+
+  // a faint ring marks the hovered label's height on the beam
+  ring.material.opacity += (0.5 * ringTarget - ring.material.opacity) * Math.min(dt * 6, 1);
+  ring.position.y = ringY;
+  const rr = beamR(ringY) * 1.02;
+  ring.scale.set(rr, rr, 1);
+
+  renderer.render(scene, camera);
+  labelRenderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ------------------------------------------------------------------ resize */
+addEventListener('resize', () => {
+  const prev = REF_DIST;
+  REF_DIST = framing();
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  if (prev !== REF_DIST) {
+    tmp.copy(camera.position).sub(controls.target).setLength(REF_DIST);
+    camera.position.copy(controls.target).add(tmp);
+  }
+  renderer.setSize(innerWidth, innerHeight);
+  labelRenderer.setSize(innerWidth, innerHeight);
+});
+</script>
+</body>
+</html>

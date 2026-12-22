@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zanshin — App icon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ebe7e0;
+    --ink:#17191d;
+    --muted:#7a756c;
+    --line:rgba(23,25,29,.1);
+    --ember:#ffc489;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:
+      radial-gradient(1200px 700px at 78% -10%, rgba(255,255,255,.55), transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font:15px/1.6 Inter, system-ui, sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .42  0 0 0 0 .38  0 0 0 .18 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .wrap{max-width:1200px;margin:0 auto;padding:0 40px;position:relative}
+  .mono{font-family:'JetBrains Mono', ui-monospace, monospace}
+
+  /* top */
+  .top{display:flex;align-items:center;justify-content:space-between;padding:26px 0 0}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:500;letter-spacing:.01em}
+  .brand svg{display:block}
+  .top .meta{font-size:12px;color:var(--muted);letter-spacing:.04em}
+
+  /* hero */
+  .hero{padding:72px 0 40px}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .hero h1{
+    font-family:'Instrument Serif',serif;font-weight:400;
+    font-size:clamp(64px,9vw,128px);line-height:.9;letter-spacing:-.015em;margin:14px 0 0;
+    display:flex;align-items:baseline;gap:.28em;flex-wrap:wrap;
+  }
+  .hero h1 .kanji{font-size:.34em;color:var(--muted);letter-spacing:.2em;font-family:serif}
+  .lede{max-width:560px;font-size:17px;color:#3b3d41;margin:22px 0 0}
+  .lede em{font-family:'Instrument Serif',serif;font-size:1.22em;font-style:italic;color:var(--ink)}
+
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:64px;align-items:start}
+  .pair figure{margin:0}
+  .art{
+    display:flex;justify-content:center;align-items:center;
+    padding:0 26px 0 0;
+  }
+  .art svg{width:min(512px,100%);height:auto;display:block;overflow:visible;
+    filter:drop-shadow(0 34px 44px rgba(22,24,30,.24)) drop-shadow(0 8px 12px rgba(22,24,30,.16));}
+  figcaption{display:flex;justify-content:space-between;gap:16px;margin-top:30px;padding-top:14px;border-top:1px solid var(--line)}
+  figcaption b{font-weight:500}
+  figcaption span{color:var(--muted);font-size:13.5px;max-width:320px;text-align:right}
+  figcaption .mono{font-size:12px;color:var(--muted);white-space:nowrap}
+
+  /* sections */
+  section.block{padding:72px 0 0}
+  .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:28px;flex-wrap:wrap}
+  .head h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:44px;line-height:1;margin:8px 0 0}
+  .head p{max-width:440px;margin:0;color:#4a4c50;font-size:14.5px}
+
+  /* ladder */
+  .ladder{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .panel{border-radius:28px;padding:30px 34px 12px}
+  .panel.light{background:#f8f6f2;box-shadow:inset 0 0 0 1px rgba(0,0,0,.04)}
+  .panel.dark{background:#111317;color:#e9e5de}
+  .panel .ptitle{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-family:'JetBrains Mono',monospace}
+  .panel.dark .ptitle{color:#8b877f}
+  .row{display:flex;align-items:flex-end;gap:40px;padding:26px 0 22px;border-top:1px solid var(--line);margin-top:18px}
+  .panel.dark .row{border-color:rgba(255,255,255,.08)}
+  .row + .row{margin-top:0}
+  .rname{font-size:13px;font-weight:500;width:86px;align-self:center;line-height:1.3}
+  .rname small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+  .cell{display:flex;flex-direction:column;align-items:center;gap:14px}
+  .cell svg{display:block;overflow:visible}
+  .cell .mono{font-size:11px;color:var(--muted)}
+  .panel.dark .cell .mono{color:#8b877f}
+
+  /* scenes */
+  .scenes{display:grid;gap:20px}
+  .scene{position:relative;height:440px;border-radius:26px;overflow:hidden;isolation:isolate}
+  .scene .ridges{position:absolute;left:0;right:0;bottom:0;width:100%;height:70%;z-index:-1}
+  .scene.light{background:
+      radial-gradient(90% 70% at 18% 8%, rgba(255,250,240,.9), transparent 60%),
+      linear-gradient(180deg,#d6dfe4 0%,#e6e0d5 62%,#dcd1c0 100%);color:#1b1d21}
+  .scene.dark{background:
+      radial-gradient(70% 60% at 80% 0%, rgba(80,92,130,.35), transparent 60%),
+      linear-gradient(180deg,#0a0d15 0%,#141726 62%,#1b1a22 100%);color:#e9e7e2}
+  .menubar{height:30px;display:flex;align-items:center;gap:20px;padding:0 18px;font-size:13px;
+    backdrop-filter:blur(20px)}
+  .scene.light .menubar{background:rgba(255,255,255,.38)}
+  .scene.dark .menubar{background:rgba(10,12,18,.45)}
+  .menubar b{font-weight:600}
+  .menubar .sp{flex:1}
+  .menubar .opt{opacity:.9}
+
+  .toast{position:absolute;top:46px;right:18px;width:330px;max-width:calc(100% - 36px);
+    display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;font-size:13px;line-height:1.4;
+    backdrop-filter:blur(26px) saturate(1.3)}
+  .scene.light .toast{background:rgba(255,255,255,.62);box-shadow:0 10px 30px rgba(40,40,50,.12), inset 0 0 0 .5px rgba(0,0,0,.08)}
+  .scene.dark .toast{background:rgba(36,38,46,.62);box-shadow:0 10px 30px rgba(0,0,0,.35), inset 0 0 0 .5px rgba(255,255,255,.1)}
+  .toast svg{flex:none;display:block;overflow:visible}
+  .toast .t{font-weight:600}
+  .toast .when{float:right;font-weight:400;opacity:.55;font-size:12px}
+  .toast p{margin:2px 0 0;opacity:.8}
+
+  .dock{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);
+    display:flex;align-items:flex-end;gap:10px;padding:9px 12px 10px;border-radius:24px;
+    backdrop-filter:blur(26px) saturate(1.4)}
+  .scene.light .dock{background:rgba(255,255,255,.42);box-shadow:inset 0 0 0 1px rgba(255,255,255,.65),0 18px 40px rgba(60,55,50,.18)}
+  .scene.dark .dock{background:rgba(30,32,40,.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 18px 40px rgba(0,0,0,.4)}
+  .app{position:relative;width:58px;height:58px;transform-origin:50% 100%;
+    transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .app svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 3px 4px rgba(0,0,0,.18))}
+  .app:hover{transform:translateY(-8px) scale(1.18)}
+  .app .dot{position:absolute;bottom:-7px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%}
+  .scene.light .dot{background:rgba(20,22,26,.55)}
+  .scene.dark .dot{background:rgba(255,255,255,.7)}
+  .sep{width:1px;align-self:stretch;margin:6px 4px}
+  .scene.light .sep{background:rgba(0,0,0,.14)}
+  .scene.dark .sep{background:rgba(255,255,255,.14)}
+  .tip{position:absolute;bottom:calc(100% + 16px);left:50%;transform:translateX(-50%);white-space:nowrap;
+    padding:4px 11px;border-radius:8px;font-size:13px;pointer-events:none}
+  .scene.light .tip{background:rgba(250,248,244,.9);box-shadow:0 4px 14px rgba(0,0,0,.12), inset 0 0 0 .5px rgba(0,0,0,.1)}
+  .scene.dark .tip{background:rgba(40,42,50,.92);box-shadow:0 4px 14px rgba(0,0,0,.4), inset 0 0 0 .5px rgba(255,255,255,.12)}
+  .scene .label{position:absolute;left:20px;bottom:20px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.55}
+
+  footer{padding:80px 0 56px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+  /* motion */
+  .z-halo{animation:breathe 7s ease-in-out infinite}
+  @keyframes breathe{0%,100%{opacity:.72}50%{opacity:1}}
+  .reveal{opacity:0;transform:translateY(14px);animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards}
+  .d1{animation-delay:.08s}.d2{animation-delay:.2s}.d3{animation-delay:.34s}.d4{animation-delay:.48s}
+  @keyframes rise{to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.z-halo,.reveal{animation:none;opacity:1;transform:none}}
+
+  /* phone */
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top .meta{display:none}
+    .hero{padding:44px 0 10px}
+    .lede{font-size:15.5px}
+    .pair{grid-template-columns:1fr;gap:52px;margin-top:44px}
+    .art{padding:0 18px 0 0}
+    figcaption{flex-direction:column;gap:6px}
+    figcaption span{text-align:left}
+    section.block{padding:60px 0 0}
+    .head h2{font-size:36px}
+    .ladder{grid-template-columns:1fr}
+    .panel{padding:24px 20px 8px;border-radius:22px}
+    .row{gap:22px}
+    .rname{width:64px;font-size:12px}
+    .scene{height:330px;border-radius:20px}
+    .menubar{gap:12px;padding:0 12px;font-size:12px}
+    .menubar .opt{display:none}
+    .toast{top:42px;right:12px;max-width:calc(100% - 24px);font-size:12px}
+    .dock{gap:7px;padding:7px 9px 8px;border-radius:18px;bottom:12px}
+    .app{width:40px;height:40px}
+    .app.opt{display:none}
+    .sep{margin:5px 2px}
+    .tip{font-size:12px;bottom:calc(100% + 12px)}
+    .scene .label{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="top reveal">
+    <div class="brand"><span id="brand-icon"></span>Zanshin</div>
+    <div class="meta mono">App icon · Proposal · Dec 2026</div>
+  </div>
+
+  <section class="hero">
+    <div class="eyebrow reveal d1">Application icon</div>
+    <h1 class="reveal d1">Zanshin <span class="kanji">残心</span></h1>
+    <p class="lede reveal d2">A folded paper crane on an ink tile — <em>composed awareness after the release.</em> The crane has already flown; it stays poised and alert. One warm point of light is the work that keeps going after you leave.</p>
+
+    <div class="pair">
+      <figure class="reveal d3">
+        <div class="art" id="hero-main"></div>
+        <figcaption><b>Zanshin</b><span class="mono">512 px</span></figcaption>
+      </figure>
+      <figure class="reveal d4">
+        <div class="art" id="hero-shell"></div>
+        <figcaption><b>Zanshin Shell</b><span>Same mark, with a prompt badge that steps just past the tile. Opens a remote shell into the agent's workspace.</span><span class="mono">512 px</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="head">
+      <div>
+        <div class="eyebrow">Sizes</div>
+        <h2>128 · 48 · 24</h2>
+      </div>
+      <p>At 48 px and below the drawing switches to its small master: a heavier neck and tail, a larger head, the light removed — so head, neck, wings and tail still read at a glance.</p>
+    </div>
+    <div class="ladder">
+      <div class="panel light" id="ladder-light"><div class="ptitle"><span>On light</span><span>1×</span></div></div>
+      <div class="panel dark" id="ladder-dark"><div class="ptitle"><span>On dark</span><span>1×</span></div></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="head">
+      <div>
+        <div class="eyebrow">In context</div>
+        <h2>On the dock</h2>
+      </div>
+      <p>Among everyday apps, light and dark. The tile stays quiet; the pale crane is what the eye finds.</p>
+    </div>
+    <div class="scenes">
+      <div class="scene light" id="scene-light"></div>
+      <div class="scene dark" id="scene-dark"></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Zanshin — icon proposal</span>
+    <span class="mono">Ink #17191F · Paper #F4EFE6 · Ember #FFC489</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  let uid = 0;
+  const pts = a => a.map(p => p.join(',')).join(' ');
+
+  /* ---------- Crane geometry (crane space; light from upper left) ---------- */
+  const BIG = [
+    // far wing (behind)
+    { p:[[46,58],[37,14],[51,57.5]], c:['#bdb5a7','#9f978a'] },
+    { p:[[51,57.5],[37,14],[57,57]], c:['#958d80','#7f776b'] },
+    // tail
+    { p:[[64,64],[88,29],[61.5,68.5]], c:['#e6dfd2','#c6beb0'] },
+    { p:[[61.5,68.5],[88,29],[59,73]], c:['#aea698','#90887b'] },
+    // neck
+    { p:[[41,62.8],[20.5,27.5],[44,68]], c:['#f4efe6','#d9d1c3'] },
+    { p:[[44,68],[20.5,27.5],[47,73]], c:['#beb6a8','#a29a8c'] },
+    // body
+    { p:[[52,56],[38,64],[53,76]], c:['#ece5d9','#cfc7b9'] },
+    { p:[[52,56],[53,76],[67,63]], c:['#c4bcae','#a69e90'] },
+    // near wing
+    { p:[[45,60],[73,9],[55,60.5]], c:['#fbf8f2','#e2dbce'] },
+    { p:[[55,60.5],[73,9],[64,61]], c:['#d5cdbf','#b8b0a2'] },
+    // head (reverse fold)
+    { p:[[18.5,25.5],[9,35.5],[21,31]], c:['#fbf7f0','#e0d9cc'] },
+    { p:[[18.5,25.5],[21,31],[23.8,30.5]], c:['#cbc3b5','#b1a99b'] },
+  ];
+  // Small master: heavier neck and tail, larger head
+  const SMALL = BIG.map(f => ({ p:f.p, c:f.c }));
+  SMALL[2] = { p:[[65,63],[88,29],[61.5,69]], c:['#e6dfd2','#cfc7b9'] };
+  SMALL[3] = { p:[[61.5,69],[88,29],[58,74.5]], c:['#aea698','#968e81'] };
+  SMALL[4] = { p:[[40,62.2],[20.5,27.5],[44,68.5]], c:['#f4efe6','#e0d9cc'] };
+  SMALL[5] = { p:[[44,68.5],[20.5,27.5],[48,74.5]], c:['#beb6a8','#a29a8c'] };
+  SMALL[10] = { p:[[18,24.5],[7.5,37],[21.5,32]], c:['#fbf7f0','#e8e1d5'] };
+  SMALL[11] = { p:[[18,24.5],[21.5,32],[25,31]], c:['#c6beb0','#b1a99b'] };
+
+  const CRANE_TX = 'translate(50 50) scale(0.9) translate(-49 -42.5)';
+
+  function zIcon(size, opts){
+    opts = opts || {};
+    const badge = !!opts.badge;
+    const small = size <= 48;
+    const fine = size >= 128;
+    const id = 'z' + (uid++);
+    const F = small ? SMALL : BIG;
+
+    let defs = '';
+    let facets = '';
+    F.forEach((f, i) => {
+      defs += `<linearGradient id="${id}f${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${f.c[0]}"/><stop offset="1" stop-color="${f.c[1]}"/></linearGradient>`;
+      facets += `<polygon points="${pts(f.p)}" fill="url(#${id}f${i})" stroke="url(#${id}f${i})" stroke-width="0.18" stroke-linejoin="round"/>`;
+    });
+
+    defs += `
+      <linearGradient id="${id}tile" x1="0" y1="0" x2="0.4" y2="1">
+        <stop offset="0" stop-color="#252a33"/><stop offset="1" stop-color="#111318"/>
+      </linearGradient>
+      <radialGradient id="${id}glow" cx="0.2" cy="0.18" r="0.6">
+        <stop offset="0" stop-color="#ffb874" stop-opacity="${small ? 0.05 : 0.11}"/>
+        <stop offset="1" stop-color="#ffb874" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="${id}vig" cx="0.5" cy="0.42" r="0.78">
+        <stop offset="0.55" stop-color="#000" stop-opacity="0"/>
+        <stop offset="1" stop-color="#000" stop-opacity="0.38"/>
+      </radialGradient>
+      <radialGradient id="${id}halo">
+        <stop offset="0" stop-color="#ffc489" stop-opacity="0.55"/>
+        <stop offset="0.28" stop-color="#ffc489" stop-opacity="0.16"/>
+        <stop offset="1" stop-color="#ffc489" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="${id}rim" gradientUnits="userSpaceOnUse" x1="73" y1="9" x2="45" y2="60">
+        <stop offset="0" stop-color="#ffd7a6" stop-opacity="0.9"/>
+        <stop offset="0.6" stop-color="#ffd7a6" stop-opacity="0"/>
+      </linearGradient>
+      <filter id="${id}lift" x="-20%" y="-20%" width="140%" height="150%">
+        <feDropShadow dx="0.3" dy="${small ? 0.8 : 1.3}" stdDeviation="${small ? 0.6 : 1.1}" flood-color="#000" flood-opacity="0.6"/>
+      </filter>
+      <filter id="${id}blur" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="1.7"/></filter>
+    `;
+    if (fine){
+      defs += `
+      <filter id="${id}paper" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="7" result="n"/>
+        <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.25  0 0 0 0 0.22  0 0 0 0 0.18  0 0 0 -1.1 0.62" result="na"/>
+        <feComposite in="na" in2="SourceAlpha" operator="in" result="g"/>
+        <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="g"/></feMerge>
+      </filter>`;
+    }
+    if (badge){
+      defs += `
+      <mask id="${id}cut" maskUnits="userSpaceOnUse" x="-10" y="-10" width="130" height="130">
+        <rect x="-10" y="-10" width="130" height="130" fill="#fff"/>
+        <rect x="60.5" y="60.5" width="48" height="48" rx="15" fill="#000"/>
+      </mask>
+      <linearGradient id="${id}badge" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f7f3eb"/><stop offset="1" stop-color="#dcd5c8"/>
+      </linearGradient>
+      <filter id="${id}bsh" x="-30%" y="-30%" width="160%" height="170%">
+        <feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-color="#000" flood-opacity="0.3"/>
+      </filter>`;
+    }
+
+    const rim = fine ? `
+      <line x1="45" y1="60" x2="73" y2="9" stroke="url(#${id}rim)" stroke-width="0.5" stroke-linecap="round"/>
+      <line x1="18.5" y1="25.5" x2="11.5" y2="33" stroke="#ffd7a6" stroke-opacity="0.45" stroke-width="0.4" stroke-linecap="round"/>` : '';
+
+    const ember = small ? '' : `
+      <circle cx="20" cy="18" r="9" fill="url(#${id}halo)" class="z-halo"/>
+      <circle cx="20" cy="18" r="1.15" fill="#ffd8a8"/>`;
+
+    const ground = small
+      ? `<ellipse cx="51" cy="86" rx="19" ry="1.6" fill="#000" opacity="0.35"/>`
+      : `<ellipse cx="51" cy="86.5" rx="21" ry="2" fill="#000" opacity="0.6" filter="url(#${id}blur)"/>`;
+
+    const tile = `
+      <rect width="100" height="100" rx="22.5" fill="url(#${id}tile)"/>
+      <rect width="100" height="100" rx="22.5" fill="url(#${id}glow)"/>
+      <rect width="100" height="100" rx="22.5" fill="url(#${id}vig)"/>
+      <rect x="0.4" y="0.4" width="99.2" height="99.2" rx="22.1" fill="none" stroke="#fff" stroke-opacity="0.08" stroke-width="0.6"/>
+      ${ground}
+      <g filter="url(#${id}lift)">
+        <g transform="${CRANE_TX}"${fine ? ` filter="url(#${id}paper)"` : ''}>
+          ${facets}${rim}
+        </g>
+      </g>
+      ${ember}`;
+
+    const sw = small ? 4.8 : 3.4;
+    const badgeSvg = badge ? `
+      <g filter="url(#${id}bsh)">
+        <rect x="64.5" y="64.5" width="40" height="40" rx="11" fill="url(#${id}badge)"/>
+        <rect x="64.9" y="64.9" width="39.2" height="39.2" rx="10.6" fill="none" stroke="#fff" stroke-opacity="0.7" stroke-width="0.5"/>
+      </g>
+      <path d="M75.5 78 L82 84.5 L75.5 91" fill="none" stroke="#16191f" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M86 91 H94" fill="none" stroke="#16191f" stroke-width="${sw}" stroke-linecap="round"/>` : '';
+
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="${size}" height="${size}" overflow="visible" role="img" aria-label="${badge ? 'Zanshin Shell' : 'Zanshin'} icon">
+      <defs>${defs}</defs>
+      ${badge ? `<g mask="url(#${id}cut)">${tile}</g>${badgeSvg}` : tile}
+    </svg>`;
+  }
+
+  /* ---------- Everyday apps for the dock ---------- */
+  function appIcon(kind){
+    const id = 'a' + (uid++);
+    const T = (a, b) => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="100" height="100" rx="22.5" fill="url(#${id})"/>`;
+    let inner = '';
+    switch(kind){
+      case 'files':
+        inner = T('#6b9be0','#3e6db7') +
+          `<path d="M20 32a5 5 0 0 1 5-5h17l6 6h27a5 5 0 0 1 5 5v32a5 5 0 0 1-5 5H25a5 5 0 0 1-5-5z" fill="#cfe0f6"/>
+           <path d="M20 43h60v27a5 5 0 0 1-5 5H25a5 5 0 0 1-5-5z" fill="#eef4fc"/>`;
+        break;
+      case 'mail':
+        inner = T('#5fb0ee','#2c7bd0') +
+          `<rect x="20" y="31" width="60" height="40" rx="5" fill="#fff"/>
+           <path d="M22 34 L50 55 L78 34" fill="none" stroke="#3a86d6" stroke-width="3.4" stroke-linejoin="round"/>`;
+        break;
+      case 'calendar':
+        inner = T('#ffffff','#efedea') +
+          `<text x="50" y="32" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#e0483d" letter-spacing="1">TUE</text>
+           <text x="50" y="76" text-anchor="middle" font-family="Inter, sans-serif" font-size="44" font-weight="400" fill="#1d1f23">15</text>`;
+        break;
+      case 'notes':
+        inner = T('#fbf7ea','#efe9d6') +
+          `<path d="M0 22.5A22.5 22.5 0 0 1 22.5 0h55A22.5 22.5 0 0 1 100 22.5V30H0z" fill="#f5cf4a"/>
+           <g stroke="#d9d3c2" stroke-width="2"><path d="M18 46H82M18 60H82M18 74H82"/></g>`;
+        break;
+      case 'music':
+        inner = T('#fb6b7e','#e0334f') +
+          `<path d="M42 30 L72 24 V62" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+           <path d="M42 30 V68" stroke="#fff" stroke-width="5"/>
+           <ellipse cx="35" cy="69" rx="8" ry="6.5" fill="#fff"/><ellipse cx="65" cy="63" rx="8" ry="6.5" fill="#fff"/>`;
+        break;
+      case 'settings':
+        inner = T('#a7adb5','#6e747d') +
+          `<circle cx="50" cy="50" r="25" fill="none" stroke="#e8eaed" stroke-width="9" stroke-dasharray="6.2 3.6"/>
+           <circle cx="50" cy="50" r="19" fill="#e8eaed"/><circle cx="50" cy="50" r="8" fill="#8a9099"/>`;
+        break;
+    }
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="58" height="58">${inner}</svg>`;
+  }
+
+  /* ---------- Hero ---------- */
+  document.getElementById('brand-icon').innerHTML = zIcon(28);
+  document.getElementById('hero-main').innerHTML = zIcon(512);
+  document.getElementById('hero-shell').innerHTML = zIcon(512, { badge:true });
+
+  /* ---------- Ladder ---------- */
+  function ladder(el){
+    [['Zanshin','App', false], ['Zanshin Shell','Launcher', true]].forEach(([name, role, badge]) => {
+      const row = document.createElement('div');
+      row.className = 'row';
+      row.innerHTML = `<div class="rname">${name}<small>${role}</small></div>` +
+        [128, 48, 24].map(s => `<div class="cell">${zIcon(s, { badge })}<span class="mono">${s}</span></div>`).join('');
+      el.appendChild(row);
+    });
+  }
+  ladder(document.getElementById('ladder-light'));
+  ladder(document.getElementById('ladder-dark'));
+
+  /* ---------- Dock scenes ---------- */
+  function ridges(dark){
+    const a = dark ? 'rgba(160,170,210,.06)' : 'rgba(120,128,138,.16)';
+    const b = dark ? 'rgba(160,170,210,.09)' : 'rgba(108,112,118,.22)';
+    const c = dark ? 'rgba(8,9,14,.55)' : 'rgba(150,140,124,.22)';
+    return `<svg class="ridges" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 150 C120 120 210 90 330 110 S560 60 690 96 S930 70 1050 100 S1160 110 1200 104 V300 H0Z" fill="${a}"/>
+      <path d="M0 200 C150 170 260 150 400 172 S640 132 780 160 S1010 140 1200 168 V300 H0Z" fill="${b}"/>
+      <path d="M0 250 C200 232 360 224 520 240 S860 226 1000 238 S1140 246 1200 240 V300 H0Z" fill="${c}"/>
+    </svg>`;
+  }
+
+  function scene(el, dark){
+    const apps = ['files','mail','calendar','notes','music','settings'];
+    const optional = new Set(['music','settings']);
+    const dock = apps.map(k => `<div class="app${optional.has(k) ? ' opt' : ''}">${appIcon(k)}${k==='files'||k==='mail' ? '<i class="dot"></i>' : ''}</div>`).join('');
+    const zMain = zIcon(58);
+    const zShell = zIcon(58, { badge:true });
+    el.innerHTML = `
+      ${ridges(dark)}
+      <div class="menubar"><b>${dark ? 'Zanshin Shell' : 'Zanshin'}</b><span>File</span><span>Edit</span><span class="opt">View</span><span class="opt">Window</span><span class="opt">Help</span><span class="sp"></span><span>Tue 15 Dec&nbsp; ${dark ? '23:12' : '09:41'}</span></div>
+      <div class="toast">${zIcon(34)}<div><div class="t">Zanshin <span class="when">${dark ? '2h ago' : 'now'}</span></div><p>${dark
+        ? 'Still on it — nightly backfill 61% done. Nothing needs you.'
+        : 'While you were away: migrated 14 services, all checks green.'}</p></div></div>
+      <div class="dock">
+        ${dock}
+        <span class="sep"></span>
+        <div class="app">${zMain}<i class="dot"></i>${dark ? '' : '<span class="tip">Zanshin</span>'}</div>
+        <div class="app">${zShell}${dark ? '<i class="dot"></i><span class="tip">Zanshin Shell</span>' : ''}</div>
+      </div>
+      <div class="label">${dark ? 'Dark dock' : 'Light dock'}</div>`;
+  }
+  scene(document.getElementById('scene-light'), false);
+  scene(document.getElementById('scene-dark'), true);
+})();
+</script>
+</body>
+</html>
