@@ -16,7 +16,7 @@ import { type GeneratorCallback, type Tree, getProjects, readNxJson, readProject
 import type { StackAdapter } from './stack-adapter';
 import { projectDefinitionFile, updateProjectConfigurationInPlace } from '../generators/_utils/project-files';
 import { workspaceLinking } from '../generators/_utils/linking';
-import { statingTestTarget } from '../generators/_utils/test-targets';
+import { statingTestTarget } from '../generators/_utils/stating-test-target';
 import { withPlatform, csvTags } from '../platform/platform';
 
 const noop: GeneratorCallback = () => {};

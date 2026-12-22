@@ -106,9 +106,9 @@ export default async function appGenerator(tree: Tree, options: AppGeneratorSche
   if (!options.skipFormat) await formatFiles(tree);
 
   // Every delegate's post-commit callback (each may trigger a package-manager install).
-  return () => {
-    callback();
-    for (const run of attached) run();
+  return async () => {
+    await callback();
+    for (const run of attached) await run();
   };
 }
 
