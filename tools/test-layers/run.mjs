@@ -2309,7 +2309,7 @@ checkAsync('firebase core on an old-shaped eslint.config.mjs (no trailing comma)
   ok(!/^\s*,\s*$/m.test(out) && !/},\]/.test(out), `malformed splice:\n${out}`);
   ok(/\n {4}},\n {4}\/\/ THE PLATFORM FIREWALL/.test(out), `not at the neighbours' indentation:\n${out}`);
   ok(/\n {4}}\n\];\n$/.test(out), `closing bracket not on its own line:\n${out}`);
-  ok(/';\n\n\/\/ THE PLATFORM FIREWALL[\s\S]*\n\];\n\n[\s\S]*\nconst moduleBoundaries = [^\n]*\n\nexport default \[\n {4}\/\/ THE PLATFORM FIREWALL/.test(out), `the declarations, set apart above the export; the coverage block first:\n${out}`);
+  ok(/';\n\n\/\/ THE PLATFORM FIREWALL[\s\S]*\n\];\n\n[\s\S]*\nconst moduleBoundaries = [^\n]*\n\n[\s\S]*\nconst neverShipsBoundaries = [\s\S]*?\];\n\nexport default \[\n {4}\/\/ THE PLATFORM FIREWALL/.test(out), `the declarations, set apart above the export; the coverage block first:\n${out}`);
   // ONE rule instance: the project's options hoisted (dedented to the top level, its stock catch-all gone, in its own
   // style), its entry replaced in place.
   ok(/\nconst moduleBoundaryOptions = \{\n {4}depConstraints: \[\]\n\};\n/.test(out), `the project's options, hoisted:\n${out}`);

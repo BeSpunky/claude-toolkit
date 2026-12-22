@@ -42,6 +42,7 @@ import { type Platform, join, platformOf, reachable } from './platform';
 import { type PlatformExternals, isNodeBuiltin, matchesExternal } from './externals';
 import { importSpecifiers, isSourceFile } from './imports';
 import { scopeOf } from './scopes';
+import { FIREWALL_CONFIG, readNeverShips } from './firewall';
 
 export interface Classification {
   project: string;
@@ -97,6 +98,7 @@ export interface ClassifyOptions {
 
 export function classifyWorkspace(tree: Tree, externals: PlatformExternals, options: ClassifyOptions = {}): Map<string, Classification> {
   const projects = getProjects(tree);
+  const neverShips = readNeverShips(tree.read(FIREWALL_CONFIG, 'utf8') ?? '', FIREWALL_CONFIG)?.files ?? [];
   const roots = [...projects.values()].map((project) => normalizeRoot(project.root));
   const owners = importOwners(tree, projects);
   const result = new Map<string, Classification>();
@@ -116,7 +118,7 @@ export function classifyWorkspace(tree: Tree, externals: PlatformExternals, opti
     let shipping = false;
     const files = declared && options.read === 'untagged' ? [] : sourceFiles(tree, normalizeRoot(project.root), roots);
     for (const file of files) {
-      const scope = scopeOf(file);
+      const scope = scopeOf(file, neverShips);
       if (scope === 'never-ships') continue;
       shipping = true;
       const specifiers = importSpecifiers(tree.read(file, 'utf8') ?? '', file);

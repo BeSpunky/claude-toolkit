@@ -6,7 +6,7 @@ import { type Platform, setProjectPlatform, platformTag } from './platform';
 import { type Classification, classifyWorkspace, violations } from './classify';
 import { type PlatformExternals, tableExternals, withDeclared } from './externals';
 import { workspaceStacks } from '../adapters/workspace';
-import { addFirewallBans, firewallSnippet, hasPlatformFirewall, insertPlatformFirewall, readDeclaredBans, recordStacks, recordedStacks } from './firewall';
+import { FIREWALL_CONFIG, addFirewallBans, firewallSnippet, hasPlatformFirewall, insertPlatformFirewall, readDeclaredBans, recordStacks, recordedStacks } from './firewall';
 import { PLATFORM_SYNC, registerPlatformSync } from './sync';
 import { ESLINT_CONFIGS } from '../generators/_utils/lint-inference';
 import { nxInvocation } from '../generators/_utils/nx-host';
@@ -19,6 +19,9 @@ export {
   addFirewallBans,
   upgradePlatformFirewall,
   readDeclaredBans,
+  readNeverShips,
+  adoptNeverShips,
+  type NeverShipsShapes,
   hasPlatformFirewall,
   firewallSnippet,
   bannedFor,
@@ -29,8 +32,7 @@ export {
 export { scopeOf, type FileScope } from './scopes';
 export { registerPlatformSync, PLATFORM_SYNC } from './sync';
 
-/** The root flat ESLint config the firewall lives in. */
-export const FIREWALL_CONFIG = 'eslint.config.mjs';
+export { FIREWALL_CONFIG };
 
 /**
  * The platform-bound packages as THIS workspace declares them: the table (./externals), plus whatever the project's
