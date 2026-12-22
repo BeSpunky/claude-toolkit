@@ -55,7 +55,7 @@ sweep found the same bare `kill -0` in `shared-browser` and `worktree-domains` (
 
 | | before | after |
 |---|---|---|
-| 30 launchers side by side for 50 s | 6 hangs in 436 stops | 0 in 508 |
+| 30 launchers side by side for 50 s | 6 hangs in 436 stops | 0 in 512, on the final code |
 | the handler made to take 1 s | hangs to the limit, every time | stops in 3 s |
 | PID namespace whose PID 1 reaps nothing | waits to the limit, every time | stops in 3 s |
 
@@ -71,3 +71,9 @@ No timeout was raised and nothing is retried.
 
 Nothing to migrate: `tools/emulators.sh`, `tools/dev`, `shared-browser` and `worktree-domains` are owned templates, rewritten by every upgrade. Nothing is versioned
 or released here; that is Shy's call.
+
+## Final verification (on the reviewed code)
+
+All 30 scaffold files, the layer, generator and migration tests pass; the stress run above. The real Supabase tripwire on a
+laptop: 155 passed, 5 failed, all from that machine (no `psql`; and the case about a tree under `/tmp` ran under `~/.cache`,
+because `/tmp` was at its quota). The real Postgres tripwire refuses to run there (no closure for that Ubuntu). CI covers both.
