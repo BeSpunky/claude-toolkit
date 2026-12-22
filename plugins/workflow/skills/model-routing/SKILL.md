@@ -10,7 +10,7 @@ Every agent launch names **both** a model and an effort, taken from this file. S
 
 **How to apply it:** find the task's kind in *Part 1*, read its tier and effort, then map the tier to today's model in *Part 2*. Pass them as the Agent tool's `model` and `effort` (or a Workflow `agent()`'s options). A `fork` runs on your own model by design and needs neither. A launch missing either is refused by the plugin's hook, with a pointer back here.
 
-Evidence citations are relative to `docs/features/2026-12-09-model-routing/` in the claude-toolkit repository, or, where marked *5.6*, to `docs/features/2026-12-22-model-routing-5-6/`; *sonnet-reviews* means `docs/features/2026-12-22-sonnet-reviews/`. The first round measured Opus 5.5 and Sonnet 5.5; the *5.6* round re-measured both tiers on their successors. Approved by the user on 2026-12-21, and the 5.6 update on 2026-12-22.
+Evidence citations are relative to `docs/features/2026-12-09-model-routing/` in the claude-toolkit repository, or, where marked *5.6*, to `docs/features/2026-12-22-model-routing-5-6/`; *sonnet-reviews* means `docs/features/2026-12-22-sonnet-reviews/`. The first round measured Opus 5.5 and Sonnet 5.5; the *5.6* round re-measured both tiers on their successors. Approved by the user on 2026-12-21, and the 5.6 update and the harder-review result on 2026-12-22.
 
 ## Part 1 — The logic (model-agnostic)
 
