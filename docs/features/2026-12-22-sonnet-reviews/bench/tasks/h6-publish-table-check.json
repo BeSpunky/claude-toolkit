@@ -1,0 +1,1 @@
+{"id":"h6-publish-table-check","kind":"K1","snapshot_sha":"5ac02ef6cc90d59d936ac9646136894532c01356","needs":[{"file":"change.diff","produce":"git diff 5ac02ef6^ 5ac02ef6  (parent a48aa2ba85f06a10bf948fac9ee4a5a4d3475603); place at workspace root of the git-archive export"}],"score_type":"rubric","fix_sha":"c1634527dbc4f4657cf26a33c232af3a2aac5654"}

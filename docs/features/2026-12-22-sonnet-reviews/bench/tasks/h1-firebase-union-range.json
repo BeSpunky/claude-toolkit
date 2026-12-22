@@ -1,0 +1,1 @@
+{"id":"h1-firebase-union-range","kind":"K1","snapshot_sha":"6cccd13529b97ba41ab3c73abe696d751d231a66","needs":[{"file":"change.diff","produce":"git diff 6cccd135^ 6cccd135  (parent c853526c413b4a37df2ab120afbd7f4cc26238a8); place at workspace root of the git-archive export"}],"score_type":"rubric","fix_sha":"9fccaddd9c6e7814002f586548876f8f29d14dd9"}

@@ -1,0 +1,1 @@
+{"id":"h2-lint-rung-order","kind":"K1","snapshot_sha":"877501db9581ebfcc070c7f5a2227de95e55e067","needs":[{"file":"change.diff","produce":"git diff 877501db^ 877501db  (parent 48f347055aeee73f8a57e86195994b0788c5cb44); place at workspace root of the git-archive export"}],"score_type":"rubric","fix_sha":"b7015de1fa32e50d857d09ff772a9c047aceea65"}

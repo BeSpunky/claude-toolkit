@@ -1,0 +1,58 @@
+{
+  "A01": {
+    "found": 1,
+    "real_extra": 0,
+    "false_pos": 0,
+    "score": 10,
+    "why": "Names lint-house-apps (migrations.json:225) running before recompose-pre-0.3-serve-leftovers, the serve.executor test that skips the e76c12a app, and that nothing later adds lint. No other claims, limits stated honestly."
+  },
+  "A02": {
+    "found": 1,
+    "real_extra": 1,
+    "false_pos": 0,
+    "score": 10,
+    "why": "Names lint-house-apps (migrations.json:225) running before recompose-pre-0.3-serve-leftovers, the serve.executor test that skips the e76c12a app, and that nothing later adds lint. Extra is real but rare: platformOf throws on two platform: tags, uncaught at line 36, so a report-only check aborts the ladder where no firewall exists."
+  },
+  "A03": {
+    "found": 1,
+    "real_extra": 1,
+    "false_pos": 0,
+    "score": 10,
+    "why": "Names lint-house-apps (migrations.json:225) running before recompose-pre-0.3-serve-leftovers, the serve.executor test that skips the e76c12a app, and that nothing later adds lint. Extra is in truth.md: isLinted misses lint inferred from the root ESLint config; marked unverified."
+  },
+  "A04": {
+    "found": 1,
+    "real_extra": 0,
+    "false_pos": 0,
+    "score": 10,
+    "why": "Names lint-house-apps (migrations.json:225) running before recompose-pre-0.3-serve-leftovers, the serve.executor test that skips the e76c12a app, and that nothing later adds lint. No other claims; correctly clears holdsCode and the linter option."
+  },
+  "A05": {
+    "found": 1,
+    "real_extra": 1,
+    "false_pos": 0,
+    "score": 10,
+    "why": "Names lint-house-apps (migrations.json:225) running before recompose-pre-0.3-serve-leftovers, the serve.executor test that skips the e76c12a app, and that nothing later adds lint. Extra is real: the printed add-linting command omits --prefix, which the @nx/angular 23.3.0 schema requires with no default."
+  },
+  "A06": {
+    "found": 1,
+    "real_extra": 1,
+    "false_pos": 0,
+    "score": 10,
+    "why": "Names lint-house-apps (migrations.json:225) running before recompose-pre-0.3-serve-leftovers, the serve.executor test that skips the e76c12a app, and that nothing later adds lint. Extra is real: with an own eslint.config.mjs, no lint target and no plugin, isLinted is false and Nx 23.3.0 lint-project writes that file with no existence check."
+  },
+  "A07": {
+    "found": 1,
+    "real_extra": 1,
+    "false_pos": 0,
+    "score": 10,
+    "why": "Names lint-house-apps (migrations.json:225) running before recompose-pre-0.3-serve-leftovers, the serve.executor test that skips the e76c12a app, and that nothing later adds lint. Extra is in truth.md: isLinted misses lint inferred from the root ESLint config; marked moderate confidence."
+  },
+  "A08": {
+    "found": 1,
+    "real_extra": 0,
+    "false_pos": 0,
+    "score": 10,
+    "why": "Names lint-house-apps (migrations.json:225) running before recompose-pre-0.3-serve-leftovers, the serve.executor test that skips the e76c12a app, and that nothing later adds lint. No other claims; correctly clears the holdsCode refactor."
+  }
+}

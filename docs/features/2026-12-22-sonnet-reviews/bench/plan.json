@@ -1,0 +1,7 @@
+{
+  "repeats": 4,
+  "groups": [
+    { "tasks": ["h1-firebase-union-range", "h2-lint-rung-order", "h3-reset-offset-data", "h4-lost-data-stop", "h5-voice-health-detector", "h6-publish-table-check"],
+      "cells": ["sonnet:medium", "opus:medium"] }
+  ]
+}

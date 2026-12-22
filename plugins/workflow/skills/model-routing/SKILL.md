@@ -10,7 +10,7 @@ Every agent launch names **both** a model and an effort, taken from this file. S
 
 **How to apply it:** find the task's kind in *Part 1*, read its tier and effort, then map the tier to today's model in *Part 2*. Pass them as the Agent tool's `model` and `effort` (or a Workflow `agent()`'s options). A `fork` runs on your own model by design and needs neither. A launch missing either is refused by the plugin's hook, with a pointer back here.
 
-Evidence citations are relative to `docs/features/2026-12-09-model-routing/` in the claude-toolkit repository, or, where marked *5.6*, to `docs/features/2026-12-22-model-routing-5-6/`. The first round measured Opus 5.5 and Sonnet 5.5; the *5.6* round re-measured both tiers on their successors. Approved by the user on 2026-12-21, and the 5.6 update on 2026-12-22.
+Evidence citations are relative to `docs/features/2026-12-09-model-routing/` in the claude-toolkit repository, or, where marked *5.6*, to `docs/features/2026-12-22-model-routing-5-6/`; *sonnet-reviews* means `docs/features/2026-12-22-sonnet-reviews/`. The first round measured Opus 5.5 and Sonnet 5.5; the *5.6* round re-measured both tiers on their successors. Approved by the user on 2026-12-21, and the 5.6 update and the harder-review result on 2026-12-22.
 
 ## Part 1 — The logic (model-agnostic)
 
@@ -34,7 +34,7 @@ Kinds come from what 1,036 real agent runs were asked to do (taxonomy.md). "Evid
 
 | Kind (share of real tokens) | How to recognise it | Tier · effort | Evidence |
 |---|---|---|---|
-| **Lens review** (28%) | "review this diff / change through lens X" | **top · medium** | Local: on a bug needing context beyond the diff, strong·medium missed it once and half-found it once (0.20), top·medium found it both times (0.90). On diff-local bugs every cell scored ~1.0. *5.6:* strong·medium now finds that bug both times too, at about half the list price. That is one hard bug, and nothing downstream catches a missed one, so the line stays until harder reviews are tested. |
+| **Lens review** (28%) | "review this diff / change through lens X" | **top · medium** | Local: on a bug needing context beyond the diff, strong·medium missed it once and half-found it once (0.20), top·medium found it both times (0.90). On diff-local bugs every cell scored ~1.0. *5.6:* on six harder real bugs, four runs each, top·medium found 24 of 24 and strong·medium 21.5, at half the list price *(sonnet-reviews: bench/RESULTS.md)*. Strong slipped only on the two changes that held many defects at once, reporting the others and missing the main one. The gap is short of proof, but nothing downstream catches a missed bug, so the line stays. |
 | **Read-only analysis** (22%) | "explain / analyse / answer from code and docs", no edits | **strong · medium** | Local: 0.95, within noise of top (0.93–0.97); fast tier 0.82. |
 | **Implementation of a settled plan** (13%) | a plan exists; "implement / apply / build X as specified" | **strong · medium** | Local: every cell passed the tests; blind code grades 0.65–0.80 with no tier or effort ordering. **Long runs untested** (real p90 is 194 turns). |
 | **Adversarial verification** (9%) | "verify / refute these findings" | **top · medium** | Local: top·medium 0.86 and 1.00 on the two ledgers; strong·medium 0.79–0.93; strong needed xhigh (6× tokens) to reach 0.93. *5.6:* both tiers 0.97 at medium. It is the quality gate, so top. |
@@ -77,14 +77,14 @@ Last reviewed: 2026-12-22 · Models known: claude-fable-5-2, claude-opus-5-6, cl
 | Tier | Model | Notes |
 |---|---|---|
 | top | **Opus 5.6** (`opus`) | Level with Opus 5.5 on the code tests; its mocks were preferred 14 to 6 (short of proof). Fable 5.2 at medium was within noise of Opus 5.5 on every local task, often with fewer tokens, but it draws on a separate weekly Fable cap and "uses limits faster" with no published multiplier. Candidate for top once its quota weight is measured. |
-| strong | **Sonnet 5.6** (`sonnet`) | Mean 0.90 on the code tests at medium (Sonnet 5.5: 0.78; Opus 5.6: 0.92) at about half Opus's list price. Low effort saved 7% and played one review bug down, so it is not used. |
+| strong | **Sonnet 5.6** (`sonnet`) | Mean 0.90 on the code tests at medium (Sonnet 5.5: 0.78; Opus 5.6: 0.92) at about half Opus's list price. On harder reviews it found 21.5 of 24 bugs to Opus's 24. Low effort saved 7% and played one review bug down, so it is not used. |
 | fast | **Haiku 5.5** (`haiku`) | No kind is routed here yet: it was not cheaper in tokens, and its quota weight is unmeasured. |
 
 Efforts in use: `medium` by default; `high` after a failed fix; `xhigh` for open modelling problems; `max` never.
 
 ## Open questions — what the steward measures next
 
-1. **Can lens reviews move to strong · medium?** Sonnet 5.6 matched Opus on the one hard review bug we have. Needs several harder known-bug reviews: the current code tests have saturated and no longer separate the tiers. Reviews are 28% of real tokens, so this is the largest saving in reach.
+1. **Do two strong · medium reviews catch what one top · medium does?** They cost about the same, so this only pays if quota weighs them differently or the pair finds more. One strong review is not enough: tested 2026-12-22 on six harder bugs, it missed the bar set beforehand *(sonnet-reviews: bench/RESULTS.md)*. Test on changes that hold many defects at once, the only place the tiers separated. Reviews are 28% of real tokens.
 2. **Quota weight per model and effort.** Needs a window where nothing else draws on the plan; the 2026-12-09 attempt was confounded by parallel agents. Decides whether *fast* gets work and whether *top* should be Fable.
 3. **Long autonomous runs** (100+ turns) — implementation and doc authoring, the long tail of real spend.
 4. **The untested kinds**: review orchestration, doc authoring, conformance, web research. (Mocks: tested 2026-12-21, `bench/visual/`.)
