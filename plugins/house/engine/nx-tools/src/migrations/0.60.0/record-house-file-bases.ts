@@ -1,4 +1,4 @@
-// 0.60.0 — the house-files record is born, so a shared file WITHOUT its house region is merged again.
+// 0.60.0 — the house-file bases are born, so a shared file WITHOUT its house region is merged again.
 //
 // WHY. Since 0.56.0 a shared file (the design system's barrel and STRUCTURE.md, an Angular app's worktree-tab-label.ts)
 // with no house region was wholly the project's: no house change ever reached it again. From 0.60.0 such a file merges

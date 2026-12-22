@@ -412,12 +412,13 @@ says what the run did and what a human must do or decide. Three kinds land there
 - **The house-target merge's findings** (`.bespunky/house-targets.json`), each naming a project target: a value of
   the project's replaced because the house changed the same key, a value with no record to tell an edit from an
   older house value, a deploy-contract value re-asserted, or a target of the project's own kept over the house's.
-- **The shared-file merge's findings** (`[house-files]`, `.bespunky/house-files.json`), each naming a file that has
+- **The shared-file merge's findings** (`[house-files]`, `.bespunky/house-files/`), each naming a file that has
   lost its house region: **merged** means the house's changes were written into it — point the user at that file in
-  the upgrade's diff to review; **NOT updated** is a conflict, quoting both sides of each place — offer to apply the
-  house's side where the user wants it, and say the other two roads the line names (take the house's whole by
-  deleting the file and re-running, or keep theirs for good by deleting its entry in the record); **damaged** is a
-  marker without its pair — offer to restore it.
+  the upgrade's diff to review; **NOT updated** is a conflict, quoting both sides of each place — offer to apply what
+  its `git diff --no-index <base> <base>.pending` shows where the user wants it, and say the other two roads the line
+  names (take the house's whole by deleting the file and re-running, or keep theirs for good by deleting its base
+  file); **damaged** is a marker without its pair — offer to restore it. A conflict is said once per new house
+  version; `HOUSE.md` → *Behind the house* lists the ones still open.
 
 None of them failed the run, and none is yours to "fix" on the user's behalf: whether an edit is re-applied, or a
 target of their own renamed so the house's applies, is their call.

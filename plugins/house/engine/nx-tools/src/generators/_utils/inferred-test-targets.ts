@@ -75,10 +75,15 @@ export async function inferredTests(
     const [pattern, createNodes] = loadPlugin(tree, name, who);
     const files = find(pattern).filter((file) => pluginEntryMatches(file, include, exclude)).sort();
     let results: Awaited<ReturnType<CreateNodes[1]>>;
+    // From the workspace root, as Nx runs a plugin: @nx/vitest resolves the specs it splits against the working directory.
+    const cwd = process.cwd();
     try {
+      if (files.length) process.chdir(tree.root);
       results = await createNodes(files, { ...options }, context);
     } catch (error) {
       throw new Error(`${who} ${name} could not read ${files.join(', ') || 'its files'}: ${(error as Error).message}. Nothing was changed.`);
+    } finally {
+      process.chdir(cwd);
     }
     for (const [, result] of results) {
       for (const [root, { targets = {} }] of Object.entries(result.projects ?? {})) {
