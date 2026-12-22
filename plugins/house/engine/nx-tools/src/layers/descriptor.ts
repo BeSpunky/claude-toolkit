@@ -456,7 +456,10 @@ export interface DevcontainerPortProcess extends Explained {
  *   plugins   — the Claude Code plugin pre-install
  *   provision — layer tooling that needs the above (browsers, agent skills, banners)
  *   verdict   — after everything else, the project's own setup included: the one place a piece may FAIL the create
- *               step (everywhere else a failure warns), because nothing is left to be cut off by it
+ *               step (everywhere else a failure warns), because nothing is left to be cut off by it. Where the house
+ *               script is chained from an adopted devcontainer (the bespunky-house-setup feature), the feature turns
+ *               that failure into its WARNING: a feature runs BEFORE the project's own postCreateCommand, which a
+ *               failure there would cut off
  */
 export type PostCreatePhase = 'prepare' | 'install' | 'plugins' | 'provision' | 'verdict';
 

@@ -325,8 +325,8 @@ check('bare repo, add-layer agent: the floor\'s gitignore, the agent trio, then 
   const want = [
     'gitignore --layers=nx,agent,node',
     'platform-firewall',
-    'devcontainer --name=shop --layers=nx,agent,node',
     'claude-settings --layers=nx,agent,node',
+    'devcontainer --name=shop --layers=nx,agent,node',
     'window-identity --name=shop',
     'house-doc --nxToolsVersion=9.9.9 --pluginVersion=1.0.0 --packageManager=yarn --layers=nx,agent,node',
   ];
@@ -376,7 +376,7 @@ check('voice is carried forward from the devcontainer marker', (ok) => {
 check('full house sync: per-app steps first, then workspace steps in registry order, stamp last', (ok) => {
   const got = render(plan(ctxFor(FIXTURES['angular web app with firebase and a design system'](), { ensured: ['nx', 'firebase'], staging: true }), STAMP));
   const order = got.map((l) => l.split(' ')[0]);
-  const want = ['serve', 'serve-options', 'worktree-tab-label', 'design-system-styles', 'firebase-client', 'gitignore', 'platform-firewall', 'devcontainer', 'claude-settings', 'window-identity', 'playwright', 'port-claim', 'shared-browser', 'worktree-domains', 'dev', 'angular-ai', 'design-system', 'firebase-emulators', 'house-doc'];
+  const want = ['serve', 'serve-options', 'worktree-tab-label', 'design-system-styles', 'firebase-client', 'gitignore', 'platform-firewall', 'claude-settings', 'devcontainer', 'window-identity', 'playwright', 'port-claim', 'shared-browser', 'worktree-domains', 'dev', 'angular-ai', 'design-system', 'firebase-emulators', 'house-doc'];
   ok(JSON.stringify(order) === JSON.stringify(want), `order ${order.join(',')}`);
   ok(got.includes('serve --project=shop'), 'serve takes only the project');
   ok(got.includes('worktree-tab-label --project=shop --workspaceName=shop'), 'the tab label gets no --wireProviders on a detect-only angular');
@@ -1150,12 +1150,16 @@ const startsIn = (text) => {
   const computed = new Set();
   for (const { name, args } of commands) {
     if (functions.has(name)) continue;
-    if (['sh', 'bash', '.', 'source'].includes(name)) {
+    // `bash -s …` / `bash -c …` take their script from stdin or a string: the next word is an argument, not a path.
+    if (['sh', 'bash', '.', 'source'].includes(name) && !args.some((arg) => arg === '-s' || arg === '-c')) {
       const target = args.find((arg) => !arg.startsWith('-'));
       if (target) scripts.add(scriptPath(target));
     }
     if (SHELL_BUILTINS.has(name)) continue;
-    if (name.startsWith('$') && name.includes('/')) scripts.add(scriptPath(name));
+    // A program started by its path in the home directory, as house.runs.json spells it.
+    const home = name.replace(/["']/g, '').match(/^\$(?:HOME|\{HOME\})(\/.+)$/);
+    if (home) programs.add(`~${home[1]}`);
+    else if (name.startsWith('$') && name.includes('/')) scripts.add(scriptPath(name));
     else if (name.startsWith('$')) computed.add(name);
     else programs.add(name);
   }
@@ -1187,6 +1191,8 @@ check('the drift check reads commands, not messages: an unlisted program, script
   const found = startsIn(script);
   ok([...found.programs].sort().join(' ') === 'bash chown env find jq rsync sudo', [...found.programs].join(' '));
   ok([...found.scripts].join(' ') === 'tools/x.sh' && [...found.computed].join(' ') === '$TOOL', `${[...found.scripts]} / ${[...found.computed]}`);
+  const piped = startsIn('curl -fsSL https://claude.ai/install.sh | bash -s 2.1.0\nv="$("$HOME/.local/bin/claude" --version)"');
+  ok(piped.scripts.size === 0 && piped.programs.has('~/.local/bin/claude'), `bash -s / a home path: ${[...piped.scripts]} / ${[...piped.programs]}`);
   const problems = undeclared('s.sh', 'curl https://example.test/i.sh | sh\n', { programs: ['curl'], scripts: [], computed: {}, downloads: [] });
   ok(problems.length === 2, problems.join(' | '));
 });
@@ -1194,8 +1200,13 @@ check('the drift check reads commands, not messages: an unlisted program, script
 checkAsync('house.runs.json: every generated script is described, and starts nothing its declaration does not list', async (ok) => {
   const adopted = wrapperRepo();
   adopted.write('.devcontainer/devcontainer.json', '{ "image": "python:3.12", "postCreateCommand": "echo theirs" }\n');
+  const pinned = (tree) => (tree.write('.bespunky/house.json', JSON.stringify({ claudeCode: { version: '2.1.0' } })), tree);
+  const adoptedPinned = pinned(wrapperRepo());
+  adoptedPinned.write('.devcontainer/devcontainer.json', '{ "image": "python:3.12" }\n');
   const shapes = {
     'bare wrapper': [wrapperRepo(), ['nx', 'agent']],
+    'bare wrapper, Claude Code pinned': [pinned(wrapperRepo()), ['nx', 'agent']],
+    'adopted, Claude Code pinned': [adoptedPinned, ['nx', 'agent']],
     'angular, firebase, design system, postgres, voice': [FIXTURES['angular web app with firebase and a design system'](), ['nx', 'agent', 'node', 'js', 'web', 'angular', 'design-system', 'firebase', 'postgres'], { voice: true }],
     'supabase': [FIXTURES['angular web app with firebase and a design system'](), ['nx', 'agent', 'node', 'postgres', 'supabase']],
     'adopted, foreign image': [adopted, ['nx', 'agent', 'web', 'firebase', 'postgres']],

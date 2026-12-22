@@ -93,7 +93,7 @@ interface Download {
 
 /** A `<name>.runs.json` beside a script template. `when` is keyed by that template's `{{#…}}` section names. */
 interface Declaration {
-  /** Programs started by name. */
+  /** Programs started by name, or by their path in the home directory (`~/.local/bin/claude`). */
   programs?: string[];
   /** Scripts started, by workspace-relative path. */
   scripts?: string[];

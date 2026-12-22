@@ -4,37 +4,18 @@
 // never as a whole-file schema: a key this payload does not know is somebody else's (a newer toolkit's), not an error.
 // What a key it does know says must be exact, though — a choice the house half-understands and drops is the surprise.
 import type { Tree } from '@nx/devkit';
+import { claudeCodePin, HOUSE_SETTINGS, parseHouseSettings } from './claude-code-pin';
 
-export const HOUSE_SETTINGS = '.bespunky/house.json';
+export { HOUSE_SETTINGS };
 
-/** The file's object, or `{}` when there is no file. Plain JSON — other readers (hooks, shell) parse it too. */
+/** The file's object, or `{}` when there is no file. The rules are `claude-code-pin.ts`'s, shared with the preflight. */
 export function readHouseSettings(tree: Tree): Record<string, unknown> {
-  if (!tree.exists(HOUSE_SETTINGS)) return {};
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(tree.read(HOUSE_SETTINGS, 'utf8') ?? '');
-  } catch (error) {
-    throw new Error(`[house] ${HOUSE_SETTINGS} is not valid JSON (${(error as Error).message}). Fix the file (no comments, no trailing commas), then re-run.`);
-  }
-  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-    throw new Error(`[house] ${HOUSE_SETTINGS} must hold a JSON object. Fix the file, then re-run.`);
-  }
-  return parsed as Record<string, unknown>;
+  return tree.exists(HOUSE_SETTINGS) ? parseHouseSettings(tree.read(HOUSE_SETTINGS, 'utf8') ?? '') : {};
 }
 
 /** The exact Claude Code version this project pins (`claudeCode.version`), or `undefined` when it pins none. */
 export function claudeCodeVersion(tree: Tree): string | undefined {
-  const claudeCode = readHouseSettings(tree).claudeCode;
-  if (claudeCode === undefined) return undefined;
-  const version = (claudeCode as { version?: unknown } | null)?.version;
-  // Exact x.y.z only. It is also written literally into a shell script, which this shape makes safe.
-  if (typeof version !== 'string' || !/^\d+\.\d+\.\d+$/.test(version)) {
-    throw new Error(
-      `[house] ${HOUSE_SETTINGS}: "claudeCode.version" must be one exact version, like "2.1.89" — got ${JSON.stringify(version ?? claudeCode)}. ` +
-        `No ranges, release channel names or "v" prefix. Fix it, or remove "claudeCode" to let Claude Code keep itself current.`,
-    );
-  }
-  return version;
+  return claudeCodePin(readHouseSettings(tree));
 }
 
 /**

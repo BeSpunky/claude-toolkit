@@ -49,6 +49,7 @@ import { detectLinking } from '../_utils/linking';
 import { houseProjectHome } from '../_utils/project-files';
 import { recordedHouseProjects } from '../_utils/house-targets';
 import { claudeCodeVersion, HOUSE_SETTINGS } from '../_utils/house-settings';
+import { parse as parseJsonc } from 'jsonc-parser';
 import { reportToUpgrade } from '../_utils/upgrade-report';
 import { branchModelFromOption, readBranchModel } from '../_utils/branch-model';
 import { branchDocs } from './branch-docs';
@@ -177,11 +178,18 @@ export default async function houseDocGenerator(
   const declaredPin = claudeCodeVersion(tree);
   const pin = layers.includes('agent') ? declaredPin : undefined;
   if (declaredPin && !pin) {
-    reportToUpgrade('house-doc', `${HOUSE_SETTINGS} pins Claude Code ${declaredPin}, but this project has no agent layer, so nothing installs it.`);
+    reportToUpgrade(
+      'house-doc',
+      `${HOUSE_SETTINGS} pins Claude Code ${declaredPin}, but this project has no agent layer, so nothing installs it. ` +
+        `Add the agent layer (the house devcontainer honours the pin), or remove "claudeCode" from ${HOUSE_SETTINGS}.`,
+    );
   }
   flags['claude-code-pinned'] = pin !== undefined;
   // Unpinned, yet the updater is off by the project's own devcontainer: the doc must not promise it keeps itself current.
-  flags['claude-code-self-updating'] = !pin && !/"DISABLE_AUTOUPDATER"\s*:\s*"1"/.test(tree.read('.devcontainer/devcontainer.json', 'utf8') ?? '');
+  // Parsed, not pattern-matched: a commented-out line holds nothing.
+  const devcontainer = parseJsonc(tree.read('.devcontainer/devcontainer.json', 'utf8') ?? '{}') ?? {};
+  const updaterOff = [devcontainer.containerEnv, devcontainer.remoteEnv].some((env) => env?.DISABLE_AUTOUPDATER === '1');
+  flags['claude-code-self-updating'] = !pin && !updaterOff;
   flags['claude-code-held'] = !pin && !flags['claude-code-self-updating'];
   reportPinChange(tree, pin);
   // THE HOUSE'S OWN PROJECTS — the ones whose targets the house re-asserts (and a project may extend). Read from the

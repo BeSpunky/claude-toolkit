@@ -14,8 +14,8 @@ const repo = () => {
 };
 const pin = (tree, version) => tree.write('.bespunky/house.json', JSON.stringify({ claudeCode: { version }, inferTargets: { test: false } }));
 const sync = async (tree, ctx) => {
-  await ctx.load('generators/devcontainer/generator').default(tree, { name: 'shop', layers: LAYERS });
   await ctx.load('generators/claude-settings/generator').default(tree, { layers: LAYERS });
+  await ctx.load('generators/devcontainer/generator').default(tree, { name: 'shop', layers: LAYERS });
   await ctx.load('generators/house-doc/generator').default(tree, { layers: LAYERS, nxToolsVersion: '9.9.9', pluginVersion: '1.0.0' });
 };
 const env = (tree) => parse(tree.read('.devcontainer/devcontainer.json', 'utf8')).containerEnv;
@@ -105,6 +105,27 @@ export default {
       expect: (tree, t, ctx) => {
         t.ok(env(tree).DISABLE_AUTOUPDATER === '0', 'overwritten');
         t.ok(ctx.logs.some((line) => /containerEnv\.DISABLE_AUTOUPDATER="0"/.test(line)), `not said: ${ctx.logs.join(' | ')}`);
+      },
+    },
+    {
+      name: 'adopted and pinned: the house script beside theirs installs the pin, judges it last, and names a command that exists',
+      setup: () => {
+        const tree = repo();
+        tree.write('.devcontainer/devcontainer.json', JSON.stringify({ image: 'x', postCreateCommand: 'echo theirs' }, null, 2));
+        pin(tree, '2.1.89');
+        return tree;
+      },
+      run: sync,
+      expect: (tree, t) => {
+        const script = tree.read('.devcontainer/post-create.bespunky.sh', 'utf8') ?? '';
+        const at = (text) => script.indexOf(text);
+        t.ok(at('Claude Code, PINNED at 2.1.89') > 0 && !script.includes('Claude Code, installed ONCE'), 'the pinned piece replaces the floating one');
+        t.ok(at('echo "[post-create] done"') > 0 && at('Did this container end up on the pinned Claude Code?') > at('echo "[post-create] done"'), 'the verdict runs after the footer');
+        t.ok(!/\{\{\w+\}\}/.test(script), `an unfilled token: ${script.match(/\{\{\w+\}\}/)}`);
+        t.ok(/run \\`(house\.sh upgrade \.|\/bespunky-house:upgrade)\\`/.test(script), 'the verdict names no upgrade command');
+        const runs = JSON.parse(tree.read('.devcontainer/house.runs.json', 'utf8'));
+        const beside = runs.scripts.find((entry) => entry.path === '.devcontainer/post-create.bespunky.sh');
+        t.ok(beside?.programs.includes('~/.local/bin/claude') && beside.downloads.some((d) => d.pin === '2.1.89'), `house.runs.json: ${JSON.stringify(beside)}`);
       },
     },
     {

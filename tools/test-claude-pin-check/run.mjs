@@ -75,7 +75,7 @@ const cases = {
     answer = { status: 200, body: '2.2.0\n' };
     assert.equal(
       await fixture().run(),
-      '[bespunky-house] Claude Code is pinned at 2.1.0; 2.2.0 is out. To move: change claudeCode.version in .bespunky/house.json, run the house upgrade, then rebuild the container.',
+      '[bespunky-house] Claude Code is pinned at 2.1.0; 2.2.0 is out. To move: change claudeCode.version in .bespunky/house.json, run `/bespunky-house:upgrade`, then rebuild the container.',
     );
   },
   async 'versions are ordered by number; an older release is not "out"'() {
@@ -84,20 +84,31 @@ const cases = {
     answer = { status: 200, body: '2.0.99' };
     assert.equal(await fixture().run(), '');
   },
-  async 'installed differs, in a container: rebuild, every session'() {
+  async 'installed differs, in a container, the script not on the pin yet: upgrade then rebuild, every session'() {
     const f = fixture({ installed: '2.0.0' });
-    const said = '[bespunky-house] This container runs Claude Code 2.0.0, not the pin 2.1.0: run the house upgrade, then rebuild the container, to get 2.1.0.';
+    const said = '[bespunky-house] This container runs Claude Code 2.0.0, not the pin 2.1.0, and its set-up script does not install 2.1.0 yet: run `/bespunky-house:upgrade`, then rebuild the container. A rebuild alone does not move the pin.';
     assert.equal(await f.run(container), said);
     assert.equal(await f.run(container), said);
     assert.equal(requests, 1);
+  },
+  async 'installed differs, in a container, the script already installs the pin: a rebuild is enough'() {
+    for (const script of ['post-create.sh', 'post-create.bespunky.sh']) {
+      const f = fixture({ installed: '2.0.0' });
+      fs.mkdirSync(path.join(f.project, '.devcontainer'));
+      fs.writeFileSync(path.join(f.project, '.devcontainer', script), '# --- Claude Code, PINNED at 2.1.0 by this project (agent) ---\n');
+      const said = await f.run(container);
+      assert.match(said, new RegExp(`not the pin 2\\.1\\.0 \\(a hand \`claude update\`.*Rebuild the container, or run \`bash \\.devcontainer/${script.replace('.', '\\.')}\``), script);
+      assert.doesNotMatch(said, /upgrade/);
+    }
   },
   async 'installed differs, outside a container: does not call it one'() {
     if (REAL_CONTAINER) return;
     const said = await fixture({ installed: '2.0.0' }).run();
     assert.match(said, /This machine runs Claude Code 2\.0\.0, not the pin 2\.1\.0/);
   },
-  async 'no claude on PATH: says it could not check'() {
-    assert.match(await fixture({ installed: null }).run(), /could not check which version is installed/);
+  async 'no claude on PATH: says it could not check, and in a container what to do'() {
+    if (!REAL_CONTAINER) assert.match(await fixture({ installed: null }).run(), /could not check which version this machine runs/);
+    assert.match(await fixture({ installed: null }).run(container), /pinned install likely failed\. Once online, re-run `bash \.devcontainer\/post-create\.sh` or rebuild/);
   },
   async 'server error, junk answer, unreachable: could not check, once'() {
     for (const [served, env, why] of [
@@ -150,10 +161,21 @@ const cases = {
     }
     assert.equal(requests, 0);
   },
-  async 'comments and trailing commas are read'() {
-    const config = '{\n  // why\n  "claudeCode": { "version": "2.1.0", }, /* "x": "//" */\n}\n';
-    assert.equal(await fixture({ config }).run(), '');
-    assert.equal(requests, 1);
+  async 'plain JSON only, as the upgrade reads it: comments are said, not accepted'() {
+    const config = '{\n  // why\n  "claudeCode": { "version": "2.1.0" }\n}\n';
+    assert.match(await fixture({ config }).run(), /not valid JSON \(plain JSON: no comments, no trailing commas\)/);
+    assert.equal(requests, 0);
+  },
+  async 'the hook agrees with the payload on the file, its grammar and the exact-version shape'() {
+    const hook = fs.readFileSync(HOOK, 'utf8');
+    const payload = fs.readFileSync(path.resolve(HOOKS, '../engine/nx-tools/src/generators/_utils/claude-code-pin.ts'), 'utf8');
+    const pairs = { EXACT: 'EXACT_VERSION', PIN_FILE: 'HOUSE_SETTINGS' };
+    const literal = (text, name) => text.match(new RegExp(`const ${name}\\s*=\\s*([^;]+);`))?.[1].trim();
+    for (const [name, theirs] of Object.entries(pairs)) {
+      assert.ok(literal(hook, name), `hook ${name}`);
+      assert.equal(literal(hook, name), literal(payload, theirs), name);
+    }
+    assert.doesNotMatch(hook, /parseJsonc|stripJsonc/);
   },
   async 'a malformed pin: says so with the fix, every session, without repeating the value'() {
     for (const config of [pinned('latest'), pinned('^2.1.0'), pinned(2), '{"claudeCode":{}}', '{"claudeCode":"2.1.0"}', '{"claudeCode":null}']) {

@@ -13,6 +13,10 @@
 //
 // THE THROTTLE covers the registry check only: once a day per project and pin, so a moved pin is checked at once.
 // The installed-versus-pin comparison runs every session.
+//
+// The file's grammar, its path and the exact-version shape are the payload's (`_utils/house-settings.ts`, which says
+// why: plain JSON, read by shell too). This copy is deliberate, as house.sh's are: the hook ships in the plugin, the
+// reader in the per-project payload. Change them together; `tools/test-claude-pin-check` asserts they agree.
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -26,15 +30,7 @@ const FETCH_TIMEOUT_MS = 3000;
 const DAY = 86400000;
 const EXACT = /^\d+\.\d+\.\d+$/;
 const PIN_FILE = '.bespunky/house.json';
-
-// Comments and trailing commas are allowed, as everywhere Nx reads JSON.
-const parseJsonc = (text) =>
-  JSON.parse(
-    text
-      .replace(/^\uFEFF/, '')
-      .replace(/("(?:\\.|[^"\\])*")|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, (_, string) => string ?? '')
-      .replace(/("(?:\\.|[^"\\])*")|,(?=\s*[}\]])/g, (_, string) => string ?? ''),
-  );
+const UPGRADE = '`/bespunky-house:upgrade`';
 
 /** null: not pinned. { version }: pinned. { problem }: a pin (or the file that would hold it) that cannot be read. */
 function readPin(projectDir) {
@@ -47,15 +43,17 @@ function readPin(projectDir) {
   }
   let config;
   try {
-    config = parseJsonc(text);
+    config = JSON.parse(text);
   } catch {
-    return { problem: `${PIN_FILE} is not valid JSON, so a Claude Code pin in it cannot be checked. Fix the file's syntax.` };
+    return {
+      problem: `${PIN_FILE} is not valid JSON (plain JSON: no comments, no trailing commas), so a Claude Code pin in it cannot be checked, and the house upgrade refuses it too. Fix the file's syntax.`,
+    };
   }
   if (!config || typeof config !== 'object' || config.claudeCode === undefined) return null;
   const version = config.claudeCode?.version;
   if (typeof version === 'string' && EXACT.test(version)) return { version };
   return {
-    problem: `The Claude Code pin in ${PIN_FILE} is not an exact version, so it cannot be checked. Set claudeCode.version to an exact x.y.z (for example "2.1.0"), or remove the claudeCode key to unpin, then run the house upgrade and rebuild the container.`,
+    problem: `The Claude Code pin in ${PIN_FILE} is not an exact version, so it cannot be checked. Set claudeCode.version to an exact x.y.z (for example "2.1.0"), or remove the claudeCode key to unpin, then run ${UPGRADE} and rebuild the container.`,
   };
 }
 
@@ -73,6 +71,28 @@ const isNewer = (a, b) => {
   const i = x.findIndex((n, k) => n !== y[k]);
   return i !== -1 && x[i] > y[i];
 };
+
+/** The house post-create script this container was set up by (owned or adopted), or null. */
+function generatedScript(projectDir) {
+  return ['.devcontainer/post-create.sh', '.devcontainer/post-create.bespunky.sh'].find((file) =>
+    readOr(path.join(projectDir, file)).includes('Claude Code, PINNED at '),
+  ) ?? null;
+}
+
+const readOr = (file) => { try { return fs.readFileSync(file, 'utf8'); } catch { return ''; } };
+
+/**
+ * Off the pin inside the container. Two causes, two roads: the generated script already installs the pin (a hand
+ * `claude update`, an install that failed) → a rebuild, or a re-run of the script, is enough; it installs another
+ * version (the pin moved since the last upgrade) → the upgrade first, because the version is a literal in the script.
+ */
+function containerOffPin(projectDir, installed, pin) {
+  const script = generatedScript(projectDir);
+  if (script && readOr(path.join(projectDir, script)).includes(`Claude Code, PINNED at ${pin} `)) {
+    return `This container runs Claude Code ${installed}, not the pin ${pin} (a hand \`claude update\`, or an install that failed). Rebuild the container, or run \`bash ${script}\`, to return to ${pin}.`;
+  }
+  return `This container runs Claude Code ${installed}, not the pin ${pin}, and its set-up script does not install ${pin} yet: run ${UPGRADE}, then rebuild the container. A rebuild alone does not move the pin.`;
+}
 
 async function newestPublished() {
   try {
@@ -117,14 +137,15 @@ async function main() {
   if (pin.problem) facts.push(pin.problem);
   else {
     const installed = installedVersion();
+    const container = inContainer();
     if (!installed) {
-      facts.push(`Claude Code is pinned at ${pin.version}; could not check which version is installed here (\`claude --version\` gave none).`);
-    } else if (installed !== pin.version) {
       facts.push(
-        inContainer()
-          ? `This container runs Claude Code ${installed}, not the pin ${pin.version}: run the house upgrade, then rebuild the container, to get ${pin.version}.`
-          : `This machine runs Claude Code ${installed}, not the pin ${pin.version}. The pin applies to the project's devcontainer: open the project in it, running the house upgrade and rebuilding it if the pin changed.`,
+        container
+          ? `Claude Code is pinned at ${pin.version}, but no \`claude\` answers \`--version\` on PATH here, so the pinned install likely failed. Once online, re-run \`bash ${generatedScript(projectDir) ?? '.devcontainer/post-create.sh'}\` or rebuild the container; its last lines say why.`
+          : `Claude Code is pinned at ${pin.version}; could not check which version this machine runs (no \`claude\` on PATH answered \`--version\`). The pin applies in the project's devcontainer.`,
       );
+    } else if (installed !== pin.version) {
+      facts.push(container ? containerOffPin(projectDir, installed, pin.version) : `This machine runs Claude Code ${installed}, not the pin ${pin.version}. The pin applies to the project's devcontainer: open the project in it (if the pin changed, run ${UPGRADE} first, then rebuild it).`);
     }
 
     const check = claimTodaysCheck(projectDir, pin.version);
@@ -135,7 +156,7 @@ async function main() {
       if (!newest.version) {
         facts.push(`Claude Code is pinned at ${pin.version}; could not check whether a newer version is out (${newest.why}). Nothing else is affected; it is checked again tomorrow.`);
       } else if (isNewer(newest.version, pin.version)) {
-        facts.push(`Claude Code is pinned at ${pin.version}; ${newest.version} is out. To move: change claudeCode.version in ${PIN_FILE}, run the house upgrade, then rebuild the container.`);
+        facts.push(`Claude Code is pinned at ${pin.version}; ${newest.version} is out. To move: change claudeCode.version in ${PIN_FILE}, run ${UPGRADE}, then rebuild the container.`);
       }
     }
   }
@@ -153,4 +174,7 @@ async function main() {
   );
 }
 
+// Exit explicitly: an aborted fetch can leave a socket that holds the event loop open past the hook's timeout, and a
+// killed hook says nothing at all.
 try { await main(); } catch { /* silent */ }
+process.exit(0);
