@@ -103,9 +103,10 @@ start() {   # start <ws> — in its own session under a shell, as Nx's run-comma
   # `env --default-signal`: a background job of a non-interactive shell (this test) starts with SIGINT IGNORED, and
   # an ignored-on-entry signal cannot be trapped — no real launcher (Nx, a terminal) does that to it.
   ( cd "$1" || exit 1
-    PATH="$TMP/bin:$PATH" EMULATORS_STOP_TIMEOUT="${STOP_TIMEOUT:-20}" DEV_OWNER=test env --default-signal=INT,QUIT setsid bash -c 'bash tools/emulators.sh > out.log 2>&1; echo $? > rc' < /dev/null > /dev/null 2>&1 &
+    PATH="$TMP/bin:$PATH" EMULATORS_STOP_TIMEOUT="${STOP_TIMEOUT:-20}" DEV_OWNER=test env --default-signal=INT,QUIT setsid "${UNDER[@]}" bash -c 'bash tools/emulators.sh > out.log 2>&1; echo $? > rc' < /dev/null > /dev/null 2>&1 &
     echo $! )
 }
+UNDER=()   # what a run is started under, when a case needs that (no_reaper)
 rc() { cat "$1/rc" 2>/dev/null; }
 script() { pgrep -P "$1" -f 'tools/emulators.sh'; }   # the script itself, under its session's shell
 ready() { for _ in $(seq 1 100); do grep -q 'All emulators ready' "$1/out.log" 2>/dev/null && return 0; sleep 0.1; done; return 1; }
@@ -321,5 +322,50 @@ ok "flip: a file that no longer evaluates is said, the suite kept" "$(said "$W" 
 envfile true
 ok "flip: back in step is said too" "$(said "$W" 'back in step with this suite (demo-acme-prod)' && echo 1 || echo 0)"
 kill -TERM "$(script "$P")"; gone "$P" 100
+
+# ── 11. A stop whose handling outlasts the script's nap ────────────────────────────────────────────────────────────
+# Bash runs a trap inside the `read -t` it interrupted, and past that read's timeout it drops the REST of the handler. The
+# script once did the whole stop in its trap: on a busy machine it was cut off after "stopping" was noted and before the
+# keeper was told, and the stop sat there for STOP_TIMEOUT + 30 s (CI run 51070055269: 150 s). Made certain, not likely:
+# the signal is sent just as a nap begins, and the first `stat` the script runs after it takes longer than any nap.
+real_stat="$(command -v stat)"
+cat > "$TMP/bin/stat" <<STUB
+#!/usr/bin/env bash
+rm "\$PWD/slow-stat" 2>/dev/null && sleep 1
+exec "$real_stat" "\$@"
+STUB
+chmod +x "$TMP/bin/stat"
+# Bash blocks SIGCHLD (bit 0x10000 of SigBlk) for the length of a timed read: seen clear, then set, a nap has just begun.
+napping() { local k v; while read -r k v; do [ "$k" = SigBlk: ] && { (( 0x$v & 0x10000 )); return; }; done < "/proc/$1/status"; }
+nap_begins() {
+  local until=$((SECONDS + 10))
+  while napping "$1"; do [ "$SECONDS" -lt "$until" ] || return 1; done
+  until napping "$1"; do [ "$SECONDS" -lt "$until" ] || return 1; done
+}
+W="$(mkws cutshort)"; P="$(start "$W")"; STARTED+=("$P")
+ready "$W" >/dev/null
+RUNNER="$(pgrep -P "$P" -f 'dev.mjs run firebase')"; SCRIPT="$(script "$RUNNER")"
+: > "$W/slow-stat"
+ok "slow stop: the signal is sent as a nap begins" "$(nap_begins "$SCRIPT" && kill -TERM "$SCRIPT" && echo 1 || echo 0)"
+gone "$P" 100
+ok "slow stop: the keeper is told all the same — saved, exit 0 (got '$(rc "$W")'), no waiting out the deadline" "$([ ! -e "$W/slow-stat" ] && exported "$W" && [ "$(rc "$W")" = 0 ] && grep -q 'done in' "$W/out.log" && echo 1 || echo 0)"
+rm "$TMP/bin/stat"
+
+# ── 12. Nobody reaps the keeper: a container with no init ──────────────────────────────────────────────────────────
+# There the exited keeper stays a zombie, which answers `kill -0`: the script waited on it for STOP_TIMEOUT + 30 s on EVERY
+# stop, and `tail --pid` for ever. Here the run's ancestor adopts what is orphaned (PR_SET_CHILD_SUBREAPER = 36) and reaps none.
+case "$(uname -m)" in x86_64) PRCTL=157 ;; aarch64) PRCTL=167 ;; *) PRCTL='' ;; esac
+if [ -n "$PRCTL" ] && command -v perl >/dev/null 2>&1; then
+  UNDER=(perl -e 'syscall(shift(@ARGV) + 0, 36, 1, 0, 0, 0) == 0 or die "prctl: $!"; my $rc = system(@ARGV) >> 8; select(undef, undef, undef, 0.1) while -e "unreaped"; exit $rc' "$PRCTL")
+  W="$(mkws noreaper)"; : > "$W/unreaped"; P="$(start "$W")"; STARTED+=("$P")
+  UNDER=()
+  ready "$W" >/dev/null; keeper_pid "$W" firebase@0
+  OUT="$(cd "$W" && DEV_OWNER=test timeout 15 node tools/dev/dev.mjs stop firebase --offset=0 2>&1)"; CODE=$?
+  ok "no reaper: the exited keeper is still there, a zombie (what this case is about)" "$(grep -q '^State:[[:space:]]*Z' "/proc/$KEEPER/status" 2>/dev/null && echo 1 || echo 0)"
+  ok "no reaper: dev stop returns once it has saved (exit $CODE), not at the deadline" "$([ "$CODE" = 0 ] && exported "$W" && grep -q 'ports free' <<<"$OUT" && echo 1 || echo 0)"
+  rm "$W/unreaped"; gone "$P" 100
+else
+  echo "  skip  no reaper: needs perl, on x86_64 or aarch64"
+fi
 
 exit "$FAILED"

@@ -591,6 +591,7 @@ const start = () => { const s = fs.readFileSync('/proc/self/stat', 'utf8'); retu
 const owner = Number(process.argv[1]);
 const saveMs = Number(process.argv[2]);
 const deaf = process.argv[3] === 'deaf';
+if (process.argv[3] === 'lingers') process.on('SIGTERM', () => fs.writeFileSync('saver-signalled', ''));
 process.on('SIGUSR1', () => { if (deaf) return; write({ status: 'exited', code: 1, result: 'ABANDONED (dev stop --abandon)' }); process.exit(1); });
 const write = (e) => { fs.writeFileSync(file + '.tmp', JSON.stringify({ id: 'saver', pid: process.pid, procStart: start(), log: '/tmp/saver.log', ...e })); fs.renameSync(file + '.tmp', file); };
 write({ status: 'running' });
@@ -598,7 +599,8 @@ const tick = setInterval(() => {
   try { process.kill(owner, 0); return; } catch {}
   clearInterval(tick);
   write({ status: 'stopping', doing: 'saving test data' });
-  setTimeout(() => { write({ status: 'exited', code: 0, result: 'saved to the test dir' }); process.exit(0); }, saveMs);
+  // 'lingers': its result is written, and it is still on its way out, holding the lock, as a keeper releasing its stack is.
+  setTimeout(() => { write({ status: 'exited', code: 0, result: 'saved to the test dir' }); setTimeout(() => process.exit(0), process.argv[3] === 'lingers' ? 1500 : 0); }, saveMs);
 }, 100);
 \`;
 const saveMs = mode === 'slow' || mode === 'deaf' ? 60000 : 1500;
@@ -646,6 +648,27 @@ process.on('SIGTERM', () => { server.close(); process.exit(0); });
       const waited = await run(['stop']);
       ok('dev stop on a finishing stack signals nothing, waits for the save, reports it', waited.code === 0 && /already stopped and finishing/.test(waited.out) && /saved to the test dir/.test(waited.out));
       ok('…and the record is gone after', JSON.parse((await run(['ps', '--json'])).out).length === 0);
+
+      // STOPPED MEANS NOBODY HOLDS THE STACK, whichever way it was stopped. The work has written its result, the claimer is gone,
+      // the ports are free, and the lock is still held for a moment: a stop that returned then had called stopped a stack that
+      // `ps` still listed, and the emulator reset right after it was refused (CI run 51070055269).
+      declare('lingers');
+      const signalled = join(repo, 'saver-signalled');
+      for (const how of ['live', 'finishing']) {
+        eng = spawn('sh', [join(engine, 'dev'), 'serve', '--no-shared-browser', '--port-offset=0'], { cwd: repo, detached: true, stdio: 'ignore', env: { ...process.env, ...human } });
+        await until(() => listening(port), 10000);
+        await until(() => existsSync(entry), 5000);
+        if (how === 'finishing') {
+          process.kill(-eng.pid, 'SIGKILL');
+          await until(async () => JSON.parse((await run(['ps', '--json'])).out)[0]?.state === 'finishing', 5000);
+        }
+        const over = await run(['stop']);
+        const still = JSON.parse((await run(['ps', '--json'])).out);
+        ok(`dev stop of a ${how} stack whose work is on its way out: when it says stopped, ps lists nothing`, over.code === 0 && /ports free/.test(over.out) && still.length === 0);
+        ok('…and the work was left to end by itself, not signalled', !existsSync(signalled));
+        await until(async () => JSON.parse((await run(['ps', '--json'])).out).length === 0, 5000);
+        rmSync(signalled, { force: true });
+      }
 
       // R3-3: a save that would take a minute (or never end) is not waited on forever: --abandon ends it now. Work
       // that honours SIGUSR1 records the abandonment itself; work that ignores it has its process group killed.

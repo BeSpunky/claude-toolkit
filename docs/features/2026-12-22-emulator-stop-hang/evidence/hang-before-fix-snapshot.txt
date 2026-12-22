@@ -1,0 +1,64 @@
+keeper 1519505
+{
+  "id": "emulators",
+  "what": "the Firebase emulator suite",
+  "pid": 1519505,
+  "procStart": "67825730",
+  "proxyPid": 1518946,
+  "proxyStart": "67825717",
+  "status": "running",
+  "log": "/tmp/claude-1000/s/280016812068/scratchpad/w13.9wP/t/.bespunky/run/logs/firebase@6000.emulators.log",
+  "at": "2026-12-22T13:42:40.109Z"
+}
+emulators.json
+    PID    PPID    PGID     SID STAT WCHAN                              ELAPSED COMMAND
+1518336 1445806 1518336 1518336 Ssl  ep_poll                              00:17 node /tmp/claude-1000/s/280016812068/scratchpad/w13.9wP/t/tools/dev/dev.mjs run firebase --label=emulator suite run directly --port-offset=6000 --ports=auth=19099,firestore=18080,firestore-websocket=9150,hub=4400,logging=4500 -- bash /tmp/claude-1000/s/280016812068/scratchpad/w13.9wP/t/tools/emulators.sh
+1518946 1518336 1518336 1518336 S    poll_schedule_timeout.constpro       00:16 bash /tmp/claude-1000/s/280016812068/scratchpad/w13.9wP/t/tools/emulators.sh
+1519505    5679 1519505 1518336 S    poll_schedule_timeout.constpro       00:16 bash /tmp/claude-1000/s/280016812068/scratchpad/w13.9wP/t/tools/emulators.sh
+1519530 1519505 1519505 1518336 S    do_wait                              00:16 bash /tmp/claude-1000/s/280016812068/scratchpad/w13.9wP/bin/firebase --config /tmp/claude-1000/s/280016812068/scratchpad/w13.9wP/t/.firebase.offset-6000.json emulators:start --project=demo-testws --only auth,firestore --import /tmp/claude-1000/s/280016812068/scratchpad/w13.9wP/t/.emulator-data-6000 --export-on-exit /tmp/claude-1000/s/280016812068/scratchpad/w13.9wP/t/.emulator-data-6000
+1520169 1518946 1518336 1518336 Sl   futex_do_wait                        00:16 tail -n +1 -F --pid=1519505 /tmp/claude-1000/s/280016812068/scratchpad/w13.9wP/t/.bespunky/run/logs/firebase@6000.emulators.log
+1580305 1519530 1519505 1518336 S    hrtimer_nanosleep                    00:00 sleep 0.1
+1580408 1445806 1445757 1445740 S    anon_pipe_read                       00:00 awk -v k=1519505 -v d=/tmp/claude-1000/s/280016812068/scratchpad/w13.9wP NR==1||$3==k||index($0,d)
+== 1519505
+cat: /proc/1519505/syscall: Operation not permitted
+State:	S (sleeping)
+SigQ:	36/219822
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000000010000
+SigIgn:	0000000000000000
+SigCgt:	0000000043817efb
+total 0
+lr-x------ 1 shy shy 64 Dec 22 15:42 0 -> /dev/null
+l-wx------ 1 shy shy 64 Dec 22 15:42 1 -> /dev/null
+lr-x------ 1 shy shy 64 Dec 22 15:42 10 -> /tmp/claude-1000/s/280016812068/scratchpad/w13.9wP/t/.bespunky/run/locks/1518336-af34add099bb.lock
+lrwx------ 1 shy shy 64 Dec 22 15:42 11 -> pipe:[76494189]
+l-wx------ 1 shy shy 64 Dec 22 15:42 2 -> /dev/null
+== 1519530
+cat: /proc/1519530/syscall: Operation not permitted
+State:	S (sleeping)
+SigQ:	37/219822
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000000010000
+SigIgn:	0000000000000006
+SigCgt:	0000000000014000
+total 0
+lr-x------ 1 shy shy 64 Dec 22 15:42 0 -> /dev/null
+l-wx------ 1 shy shy 64 Dec 22 15:42 1 -> /tmp/claude-1000/s/280016812068/scratchpad/w13.9wP/t/.bespunky/run/logs/firebase@6000.emulators.log
+lr-x------ 1 shy shy 64 Dec 22 15:42 10 -> /tmp/claude-1000/s/280016812068/scratchpad/w13.9wP/t/.bespunky/run/locks/1518336-af34add099bb.lock
+lrwx------ 1 shy shy 64 Dec 22 15:42 11 -> pipe:[76494189]
+l-wx------ 1 shy shy 64 Dec 22 15:42 2 -> /tmp/claude-1000/s/280016812068/scratchpad/w13.9wP/t/.bespunky/run/logs/firebase@6000.emulators.log
+lr-x------ 1 shy shy 64 Dec 22 15:42 255 -> /tmp/claude-1000/s/280016812068/scratchpad/w13.9wP/bin/firebase
+== 1580305
+cat: /proc/1580305/syscall: No such file or directory
+grep: /proc/1580305/status: No such file or directory
+ls: cannot access '/proc/1580305/fd': No such file or directory
+[run] firebase@6000 claimed — tools/dev/dev ps shows it; stop it with Ctrl+C or: tools/dev/dev stop firebase --offset=6000
+[emulators] PORT_OFFSET=6000 — isolated stack (shifted ports + own data dir)
+[emulators] project: demo-testws — OFFLINE (demo-): calls to any Google service that is not emulated fail, never reach a real project.
+[emulators] starting only what firebase.json declares: auth,firestore
+All emulators ready
+[emulators]   …exporting emulator data to /tmp/claude-1000/s/280016812068/scratchpad/w13.9wP/t/.emulator-data-6000 (5s)
+[emulators]   …exporting emulator data to /tmp/claude-1000/s/280016812068/scratchpad/w13.9wP/t/.emulator-data-6000 (10s)
+[emulators]   …exporting emulator data to /tmp/claude-1000/s/280016812068/scratchpad/w13.9wP/t/.emulator-data-6000 (15s)

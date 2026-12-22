@@ -795,12 +795,14 @@ async function stopOne(record, { abandon = false, timeoutMs = DETACHED_TIMEOUT_M
   const detached = await awaitDetached(record.tree, record.key, { say, known });
   for (const w of detached.finished) say(w.result ?? `${w.id} ended (code ${w.code ?? 0})`);
   if (detached.pending.length) return { ok: false, why: `stopped, but its detached work is still finishing (above) — or end it now: ${stopCommandFor(record, { abandon: true })}` };
-  if (!detached.ok) return { ok: false, why: `stopped, but ${detached.finished.filter((w) => w.code).map((w) => w.id).join(', ')} did not finish cleanly (above)` };
-  // A FINISHING stack's detached work is what this waited on, and that has ended. Whatever still holds the lock is the rest of the stack,
-  // with no claimer to stop it, and until it lets go the stack is not stopped: free ports say nothing (a process can close them seconds
-  // before it ends), and a stop reporting success would leave the next start refused. Told once, as a claimer would, and waited for.
-  if (record.state === 'finishing' && isHeld(record.lock)) {
-    for (const pid of lockHolders(record.lock).filter((holder) => holder !== process.pid)) {
+  // A STACK IS STOPPED WHEN NOBODY HOLDS ITS LOCK, whatever state it was in when asked: that is what `ps` and the next claim go by. Free
+  // ports say nothing (a process can close them seconds before it ends), and a stop that reported on them alone left the next start, or an
+  // `emulator-data.sh reset`, refused by the stack it had just called stopped. Detached work that has written its result is on its way out
+  // and still holds the lock: it is waited for and never signalled, since its last act is to release the stack. Any other holder is the
+  // rest of the stack, with no claimer left to stop it: told once, as a claimer would, and waited for.
+  if (isHeld(record.lock)) {
+    const leaving = new Set(detached.finished.filter((w) => w.status === 'exited').flatMap((w) => [w.pid, ...groupMembers(w.pid)]));
+    for (const pid of lockHolders(record.lock).filter((holder) => holder !== process.pid && !leaving.has(holder))) {
       try {
         process.kill(pid, 'SIGTERM');
       } catch {
@@ -809,12 +811,11 @@ async function stopOne(record, { abandon = false, timeoutMs = DETACHED_TIMEOUT_M
     }
     const until = Date.now() + timeoutMs;
     while (isHeld(record.lock) && Date.now() < until) await sleep(200);
-    if (isHeld(record.lock)) return { ok: false, why: `its detached work has finished, and pid ${lockHolders(record.lock).join(', ')} still holds the stack after ${Math.round(timeoutMs / 1000)}s — nothing was killed; check again with tools/dev/dev ps` };
+    if (isHeld(record.lock)) return { ok: false, why: `nothing of it is left to wait for, but pid ${lockHolders(record.lock).join(', ')} still holds the stack after ${Math.round(timeoutMs / 1000)}s — nothing was killed; check again with tools/dev/dev ps` };
   }
-  if (record.state !== 'live') {
-    const all = collectWorktrees(ROOT);
-    await withClaimLock(scopeOf(all).lockRoot, () => pruneDead([record.tree]));
-  }
+  // Its last holder removes the record as it leaves; one that died first left that to us.
+  await withClaimLock(scopeOf(collectWorktrees(ROOT)).lockRoot, () => pruneDead([record.tree]));
+  if (!detached.ok) return { ok: false, why: `stopped, but ${detached.finished.filter((w) => w.code).map((w) => w.id).join(', ')} did not finish cleanly (above)` };
   // The claimer is gone; its children were waited for, but a socket can outlive its process by a moment.
   let held = [];
   for (let i = 0; i < 25; i++) {
