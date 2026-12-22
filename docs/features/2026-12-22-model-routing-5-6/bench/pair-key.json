@@ -1,0 +1,170 @@
+{
+ "kafvfy": {
+  "task": "v-soft-light",
+  "challengerSide": "a",
+  "a": "v-soft-light.opus56-medium.r1",
+  "b": "v-soft-light.opus-medium.r1",
+  "challenger": "v-soft-light.opus56-medium.r1",
+  "incumbent": "v-soft-light.opus-medium.r1"
+ },
+ "3hejsx": {
+  "task": "v-soft-light",
+  "challengerSide": "b",
+  "a": "v-soft-light.opus-medium.r2",
+  "b": "v-soft-light.opus56-medium.r2",
+  "challenger": "v-soft-light.opus56-medium.r2",
+  "incumbent": "v-soft-light.opus-medium.r2"
+ },
+ "2jbckz": {
+  "task": "v-soft-light",
+  "challengerSide": "b",
+  "a": "v-soft-light.opus-medium.r3",
+  "b": "v-soft-light.opus56-medium.r3",
+  "challenger": "v-soft-light.opus56-medium.r3",
+  "incumbent": "v-soft-light.opus-medium.r3"
+ },
+ "d773qv": {
+  "task": "v-cloud-plane",
+  "challengerSide": "b",
+  "a": "v-cloud-plane.opus-medium.r1",
+  "b": "v-cloud-plane.opus56-medium.r1",
+  "challenger": "v-cloud-plane.opus56-medium.r1",
+  "incumbent": "v-cloud-plane.opus-medium.r1"
+ },
+ "ce6da9": {
+  "task": "v-cloud-plane",
+  "challengerSide": "a",
+  "a": "v-cloud-plane.opus56-medium.r2",
+  "b": "v-cloud-plane.opus-medium.r3",
+  "challenger": "v-cloud-plane.opus56-medium.r2",
+  "incumbent": "v-cloud-plane.opus-medium.r3"
+ },
+ "5nxa8s": {
+  "task": "v-cloud-plane",
+  "challengerSide": "a",
+  "a": "v-cloud-plane.opus56-medium.r3",
+  "b": "v-cloud-plane.opus-medium.r2",
+  "challenger": "v-cloud-plane.opus56-medium.r3",
+  "incumbent": "v-cloud-plane.opus-medium.r2"
+ },
+ "svqrbj": {
+  "task": "v-light-axis",
+  "challengerSide": "b",
+  "a": "v-light-axis.opus-medium.r2",
+  "b": "v-light-axis.opus56-medium.r1",
+  "challenger": "v-light-axis.opus56-medium.r1",
+  "incumbent": "v-light-axis.opus-medium.r2"
+ },
+ "r4vd8e": {
+  "task": "v-light-axis",
+  "challengerSide": "b",
+  "a": "v-light-axis.opus-medium.r1",
+  "b": "v-light-axis.opus56-medium.r2",
+  "challenger": "v-light-axis.opus56-medium.r2",
+  "incumbent": "v-light-axis.opus-medium.r1"
+ },
+ "kf5mne": {
+  "task": "v-light-axis",
+  "challengerSide": "b",
+  "a": "v-light-axis.opus-medium.r3",
+  "b": "v-light-axis.opus56-medium.r3",
+  "challenger": "v-light-axis.opus56-medium.r3",
+  "incumbent": "v-light-axis.opus-medium.r3"
+ },
+ "jsybku": {
+  "task": "v-rose-home",
+  "challengerSide": "b",
+  "a": "v-rose-home.opus-medium.r3",
+  "b": "v-rose-home.opus56-medium.r1",
+  "challenger": "v-rose-home.opus56-medium.r1",
+  "incumbent": "v-rose-home.opus-medium.r3"
+ },
+ "3earqn": {
+  "task": "v-rose-home",
+  "challengerSide": "b",
+  "a": "v-rose-home.opus-medium.r2",
+  "b": "v-rose-home.opus56-medium.r2",
+  "challenger": "v-rose-home.opus56-medium.r2",
+  "incumbent": "v-rose-home.opus-medium.r2"
+ },
+ "kuje99": {
+  "task": "v-rose-home",
+  "challengerSide": "b",
+  "a": "v-rose-home.opus-medium.r1",
+  "b": "v-rose-home.opus56-medium.r3",
+  "challenger": "v-rose-home.opus56-medium.r3",
+  "incumbent": "v-rose-home.opus-medium.r1"
+ },
+ "hw8xwb": {
+  "task": "v-coupon-drag",
+  "challengerSide": "a",
+  "a": "v-coupon-drag.opus56-medium.r1",
+  "b": "v-coupon-drag.opus-medium.r2",
+  "challenger": "v-coupon-drag.opus56-medium.r1",
+  "incumbent": "v-coupon-drag.opus-medium.r2"
+ },
+ "u3u2g7": {
+  "task": "v-coupon-drag",
+  "challengerSide": "b",
+  "a": "v-coupon-drag.opus-medium.r1",
+  "b": "v-coupon-drag.opus56-medium.r2",
+  "challenger": "v-coupon-drag.opus56-medium.r2",
+  "incumbent": "v-coupon-drag.opus-medium.r1"
+ },
+ "87mkmv": {
+  "task": "v-coupon-drag",
+  "challengerSide": "a",
+  "a": "v-coupon-drag.opus56-medium.r3",
+  "b": "v-coupon-drag.opus-medium.r3",
+  "challenger": "v-coupon-drag.opus56-medium.r3",
+  "incumbent": "v-coupon-drag.opus-medium.r3"
+ },
+ "hxhqrp": {
+  "task": "v-ship-rhythm",
+  "challengerSide": "a",
+  "a": "v-ship-rhythm.opus56-medium.r1",
+  "b": "v-ship-rhythm.opus-medium.r3",
+  "challenger": "v-ship-rhythm.opus56-medium.r1",
+  "incumbent": "v-ship-rhythm.opus-medium.r3"
+ },
+ "tdgsnj": {
+  "task": "v-ship-rhythm",
+  "challengerSide": "a",
+  "a": "v-ship-rhythm.opus56-medium.r2",
+  "b": "v-ship-rhythm.opus-medium.r2",
+  "challenger": "v-ship-rhythm.opus56-medium.r2",
+  "incumbent": "v-ship-rhythm.opus-medium.r2"
+ },
+ "6fku3q": {
+  "task": "v-ship-rhythm",
+  "challengerSide": "a",
+  "a": "v-ship-rhythm.opus56-medium.r3",
+  "b": "v-ship-rhythm.opus-medium.r1",
+  "challenger": "v-ship-rhythm.opus56-medium.r3",
+  "incumbent": "v-ship-rhythm.opus-medium.r1"
+ },
+ "wnq2cb": {
+  "task": "v-crane-icon",
+  "challengerSide": "b",
+  "a": "v-crane-icon.opus-medium.r3",
+  "b": "v-crane-icon.opus56-medium.r1",
+  "challenger": "v-crane-icon.opus56-medium.r1",
+  "incumbent": "v-crane-icon.opus-medium.r3"
+ },
+ "xnr5wm": {
+  "task": "v-crane-icon",
+  "challengerSide": "b",
+  "a": "v-crane-icon.opus-medium.r1",
+  "b": "v-crane-icon.opus56-medium.r2",
+  "challenger": "v-crane-icon.opus56-medium.r2",
+  "incumbent": "v-crane-icon.opus-medium.r1"
+ },
+ "z2ve2b": {
+  "task": "v-crane-icon",
+  "challengerSide": "a",
+  "a": "v-crane-icon.opus56-medium.r3",
+  "b": "v-crane-icon.opus-medium.r2",
+  "challenger": "v-crane-icon.opus56-medium.r3",
+  "incumbent": "v-crane-icon.opus-medium.r2"
+ }
+}

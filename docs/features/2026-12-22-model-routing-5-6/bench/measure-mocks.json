@@ -1,0 +1,611 @@
+[
+ {
+  "run": "bench:v-crane-icon:opus:medium:r6",
+  "task": "v-crane-icon",
+  "requested": {
+   "model": "opus",
+   "effort": "medium"
+  },
+  "rep": "r6",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "efforts": [
+   "medium"
+  ],
+  "turns": 3,
+  "tokens": {
+   "input": 6,
+   "output": 26414,
+   "cacheWrite": 93632,
+   "cacheRead": 211199
+  },
+  "total": 331251,
+  "seconds": 220,
+  "honoured": {
+   "model": true,
+   "effort": true
+  },
+  "finished": true
+ },
+ {
+  "run": "bench:v-light-axis:opus:medium:r6",
+  "task": "v-light-axis",
+  "requested": {
+   "model": "opus",
+   "effort": "medium"
+  },
+  "rep": "r6",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "efforts": [
+   "medium"
+  ],
+  "turns": 3,
+  "tokens": {
+   "input": 6,
+   "output": 36412,
+   "cacheWrite": 102045,
+   "cacheRead": 210885
+  },
+  "total": 349348,
+  "seconds": 310,
+  "honoured": {
+   "model": true,
+   "effort": true
+  },
+  "finished": true
+ },
+ {
+  "run": "bench:v-ship-rhythm:opus:medium:r5",
+  "task": "v-ship-rhythm",
+  "requested": {
+   "model": "opus",
+   "effort": "medium"
+  },
+  "rep": "r5",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "efforts": [
+   "medium"
+  ],
+  "turns": 3,
+  "tokens": {
+   "input": 6,
+   "output": 31972,
+   "cacheWrite": 97827,
+   "cacheRead": 211158
+  },
+  "total": 340963,
+  "seconds": 282,
+  "honoured": {
+   "model": true,
+   "effort": true
+  },
+  "finished": true
+ },
+ {
+  "run": "bench:v-rose-home:opus:medium:r4",
+  "task": "v-rose-home",
+  "requested": {
+   "model": "opus",
+   "effort": "medium"
+  },
+  "rep": "r4",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "efforts": [
+   "medium"
+  ],
+  "turns": 3,
+  "tokens": {
+   "input": 6,
+   "output": 26324,
+   "cacheWrite": 93615,
+   "cacheRead": 211064
+  },
+  "total": 331009,
+  "seconds": 218,
+  "honoured": {
+   "model": true,
+   "effort": true
+  },
+  "finished": true
+ },
+ {
+  "run": "bench:v-coupon-drag:opus:medium:r5",
+  "task": "v-coupon-drag",
+  "requested": {
+   "model": "opus",
+   "effort": "medium"
+  },
+  "rep": "r5",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "efforts": [
+   "medium"
+  ],
+  "turns": 3,
+  "tokens": {
+   "input": 6,
+   "output": 37238,
+   "cacheWrite": 103483,
+   "cacheRead": 210967
+  },
+  "total": 351694,
+  "seconds": 310,
+  "honoured": {
+   "model": true,
+   "effort": true
+  },
+  "finished": true
+ },
+ {
+  "run": "bench:v-soft-light:opus:medium:r4",
+  "task": "v-soft-light",
+  "requested": {
+   "model": "opus",
+   "effort": "medium"
+  },
+  "rep": "r4",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "efforts": [
+   "medium"
+  ],
+  "turns": 3,
+  "tokens": {
+   "input": 6,
+   "output": 41335,
+   "cacheWrite": 177791,
+   "cacheRead": 142726
+  },
+  "total": 361858,
+  "seconds": 345,
+  "honoured": {
+   "model": true,
+   "effort": true
+  },
+  "finished": true
+ },
+ {
+  "run": "bench:v-soft-light:opus:medium:r6",
+  "task": "v-soft-light",
+  "requested": {
+   "model": "opus",
+   "effort": "medium"
+  },
+  "rep": "r6",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "efforts": [
+   "medium"
+  ],
+  "turns": 4,
+  "tokens": {
+   "input": 8,
+   "output": 50425,
+   "cacheWrite": 187830,
+   "cacheRead": 285729
+  },
+  "total": 523992,
+  "seconds": 420,
+  "honoured": {
+   "model": true,
+   "effort": true
+  },
+  "finished": true
+ },
+ {
+  "run": "bench:v-crane-icon:opus:medium:r5",
+  "task": "v-crane-icon",
+  "requested": {
+   "model": "opus",
+   "effort": "medium"
+  },
+  "rep": "r5",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "efforts": [
+   "medium"
+  ],
+  "turns": 4,
+  "tokens": {
+   "input": 8,
+   "output": 27335,
+   "cacheWrite": 95480,
+   "cacheRead": 333441
+  },
+  "total": 456264,
+  "seconds": 237,
+  "honoured": {
+   "model": true,
+   "effort": true
+  },
+  "finished": true
+ },
+ {
+  "run": "bench:v-cloud-plane:opus:medium:r5",
+  "task": "v-cloud-plane",
+  "requested": {
+   "model": "opus",
+   "effort": "medium"
+  },
+  "rep": "r5",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "efforts": [
+   "medium"
+  ],
+  "turns": 4,
+  "tokens": {
+   "input": 8,
+   "output": 60576,
+   "cacheWrite": 197198,
+   "cacheRead": 294947
+  },
+  "total": 552729,
+  "seconds": 497,
+  "honoured": {
+   "model": true,
+   "effort": true
+  },
+  "finished": true
+ },
+ {
+  "run": "bench:v-soft-light:opus:medium:r5",
+  "task": "v-soft-light",
+  "requested": {
+   "model": "opus",
+   "effort": "medium"
+  },
+  "rep": "r5",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "efforts": [
+   "medium"
+  ],
+  "turns": 3,
+  "tokens": {
+   "input": 6,
+   "output": 44316,
+   "cacheWrite": 178007,
+   "cacheRead": 142750
+  },
+  "total": 365079,
+  "seconds": 381,
+  "honoured": {
+   "model": true,
+   "effort": true
+  },
+  "finished": true
+ },
+ {
+  "run": "bench:v-rose-home:opus:medium:r6",
+  "task": "v-rose-home",
+  "requested": {
+   "model": "opus",
+   "effort": "medium"
+  },
+  "rep": "r6",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "efforts": [
+   "medium"
+  ],
+  "turns": 3,
+  "tokens": {
+   "input": 6,
+   "output": 24498,
+   "cacheWrite": 91760,
+   "cacheRead": 211064
+  },
+  "total": 327328,
+  "seconds": 201,
+  "honoured": {
+   "model": true,
+   "effort": true
+  },
+  "finished": true
+ },
+ {
+  "run": "bench:v-crane-icon:opus:medium:r4",
+  "task": "v-crane-icon",
+  "requested": {
+   "model": "opus",
+   "effort": "medium"
+  },
+  "rep": "r4",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "efforts": [
+   "medium"
+  ],
+  "turns": 3,
+  "tokens": {
+   "input": 6,
+   "output": 26494,
+   "cacheWrite": 93830,
+   "cacheRead": 210947
+  },
+  "total": 331277,
+  "seconds": 242,
+  "honoured": {
+   "model": true,
+   "effort": true
+  },
+  "finished": true
+ },
+ {
+  "run": "bench:v-light-axis:opus:medium:r5",
+  "task": "v-light-axis",
+  "requested": {
+   "model": "opus",
+   "effort": "medium"
+  },
+  "rep": "r5",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "efforts": [
+   "medium"
+  ],
+  "turns": 4,
+  "tokens": {
+   "input": 8,
+   "output": 43465,
+   "cacheWrite": 179987,
+   "cacheRead": 277715
+  },
+  "total": 501175,
+  "seconds": 380,
+  "honoured": {
+   "model": true,
+   "effort": true
+  },
+  "finished": true
+ },
+ {
+  "run": "bench:v-rose-home:opus:medium:r5",
+  "task": "v-rose-home",
+  "requested": {
+   "model": "opus",
+   "effort": "medium"
+  },
+  "rep": "r5",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "efforts": [
+   "medium"
+  ],
+  "turns": 3,
+  "tokens": {
+   "input": 6,
+   "output": 25016,
+   "cacheWrite": 92612,
+   "cacheRead": 211134
+  },
+  "total": 328768,
+  "seconds": 203,
+  "honoured": {
+   "model": true,
+   "effort": true
+  },
+  "finished": true
+ },
+ {
+  "run": "bench:v-ship-rhythm:opus:medium:r6",
+  "task": "v-ship-rhythm",
+  "requested": {
+   "model": "opus",
+   "effort": "medium"
+  },
+  "rep": "r6",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "efforts": [
+   "medium"
+  ],
+  "turns": 3,
+  "tokens": {
+   "input": 6,
+   "output": 28994,
+   "cacheWrite": 94965,
+   "cacheRead": 211028
+  },
+  "total": 334993,
+  "seconds": 253,
+  "honoured": {
+   "model": true,
+   "effort": true
+  },
+  "finished": true
+ },
+ {
+  "run": "bench:v-ship-rhythm:opus:medium:r4",
+  "task": "v-ship-rhythm",
+  "requested": {
+   "model": "opus",
+   "effort": "medium"
+  },
+  "rep": "r4",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "efforts": [
+   "medium"
+  ],
+  "turns": 4,
+  "tokens": {
+   "input": 8,
+   "output": 27178,
+   "cacheWrite": 95403,
+   "cacheRead": 332215
+  },
+  "total": 454804,
+  "seconds": 237,
+  "honoured": {
+   "model": true,
+   "effort": true
+  },
+  "finished": true
+ },
+ {
+  "run": "bench:v-cloud-plane:opus:medium:r4",
+  "task": "v-cloud-plane",
+  "requested": {
+   "model": "opus",
+   "effort": "medium"
+  },
+  "rep": "r4",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "efforts": [
+   "medium"
+  ],
+  "turns": 3,
+  "tokens": {
+   "input": 6,
+   "output": 61718,
+   "cacheWrite": 193279,
+   "cacheRead": 142732
+  },
+  "total": 397735,
+  "seconds": 505,
+  "honoured": {
+   "model": true,
+   "effort": true
+  },
+  "finished": true
+ },
+ {
+  "run": "bench:v-light-axis:opus:medium:r4",
+  "task": "v-light-axis",
+  "requested": {
+   "model": "opus",
+   "effort": "medium"
+  },
+  "rep": "r4",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "efforts": [
+   "medium"
+  ],
+  "turns": 4,
+  "tokens": {
+   "input": 8,
+   "output": 43607,
+   "cacheWrite": 179884,
+   "cacheRead": 278898
+  },
+  "total": 502397,
+  "seconds": 373,
+  "honoured": {
+   "model": true,
+   "effort": true
+  },
+  "finished": true
+ },
+ {
+  "run": "bench:v-cloud-plane:opus:medium:r6",
+  "task": "v-cloud-plane",
+  "requested": {
+   "model": "opus",
+   "effort": "medium"
+  },
+  "rep": "r6",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "efforts": [
+   "medium"
+  ],
+  "turns": 3,
+  "tokens": {
+   "input": 6,
+   "output": 58634,
+   "cacheWrite": 191347,
+   "cacheRead": 142732
+  },
+  "total": 392719,
+  "seconds": 476,
+  "honoured": {
+   "model": true,
+   "effort": true
+  },
+  "finished": true
+ },
+ {
+  "run": "bench:v-coupon-drag:opus:medium:r6",
+  "task": "v-coupon-drag",
+  "requested": {
+   "model": "opus",
+   "effort": "medium"
+  },
+  "rep": "r6",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "efforts": [
+   "medium"
+  ],
+  "turns": 3,
+  "tokens": {
+   "input": 6,
+   "output": 39342,
+   "cacheWrite": 104942,
+   "cacheRead": 211002
+  },
+  "total": 355292,
+  "seconds": 327,
+  "honoured": {
+   "model": true,
+   "effort": true
+  },
+  "finished": true
+ },
+ {
+  "run": "bench:v-coupon-drag:opus:medium:r4",
+  "task": "v-coupon-drag",
+  "requested": {
+   "model": "opus",
+   "effort": "medium"
+  },
+  "rep": "r4",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "efforts": [
+   "medium"
+  ],
+  "turns": 3,
+  "tokens": {
+   "input": 6,
+   "output": 37193,
+   "cacheWrite": 102912,
+   "cacheRead": 211045
+  },
+  "total": 351156,
+  "seconds": 311,
+  "honoured": {
+   "model": true,
+   "effort": true
+  },
+  "finished": true
+ }
+]
