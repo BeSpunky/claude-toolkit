@@ -83,7 +83,7 @@ export function inLineEndingsOf(like: string, text: string): string {
  *   - `seeded`    — the file was absent and has been written whole;
  *   - `refreshed` — at least one of its regions changed;
  *   - `current`   — every region already matched;
- *   - `unowned`   — the file exists and carries NONE of the regions: it is wholly the project's, and was not touched;
+ *   - `unowned`   — the file exists and carries NONE of the regions: no region of it was touched (./house-file merges it, where a base is recorded);
  *   - `damaged`   — none is whole, but a marker of one survives (see regionState): not touched, and the caller says so.
  */
 export type RegionSync = 'seeded' | 'refreshed' | 'current' | 'unowned' | 'damaged';
