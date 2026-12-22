@@ -757,6 +757,64 @@ checkAsync('agent: Claude Code installed ONCE, natively, before the plugin pre-i
   ok(bashParses(a.post), 'post-create parses');
 });
 
+// THE CLAUDE CODE PIN (`.bespunky/house.json`): opt-in, and visible — nothing changes for a project that pins nothing.
+const pinned = (version) => {
+  const tree = createTreeWithEmptyWorkspace();
+  if (version !== undefined) writeJson(tree, '.bespunky/house.json', { claudeCode: { version }, somethingElse: true });
+  return tree;
+};
+
+checkAsync('claude pin: unpinned composes no updater env and installs the latest, as before', async (ok) => {
+  const a = await artifacts(pinned(undefined), ['nx', 'agent']);
+  ok(!('DISABLE_AUTOUPDATER' in a.dc.containerEnv) && !('FORCE_AUTOUPDATE_PLUGINS' in a.dc.containerEnv), `env ${JSON.stringify(a.dc.containerEnv)}`);
+  ok(a.post.includes('curl -fsSL https://claude.ai/install.sh | bash; then'), 'the unpinned installer line');
+  ok(!a.post.includes('bash -s') && !a.post.includes('claude_failed'), 'a pinned piece leaked into an unpinned script');
+});
+
+checkAsync('claude pin: the updater off, the version literal in the installer line, the verdict after everything', async (ok) => {
+  const a = await artifacts(pinned('2.1.89'), ['nx', 'agent']);
+  ok(a.dc.containerEnv.DISABLE_AUTOUPDATER === '1' && a.dc.containerEnv.FORCE_AUTOUPDATE_PLUGINS === '1', `env ${JSON.stringify(a.dc.containerEnv)}`);
+  ok(/^ {2}curl -fsSL https:\/\/claude\.ai\/install\.sh \| bash -s 2\.1\.89 \\$/m.test(a.post), 'the installer line is not the literal');
+  ok(!a.post.includes('{{') && bashParses(a.post), 'post-create does not render clean');
+  ok(a.post.indexOf('claude_failed=0') > a.post.indexOf('echo "[post-create] done"'), 'the verdict is not last');
+});
+
+checkAsync('claude pin: the verdict passes on the pin and fails — naming the pin — on a mismatch, or a moved file', async (ok) => {
+  const a = await artifacts(pinned('2.1.89'), ['nx', 'agent']);
+  const verdict = a.post.slice(a.post.indexOf('# --- Did this container end up'));
+  const run = (installed, declared) => {
+    const dir = mkdtempSync(join(tmpdir(), 'claude-pin-'));
+    try {
+      mkdirSync(join(dir, '.local/bin'), { recursive: true });
+      mkdirSync(join(dir, '.bespunky'), { recursive: true });
+      writeFileSync(join(dir, '.local/bin/claude'), `#!/bin/sh\necho "${installed} (Claude Code)"\n`);
+      chmodSync(join(dir, '.local/bin/claude'), 0o755);
+      writeFileSync(join(dir, '.bespunky/house.json'), JSON.stringify(declared ? { claudeCode: { version: declared } } : {}));
+      return spawnSync('bash', ['-c', `set -euo pipefail\n${verdict}`], { cwd: dir, env: { PATH: process.env.PATH, HOME: dir }, encoding: 'utf8' });
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  };
+  const good = run('2.1.89', '2.1.89');
+  ok(good.status === 0 && good.stdout === '', `on the pin: ${good.status} ${good.stdout}${good.stderr}`);
+  const off = run('2.1.90', '2.1.89');
+  ok(off.status === 1 && /THE PIN is why/.test(off.stdout) && /installed: 2\.1\.90/.test(off.stdout), `mismatch: ${off.status} ${off.stdout}`);
+  const moved = run('2.1.89', '2.2.0');
+  ok(moved.status === 1 && /now says 2\.2\.0/.test(moved.stdout), `moved: ${moved.status} ${moved.stdout}`);
+});
+
+checkAsync('claude pin: anything but one exact version is refused, naming the file', async (ok) => {
+  for (const version of ['latest', '^2.1.89', '2.1', 'v2.1.89', '2.1.89; rm -rf /', 2, null]) {
+    let said = '';
+    try {
+      await artifacts(pinned(version), ['nx', 'agent']);
+    } catch (error) {
+      said = String(error.message);
+    }
+    ok(said.includes('.bespunky/house.json') && said.includes('claudeCode.version'), `${JSON.stringify(version)}: ${said || 'accepted'}`);
+  }
+});
+
 checkAsync('full house shape (angular+firebase+design system, web): the 0.34 container, bespunky-angular enabled', async (ok) => {
   const tree = FIXTURES['angular web app with firebase and a design system']();
   tree.write('yarn.lock', '');
@@ -984,17 +1042,20 @@ checkAsync('the probe never carries a former place the written devcontainer.json
 
 // `movedFrom` names a folder the probe EMPTIES on every machine: a slip there moves something nobody meant to move.
 checkAsync('movedFrom is refused where the probe would move the wrong thing', async (ok) => {
-  const home = registry.layer('agent').devcontainer.mounts.find((m) => m.movedFrom);
-  const original = home.movedFrom;
+  const entry = registry.layer('agent');
+  const original = entry.devcontainer;
   const refused = async (movedFrom) => {
-    home.movedFrom = movedFrom;
+    entry.devcontainer = (tree) => {
+      const fragment = original(tree);
+      return { ...fragment, mounts: fragment.mounts.map((m) => (m.movedFrom ? { ...m, movedFrom } : m)) };
+    };
     try {
       await artifacts(wrapperRepo(), ['nx', 'agent']);
       return undefined;
     } catch (error) {
       return String(error.message);
     } finally {
-      home.movedFrom = original;
+      entry.devcontainer = original;
     }
   };
   for (const [movedFrom, why] of [

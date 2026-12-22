@@ -16,7 +16,7 @@
 //                  (house.packages.sh) the image build runs as a cached layer — and post-create, for what is missing
 //   archives       ONE list by id (first contributor wins), installed by that same installer after the packages
 //   packageManager any contributor asks: the workspace's spec is rendered into the image, in a layer of its own
-//   postCreate     pieces run by phase (prepare → OS packages (missing only) → install → plugins → provision), registry order,
+//   postCreate     pieces run by phase (prepare → OS packages (missing only) → install → plugins → provision → the footer → verdict), registry order,
 //                  after ONE derived section that reclaims every volume's ownership (see `volumeOwnership`)
 //
 // It is pure: no Tree, no filesystem writes. The generator decides ownership and merging; this decides content.
@@ -513,24 +513,37 @@ function inline(value: DevcontainerJson): string {
  *   - a layer that leaves takes its steps with it on the next sync, with no stale piece to garbage-collect;
  *   - the whole script is checked with `bash -n` here, before it is written.
  */
-export function postCreatePieces(c: Composition): string[] {
-  const inPhase = (phase: PostCreatePhase) => c.postCreate.filter((entry) => entry.phase === phase).map((entry) => entry.piece);
+/** One post-create piece in script order: its template name and the values the layer filled into it. */
+export interface PostCreatePieceUse {
+  readonly piece: string;
+  readonly values?: Readonly<Record<string, string>>;
+}
+
+/** The post-create pieces, in the order the script runs them: the one list the renderer and `house.runs.json` both read. */
+export function postCreatePieces(c: Composition): PostCreatePieceUse[] {
+  const inPhase = (phase: PostCreatePhase) => c.postCreate.filter((entry) => entry.phase === phase).map(({ piece, values }) => ({ piece, values }));
   return [
-    'header',
-    ...(c.volumes.length ? ['volume-ownership'] : []),
+    { piece: 'header' },
+    ...(c.volumes.length ? [{ piece: 'volume-ownership' }] : []),
     ...inPhase('prepare'),
-    'os-packages',
+    { piece: 'os-packages' },
     ...PHASES.slice(1).flatMap(inPhase),
-    'footer',
+    { piece: 'footer' },
+    ...inPhase('verdict'),
   ];
+}
+
+/** A piece's text with the values its layer filled in. */
+export function fillPiece(text: string, values: PostCreatePieceUse['values']): string {
+  return Object.entries(values ?? {}).reduce((out, [name, value]) => out.split(`{{${name}}}`).join(value), text);
 }
 
 export function renderPostCreate(layers: readonly string[], c: Composition, plugins: ClaudePlugins): string {
   const piece = (name: string) => readFileSync(join(__dirname, 'post-create', `${name}.sh.tpl`), 'utf8').trimEnd();
-  const sections = postCreatePieces(c).map((name) => {
+  const sections = postCreatePieces(c).map(({ piece: name, values }) => {
     if (name === 'header') return piece(name).split('{{LAYERS}}').join(layers.join(', '));
     if (name === 'volume-ownership') return renderVolumeOwnership(piece(name), c.volumes);
-    return renderPiece(piece(name), plugins, c.imageSource);
+    return fillPiece(renderPiece(piece(name), plugins, c.imageSource), values);
   });
 
   const script = `${sections.join('\n\n')}\n`;

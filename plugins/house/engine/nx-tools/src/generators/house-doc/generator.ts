@@ -48,6 +48,8 @@ import { resolveWorkspaceLayout } from '../_utils/workspace-layout';
 import { detectLinking } from '../_utils/linking';
 import { houseProjectHome } from '../_utils/project-files';
 import { recordedHouseProjects } from '../_utils/house-targets';
+import { claudeCodeVersion, HOUSE_SETTINGS } from '../_utils/house-settings';
+import { reportToUpgrade } from '../_utils/upgrade-report';
 import { branchModelFromOption, readBranchModel } from '../_utils/branch-model';
 import { branchDocs } from './branch-docs';
 
@@ -171,6 +173,17 @@ export default async function houseDocGenerator(
     options.branchProjection !== undefined ? branchModelFromOption(options.branchProjection) : readBranchModel(tree),
   );
   Object.assign(flags, branches.flags);
+  // THE CLAUDE CODE PIN — the project's choice (`.bespunky/house.json`), which only the agent layer's container honours.
+  const declaredPin = claudeCodeVersion(tree);
+  const pin = layers.includes('agent') ? declaredPin : undefined;
+  if (declaredPin && !pin) {
+    reportToUpgrade('house-doc', `${HOUSE_SETTINGS} pins Claude Code ${declaredPin}, but this project has no agent layer, so nothing installs it.`);
+  }
+  flags['claude-code-pinned'] = pin !== undefined;
+  // Unpinned, yet the updater is off by the project's own devcontainer: the doc must not promise it keeps itself current.
+  flags['claude-code-self-updating'] = !pin && !/"DISABLE_AUTOUPDATER"\s*:\s*"1"/.test(tree.read('.devcontainer/devcontainer.json', 'utf8') ?? '');
+  flags['claude-code-held'] = !pin && !flags['claude-code-self-updating'];
+  reportPinChange(tree, pin);
   // THE HOUSE'S OWN PROJECTS — the ones whose targets the house re-asserts (and a project may extend). Read from the
   // record those generators keep, never from the layer list: it is written by the very merge the doc describes, so
   // the doc names exactly the projects it applies to, and a project with none (the `agent` floor alone) is told nothing.
@@ -192,6 +205,8 @@ export default async function houseDocGenerator(
     HOUSE_PROJECTS: houseProjects.map((name) => `\`${name}\``).join(', '),
     NX_TOOLS_VERSION: nxTools,
     PLUGIN_VERSION: plugin,
+    CLAUDE_CODE_VERSION: pin ?? '',
+    CLAUDE_CODE_STAMP: pin ?? 'unpinned',
     // The stamp's layer list. A RECORD of what was applied, never an input to a later decision — the sync
     // re-DETECTS. Its value is drift: a project whose workspace now has `firebase` but whose stamp doesn't
     // grew a layer that never got its house tooling, and that is a fact worth being able to see.
@@ -252,6 +267,22 @@ export default async function houseDocGenerator(
   ignoreSnoozeFile(tree);
 
   await formatFiles(tree);
+}
+
+/**
+ * Say on the upgrade's attention list that the pin was set, moved or removed — against what the LAST stamp recorded
+ * (a stamp from before the key, or no HOUSE.md, recorded none). Read before HOUSE.md is rewritten.
+ */
+function reportPinChange(tree: Tree, pin: string | undefined): void {
+  const stamp = /@bespunky\/house-tooling:stamp[^>]*/.exec(tree.read('HOUSE.md', 'utf8') ?? '')?.[0] ?? '';
+  const recorded = /\sclaude-code=(\d+\.\d+\.\d+)/.exec(stamp)?.[1];
+  if (recorded === pin) return;
+  const what = !recorded
+    ? `Claude Code is now pinned at ${pin} and its own updater is off (${HOUSE_SETTINGS})`
+    : !pin
+      ? `Claude Code is no longer pinned (it was ${recorded}): it keeps itself current again`
+      : `the Claude Code pin moved from ${recorded} to ${pin} (${HOUSE_SETTINGS})`;
+  reportToUpgrade('house-doc', `${what}. Rebuild the dev container for it to take effect.`);
 }
 
 /**
