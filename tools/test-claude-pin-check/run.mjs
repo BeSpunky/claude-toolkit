@@ -75,7 +75,7 @@ const cases = {
     answer = { status: 200, body: '2.2.0\n' };
     assert.equal(
       await fixture().run(),
-      '[bespunky-house] Claude Code is pinned at 2.1.0; 2.2.0 is out. To move: change claudeCode.version in .bespunky/house.json and rebuild the container.',
+      '[bespunky-house] Claude Code is pinned at 2.1.0; 2.2.0 is out. To move: change claudeCode.version in .bespunky/house.json, run the house upgrade, then rebuild the container.',
     );
   },
   async 'versions are ordered by number; an older release is not "out"'() {
@@ -86,7 +86,7 @@ const cases = {
   },
   async 'installed differs, in a container: rebuild, every session'() {
     const f = fixture({ installed: '2.0.0' });
-    const said = '[bespunky-house] This container runs Claude Code 2.0.0, not the pin 2.1.0: rebuild the container to get 2.1.0.';
+    const said = '[bespunky-house] This container runs Claude Code 2.0.0, not the pin 2.1.0: run the house upgrade, then rebuild the container, to get 2.1.0.';
     assert.equal(await f.run(container), said);
     assert.equal(await f.run(container), said);
     assert.equal(requests, 1);

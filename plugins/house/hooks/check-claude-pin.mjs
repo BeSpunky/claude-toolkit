@@ -55,7 +55,7 @@ function readPin(projectDir) {
   const version = config.claudeCode?.version;
   if (typeof version === 'string' && EXACT.test(version)) return { version };
   return {
-    problem: `The Claude Code pin in ${PIN_FILE} is not an exact version, so it cannot be checked. Set claudeCode.version to an exact x.y.z (for example "2.1.0"), or remove the claudeCode key to unpin, then rebuild the container.`,
+    problem: `The Claude Code pin in ${PIN_FILE} is not an exact version, so it cannot be checked. Set claudeCode.version to an exact x.y.z (for example "2.1.0"), or remove the claudeCode key to unpin, then run the house upgrade and rebuild the container.`,
   };
 }
 
@@ -122,8 +122,8 @@ async function main() {
     } else if (installed !== pin.version) {
       facts.push(
         inContainer()
-          ? `This container runs Claude Code ${installed}, not the pin ${pin.version}: rebuild the container to get ${pin.version}.`
-          : `This machine runs Claude Code ${installed}, not the pin ${pin.version}. The pin applies to the project's devcontainer: open the project in it, rebuilding it if the pin changed.`,
+          ? `This container runs Claude Code ${installed}, not the pin ${pin.version}: run the house upgrade, then rebuild the container, to get ${pin.version}.`
+          : `This machine runs Claude Code ${installed}, not the pin ${pin.version}. The pin applies to the project's devcontainer: open the project in it, running the house upgrade and rebuilding it if the pin changed.`,
       );
     }
 
@@ -135,7 +135,7 @@ async function main() {
       if (!newest.version) {
         facts.push(`Claude Code is pinned at ${pin.version}; could not check whether a newer version is out (${newest.why}). Nothing else is affected; it is checked again tomorrow.`);
       } else if (isNewer(newest.version, pin.version)) {
-        facts.push(`Claude Code is pinned at ${pin.version}; ${newest.version} is out. To move: change claudeCode.version in ${PIN_FILE} and rebuild the container.`);
+        facts.push(`Claude Code is pinned at ${pin.version}; ${newest.version} is out. To move: change claudeCode.version in ${PIN_FILE}, run the house upgrade, then rebuild the container.`);
       }
     }
   }
