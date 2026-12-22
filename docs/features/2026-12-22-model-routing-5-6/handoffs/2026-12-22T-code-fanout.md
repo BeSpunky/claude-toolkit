@@ -26,3 +26,12 @@ Told that fresh Opus 5.5 mocks are impossible, the user answered: "New versus ol
 - 60 runs script-scored, 60 answers bundled blind. Graders G1–G5 (one per task; opus · medium, adversarial-verification kind) dispatched; each writes `grade/<task>/GRADES.json` in the scratch folder. Safe to re-run.
 
 - Graders G1–G5 done; grades in `bench/grades/`, results in `bench/RESULTS-code.md`. All code-test agents are accounted for. Open: DM (mocks), 6 of 21 done at the last check.
+
+## Mock round: ready for the user's picks (2026-12-22 11:04 UTC)
+
+- DM done: 21 of 21, all on `claude-opus-5-6` at medium. No outside access; the one `path` flag is sample text in a mock.
+- Cost per mock, new against old: 38k against 53k output tokens, 5.3 against 8.0 minutes.
+- Pair page: artifact `4f08ea65-9257-45f4-ab96-810d7399fd54`, private, live version `1797937473-85bc`, rules for `picks` and `scores`. Key: `bench/pair-key.json`; the challenger side is `opus56-medium`.
+- Checked locally before upload: switch, pick, undo and saving, with focus inside a mock.
+- A headless render of the new mocks is running; its facts go beside the picks.
+- Next: when the user says the picks are done, `db_list` picks → `picks.jsonl` → `challenge-report.mjs`, then one routing proposal covering both tests.
