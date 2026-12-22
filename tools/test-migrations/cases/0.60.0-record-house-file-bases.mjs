@@ -1,0 +1,111 @@
+// 0.60.0 — the first house-files record: what the house last wrote into a shared file that has no house region, so the
+// generators can merge into it again. The shapes it meets: every stock revision (frozen beside the 0.56.0 rung), the
+// three files of the project that reported it (sanitised: stock barrel plus its own exports, a STRUCTURE.md with its
+// own tokens and mixins, a tab label put on tokens), a file of the project's own that resembles nothing, a file with its
+// region, and a workspace with neither.
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { PAYLOAD, requireFromRepo } from '../../test-support/payload.mjs';
+
+const { addProjectConfiguration } = requireFromRepo('@nx/devkit');
+const HOUSE = join(PAYLOAD, 'src/migrations/0.56.0/house-regions');
+const DS = 'packages/design-system';
+const BARREL = `${DS}/src/index.ts`;
+const DOC = `${DS}/STRUCTURE.md`;
+const TAB = 'apps/shop/src/app/worktree-tab-label.ts';
+const RECORD = '.bespunky/house-files.json';
+const VALUES = { importPath: '@acme/design-system', root: DS, name: 'design-system', specifier: 'design-system/styles', tokenPrefix: 'ds', prefix: 'bs', mainTreeSlug: 'acme', workspaceName: 'acme', designPhaseSkills: '' };
+const fill = (text) => text.replace(/\{\{(\w+)\}\}/g, (m, token) => VALUES[token] ?? m);
+const REAL = (file) => readFileSync(new URL(`../fixtures/0.60.0-regionless/${file}`, import.meta.url), 'utf8');
+
+const designSystem = (tree) => {
+  addProjectConfiguration(tree, 'design-system', { root: DS, projectType: 'library', tags: ['type:design-system'] });
+  tree.write(`${DS}/package.json`, JSON.stringify({ name: '@acme/design-system' }));
+};
+const app = (tree) => addProjectConfiguration(tree, 'shop', { root: 'apps/shop', projectType: 'application' });
+const workspaceWith = (files) => (tree) => {
+  designSystem(tree);
+  app(tree);
+  tree.write('package.json', JSON.stringify({ name: 'acme' }));
+  for (const [path, text] of Object.entries(files)) tree.write(path, text);
+};
+const recorded = (t) => JSON.parse(t.read(RECORD)).files;
+
+const stockCases = [
+  ['angular-index', BARREL],
+  ['neutral-index', BARREL],
+  ['angular-structure', DOC],
+  ['neutral-structure', DOC],
+  ['tab-label', TAB],
+].flatMap(([kind, path]) =>
+  readdirSync(join(HOUSE, 'stock', kind))
+    .sort()
+    .map((file) => {
+      const text = fill(readFileSync(join(HOUSE, 'stock', kind, file), 'utf8'));
+      return {
+        name: `stock ${kind} @${file.replace('.tpl', '')} → recorded as its own base, the file untouched`,
+        setup: workspaceWith({ [path]: text }),
+        expect: (tree, t) => {
+          t.equal(t.read(path), text, 'the file is not touched');
+          t.equal(recorded(t)[path], text, 'its base is what is there');
+        },
+      };
+    }),
+);
+
+const THREE = { [BARREL]: REAL('index.ts'), [DOC]: REAL('STRUCTURE.md'), [TAB]: REAL('tab.ts') };
+// The same three with their house regions, as 0.56.0 writes them — carrying a region is what the rung skips on.
+const MARKED = {
+  [BARREL]: fill(readFileSync(join(HOUSE, 'target/angular-index.tpl'), 'utf8')),
+  [DOC]: fill(readFileSync(join(HOUSE, 'target/angular-structure.tpl'), 'utf8')),
+  [TAB]: fill(readFileSync(join(HOUSE, 'target/tab-label.tpl'), 'utf8')),
+};
+
+export default {
+  name: '0.60.0 · record-house-file-bases',
+  ladder: ['0.60.0/record-house-file-bases'],
+  cases: [
+    ...stockCases,
+    {
+      name: 'the reported project’s three files each get a base; none is touched',
+      setup: workspaceWith(THREE),
+      expect: (tree, t, lines) => {
+        const bases = recorded(t);
+        for (const [path, text] of Object.entries(THREE)) {
+          t.equal(t.read(path), text, `${path} is not touched`);
+          t.ok(typeof bases[path] === 'string', `${path} has a base`);
+          t.ok(!/\{\{\w+\}\}/.test(bases[path] ?? ''), 'no unrendered token');
+          t.ok(!/Rewritten on every run|do not edit by hand/.test(bases[path] ?? ''), 'the header 0.56.0 removed is not in the base');
+          t.ok(!/@bespunky\/[\w-]+:start/.test(bases[path] ?? ''), 'the base is a pre-region shape');
+        }
+        t.ok(lines.some((line) => line.includes(`wrote ${RECORD} for`) && line.includes(TAB)), `says what it seeded:\n${lines.join('\n')}`);
+      },
+      historicalShapes: [
+        {
+          name: 'the 0.56.0 region shapes (8ec22591 onwards, marked by 0.56.0)',
+          diverges: 'a file with its region needs no base from the rung: the generators record one as they rewrite it',
+          setup: workspaceWith(MARKED),
+          expect: (tree, t) => t.missing(RECORD),
+        },
+      ],
+    },
+    {
+      name: 'a file that resembles nothing the house wrote gets no base, and is reported',
+      setup: workspaceWith({ [BARREL]: "export { Button } from './lib/button';\nexport { Card } from './lib/card';\n" }),
+      expect: (tree, t, lines) => {
+        t.missing(RECORD);
+        t.ok(lines.some((line) => line.includes(BARREL) && line.includes('resembles nothing')), `says why:\n${lines.join('\n')}`);
+      },
+    },
+    {
+      name: 'a record that exists is never overwritten',
+      setup: workspaceWith({ [BARREL]: REAL('index.ts'), [RECORD]: JSON.stringify({ files: { [BARREL]: 'mine\n' } }) }),
+      expect: (tree, t) => t.equal(recorded(t)[BARREL], 'mine\n', 'kept'),
+    },
+    {
+      name: 'a workspace with no shared file writes nothing',
+      setup: (tree) => app(tree),
+      expect: (tree, t) => t.missing(RECORD),
+    },
+  ],
+};

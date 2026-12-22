@@ -197,6 +197,7 @@ export default async function houseDocGenerator(
   // the doc names exactly the projects it applies to, and a project with none (the `agent` floor alone) is told nothing.
   const houseProjects = recordedHouseProjects(tree);
   flags['house-targets'] = houseProjects.length > 0;
+  flags['shared-files'] = flags['angular'] === true || flags['design-system'] === true;
   const tokens: Record<string, string> = {
     ...branches.tokens,
     FIREWALL_DECLINE_REASON: declined?.reason ?? '',
