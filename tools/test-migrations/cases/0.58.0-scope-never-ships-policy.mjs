@@ -7,9 +7,10 @@
 // `moduleBoundaries([<catch-all>])` inside a block with the house's exact `files` as its marker, so a project that
 // reformatted still migrates and one that changed the block does not.
 //
-// historicalShapes: the one other shape a project can be in when this rung runs is the stock firewall AFTER the 0.52.0
-// rung (the driver bans added): its ban lists differ and nothing else, so it ends with the same never-ships blocks and
-// declares that divergence.
+// historicalShapes: the rung skips a config already carrying `NEVER_SHIPS`, and no earlier release shipped one (it is
+// born in 0.58.0), so there is no marked shape to list. The entry below is the one other UNMARKED shape a project can be
+// in when this rung runs — the stock firewall after the 0.52.0 rung (the driver bans added), built from the 6b85dd69
+// fixture by adding those bans: its ban lists differ and nothing else, so it ends with the same never-ships blocks.
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -50,6 +51,11 @@ export default {
         t.has(CONFIG, "files: ['**/*.config.{ts,tsx,cts,mts,js,jsx,cjs,mjs}'],\n    ignores: ['**/src/**'],");
         t.ok(logs.some((l) => l.includes('declared NEVER_SHIPS')) && logs.some((l) => l.includes('tests block now takes')), `reported: ${logs.join(' | ')}`);
         t.ok(!logs.some((l) => l.startsWith('[warn]')), `nothing left to report: ${logs.join(' | ')}`);
+        // The comments that told the old story are rewritten to the policy's.
+        t.hasNot(CONFIG, '(any project may reach any)');
+        t.hasNot(CONFIG, "// Not judged: tests and the tools' own configs (they never ship), and in a platform:web project the server half");
+        t.has(CONFIG, "// Tests and the tools' own configs never ship (nor does what `NEVER_SHIPS.files` adds): the firewall does not judge");
+        t.has(CONFIG, '// at the end of this config. `NEVER_SHIPS`, above them, says what those files may additionally use.');
       },
       historicalShapes: [
         {
@@ -91,6 +97,24 @@ export default {
         t.has(CONFIG, 'const NEVER_SHIPS = { files: [], mayUse: [], allow: [] };');
         const reported = logs.find((l) => l.startsWith('[warn]') && l.includes('still uses the catch-all entry'));
         t.ok(reported && reported.includes('**/*.{spec,test}.{ts,tsx,cts,mts,js,jsx,cjs,mjs}') && reported.includes('neverShipsBoundaries'), `named, with what to change: ${logs.join(' | ')}`);
+      },
+    },
+    {
+      name: "the house's tests globs with an entry the project changed: left as it is and named, never skipped silently",
+      setup: (tree) =>
+        tree.write(
+          CONFIG,
+          swap(
+            "    rules: { '@nx/enforce-module-boundaries': moduleBoundaries([{ sourceTag: '*', onlyDependOnLibsWithTags: ['*'] }]) },\n  },\n  {\n    files: ['**/*.config",
+            "    rules: { '@nx/enforce-module-boundaries': 'off' },\n  },\n  {\n    files: ['**/*.config",
+          ),
+        ),
+      expect: (tree, t, logs) => {
+        t.has(CONFIG, "rules: { '@nx/enforce-module-boundaries': 'off' },");
+        t.occurrences(CONFIG, "rules: { '@nx/enforce-module-boundaries': neverShipsBoundaries }", 1);
+        const named = logs.find((l) => l.startsWith('[warn]') && l.includes('tests block') && l.includes('entry the house did not write'));
+        t.ok(named && named.includes('...NEVER_SHIPS.files'), `named, with what to change: ${logs.join(' | ')}`);
+        t.ok(logs.some((l) => l.startsWith('[warn]') && l.includes('no block spreads')), `and that the files are inert until a block spreads them: ${logs.join(' | ')}`);
       },
     },
     {

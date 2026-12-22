@@ -61,6 +61,9 @@ const firewallBeforeAngular = (ctx, tree, edit = (source) => source) => {
   tree.write('eslint.config.mjs', edit(tree.read('eslint.config.mjs', 'utf8')));
   writeJson(tree, 'package.json', { ...readJson(tree, 'package.json'), devDependencies: { ...readJson(tree, 'package.json').devDependencies, '@nx/angular': '23.1.0' } });
 };
+/** The firewall is a rule of @nx/eslint-plugin: a workspace that writes it into a config not yet importing the plugin declares it. */
+const declarePlugin = (tree) =>
+  writeJson(tree, 'package.json', { ...readJson(tree, 'package.json'), devDependencies: { ...readJson(tree, 'package.json').devDependencies, '@nx/eslint-plugin': '23.1.0' } });
 const STOCK_FIREWALL = join(dirname(fileURLToPath(import.meta.url)), '../../test-migrations/cases/0.52.0-stock-firewall/eslint.config.mjs');
 
 export default {
@@ -300,9 +303,35 @@ export default {
       },
     },
     {
+      name: 'a config that neither uses @nx/eslint-plugin nor has it declared: no firewall (its import could not resolve), and the log says what to declare',
+      setup: () => {
+        const tree = workspace();
+        tree.write('eslint.config.mjs', "import js from '@eslint/js';\n\nexport default [js.configs.recommended];\n");
+        return tree;
+      },
+      run: async (tree, ctx) => seam(ctx).ensurePlatformFirewall(tree, WHO),
+      expect: (tree, t, ctx) => {
+        t.equal(tree.read('eslint.config.mjs', 'utf8'), "import js from '@eslint/js';\n\nexport default [js.configs.recommended];\n", 'untouched');
+        t.ok(ctx.logs.join('\n').includes('Declare @nx/eslint-plugin'), `says what to declare:\n${ctx.logs.join('\n')}`);
+      },
+    },
+    {
+      name: 'a root ESLint config under another name that already carries a firewall (added by hand): nothing is said',
+      setup: () => workspace(),
+      run: async (tree, ctx) => {
+        const fw = ctx.load('platform/firewall');
+        tree.write('eslint.config.js', fw.insertPlatformFirewall(ESLINT, 'eslint.config.js', ctx.load('platform/externals').tableExternals([]), 'yarn nx').source);
+        seam(ctx).ensurePlatformFirewall(tree, WHO);
+      },
+      expect: (tree, t, ctx) => {
+        t.ok(!ctx.logs.some((line) => line.includes(`[${WHO}]`)), `silent:\n${ctx.logs.join('\n')}`);
+      },
+    },
+    {
       name: 'a config it cannot edit: left alone, and the log carries the reason and the snippet',
       setup: () => {
         const tree = workspace();
+        declarePlugin(tree);
         tree.write('eslint.config.mjs', 'export default makeConfig();\n');
         return tree;
       },
@@ -318,6 +347,7 @@ export default {
       once: 'it reads a file outside the tree that the first run appended to',
       setup: () => {
         const tree = workspace();
+        declarePlugin(tree);
         tree.write('eslint.config.mjs', 'export default makeConfig();\n');
         return tree;
       },

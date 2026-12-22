@@ -15,12 +15,57 @@
 // A block the project changed (other globs, other options) is NOT the house's: it is left as it is and named, with the
 // one-line change that adopts the policy. The declaration is still written, so that change is possible.
 //
-// THE VALUES ARE FROZEN, per the migrations rule: the globs of the two blocks and the text of the declaration are what
-// 0.58.0 writes, whatever ./platform/scopes and `neverShipsDeclaration` become.
+// The two comments that told the old story ("the firewall does not judge them (any project may reach any)", and the
+// guidance's "Not judged:" lines) are rewritten to the 0.58.0 text when they are found as the house wrote them.
+//
+// THE VALUES ARE FROZEN, per the migrations rule: the globs of the two blocks, every name the rung recognises or writes,
+// the comments and the text of the declaration are what 0.58.0 writes, whatever ./platform becomes. `adoptNeverShips`
+// is the pure mechanics, and takes all of them as parameters.
 import { type Tree, logger } from '@nx/devkit';
-import { FIREWALL_CONFIG, adoptNeverShips, hasPlatformFirewall } from '../../platform';
+import { adoptNeverShips, hasPlatformFirewall } from '../../platform';
+import { reportToUpgrade } from '../../generators/_utils/upgrade-report';
 
 const WHO = '0.58.0/scope-never-ships-policy';
+const CONFIG = 'eslint.config.mjs';
+const NAMES = { rule: '@nx/enforce-module-boundaries', entry: 'moduleBoundaries', policy: 'NEVER_SHIPS', neverShipsEntry: 'neverShipsBoundaries' };
+
+/** The comments 0.50.0–0.57.x wrote, and what 0.58.0 writes in their place (each line matched trimmed, indent kept). */
+const COMMENTS: ReadonlyArray<{ was: readonly string[]; now: readonly string[] }> = [
+  {
+    was: [
+      `// Not judged: tests and the tools' own configs (they never ship), and in a platform:web project the server half`,
+      `// of SSR (src/server.ts, src/server/**), which runs only in Node — the blocks at the end of this config.`,
+    ],
+    now: [
+      `// Not judged: tests and the tools' own configs (they never ship) and whatever \`NEVER_SHIPS.files\` adds, and in a`,
+      `// platform:web project the server half of SSR (src/server.ts, src/server/**), which runs only in Node — the blocks`,
+      `// at the end of this config. \`NEVER_SHIPS\`, above them, says what those files may additionally use.`,
+    ],
+  },
+  {
+    was: [`// Tests and the tools' own configs never ship: the firewall does not judge them (any project may reach any).`],
+    now: [
+      `// Tests and the tools' own configs never ship (nor does what \`NEVER_SHIPS.files\` adds): the firewall does not judge`,
+      `// them, and \`NEVER_SHIPS\` says what else they may use.`,
+    ],
+  },
+];
+
+/** Replace each frozen comment run found verbatim (trimmed, consecutive lines); returns the text and what was not found. */
+function rewriteComments(source: string): { source: string; missing: string[] } {
+  const lines = source.split('\n');
+  const missing: string[] = [];
+  for (const { was, now } of COMMENTS) {
+    const at = lines.findIndex((_, i) => was.every((line, k) => lines[i + k]?.trim() === line));
+    if (at < 0) {
+      missing.push(was[0]);
+      continue;
+    }
+    const indent = /^[ \t]*/.exec(lines[at])![0];
+    lines.splice(at, was.length, ...now.map((line) => indent + line));
+  }
+  return { source: lines.join('\n'), missing };
+}
 
 const EXT = '{ts,tsx,cts,mts,js,jsx,cjs,mjs}';
 const TEST_FILES = [`**/*.{spec,test}.${EXT}`, `**/test-setup.${EXT}`, '**/{e2e,__tests__,__mocks__}/**'];
@@ -42,7 +87,7 @@ const declaration = (severity: string): string[] => [
   `    allow: [...(moduleBoundaryOptions.allow ?? []), ...NEVER_SHIPS.allow],`,
   `    depConstraints: [`,
   `      ...(moduleBoundaryOptions.depConstraints ?? []).map((c) =>`,
-  `        c.onlyDependOnLibsWithTags ? { ...c, onlyDependOnLibsWithTags: [...c.onlyDependOnLibsWithTags, ...NEVER_SHIPS.mayUse] } : c,`,
+  `        c.onlyDependOnLibsWithTags?.length ? { ...c, onlyDependOnLibsWithTags: [...c.onlyDependOnLibsWithTags, ...NEVER_SHIPS.mayUse] } : c,`,
   `      ),`,
   `      { sourceTag: '*', onlyDependOnLibsWithTags: ['*'] },`,
   `    ],`,
@@ -51,21 +96,25 @@ const declaration = (severity: string): string[] => [
 ];
 
 export default async function scopeNeverShipsPolicy(tree: Tree): Promise<void> {
-  if (!tree.exists(FIREWALL_CONFIG)) return;
-  const source = tree.read(FIREWALL_CONFIG, 'utf8') ?? '';
+  if (!tree.exists(CONFIG)) return;
+  const source = tree.read(CONFIG, 'utf8') ?? '';
   if (!hasPlatformFirewall(source)) return;
 
-  const edit = adoptNeverShips(source, FIREWALL_CONFIG, { testFiles: TEST_FILES, toolConfig: TOOL_CONFIG, declaration });
+  const edit = adoptNeverShips(source, CONFIG, { testFiles: TEST_FILES, toolConfig: TOOL_CONFIG, names: NAMES, declaration });
   if ('refused' in edit) {
-    logger.warn(
-      `[${WHO}] ${FIREWALL_CONFIG} was left as it is: ${edit.refused}. Tests and tool configs are still held to the workspace's own constraints; ` +
+    reportToUpgrade(
+      WHO,
+      `${CONFIG} was left as it is: ${edit.refused}. Tests and tool configs are still held to the workspace's own constraints; ` +
         `to declare what they may use, add a \`NEVER_SHIPS\` policy by hand (see HOUSE.md → the platform firewall).`,
     );
     return;
   }
-  for (const note of edit.notes) logger.warn(`[${WHO}] ${FIREWALL_CONFIG}: ${note}.`);
+  for (const note of edit.notes) reportToUpgrade(WHO, `${CONFIG}: ${note}.`);
   if (!edit.changes.length) return;
 
-  tree.write(FIREWALL_CONFIG, edit.source);
-  for (const change of edit.changes) logger.info(`[${WHO}] ${FIREWALL_CONFIG}: ${change}.`);
+  const comments = rewriteComments(edit.source);
+  tree.write(CONFIG, comments.source);
+  for (const change of edit.changes) logger.info(`[${WHO}] ${CONFIG}: ${change}.`);
+  if (comments.missing.length < COMMENTS.length) logger.info(`[${WHO}] ${CONFIG}: rewrote the firewall's comments about tests and tool configs to say what NEVER_SHIPS does.`);
+  for (const line of comments.missing) logger.warn(`[${WHO}] ${CONFIG}: the comment "${line}" was not found as the house wrote it, so it was left; if your config still says tests are not judged, it is out of date.`);
 }

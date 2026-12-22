@@ -622,6 +622,7 @@ export default [
             { sourceTag: 'type:feature', onlyDependOnLibsWithTags: ['type:feature', 'type:util'] },
             { sourceTag: 'type:util', onlyDependOnLibsWithTags: ['type:util'], bannedExternalImports: ['left-pad'] },
             { sourceTag: 'type:app', notDependOnLibsWithTags: ['type:ui'] },
+            { sourceTag: 'type:leaf', onlyDependOnLibsWithTags: [] },
           ],
         },
       ],
@@ -645,6 +646,8 @@ export default [
         };
         ctx.readComputed = bad(`const NEVER_SHIPS = build();\n`);
         ctx.readSpread = bad(`const NEVER_SHIPS = { files: [...EXTRA] };\n`);
+        ctx.readImported = bad(`import { NEVER_SHIPS } from './policy.mjs';\nexport default [{ files: [...NEVER_SHIPS.files] }];\n`);
+        ctx.readShorthand = bad(`const files = ['x/**'];\nconst NEVER_SHIPS = { files, mayUse: [], allow: [] };\n`);
         const scopes = ctx.load('platform/scopes');
         ctx.scopes = [scopes.scopeOf('apps/x/preview/a.mjs'), scopes.scopeOf('apps/x/preview/a.mjs', ['apps/x/preview/**']), scopes.scopeOf('a/b.spec.ts', ['x/**'])];
       },
@@ -671,6 +674,7 @@ export default [
           t.equal(own['type:util'].onlyDependOnLibsWithTags, ['type:util', 'type:tooling'], 'every such constraint');
           t.equal(own['type:util'].bannedExternalImports, ['left-pad'], 'a ban on an external package is a prohibition: kept');
           t.equal(own['type:app'], { sourceTag: 'type:app', notDependOnLibsWithTags: ['type:ui'] }, 'a constraint that only forbids is not widened');
+          t.equal(own['type:leaf'].onlyDependOnLibsWithTags, [], 'an EMPTY list (Nx: only untagged projects) is left as it is — appending would make it stricter');
           t.equal(block.rules[RULE][1].allow, ['^shipping-escape$', '../../harness/**'], 'allow: the workspace-wide, then the never-ships one');
         }
         // Shipping code: the coverage block, the workspace's own entry, the SSR half — none of it moved.
@@ -685,6 +689,8 @@ export default [
         t.equal(ctx.readNone, null, 'no declaration: null');
         t.ok(/NEVER_SHIPS.*not an object literal.*without running it/s.test(ctx.readComputed), `refused clearly: ${ctx.readComputed}`);
         t.ok(/NEVER_SHIPS.*\.files is not an array of string literals/.test(ctx.readSpread), `refused clearly: ${ctx.readSpread}`);
+        t.ok(/NEVER_SHIPS.*used but not declared in this file/.test(ctx.readImported), `an imported policy is refused, not read as empty: ${ctx.readImported}`);
+        t.ok(/NEVER_SHIPS.*shorthand, spread or method property/.test(ctx.readShorthand), `a shorthand property is refused, not read as empty: ${ctx.readShorthand}`);
         t.equal(ctx.scopes, ['ships', 'never-ships', 'never-ships'], 'scopeOf: declared globs are never-ships, the house\'s still are');
       },
     },
@@ -734,6 +740,8 @@ export default [
       name: 'the firewall\'s writer: an old-shaped config elsewhere in the house (defineConfig), parsed back',
       setup: () => {
         const tree = workspace();
+        // The plugin the firewall imports is declared, as in any workspace Nx's lint generator set up.
+        updateJson(tree, 'package.json', (pkg) => ({ ...pkg, devDependencies: { ...pkg.devDependencies, '@nx/eslint-plugin': '23.1.0' } }));
         tree.write('eslint.config.mjs', "import { defineConfig } from 'eslint/config';\n\nexport default defineConfig([\n  { files: ['**/*.ts'] },\n]);\n");
         return tree;
       },
