@@ -6,10 +6,10 @@
 //   2. every project the house creates is born classified — publishable-lib (the stack's platform, or --platform),
 //      the app generator (the stack's);
 //   3. `platform <project>` — the command the firewall's guidance names — infers, states, and refuses a mixed project.
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { dirname, join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { requireFromRepo } from '../../test-support/payload.mjs';
 import { workspace, angularWorkspace, SCOPE } from '../workspaces.mjs';
 
@@ -686,6 +686,24 @@ export default [
         t.ok(/NEVER_SHIPS.*not an object literal.*without running it/s.test(ctx.readComputed), `refused clearly: ${ctx.readComputed}`);
         t.ok(/NEVER_SHIPS.*\.files is not an array of string literals/.test(ctx.readSpread), `refused clearly: ${ctx.readSpread}`);
         t.equal(ctx.scopes, ['ships', 'never-ships', 'never-ships'], 'scopeOf: declared globs are never-ships, the house\'s still are');
+      },
+    },
+    {
+      name: 'never-ships files: 0.58.0 moves a stock firewall onto the policy, and the migrated config LOADS with the same blocks a fresh one has',
+      setup: () => {
+        const tree = workspace();
+        tree.write('eslint.config.mjs', readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../../test-migrations/cases/0.52.0-stock-firewall/eslint.config.mjs'), 'utf8'));
+        return tree;
+      },
+      run: async (tree, ctx) => {
+        await ctx.load('migrations/0.58.0/scope-never-ships-policy').default(tree);
+        ctx.blocks = await loadBlocks(tree.read('eslint.config.mjs', 'utf8'));
+        ctx.summary = await loaded(tree.read('eslint.config.mjs', 'utf8'));
+      },
+      expect: (tree, t, ctx) => {
+        t.equal(ctx.summary, { array: true, coverageFirst: true, scopedLast: true, firewalled: 2 }, 'loads, the firewall in force');
+        const never = [ctx.blocks.find((b) => b.files?.some((f) => f.includes('__tests__'))), ctx.blocks.at(-1)];
+        for (const block of never) t.equal(block.rules[RULE][1].depConstraints, [{ sourceTag: '*', onlyDependOnLibsWithTags: ['*'] }], 'the catch-all, once');
       },
     },
     {
