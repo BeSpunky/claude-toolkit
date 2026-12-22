@@ -162,16 +162,18 @@ async function mergeHouseFile(tree: Tree, path: string, base: string, rendered: 
   recordHouseFile(tree, path, restored ? rendered : house);
   if (next === disk) return 'current';
   tree.write(path, next);
-  reportToUpgrade(
-    TAG,
-    `${path}: it has no house region, so the house's changes were merged into your file — review the diff. ` +
-      (restored
-        ? 'The house\'s part is whole, so its region markers are back: from now on only what is between them is rewritten.'
-        : 'Its region markers stay out (the house\'s part is no longer one whole block — you changed lines inside it), ' +
-          'so every later upgrade merges again. To return to plain region rewrites, put ' +
-          `${names.map((n) => `\`@bespunky/${n}:start\`/\`:end\``).join(', ')} comment lines around the house's part ` +
-          'yourself, or take its lines as the house writes them.'),
-  );
+  // With the markers set aside, a file that reads as before had nothing of the house's to take: say only that.
+  const onlyMarkers = withoutMarkers(next, names) === withoutMarkers(disk, names);
+  const what = onlyMarkers
+    ? `${restored ? 'its' : 'some of its'} region markers are back; nothing else changed.`
+    : 'it had no house region, so the house\'s changes were merged into your file — review the diff.';
+  const after = restored
+    ? `${onlyMarkers ? '' : 'The house\'s part is whole, so its region markers are back: '}From now on only what is between them is rewritten.`
+    : 'Its region markers stay out (the house\'s part is no longer one whole block — you changed lines inside it), ' +
+      'so every later upgrade merges again. To return to plain region rewrites, put ' +
+      `${names.map((n) => `\`@bespunky/${n}:start\`/\`:end\``).join(', ')} comment lines around the house's part ` +
+      'yourself, or take its lines as the house writes them.';
+  reportToUpgrade(TAG, `${path}: ${what} ${after}`);
   return 'merged';
 }
 

@@ -58,6 +58,22 @@ export default {
       },
     },
     {
+      name: 'only the markers had gone: the report says they are back and nothing else changed',
+      setup: () => {
+        const tree = neutralDesignSystem();
+        record(tree, BARREL, SEEDED());
+        tree.write(BARREL, unmarked(SEEDED()) + OURS);
+        return tree;
+      },
+      run: designSystem,
+      expect: (tree, t, ctx) => {
+        t.equal(t.read(BARREL), SEEDED() + OURS, 'the markers are back');
+        const said = ctx.logs.join('\n');
+        t.ok(said.includes('its region markers are back; nothing else changed'), `the report: ${said}`);
+        t.ok(!said.includes('changes were merged'), `claims a merge: ${said}`);
+      },
+    },
+    {
       name: 'the house changes the region’s last line, the project appended right after it: merges clean',
       setup: () => {
         const tree = neutralDesignSystem();
