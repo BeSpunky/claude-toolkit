@@ -87,6 +87,61 @@ export default {
       },
     },
     {
+      name: 'the merge itself (diff3): what merges, what conflicts, and where it says the conflict is',
+      setup: () => workspace(),
+      run: async () => {},
+      expect: (tree, t, ctx) => {
+        const { merge3 } = ctx.load('generators/_utils/diff3');
+        const m = (base, ours, theirs) => merge3(base.split(''), ours.split(''), theirs.split(''));
+        const clean = (base, ours, theirs, want, what) => {
+          const r = m(base, ours, theirs);
+          t.ok(r.conflicts.length === 0 && r.lines.join('') === want, `${what}: ${JSON.stringify(r)}`);
+        };
+        clean('abc', 'abc', 'abc', 'abc', 'nothing changed');
+        clean('abc', 'aXc', 'abc', 'aXc', 'only the house changed');
+        clean('abc', 'abc', 'aXc', 'aXc', 'only the project changed');
+        clean('abcde', 'Xbcde', 'abcdY', 'XbcdY', 'both, far apart');
+        clean('abc', 'aXc', 'aXc', 'aXc', 'both, the same change');
+        clean('', 'X', '', 'X', 'an empty base the house fills');
+        const touching = m('abcd', 'aXcd', 'abYd');
+        t.ok(touching.conflicts.length === 1, `adjacent changes are one place, as git has it: ${JSON.stringify(touching)}`);
+        const placed = m('abcdef', 'abcdeX', 'PQabcdeY');
+        t.ok(placed.conflicts.length === 1 && placed.conflicts[0].theirsFrom === 8, `the place is named in the project's numbering: ${JSON.stringify(placed)}`);
+      },
+    },
+    {
+      name: 'a file that ends without a newline merges as one that has it, and keeps its own ending',
+      setup: () => {
+        const tree = neutralDesignSystem();
+        const base = EARLIER();
+        record(tree, BARREL, base);
+        tree.write(BARREL, (unmarked(base) + OURS).replace(/\n$/, ''));
+        return tree;
+      },
+      run: designSystem,
+      expect: (tree, t) => t.equal(t.read(BARREL), (SEEDED() + OURS).replace(/\n$/, ''), 'merged, still without a final newline'),
+    },
+    {
+      name: 'a design system linked under its own import path keeps that path in what the house renders',
+      setup: () => {
+        const tree = neutralDesignSystem();
+        tree.write(`${DS}/package.json`, JSON.stringify({ name: '@custom/ui' }));
+        updateJson(tree, 'tsconfig.base.json', (json) => ({
+          ...json,
+          compilerOptions: { ...json.compilerOptions, paths: { ...json.compilerOptions?.paths, '@custom/ui': [`${DS}/src/index.ts`] } },
+        }));
+        const base = EARLIER().replaceAll('@acme/design-system', '@custom/ui');
+        record(tree, BARREL, base);
+        tree.write(BARREL, unmarked(base) + OURS);
+        return tree;
+      },
+      run: designSystem,
+      expect: (tree, t) => {
+        const after = t.read(BARREL);
+        t.ok(!after.includes('@acme/design-system'), `no path the workspace does not link:\n${after}`);
+      },
+    },
+    {
       name: 'a file with its region: rewritten between the markers only, and recorded',
       setup: () => {
         const tree = neutralDesignSystem();

@@ -9,7 +9,7 @@
 // NX'S PRECEDENCE is inferred < nx.json `targetDefaults` < the project's own. A stated target therefore leaves out
 // whatever a target default supplies (`withoutDefaults`), or it would override the workspace's own default.
 import { createRequire } from 'node:module';
-import { type TargetConfiguration, type Tree, getProjects, readJson } from '@nx/devkit';
+import { type TargetConfiguration, type Tree, getProjects, logger, readJson } from '@nx/devkit';
 import { updateJsonInPlace, sameJson } from './json-edits';
 import { updateProjectConfigInPlace } from './project-files';
 import { infersTargets } from './target-inference';
@@ -24,7 +24,7 @@ export type PluginEntry = string | { plugin: string; options?: Record<string, un
 
 export const pluginOf = (entry: PluginEntry): string => (typeof entry === 'string' ? entry : entry.plugin);
 
-export const isTestOnlyPlugin = (entry: PluginEntry): boolean => Object.hasOwn(TEST_ONLY_PLUGINS, pluginOf(entry));
+export const isTestOnlyPlugin = (entry: PluginEntry): boolean => Object.prototype.hasOwnProperty.call(TEST_ONLY_PLUGINS, pluginOf(entry));
 
 export const pluginEntries = (tree: Tree): PluginEntry[] =>
   tree.exists('nx.json') ? (readJson<{ plugins?: PluginEntry[] }>(tree, 'nx.json').plugins ?? []) : [];
@@ -32,15 +32,30 @@ export const pluginEntries = (tree: Tree): PluginEntry[] =>
 /** Nx's own modules, resolved through @nx/devkit — the copy Nx itself loads (see ./globs). */
 export function nxInternals(): {
   mergeTargetConfigurations: (target: TargetConfiguration, base?: TargetConfiguration) => TargetConfiguration;
-  readTargetDefaultsForTarget: (name: string, defaults: unknown, executor?: string) => TargetConfiguration | null;
+  readTargetDefaultsForTarget: (
+    name: string,
+    defaults: unknown,
+    executor?: string,
+    opts?: { projectName?: string; projectNode?: { data: { root: string; tags?: string[] } } },
+  ) => TargetConfiguration | null;
 } {
   return createRequire(require.resolve('@nx/devkit/package.json'))('nx/src/devkit-internals');
 }
 
-/** The keys nx.json `targetDefaults` supplies to a command target of this name — top-level, and inside `options`. */
-export function defaultedKeys(tree: Tree, targetName: string): { keys: string[]; options: string[] } {
+/** The project a target belongs to — what a `targetDefaults` entry's `filter.projects` is matched against. */
+export interface TargetOwner {
+  readonly name: string;
+  readonly root: string;
+  readonly tags?: string[];
+}
+
+/** The keys nx.json `targetDefaults` supplies to `owner`'s command target of this name — top-level, and inside `options`. */
+export function defaultedKeys(tree: Tree, targetName: string, owner: TargetOwner): { keys: string[]; options: string[] } {
   const defaults = tree.exists('nx.json') ? readJson<{ targetDefaults?: unknown }>(tree, 'nx.json').targetDefaults : undefined;
-  const found = nxInternals().readTargetDefaultsForTarget(targetName, defaults, 'nx:run-commands');
+  const found = nxInternals().readTargetDefaultsForTarget(targetName, defaults, 'nx:run-commands', {
+    projectName: owner.name,
+    projectNode: { data: { root: owner.root, tags: owner.tags ?? [] } },
+  });
   // A default for another executor never merges with a command target.
   if (!found || (found.executor && found.executor !== 'nx:run-commands')) return { keys: [], options: [] };
   return {
@@ -49,9 +64,9 @@ export function defaultedKeys(tree: Tree, targetName: string): { keys: string[];
   };
 }
 
-/** `target` without what a target default of its name already says. */
-export function withoutDefaults(tree: Tree, targetName: string, target: TargetConfiguration): TargetConfiguration {
-  const supplied = defaultedKeys(tree, targetName);
+/** `target` without what a target default of its name already says for `owner`. */
+export function withoutDefaults(tree: Tree, targetName: string, target: TargetConfiguration, owner: TargetOwner): TargetConfiguration {
+  const supplied = defaultedKeys(tree, targetName, owner);
   const next: Record<string, unknown> = { ...target };
   for (const key of supplied.keys) delete next[key];
   if (next.options) {
@@ -70,7 +85,8 @@ export function withoutDefaults(tree: Tree, targetName: string, target: TargetCo
 export function runsRunnerFromItsConfig(target: TargetConfiguration | undefined): boolean {
   if (!target || (target.executor && target.executor !== 'nx:run-commands')) return false;
   const command = (target as { command?: unknown }).command ?? (target.options as { command?: unknown } | undefined)?.command;
-  return typeof command === 'string' && /^(?:vitest(?: run)?|jest)$/.test(command);
+  // As the converter writes an inferred one, too: a plugin inferring with `cwd` at the workspace root adds `--root`.
+  return typeof command === 'string' && /^(?:vitest(?: run)?|jest)(?: --root (?:'[^']*'|"[^"]*"|\S+))?$/.test(command);
 }
 
 const RUNNERS = [
@@ -104,15 +120,27 @@ export async function statingTestTarget<T>(tree: Tree, directory: string, genera
   const result = await generate();
   restoreTestPlugins(tree, before);
   const root = directory.replace(/^\.\/|\/+$/g, '');
-  const project = [...getProjects(tree).values()].find((candidate) => candidate.root === root);
-  // An explicit target of the generator's own (an executor such as @angular/build:unit-test) is already what is wanted.
-  if (!project || project.targets?.test) return result;
-  const target = statedTestTarget(tree, root);
-  if (target) {
-    updateProjectConfigInPlace(tree, root, (config) => {
-      config.targets = { ...config.targets, test: withoutDefaults(tree, 'test', target) };
-    });
+  const found = [...getProjects(tree)].find(([, candidate]) => candidate.root === root);
+  const unstated = (why: string) =>
+    logger.warn(
+      `[house] ${root}: ${why}, so no test target is stated for it and none is inferred (this workspace states test ` +
+        `targets: "inferTargets": { "test": false }). Add a \`test\` target to its project file by hand.`,
+    );
+  if (!found) {
+    unstated('no project was created at that root');
+    return result;
   }
+  const [name, project] = found;
+  // An explicit target of the generator's own (an executor such as @angular/build:unit-test) is already what is wanted.
+  if (project.targets?.test) return result;
+  const target = statedTestTarget(tree, root);
+  if (!target) {
+    unstated(`no ${RUNNERS.flatMap(({ configs }) => configs).join('/')} config was generated there`);
+    return result;
+  }
+  updateProjectConfigInPlace(tree, root, (config) => {
+    config.targets = { ...config.targets, test: withoutDefaults(tree, 'test', target, { name, root, tags: project.tags }) };
+  });
   return result;
 }
 

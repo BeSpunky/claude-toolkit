@@ -25,7 +25,12 @@ import { workspaceIdentity } from '../../generators/_utils/workspace-identity';
 const TAG = '0.60.0 record-house-file-bases';
 const SHAPES = join(__dirname, '..', '0.56.0', 'house-regions');
 
-/** Below this share of common lines a file is not a descendant of the shape — the project wrote its own. */
+/**
+ * Below this share of the shape's own lines still present in the file, the file is not a descendant of it — the project
+ * wrote its own. Measured against the SHAPE, not both texts, so a file that kept the house's lines and grew long beside
+ * them (a barrel with sixty exports of its own) still descends from it; half is where the house's part would be more
+ * rewritten than kept, and a base that far from the file would make every merge a conflict.
+ */
 const DESCENDANT = 0.5;
 
 /** The one pointer a shape names, FROZEN as 0.56.0 renders it. */
@@ -60,7 +65,8 @@ export default function recordHouseFileBases(tree: Tree): void {
         TAG,
         `${shared.path}: it has no house region and resembles nothing the house wrote there, so no base is recorded and ` +
           `no upgrade will touch it. For the house to keep its part current, put that part between ` +
-          `\`@bespunky/${shared.region}:start\` and \`:end\` comment lines.`,
+          `\`@bespunky/${shared.region}:start\` and \`:end\` comment lines (or delete the file, re-run the upgrade to get ` +
+          `the house's whole, and re-apply your changes outside the markers).`,
       );
       continue;
     }
@@ -107,19 +113,21 @@ function closestShape(shared: Shared, text: string): string | null {
   const loose = (lines: readonly string[]) => lines.map((line) => line.replace(/"/g, "'").replace(/\s+/g, '')).filter(Boolean);
   const similarity = (a: readonly string[], b: readonly string[]) => (2 * commonLines(a, b)) / (a.length + b.length);
   const mine = loose(theirs);
-  let best: { shape: string; folded: number; written: number } | null = null;
+  let best: { shape: string; folded: number; written: number; kept: number } | null = null;
   for (const kind of shared.kinds) {
     for (let shape of shapes(kind)) {
       const values = { ...shared.values, ...valuesIn(shape, theirs) };
       shape = shape.replace(/\{\{(\w+)\}\}/g, (match, token: string) => values[token] ?? match);
       for (const header of FALSE_HEADERS) if (!header.test(text)) shape = shape.replace(header, '');
       const lines = shape.split('\n');
-      const folded = similarity(loose(lines), mine);
+      const looseShape = loose(lines);
+      const folded = similarity(looseShape, mine);
       const written = similarity(lines, theirs);
-      if (!best || folded > best.folded || (folded === best.folded && written > best.written)) best = { shape, folded, written };
+      const kept = looseShape.length ? commonLines(looseShape, mine) / looseShape.length : 0;
+      if (!best || folded > best.folded || (folded === best.folded && written > best.written)) best = { shape, folded, written, kept };
     }
   }
-  return best && best.folded >= DESCENDANT ? best.shape : null;
+  return best && best.kept >= DESCENDANT ? best.shape : null;
 }
 
 /**
@@ -133,7 +141,7 @@ function valuesIn(shape: string, theirs: readonly string[]): Record<string, stri
   for (const line of shape.split('\n')) {
     const parts = line.split(/\{\{(\w+)\}\}/);
     // One token, and enough literal text beside it for the line to be recognisably this one.
-    if (parts.length !== 3 || parts[1] === 'designPhaseSkills' || found[parts[1]] || (parts[0] + parts[2]).trim().length < 12) continue;
+    if (parts.length !== 3 || parts[1] in POINTERS || found[parts[1]] || (parts[0] + parts[2]).trim().length < 12) continue;
     const pattern = new RegExp(`^${escape(parts[0])}([A-Za-z0-9@/._-]+?)${escape(parts[2])}$`);
     const hit = theirs.map((mine) => pattern.exec(mine)).find(Boolean);
     if (hit) found[parts[1]] = hit[1];

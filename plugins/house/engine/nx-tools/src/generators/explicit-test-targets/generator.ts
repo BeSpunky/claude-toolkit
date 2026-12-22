@@ -19,6 +19,7 @@ import { sameJson, updateJsonInPlace } from '../_utils/json-edits';
 import { projectDefinitionFile, updateProjectConfigInPlace } from '../_utils/project-files';
 import {
   type PluginEntry,
+  type TargetOwner,
   TEST_ONLY_PLUGINS,
   defaultedKeys,
   isTestOnlyPlugin,
@@ -73,9 +74,15 @@ async function inferredTests(tree: Tree, entries: PluginEntry[]): Promise<Map<st
     const ciName = options.ciTargetName as string | undefined;
     const [pattern, createNodes] = loadPlugin(tree, name);
     const files = glob(tree, [pattern]).filter((file) => pluginEntryMatches(file, include, exclude)).sort();
-    for (const [, result] of await createNodes(files, { ...options }, context)) {
+    let results: Awaited<ReturnType<CreateNodes[1]>>;
+    try {
+      results = await createNodes(files, { ...options }, context);
+    } catch (error) {
+      throw new Error(`${WHO} ${name} could not read ${files.join(', ') || 'its files'}: ${(error as Error).message}. Nothing was changed.`);
+    }
+    for (const [, result] of results) {
       for (const [root, { targets = {} }] of Object.entries(result.projects ?? {})) {
-        const found = roots.get(root) ?? { tests: {}, ci: new Map() };
+        const found: Inferred = roots.get(root) ?? { tests: {}, ci: new Map() };
         let parts = 0;
         for (const [targetName, target] of Object.entries(targets)) {
           if (targetName === testName) {
@@ -84,7 +91,11 @@ async function inferredTests(tree: Tree, entries: PluginEntry[]): Promise<Map<st
             found.tests[testName] = found.tests[testName] ? nxInternals().mergeTargetConfigurations(stated, found.tests[testName]) : stated;
           } else if (ciName && targetName.startsWith(`${ciName}--`)) parts += 1;
           else if (targetName !== ciName) {
-            throw new Error(`${WHO} ${name} infers a "${targetName}" target for ${root}, which is not a test target this knows. Nothing was changed.`);
+            throw new Error(
+              `${WHO} ${name} infers a "${targetName}" target for ${root}, which is not a test target this knows, so its ` +
+                `registration cannot be removed without losing that target. Nothing was changed. State that project's ` +
+                `targets by hand (\`nx show project <name> --json\` shows what is inferred), or leave test inference on.`,
+            );
           }
         }
         if (ciName && ciName in targets) found.ci.set(ciName, { tests: testName, parts });
@@ -96,15 +107,21 @@ async function inferredTests(tree: Tree, entries: PluginEntry[]): Promise<Map<st
 }
 
 /** The project's own target over the inferred one, as Nx merges them, leaving to `targetDefaults` what they supply. */
-function statedTarget(tree: Tree, targetName: string, inferred: TargetConfiguration, own: TargetConfiguration | undefined): TargetConfiguration {
-  let base = withoutDefaults(tree, targetName, inferred);
+function statedTarget(
+  tree: Tree,
+  owner: TargetOwner,
+  targetName: string,
+  inferred: TargetConfiguration,
+  own: TargetConfiguration | undefined,
+): TargetConfiguration {
+  let base = withoutDefaults(tree, targetName, inferred, owner);
   if (!own) return base;
   // A target of the project's own that names an executor cannot sit beside the `command` shorthand.
   const { command, ...rest } = base as TargetConfiguration & { command?: string };
   if (own.executor && command) base = { ...rest, executor: 'nx:run-commands', options: { ...rest.options, command } };
   const merged = nxInternals().mergeTargetConfigurations(own, base) as unknown as Record<string, unknown>;
   // Where a default supplies a key, the project's own value stays as authored (a "..." in it spreads the default).
-  const supplied = defaultedKeys(tree, targetName);
+  const supplied = defaultedKeys(tree, targetName, owner);
   for (const key of supplied.keys) if (key in own) merged[key] = (own as unknown as Record<string, unknown>)[key];
   return merged as TargetConfiguration;
 }
@@ -131,7 +148,7 @@ function convertProject(tree: Tree, root: string, name: string, project: Project
       said.push(`\`${targetName}\` is your package.json script, which already won over the plugin — left as it is`);
       continue;
     }
-    const next = statedTarget(tree, targetName, target, own);
+    const next = statedTarget(tree, { name, root, tags: project.tags }, targetName, target, own);
     if (own && sameJson(own, next)) {
       said.push(`\`${targetName}\` was already stated by you — left as it is`);
       continue;
@@ -187,6 +204,18 @@ function retireFromNxJson(tree: Tree, ciNames: string[]): void {
     }
   });
   if (removed.length) logger.info(`${WHO} nx.json: removed ${removed.join('; ')}.`);
+  // A target default that still depends on a removed one is not removed (it is the workspace's own), but it now waits on nothing.
+  const targetDefaults = readJson<{ targetDefaults?: Record<string, unknown> }>(tree, 'nx.json').targetDefaults ?? {};
+  for (const [key, value] of Object.entries(targetDefaults)) {
+    const dependsOn = JSON.stringify((Array.isArray(value) ? value : [value]).map((entry) => (entry as { dependsOn?: unknown })?.dependsOn));
+    const stale = ciNames.filter((ci) => new RegExp(`"\\^?${ci.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:--[^"]*)?"`).test(dependsOn));
+    if (stale.length) {
+      logger.warn(
+        `${WHO} nx.json: targetDefaults["${key}"] still depends on ${stale.map((ci) => `\`${ci}\``).join(', ')}, which most ` +
+          `projects no longer have — point it at the test target instead.`,
+      );
+    }
+  }
 }
 
 const UNSEARCHED = new Set(['node_modules', 'dist', 'docs', 'tmp', 'coverage', 'nx.json']);
@@ -216,6 +245,9 @@ export default async function explicitTestTargetsGenerator(tree: Tree): Promise<
     retireFromNxJson(tree, []);
     return;
   }
+  if (!entries.length) {
+    logger.info(`${WHO} No test plugin (${Object.keys(TEST_ONLY_PLUGINS).join(', ')}) is registered in nx.json, so no project had an inferred test target to state.`);
+  }
 
   const roots = await inferredTests(tree, entries);
   const byRoot = new Map([...getProjects(tree)].map(([name, project]) => [project.root || '.', { name, project }]));
@@ -238,7 +270,8 @@ export default async function explicitTestTargetsGenerator(tree: Tree): Promise<
     if (naming.length) {
       logger.warn(
         `${WHO} "${ci}" is still named in: ${naming.join(', ')}. Most projects no longer have that target, so a run of it skips them ` +
-          `without failing — point those at the test target instead.`,
+          `without failing — point those at the test target instead (it runs each project's specs in one run, so CI no ` +
+          `longer spreads them file by file across agents).`,
       );
     }
   }

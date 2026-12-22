@@ -1,7 +1,7 @@
 # Spinner tips for this plugin, shown now and then while Claude works (see plugins/bespunky/hooks/tips.mjs).
 # One tip per line; blank lines and lines starting with # are ignored. Keep each short enough to glance at.
 
-Want test targets written in each project, not inferred? nx g @bespunky/nx-tools:explicit-test-targets converts once
+Want test targets written in each project, not inferred? The house's explicit-test-targets generator converts once
 /bespunky-house:upgrade brings a project up to the current house standard in one step — it adds no layer
 An upgrade on a protected branch opens its own worktree off the integration line — it never commits onto a protected line
 A devcontainer installs the package manager package.json declares, whatever its image ships: change packageManager and rebuild

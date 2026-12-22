@@ -33,17 +33,28 @@ const NOTE =
   'upgrades merge against. Commit it; never edit a text. Deleting a path\'s entry makes that file wholly yours once it ' +
   'has no house region.';
 
+function readRecord(tree: Tree): FilesRecord | undefined {
+  if (!tree.exists(HOUSE_FILES_RECORD)) return undefined;
+  try {
+    return readJson<FilesRecord>(tree, HOUSE_FILES_RECORD);
+  } catch (error) {
+    throw new Error(
+      `${HOUSE_FILES_RECORD} is not valid JSON (${(error as Error).message}). Restore it from git, or delete it — the ` +
+        'house then leaves every shared file that has no house region alone until it writes one again.',
+    );
+  }
+}
+
 /** The house's last render of `path`, or undefined where none is recorded. */
 export function recordedHouseFile(tree: Tree, path: string): string | undefined {
-  if (!tree.exists(HOUSE_FILES_RECORD)) return undefined;
-  const text = readJson<FilesRecord>(tree, HOUSE_FILES_RECORD).files?.[path];
+  const text = readRecord(tree)?.files?.[path];
   return typeof text === 'string' ? text : undefined;
 }
 
 export function recordHouseFile(tree: Tree, path: string, rendered: string): void {
   const text = rendered.replace(/\r\n/g, '\n');
   if (recordedHouseFile(tree, path) === text) return;
-  const files = { ...(tree.exists(HOUSE_FILES_RECORD) ? readJson<FilesRecord>(tree, HOUSE_FILES_RECORD).files : undefined), [path]: text };
+  const files = { ...readRecord(tree)?.files, [path]: text };
   writeJson(tree, HOUSE_FILES_RECORD, { note: NOTE, files: Object.fromEntries(Object.entries(files).sort(([a], [b]) => (a < b ? -1 : 1))) });
 }
 
@@ -94,7 +105,8 @@ async function mergeHouseFile(tree: Tree, path: string, base: string, rendered: 
   const twice = newDuplicateExports(path, merged.lines, theirs);
   if (twice.length) return refused(path, `merged, it would export ${twice.map((n) => `\`${n}\``).join(', ')} twice (yours and the house's)`);
 
-  const next = inLineEndingsOf(disk, withMarkers(merged.lines, best.ours, names).join('\n'));
+  const joined = withMarkers(merged.lines, best.ours, names).join('\n');
+  const next = inLineEndingsOf(disk, endsWithNewline(disk) ? `${joined}\n` : joined);
   recordHouseFile(tree, path, rendered);
   if (next === disk) return 'current';
   tree.write(path, next);
@@ -104,7 +116,10 @@ async function mergeHouseFile(tree: Tree, path: string, base: string, rendered: 
     `${path}: it has no house region, so the house's changes were merged into your file — review the diff. ` +
       (restored
         ? 'The house\'s part is whole, so its region markers are back: from now on only what is between them is rewritten.'
-        : 'Its region markers stay out (the house\'s part is no longer one whole block), so later upgrades merge again.'),
+        : 'Its region markers stay out (the house\'s part is no longer one whole block — you changed lines inside it), ' +
+          'so every later upgrade merges again. To return to plain region rewrites, put ' +
+          `${names.map((n) => `\`@bespunky/${n}:start\`/\`:end\``).join(', ')} comment lines around the house's part ` +
+          'yourself, or take its lines as the house writes them.'),
   );
   return 'merged';
 }
@@ -120,23 +135,32 @@ function refused(path: string, why: string): HouseFileSync {
 }
 
 const SHOWN = 3;
+const QUOTED_LINES = 8;
 
-/** The conflicting places in plain words, on one line. */
+/** The conflicting places in plain words, on one line: each side's lines whole (` ⏎ ` between them), so the report
+ * itself says what the house now writes there — nothing else on disk holds it. */
 function describe(conflicts: readonly Conflict[]): string {
   const quote = (lines: readonly string[]): string => {
-    const first = lines.map((line) => line.trim()).find(Boolean);
-    if (!first) return 'nothing';
-    const short = first.length > 70 ? `${first.slice(0, 70)}…` : first;
-    return lines.length > 1 ? `"${short}" (${lines.length} lines)` : `"${short}"`;
+    const shown = lines.map((line) => line.trim()).filter(Boolean);
+    if (shown.length === 0) return 'nothing';
+    const cut = shown.length > QUOTED_LINES ? ` ⏎ … (${shown.length - QUOTED_LINES} more lines)` : '';
+    return `"${shown.slice(0, QUOTED_LINES).join(' ⏎ ')}"${cut}`;
   };
   const places = conflicts
     .slice(0, SHOWN)
-    .map((c, i) => `(${i + 1}) at your line ${c.theirsFrom}: you have ${quote(c.theirs)}, the house now writes ${quote(c.ours)}`);
+    .map((c, i) => `(${i + 1}) at your line ${c.theirsFrom}: you have ${quote(c.theirs)}; the house now writes ${quote(c.ours)}`);
   const more = conflicts.length > SHOWN ? `, and ${conflicts.length - SHOWN} more` : '';
   return `you and the house changed the same lines in ${conflicts.length} place(s): ${places.join('; ')}${more}`;
 }
 
-const toLines = (text: string): string[] => text.replace(/\r\n/g, '\n').split('\n');
+/** The lines of `text`. A final newline ends the last line rather than opening an empty one, so a file that lacks it
+ * differs from the house's text by that convention only, never by a change at its end the merge would trip over. */
+const toLines = (text: string): string[] => {
+  const lines = text.replace(/\r\n/g, '\n').split('\n');
+  return lines.length > 1 && lines[lines.length - 1] === '' ? lines.slice(0, -1) : lines;
+};
+
+const endsWithNewline = (text: string): boolean => text.endsWith('\n');
 
 /** `text` without the marker lines of `names`. */
 function withoutMarkers(text: string, names: readonly string[]): string {
@@ -169,12 +193,19 @@ function newDuplicateExports(path: string, merged: readonly string[], theirs: re
   if (!/\.[cm]?tsx?$/.test(path)) return [];
   const duplicates = (lines: readonly string[]): string[] => {
     const code = lines.join('\n').replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/\/\/[^\n]*/g, ' ');
-    const names = [...code.matchAll(/^export\s*(?:type\s*)?\{([^}]*)\}/gm)].flatMap((m) =>
+    const listed = [...code.matchAll(/^export\s*(?:type\s*)?\{([^}]*)\}/gm)].flatMap((m) =>
       m[1]
         .split(',')
         .map((entry) => entry.trim().replace(/^type\s+/, '').split(/\s+as\s+/).pop()!.trim())
         .filter(Boolean),
     );
+    const declared = [
+      ...code.matchAll(
+        // Not functions, interfaces, enums or namespaces: overloads and declaration merging repeat those legally.
+        /^export\s+(?:declare\s+)?(?:abstract\s+)?(?:const|let|var|class|type)\s+([A-Za-z_$][\w$]*)/gm,
+      ),
+    ].map((m) => m[1]);
+    const names = [...listed, ...declared];
     return [...new Set(names.filter((name, i) => names.indexOf(name) !== i))];
   };
   const before = duplicates(theirs);

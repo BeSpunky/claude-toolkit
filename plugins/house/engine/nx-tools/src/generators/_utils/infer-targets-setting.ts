@@ -15,17 +15,19 @@ export function inferTargetsChoice(settings: Record<string, unknown>): Partial<R
   if (declared === undefined) return {};
   const fail = (what: string, got: unknown): never => {
     throw new Error(
-      `[house] .bespunky/house.json: ${what} — got ${JSON.stringify(got)}. Write "inferTargets": { "test": false } to state test ` +
-        `targets explicitly, or remove "inferTargets" to let Nx's plugins infer them.`,
+      `[house] .bespunky/house.json: ${what} — got ${JSON.stringify(got)}. To state test targets explicitly, run ` +
+        `\`nx g @bespunky/nx-tools:explicit-test-targets\` (it converts the existing projects and writes ` +
+        `"inferTargets": { "test": false } for you); to let Nx's plugins infer them, remove "inferTargets".`,
     );
   };
-  if (!declared || typeof declared !== 'object' || Array.isArray(declared)) fail('"inferTargets" must be an object', declared);
+  if (!declared || typeof declared !== 'object' || Array.isArray(declared)) return fail('"inferTargets" must be an object', declared);
+  const kinds = declared as Record<string, unknown>;
   const choice: Partial<Record<InferredKind, boolean>> = {};
   for (const kind of KINDS) {
-    const value = (declared as Record<string, unknown>)[kind];
+    const value = kinds[kind];
     if (value === undefined) continue;
-    if (typeof value !== 'boolean') fail(`"inferTargets.${kind}" must be true or false`, value);
-    choice[kind] = value as boolean;
+    if (typeof value !== 'boolean') return fail(`"inferTargets.${kind}" must be true or false`, value);
+    choice[kind] = value;
   }
   return choice;
 }

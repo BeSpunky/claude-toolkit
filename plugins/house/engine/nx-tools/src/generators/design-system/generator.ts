@@ -105,11 +105,16 @@ export default async function designSystemGenerator(
   const name = options.name ?? 'design-system';
   const tokenPrefix = options.tokenPrefix ?? 'ds';
   const prefix = options.prefix ?? 'bs';
-  const importPath = options.importPath ?? `@${normalizeNpmScope(options.scope ?? resolveWorkspaceScope(tree))}/${name}`;
 
   // The binding: the stack that OWNS an existing design system (it keeps what it was born with), or, for a new
   // one, the workspace's stack that can bind one. None → the neutral core.
   const existing = findDesignSystem(tree);
+  // An existing library's import path is what the workspace links it as (a custom `--importPath` at birth included),
+  // never re-derived from the scope: the docs and the barrel the house renders name the package the project imports.
+  const importPath =
+    options.importPath ??
+    (existing ? workspaceLinking(tree).importPathOf(tree, existing.root) : undefined) ??
+    `@${normalizeNpmScope(options.scope ?? resolveWorkspaceScope(tree))}/${name}`;
   const stack: StackAdapter | null = existing
     ? adapterOf(tree, existing.name)
     : workspaceStackWith(tree, 'designSystem');

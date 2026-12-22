@@ -48,7 +48,7 @@ import { resolveWorkspaceLayout } from '../_utils/workspace-layout';
 import { detectLinking } from '../_utils/linking';
 import { houseProjectHome } from '../_utils/project-files';
 import { recordedHouseProjects } from '../_utils/house-targets';
-import { claudeCodeVersion, HOUSE_SETTINGS } from '../_utils/house-settings';
+import { claudeCodeVersion, HOUSE_SETTINGS, inferredKindChoice } from '../_utils/house-settings';
 import { parse as parseJsonc } from 'jsonc-parser';
 import { reportToUpgrade } from '../_utils/upgrade-report';
 import { branchModelFromOption, readBranchModel } from '../_utils/branch-model';
@@ -198,6 +198,10 @@ export default async function houseDocGenerator(
   const houseProjects = recordedHouseProjects(tree);
   flags['house-targets'] = houseProjects.length > 0;
   flags['shared-files'] = flags['angular'] === true || flags['design-system'] === true;
+  // Test targets are the TypeScript layers' (their adapters write the runner configs); which way they are named is the
+  // project's own choice in `.bespunky/house.json`, so the doc says the one that holds here.
+  flags['test-targets'] = flags['js'] === true || flags['angular'] === true;
+  flags['test-targets-stated'] = inferredKindChoice(tree, 'test') === false;
   const tokens: Record<string, string> = {
     ...branches.tokens,
     FIREWALL_DECLINE_REASON: declined?.reason ?? '',

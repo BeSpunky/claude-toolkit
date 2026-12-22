@@ -671,7 +671,7 @@ Three classes of generator output live side by side, and which one a file is dec
 | **Project state** | `project.json` targets, deps, `firebase.json`, env files | **Created at baseline, then evolved only by migrations** |
 | **Seeded, never owned** | design tokens, `environment.ts`, `ds-theme`, `post-create.local.sh` | **Written once** — these are what the project is expected to replace |
 
-A file the house **shares** with the project — the design system's `src/index.ts` and `STRUCTURE.md`, an Angular app's `worktree-tab-label.ts`, the pointer block in `CLAUDE.md` — carries a **house region** between `@bespunky/<name>:start` and `:end` comment lines: the region is regenerated every upgrade, everything outside it is the project's and never touched, and in a file whose markers the project removed, the house's changes are merged three ways against `.bespunky/house-files.json` (a conflict leaves the file untouched and is reported).
+A file the house **shares** with the project — the design system's `src/index.ts` and `STRUCTURE.md`, an Angular app's `worktree-tab-label.ts`, the pointer block in `CLAUDE.md` — carries a **house region** between `@bespunky/<name>:start` and `:end` comment lines: the region is regenerated every upgrade, and everything outside it is the project's and never touched. In the three named files, when the project removed the markers, the house's changes are merged three ways against `.bespunky/house-files.json` (a conflict leaves the file untouched and is reported; deleting the file's entry there makes it wholly the project's); the `CLAUDE.md` pointer block is simply re-inserted.
 
 ### The upgrade announces itself (you don't have to remember it)
 

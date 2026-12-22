@@ -119,8 +119,9 @@ async function migrate(tree: Tree, shared: Shared, prettier: Prettier | null): P
   const kept = FALSE_HEADERS.reduce((next, header) => next.replace(header, ''), text);
   if (kept !== text) tree.write(shared.path, kept);
   logger.warn(
-    `${TAG} ${shared.path}: changed by this project, so it is now wholly the project's — no upgrade will touch it again` +
-      `${kept !== text ? ', and its "rewritten by the house" header line is removed' : ''}. For the house to keep its part ` +
+    `${TAG} ${shared.path}: changed by this project, so it is left wholly the project's here, with no house region` +
+      `${kept !== text ? ', and its "rewritten by the house" header line is removed' : ''} (from 0.60.0 the house merges ` +
+      `its changes into such a file where it can recognise what it wrote — that rung says which). For the house to keep its part ` +
       `current, put that part between \`@bespunky/${shared.region}:start\` and \`@bespunky/${shared.region}:end\` comment ` +
       `lines (or delete the file, re-run the upgrade and re-apply your changes outside the markers).`,
   );

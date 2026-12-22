@@ -98,6 +98,14 @@ export default {
       },
     },
     {
+      name: 'a stock barrel that grew long beside the house\'s lines still descends from it (the share is of the shape, not the file)',
+      setup: workspaceWith({
+        [BARREL]: fill(readFileSync(join(HOUSE, 'stock', 'angular-index', readdirSync(join(HOUSE, 'stock', 'angular-index')).sort()[0]), 'utf8')) +
+          Array.from({ length: 80 }, (_, i) => `export { Thing${i} } from './lib/thing-${i}';`).join('\n') + '\n',
+      }),
+      expect: (tree, t) => t.ok(typeof recorded(t)[BARREL] === 'string', 'a base is recorded'),
+    },
+    {
       name: 'a record that exists is never overwritten',
       setup: workspaceWith({ [BARREL]: REAL('index.ts'), [RECORD]: JSON.stringify({ files: { [BARREL]: 'mine\n' } }) }),
       expect: (tree, t) => t.equal(recorded(t)[BARREL], 'mine\n', 'kept'),
