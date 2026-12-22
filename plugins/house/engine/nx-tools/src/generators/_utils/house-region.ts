@@ -119,8 +119,8 @@ export function syncHouseRegions(tree: Tree, path: string, rendered: string): Re
 }
 
 /** What a caller says about a `damaged` sync: which file, which markers, and the two ways back. */
-export const DAMAGED_REGION = (path: string, names: readonly string[]): string =>
+export const DAMAGED_REGION = (path: string, names: readonly string[], base: string): string =>
   `${path}: its house region is damaged — a ${names.map((n) => `\`@bespunky/${n}:start\``).join(' / ')} or \`:end\` marker ` +
   `line survives without its pair, so the house no longer maintains this file. Restore the missing marker line around ` +
-  `the house's part, or delete both AND the file's entry in \`.bespunky/house-files.json\` to make the whole file ` +
+  `the house's part, or delete both AND \`${base}\` to make the whole file ` +
   `yours (with only the markers gone, later upgrades merge the house's changes into it).`;

@@ -2,10 +2,12 @@
 //
 // WHY. Since 0.56.0 a shared file (the design system's barrel and STRUCTURE.md, an Angular app's worktree-tab-label.ts)
 // with no house region was wholly the project's: no house change ever reached it again. From 0.60.0 such a file merges
-// three ways against `.bespunky/house-files.json` (generators/_utils/house-file) — and a merge needs a base: what the
+// three ways against `.bespunky/house-files/<path>` (generators/_utils/house-file) — and a merge needs a base: what the
 // house last wrote there. A project already in that state has none recorded, so this rung records it once: of every
 // shape the house shipped at that path (0.56.0's frozen catalogue of stock revisions, and the region shapes 0.56.0
-// wrote, ../0.56.0/house-regions), filled with this workspace's values, the one the file is closest to. A file that
+// wrote, ../0.56.0/house-regions), filled with this workspace's values, the one the file is closest to — recorded in
+// its REGION SHAPE (a pre-region revision gets 0.56.0's marker lines around the part that became the region), since
+// only what the house changes between them is ever merged. A file that
 // resembles none of them was never merged from the house's text, so nothing is recorded and it is reported: a guessed
 // base would report the project's whole file as a conflict. A file with its region needs no seed (the generators record
 // it on this same run), and a record that exists is never overwritten.
@@ -15,8 +17,8 @@ import { basename, join } from 'node:path';
 import { commonLines } from '../../generators/_utils/diff3';
 import { findDesignSystem } from '../../generators/_utils/design-system';
 import { toDnsLabel } from '../../generators/_utils/dns-label';
-import { HOUSE_FILES_RECORD, recordHouseFile, recordedHouseFile } from '../../generators/_utils/house-file';
-import { regionState } from '../../generators/_utils/house-region';
+import { HOUSE_FILES_DIR, houseFileBase, recordHouseFile, recordedHouseFile } from '../../generators/_utils/house-file';
+import { markerLine, regionState } from '../../generators/_utils/house-region';
 import { workspaceLinking } from '../../generators/_utils/linking';
 import { type PluginPointers, pluginPointerValues } from '../../generators/_utils/plugin-pointers';
 import { reportToUpgrade } from '../../generators/_utils/upgrade-report';
@@ -75,7 +77,7 @@ export default function recordHouseFileBases(tree: Tree): void {
   }
   if (seeded.length) {
     logger.info(
-      `[${TAG}] wrote ${HOUSE_FILES_RECORD} for ${seeded.join(', ')}: what the house last wrote there, so this and ` +
+      `[${TAG}] wrote ${seeded.map(houseFileBase).join(', ')} (under ${HOUSE_FILES_DIR}): what the house last wrote there, so this and ` +
         'later upgrades merge the house\'s changes into your file and report any place they cannot. Commit it.',
     );
   }
@@ -113,21 +115,38 @@ function closestShape(shared: Shared, text: string): string | null {
   const loose = (lines: readonly string[]) => lines.map((line) => line.replace(/"/g, "'").replace(/\s+/g, '')).filter(Boolean);
   const similarity = (a: readonly string[], b: readonly string[]) => (2 * commonLines(a, b)) / (a.length + b.length);
   const mine = loose(theirs);
-  let best: { shape: string; folded: number; written: number; kept: number } | null = null;
+  let best: { shape: string; kind: Kind; folded: number; written: number; kept: number } | null = null;
   for (const kind of shared.kinds) {
     for (let shape of shapes(kind)) {
       const values = { ...shared.values, ...valuesIn(shape, theirs) };
       shape = shape.replace(/\{\{(\w+)\}\}/g, (match, token: string) => values[token] ?? match);
       for (const header of FALSE_HEADERS) if (!header.test(text)) shape = shape.replace(header, '');
-      const lines = shape.split('\n');
+      const lines = shape.split('\n').filter((line) => !/@bespunky\/[\w-]+:(start|end)/.test(line));
       const looseShape = loose(lines);
       const folded = similarity(looseShape, mine);
       const written = similarity(lines, theirs);
       const kept = looseShape.length ? commonLines(looseShape, mine) / looseShape.length : 0;
-      if (!best || folded > best.folded || (folded === best.folded && written > best.written)) best = { shape, folded, written, kept };
+      if (!best || folded > best.folded || (folded === best.folded && written > best.written)) best = { shape, kind, folded, written, kept };
     }
   }
-  return best && best.kept >= DESCENDANT ? best.shape : null;
+  return best && best.kept >= DESCENDANT ? inRegionShape(best.shape, best.kind, shared.region) : null;
+}
+
+/**
+ * `shape` with 0.56.0's marker lines around what became the region, where it has none: a barrel's from its first export,
+ * a STRUCTURE.md's from below the retired header, the tab label's whole (its mechanism was all the house's). FROZEN.
+ */
+function inRegionShape(shape: string, kind: Kind, region: string): string {
+  if (markerLine(shape, region, 'start')) return shape;
+  const target = readFileSync(join(SHAPES, 'target', `${kind}.tpl`), 'utf8').replace(/\r\n/g, '\n');
+  const marker = (edge: 'start' | 'end'): string => {
+    const at = markerLine(target, region, edge)!;
+    return target.slice(at.from, at.to);
+  };
+  const lines = shape.replace(/\n$/, '').split('\n');
+  const header = FALSE_HEADERS[0].test(`${lines[0]}\n`) ? 1 : 0;
+  const from = kind.endsWith('index') ? Math.max(0, lines.findIndex((line) => line.startsWith('export '))) : header;
+  return `${[...lines.slice(0, from), marker('start'), ...lines.slice(from), marker('end')].join('\n')}\n`;
 }
 
 /**

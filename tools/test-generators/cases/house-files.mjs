@@ -1,4 +1,4 @@
-// A SHARED FILE WITHOUT ITS HOUSE REGION — merged three ways against what the house last wrote (.bespunky/house-files.json).
+// A SHARED FILE WITHOUT ITS HOUSE REGION — merged three ways against what the house last wrote (.bespunky/house-files/<path>).
 //
 // Until 0.60.0 such a file was the project's for good and no house change reached it again. These give the generator
 // (or, for a project coming from before, the rung and then the generator) a regionless file and assert: a clean merge
@@ -12,7 +12,8 @@ import { workspace, angularApp, RESOLVED } from '../workspaces.mjs';
 const { addProjectConfiguration, updateJson } = requireFromRepo('@nx/devkit');
 const DS = `${RESOLVED.hybrid.libsDir}/design-system`;
 const BARREL = `${DS}/src/index.ts`;
-const RECORD = '.bespunky/house-files.json';
+const baseOf = (path) => `.bespunky/house-files/${path}`;
+const pendingOf = (path) => `${baseOf(path)}.pending`;
 const TAB = 'apps/shop/src/app/worktree-tab-label.ts';
 const template = (path) => readFileSync(join(PAYLOAD, 'src', path), 'utf8');
 const REAL = (file) => readFileSync(join(REPO, 'tools/test-migrations/fixtures/0.60.0-regionless', file), 'utf8');
@@ -25,9 +26,13 @@ const neutralDesignSystem = () => {
 };
 const SEEDED = () => template('generators/design-system/neutral/src/index.ts.tpl').replaceAll('{{importPath}}', '@acme/design-system');
 const unmarked = (text) => text.split('\n').filter((line) => !/@bespunky\/[\w-]+:(start|end)/.test(line)).join('\n');
-const record = (tree, path, base) => tree.write(RECORD, JSON.stringify({ files: { [path]: base } }));
-// The house as it was "last time": its render, with one comment line worded as it no longer is.
-const EARLIER = () => SEEDED().replace('the public API', 'the PUBLIC api').replace('// THE PUBLIC API', '// THE OLD PUBLIC API');
+const record = (tree, path, base) => tree.write(baseOf(path), base);
+const houseDoc = (ctx) => ctx.load('generators/house-doc/generator').default;
+// The house as it was "last time": its region also exported a name it has since retired. The retired line is not the
+// region's last, so a project's appends after the region sit apart from the house's change (adjacent ones conflict, as
+// git has it).
+const EARLIER = () => SEEDED().replace(/^export \{ setMode/m, "export { legacy } from './lib/legacy';\nexport { setMode");
+const theirEdit = (text) => text.replace('export { legacy }', 'export { legacy as old }');
 const OURS = "\n// Ours.\nexport { DsMotion } from './lib/ds-motion';\n";
 
 const designSystem = async (tree, ctx) => {
@@ -50,7 +55,8 @@ export default {
       expect: (tree, t) => {
         const after = t.read(BARREL);
         t.equal(after, SEEDED() + OURS, "today's house text, its region marked again, and the project's export after it");
-        t.ok(JSON.parse(t.read(RECORD)).files[BARREL] === SEEDED(), 'the base moved to today’s render');
+        t.ok(t.read(baseOf(BARREL)) === SEEDED(), 'the base moved to today’s render');
+        t.missing(pendingOf(BARREL));
       },
     },
     {
@@ -59,17 +65,18 @@ export default {
         const tree = neutralDesignSystem();
         const base = EARLIER();
         record(tree, BARREL, base);
-        tree.write(BARREL, unmarked(base).replace('// THE OLD PUBLIC API', '// OUR PUBLIC API') + OURS);
+        tree.write(BARREL, theirEdit(unmarked(base)) + OURS);
         return tree;
       },
       run: designSystem,
       expect: (tree, t, ctx) => {
         const after = t.read(BARREL);
-        t.ok(after === unmarked(EARLIER()).replace('// THE OLD PUBLIC API', '// OUR PUBLIC API') + OURS, `untouched:\n${after}`);
+        t.ok(after === theirEdit(unmarked(EARLIER())) + OURS, `untouched:\n${after}`);
         t.ok(!/^(<<<<<<<|=======|>>>>>>>)/m.test(after), 'no conflict marker');
-        t.ok(JSON.parse(t.read(RECORD)).files[BARREL] === EARLIER(), 'the base stays');
+        t.ok(t.read(baseOf(BARREL)) === EARLIER(), 'the base stays');
+        t.equal(t.read(pendingOf(BARREL)), SEEDED(), 'the house’s side waits beside the base');
         const said = ctx.logs.find((line) => line.includes(BARREL) && line.includes('NOT updated'));
-        t.ok(said && /at your line 1: you have "\/\/ OUR PUBLIC API/.test(said), `says where:\n${ctx.logs.join('\n')}`);
+        t.ok(said && /at your line \d+: you have "export \{ legacy as old/.test(said), `says where:\n${ctx.logs.join('\n')}`);
       },
     },
     {
@@ -151,7 +158,7 @@ export default {
       run: designSystem,
       expect: (tree, t) => {
         t.equal(t.read(BARREL), SEEDED() + OURS, 'the region is restored and the rest kept');
-        t.ok(JSON.parse(t.read(RECORD)).files[BARREL] === SEEDED(), 'the render is recorded');
+        t.ok(t.read(baseOf(BARREL)) === SEEDED(), 'the render is recorded');
       },
     },
     {
@@ -164,7 +171,75 @@ export default {
       run: designSystem,
       expect: (tree, t) => {
         t.equal(t.read(BARREL), OURS, 'untouched');
-        t.ok(JSON.parse(t.read(RECORD)).files[BARREL] === undefined, 'no base invented');
+        t.missing(baseOf(BARREL));
+      },
+    },
+    {
+      name: 'a conflict is said once per new house version, and HOUSE.md lists the file until it is caught up',
+      once: 'it walks the upgrades itself',
+      setup: () => {
+        const tree = neutralDesignSystem();
+        record(tree, BARREL, EARLIER());
+        tree.write(BARREL, theirEdit(unmarked(EARLIER())));
+        return tree;
+      },
+      run: async (tree, ctx) => {
+        const { syncHouseFile } = ctx.load('generators/_utils/house-file');
+        await designSystem(tree, ctx);
+        await designSystem(tree, ctx); // the same house version again
+        await syncHouseFile(tree, BARREL, SEEDED().replace('MODE_ATTRIBUTE, ', 'MODE_ATTRIBUTE, MODES, ')); // a new one
+        await houseDoc(ctx)(tree, {});
+        tree.write('behind', tree.read('HOUSE.md', 'utf8'));
+        // Caught up by hand: the project's line is the house's.
+        tree.write(BARREL, unmarked(SEEDED()));
+        await designSystem(tree, ctx);
+        await houseDoc(ctx)(tree, {});
+      },
+      expect: (tree, t, ctx) => {
+        const lines = (needle) => ctx.logs.filter((line) => line.includes(BARREL) && line.includes(needle)).length;
+        t.equal([lines('NOT updated'), lines('still behind')], [2, 1], 'loud once per new house version, quiet otherwise');
+        t.has('behind', `git diff --no-index ${baseOf(BARREL)} ${pendingOf(BARREL)}`);
+        t.missing(pendingOf(BARREL));
+        t.ok(!t.read('HOUSE.md').includes('Behind the house'), 'no longer listed');
+      },
+    },
+    {
+      name: 'only what the house changes inside its regions propagates: text a render has outside them never arrives',
+      setup: () => {
+        const tree = neutralDesignSystem();
+        const base = EARLIER();
+        record(tree, BARREL, base);
+        tree.write(BARREL, unmarked(base) + OURS);
+        return tree;
+      },
+      run: (tree, ctx) =>
+        ctx
+          .load('generators/_utils/house-file')
+          .syncHouseFile(tree, BARREL, `${SEEDED().replace('// THE PUBLIC API', '// THE NEW PUBLIC API')}\n// Seeded below the region.\n`),
+      expect: (tree, t) => {
+        t.ok(!t.read(BARREL).includes('Seeded below the region'), `the seed was merged in:\n${t.read(BARREL)}`);
+        t.ok(t.read(BARREL).includes('// THE PUBLIC API'), 'nor did the header, which is outside the region, move');
+        t.ok(!t.read(BARREL).includes('legacy'), 'the region’s change did');
+      },
+    },
+    {
+      name: 'a merge that would use what the house only seeds outside its region is a conflict',
+      setup: () => {
+        const tree = workspace();
+        record(tree, 'label.ts', '// @bespunky/label:start\nexport const paint = () => 1;\nexport const size = 1;\n// @bespunky/label:end\n');
+        tree.write('label.ts', 'export const paint = () => 1;\nexport const size = 1;\nexport const mine = 2;\n');
+        return tree;
+      },
+      once: 'the second run is the acknowledged conflict',
+      run: (tree, ctx) =>
+        ctx.load('generators/_utils/house-file').syncHouseFile(
+          tree,
+          'label.ts',
+          '// @bespunky/label:start\nexport const paint = () => style();\nexport const size = 1;\n// @bespunky/label:end\n\nfunction style() {\n  return 1;\n}\n',
+        ),
+      expect: (tree, t, ctx) => {
+        t.ok(!t.read('label.ts').includes('style()'), 'untouched');
+        t.ok(ctx.logs.some((line) => line.includes('`style`') && line.includes('only seeds outside its region')), ctx.logs.join('\n'));
       },
     },
     {
@@ -192,6 +267,8 @@ export default {
         t.ok(barrel.includes('@bespunky/design-system-api:start') && barrel.includes("export { dsToken } from './lib/ds-token';"), `barrel merged and marked:\n${barrel}`);
         const doc = t.read('packages/design-system/STRUCTURE.md');
         t.ok(doc.includes('_mark.scss') && doc.includes("'color-control'"), 'the project’s edits to STRUCTURE.md survive');
+        t.ok(!doc.includes("## This project's design system"), `the house's stub heading is not appended:\n${doc.slice(-400)}`);
+        t.ok(doc.endsWith('\n') && !doc.endsWith('\n\n'), 'no blank line added at the end');
         const tab = t.read(TAB);
         t.ok(tab === REAL('tab.ts'), 'the tab label conflicts, so it is untouched');
         t.ok(ctx.logs.some((line) => line.includes(TAB) && line.includes('NOT updated')), 'and says so');
