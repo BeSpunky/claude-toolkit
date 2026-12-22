@@ -1,0 +1,7 @@
+{
+  "repeats": 2,
+  "groups": [
+    { "tasks": ["k5-locate", "k4-analysis", "k2-verify", "k2-verify-b", "k1-review-easy", "k1-review-medium", "k6-implement", "k6-implement-b"],
+      "cells": ["sonnet:low", "sonnet:medium", "sonnet:high", "opus:low", "opus:medium", "opus:high"] }
+  ]
+}
