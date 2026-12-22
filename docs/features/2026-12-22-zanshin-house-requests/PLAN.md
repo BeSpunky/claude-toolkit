@@ -252,3 +252,7 @@ The dogfood (~45 min each) and integration are mine, not counted as agents.
 ## Correction at build time (6b)
 
 A rebuild alone does not move the pin: the version is written into the generated post-create by the upgrade. To move or remove it: edit `.bespunky/house.json`, run the house upgrade, then rebuild. Post-create says so, and fails last, when the file and the script disagree.
+
+## Queued for the release after R3 (coordinator, 2026-12-22)
+
+The generated dev engine (`tools/dev`, from the `dev` generator) fails two standard lint rules once a workspace lints its tools: `no-control-regex` (the regex in `dev.mjs` that strips terminal colours) and `@typescript-eslint/no-empty-function` (a default no-op callback, likely in `claimStack`'s options in `lib/stacks.mjs`). Zanshin turned both off for that folder; fix them in the generator's templates so the exception can go. Not in R3.
