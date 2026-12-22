@@ -1,6 +1,9 @@
 ---
 effort: ci-human-steps
-summary: The CI set-up steps a person must do are always told, and told in a form that works - secrets typed in their own terminal, and a step never recorded as given when it was not printed.
+status: concluded
+concluded: 2026-12-22
+summary: Secrets for a CI deploy are set in the user's own terminal, never through `!`; a set-up step is recorded only once it was printed, and 0.60.1 re-tells the ones earlier releases may have swallowed
+tags: [nx-tools, ci, postgres, supabase, firebase, migration, secrets]
 ---
 
 # CI human steps: told, and told in a form that works
@@ -46,3 +49,13 @@ summary: The CI set-up steps a person must do are always told, and told in a for
 - The toolkit's own `upgrade --local`: only what 0.57.3 → 0.59.x already owed this repo.
 - `tools/dogfood-consumer`: no failures on the consumer, Postgres, Supabase and four preset roads. The real database boots were
   skipped: this machine's OS has no pinned server build. The change touches no boot code.
+
+## Landing (0.60.1)
+
+`development` had moved to nx-tools 0.60.0, already on npm, so the rung and the payload went from 0.59.1 to 0.60.1: a project
+on 0.60.0 would never have collected a 0.59.1 rung. After the rebase, repeated on what landed:
+
+- The reported scenario from a project made by the released 0.60.0: the rung is collected, and each step behaved as above.
+- `tools/dogfood-consumer`, every road: no failures; the six real database boots skipped, for the same reason as above.
+- All test suites and the publish dry run. Two failed once with the machine loaded and passed alone: the dry run (a network
+  timeout) and `dev-engine.test.sh` (`ps --json` found no row, in code this effort does not touch; then three passes).
