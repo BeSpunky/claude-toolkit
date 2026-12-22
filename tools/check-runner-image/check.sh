@@ -87,6 +87,16 @@ for tool in node yarn corepack pnpm; do
   echo "$tool.version=$version"
 done
 if [ -w "$HOME" ]; then echo "home.writable=yes"; else echo "home.writable=no"; fi
+private=yes
+[ -O "$HOME" ] || private="no, it belongs to another user"
+case "$HOME/" in /tmp/*) private="no, it is under the shared /tmp" ;; esac
+dir="$HOME"
+while :; do
+  [ -z "$(find "$dir" -maxdepth 0 -perm /022)" ] || private="no, others can write $dir"
+  [ "$dir" != / ] || break
+  dir="$(dirname "$dir")"
+done
+echo "home.private=$private"
 echo "uid=$(id -u)"
 echo "probe=done"
 '
@@ -126,6 +136,7 @@ summary "- HOME=$CONTAINER_HOME writable by uid $(fact uid): $(fact home.writabl
 
 [ -n "$(fact node.path)" ] || broken "has no node"
 [ "$(fact home.writable)" = "yes" ] || broken "HOME=$CONTAINER_HOME is not writable by uid $(fact uid): git, npm and yarn all write there"
+[ "$(fact home.private)" = "yes" ] || broken "HOME=$CONTAINER_HOME is not private to uid $(fact uid) ($(fact home.private)): Nx 24 refuses to install below such a home"
 [ -n "$(fact yarn.path)" ] || broken "has no yarn"
 YARN_VERSION="$(fact yarn.version)"
 [ -n "$YARN_VERSION" ] || broken "has yarn at $(fact yarn.path), but 'yarn --version' printed nothing"
