@@ -55,7 +55,7 @@ interface Marker {
   about?: string;
   /** Every file the house wrote and still owns. */
   files: string[];
-  /** What each provider's human-run setup was last rendered for: provider → environment → target + branches. */
+  /** What each provider's human-run setup was last TOLD for: provider → environment → target + branches. Untold is unrecorded. */
   cloud: Record<string, Record<string, CloudEntry>>;
   /** The `ci-<environment>` configurations this layer wrote on provider deploy targets: `project:target` → names. */
   configurations: Record<string, string[]>;
@@ -65,7 +65,7 @@ interface Marker {
 
 const ABOUT =
   'Written by @bespunky/nx-tools (the ci layer). `files` are the files the house owns and rewrites on every upgrade; ' +
-  "`cloud` is what each provider's human-run setup was last rendered for (a change prints a HUMAN_STEP); `configurations` are the " +
+  "`cloud` is what each provider's human-run setup was last told for (a change prints a HUMAN_STEP); `configurations` are the " +
   'ci-<environment> configurations it wrote on provider deploy targets. Never hand-edit.';
 
 /** What a binding's `providers` would hold for these providers — how every message asks for one. */
@@ -151,11 +151,14 @@ export default async function ciGenerator(tree: Tree, options: CiSchema = {}): P
     }
     if (projectNode(tree).state !== 'declared') notes.push(`the workflow reads Node from ${nodeVersionFile(tree)}, which declares none here — add .nvmrc (one line: the Node major) or the deploy job fails at setup-node.`);
   }
-  // The providers' human-run setup is useful whoever runs the pipeline, so it follows the bindings (and the
+  // A provider's own setup tool is useful whoever runs the pipeline, so it follows the bindings (and the
   // retired environments still to roll back), not the workflow.
+  const tools = new Map<string, string[]>(); // provider → the files its human steps run
   for (const provider of worn) {
     const envs = [...(environments.get(provider.id) ?? []), ...(retired.get(provider.id) ?? [])];
-    if (envs.length && provider.files) for (const file of provider.files(tree, envs)) wanted.set(file.path, file);
+    const own = envs.length ? (provider.files?.(tree, envs) ?? []) : [];
+    for (const file of own) wanted.set(file.path, file);
+    tools.set(provider.id, own.map((file) => file.path));
   }
 
   // ── write what is owned; never what is not ───────────────────────────────────────────────────────────────
@@ -186,15 +189,21 @@ export default async function ciGenerator(tree: Tree, options: CiSchema = {}): P
   for (const line of blocked) (files.includes(WORKFLOW) ? human : notes).push(line.blocked!);
   const cloud: Marker['cloud'] = {};
   for (const provider of worn) {
+    const runs = tools.get(provider.id) ?? [];
+    const runnable = runs.every((path) => files.includes(path));
+    // With no tool of its own, what it sets up is read by the house workflow and nothing else (CiDeployProvider.humanStep).
+    const useful = runs.length ? runnable : files.includes(WORKFLOW);
     for (const env of environments.get(provider.id) ?? []) {
-      (cloud[provider.id] ??= {})[env.name] = { ...(env.target === undefined ? {} : { target: env.target }), branches: env.branches };
       const before = previous.cloud[provider.id]?.[env.name];
       const changed = !before || before.retired || before.target !== env.target || before.branches.join(',') !== env.branches.join(',');
-      if (changed && provider.humanStep && files.length) human.push(provider.humanStep(env));
+      // A step that cannot be acted on yet is still owed, so the record stays at what was last told.
+      const told = useful ? { ...(env.target === undefined ? {} : { target: env.target }), branches: env.branches } : before;
+      if (told) (cloud[provider.id] ??= {})[env.name] = told;
+      if (changed && useful && provider.humanStep) human.push(provider.humanStep(env));
     }
     for (const env of retired.get(provider.id) ?? []) {
       (cloud[provider.id] ??= {})[env.name] = { target: env.target, branches: env.branches, retired: true };
-      if (provider.retireStep && files.length) human.push(provider.retireStep(env));
+      if (provider.retireStep && runnable) human.push(provider.retireStep(env));
     }
   }
 

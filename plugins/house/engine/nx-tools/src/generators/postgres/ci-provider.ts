@@ -7,7 +7,7 @@
 // THE SECRET IS NAMED AFTER THE ENVIRONMENT. GitHub falls back from an environment's secret to a repo-level or org-level one of
 // the same name, so with one name, an environment that lacks it would silently migrate whatever that one names.
 import { type Tree, readProjectConfiguration } from '@nx/devkit';
-import { environmentSecretSuffix } from '../_utils/deploy-contract';
+import { environmentSecretSuffix, setSecretInTerminal } from '../_utils/deploy-contract';
 import type { CiDeployProvider, CiEnvironment } from '../../layers/descriptor';
 import { postgresHome } from './home';
 import { DBMATE_DOWNLOADS, DBMATE_VERSION } from '../_utils/versions';
@@ -46,9 +46,8 @@ export const postgresCiProvider: CiDeployProvider = {
       '    echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"',
       '',
     ].join('\n'),
-  // Prompts for the value, so it reaches neither a command line nor a shell's history.
   humanStep: (env: CiEnvironment) =>
-    `! gh secret set ${postgresDeploySecret(env.name)} --env ${env.name} — '${env.name}' (branches ${env.branches.join(', ')}) migrates the database this secret names, and its deploy fails until it is set. ` +
-    `It prompts for the host's DIRECT URL (not a pooler). A HUMAN runs it: never paste the URL into chat. ` +
+    `${setSecretInTerminal(postgresDeploySecret(env.name), env.name)} — '${env.name}' (branches ${env.branches.join(', ')}) migrates the database this secret names, and its deploy fails until it is set. ` +
+    `The value is the host's DIRECT URL (not a pooler). Never paste it into chat. ` +
     `If GitHub has no such environment yet: gh api --method PUT repos/{owner}/{repo}/environments/${env.name}`,
 };

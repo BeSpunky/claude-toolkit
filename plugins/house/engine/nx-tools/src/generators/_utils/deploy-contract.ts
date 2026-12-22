@@ -45,6 +45,14 @@ export interface DeploySpec {
 /** An environment as part of a GitHub secret's name, which holds letters, digits and underscores, and reads as upper case. */
 export const environmentSecretSuffix = (environment: string): string => environment.toUpperCase().replace(/[^A-Z0-9]/g, '_');
 
+/**
+ * How every message asks the user to set an environment's secret. `gh` prompts for the value, which keeps it off the command line,
+ * out of a shell's history and out of the chat, but only in a terminal. Claude Code's `!` has none: there `gh` reads
+ * standard input instead, and stores an empty secret or waits for ever. So never write this command with a `!`.
+ */
+export const setSecretInTerminal = (secret: string, environment: string): string =>
+  `in your own terminal, not with Claude Code's \`!\` (gh prompts for the value, and only a terminal can): gh secret set ${secret} --env ${environment}`;
+
 const stripDotSlash = (path: string) => path.replace(/^\.\//, '');
 
 const isDirectoryPath = (tree: Tree, path: string) => path === '' || path === '.' || path.endsWith('/') || tree.exists(path);

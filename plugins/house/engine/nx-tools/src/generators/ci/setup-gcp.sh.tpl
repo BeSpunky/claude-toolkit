@@ -196,7 +196,7 @@ uses() { case " $USES " in *" $1 "*) return 0 ;; *) return 1 ;; esac; }
 # ── running gcloud ────────────────────────────────────────────────────────────────────────────────────────────────
 HAVE_GCLOUD=0
 if command -v gcloud >/dev/null && gcloud auth list --filter=status:ACTIVE --format='value(account)' 2>/dev/null | grep -q .; then HAVE_GCLOUD=1; fi
-[ "$HAVE_GCLOUD" = 1 ] || [ "$DRY" = 1 ] || die "gcloud is not installed or not logged in — run: gcloud auth login  (as an account that may grant IAM in $PROJECT)"
+[ "$HAVE_GCLOUD" = 1 ] || [ "$DRY" = 1 ] || die "gcloud is not installed or not logged in — in your own terminal (it prompts, so not with Claude Code's \`!\`): gcloud auth login  (as an account that may grant IAM in $PROJECT)"
 act() {   # a change: printed, and run unless --dry-run
   printf '  + gcloud'; printf ' %q' "$@"; printf '\n'
   [ "$DRY" = 1 ] || gcloud "$@" --quiet >/dev/null

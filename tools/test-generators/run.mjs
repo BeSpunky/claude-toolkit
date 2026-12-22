@@ -52,7 +52,7 @@
  *       once: 'why a second run is not meaningful',   // optional — exempts the idempotence check
  *       setup: (ctx) => workspace({ ... }),   // returns the Tree (see workspaces.mjs for the shapes)
  *       run: async (tree, ctx) => { ... },    // the operation under test — called twice
- *       expect: (tree, t, ctx) => { ... },    // t: tools/test-support treeAssertions; ctx.logs: the FIRST run's log
+ *       expect: (tree, t, ctx) => { ... },    // t: tools/test-support treeAssertions; ctx.logs: the FIRST run's log, live in `run`
  *     }],
  *   };
  */
@@ -156,6 +156,7 @@ async function main() {
         const tree = await quiet(testCase.setup)(ctx);
         log.reset(); // ctx.logs is what the operation under test said, not its setup
         const beforeRun = snapshot(tree);
+        ctx.logs = log.lines; // live while it runs: a case of several runs tells them apart by where each starts
         await quiet(testCase.run)(tree, ctx);
         ctx.logs = [...log.lines];
         for (const error of unparseable(beforeRun, snapshot(tree))) failures.push(`wrote a file that does not parse: ${error}`);

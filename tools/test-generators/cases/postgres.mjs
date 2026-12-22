@@ -326,6 +326,7 @@ export default {
         t.ok(steps.length === 1, `one step for the one environment: ${ctx.logs.join(' | ')}`);
         t.ok(steps[0]?.includes('gh secret set POSTGRES_DEPLOY_URL_PRODUCTION --env production'), steps[0]);
         t.ok(!/--body|-b /.test(steps[0] ?? ''), 'it prompts: the value is on no command line');
+        t.ok(!steps[0]?.includes('! gh') && /in your own terminal/i.test(steps[0] ?? ''), `never by Claude Code's \`!\`, which has no terminal to prompt in: ${steps[0]}`);
       },
     },
     {
