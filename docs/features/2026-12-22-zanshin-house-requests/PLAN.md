@@ -252,3 +252,11 @@ The dogfood (~45 min each) and integration are mine, not counted as agents.
 ## Correction at build time (6b)
 
 A rebuild alone does not move the pin: the version is written into the generated post-create by the upgrade. To move or remove it: edit `.bespunky/house.json`, run the house upgrade, then rebuild. Post-create says so, and fails last, when the file and the script disagree.
+
+## Queued for the release after R3 (coordinator, 2026-12-22)
+
+The generated dev engine (`tools/dev`, from the `dev` generator) fails two standard lint rules once a workspace lints its tools: `no-control-regex` (the regex in `dev.mjs` that strips terminal colours) and `@typescript-eslint/no-empty-function` (a default no-op callback, likely in `claimStack`'s options in `lib/stacks.mjs`). Zanshin turned both off for that folder; fix them in the generator's templates so the exception can go. Not in R3.
+
+## Queued for the release after R3: test runs clean up after themselves (coordinator, 2026-12-22)
+
+On 2026-12-22 the host's /tmp hit the user's quota (usrquota), and commands in several sessions lost output. The coordinator removed 469 leftover `/tmp/nx-native-file-cache-<hash>` copies (10.3 GB, all Nx 23.1.0, the version this repo's tests pin). Also seen: about 1,500 `standing-test-*` folders and 35 `tmp-<n>-*` installs (2.5 GB). Make the generator, migration, layer, standing and dogfood runs remove what they create, on failure too. Point Nx's native file cache inside each throwaway workspace if Nx allows it (check `NX_NATIVE_FILE_CACHE_DIRECTORY` in Nx's docs), so it goes with the workspace.

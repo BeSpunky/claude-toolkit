@@ -84,10 +84,14 @@ jobs:
 
       # The optional peers, at the repo's pinned Nx version, WITHOUT touching package.json or the lockfile — they are
       # what a consumer's workspace provides, not what this repo depends on.
-      - name: Provide the framework peers (@nx/js, @nx/angular)
+      # @nx/vitest and vitest: the explicit-test-targets cases call the real plugin's createNodes. vitest is the version
+      # @nx/vitest itself writes into a workspace (its `vitestVersion`), so the case meets what a consumer gets.
+      - name: Provide the framework peers (@nx/js, @nx/angular, @nx/eslint, @nx/vitest, vitest)
         run: |
           NX_VERSION="$(node -p "require('./package.json').devDependencies.nx")"
-          npm install --no-save --no-package-lock --legacy-peer-deps --no-audit --no-fund "@nx/js@$NX_VERSION" "@nx/angular@$NX_VERSION"
+          npm install --no-save --no-package-lock --legacy-peer-deps --no-audit --no-fund "@nx/js@$NX_VERSION" "@nx/angular@$NX_VERSION" "@nx/eslint@$NX_VERSION" "@nx/vitest@$NX_VERSION"
+          VITEST_VERSION="$(node -p "require(require.resolve('@nx/vitest/package.json').replace(/package\.json$/, 'dist/src/utils/versions.js')).vitestVersion")"
+          npm install --no-save --no-package-lock --legacy-peer-deps --no-audit --no-fund "@nx/js@$NX_VERSION" "@nx/angular@$NX_VERSION" "@nx/eslint@$NX_VERSION" "@nx/vitest@$NX_VERSION" "vitest@$VITEST_VERSION"
 
       - name: Run generator fixture tests, every case (a skip is a failure here)
         run: node tools/test-generators/run.mjs --strict

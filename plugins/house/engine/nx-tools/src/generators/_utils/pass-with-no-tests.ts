@@ -14,12 +14,15 @@
 // where nothing else could be meant. Anything else is reported, not guessed at.
 //
 // `statePassWithNoTests` is pure mechanics over values it is handed, so a migration shares it with its own frozen values.
-import { type ProjectConfiguration, type Tree, getProjects } from '@nx/devkit';
+import { type ProjectConfiguration, type TargetConfiguration, type Tree, getProjects } from '@nx/devkit';
+import { runsRunnerFromItsConfig } from './test-targets';
 import { filesOfLibrary, firstMatching, normalizedPath, otherProjectRoots, under } from './library-files';
 
 export interface PassWithNoTestsValues {
   /** What reads the runner's own config file. No target at all is an inferred one, which runs the runner in the project's root. */
   configReadingExecutors: ReadonlySet<string>;
+  /** A stated command target that reads it too, as the inferred one did. Absent: only the executors above. */
+  readsItsConfig?: (target: TargetConfiguration) => boolean;
   /** The runner configs that can sit at a library's root. */
   runnerConfigs: readonly string[];
   /** The comment above the option. */
@@ -57,7 +60,7 @@ export function statePassWithNoTests(tree: Tree, project: Pick<ProjectConfigurat
   if (spec) return { kind: 'has-spec', spec };
 
   const target = project.targets?.test;
-  if (target && !values.configReadingExecutors.has(target.executor ?? '')) return { kind: 'other-runner', executor: target.executor };
+  if (target && !values.configReadingExecutors.has(target.executor ?? '') && !values.readsItsConfig?.(target)) return { kind: 'other-runner', executor: target.executor };
   const options = (target?.options ?? {}) as RunnerOptions;
   if (options.passWithNoTests !== undefined) return { kind: 'decided', source: 'its test target', value: options.passWithNoTests };
 
@@ -76,7 +79,7 @@ export function statePassWithNoTests(tree: Tree, project: Pick<ProjectConfigurat
   if (configs.length > 1) return { kind: 'unrecognised', reason: `it has several runner configs (${configs.join(', ')})` };
 
   const file = configs[0];
-  const jest = /jest/.test(target?.executor ?? file.slice(file.lastIndexOf('/') + 1));
+  const jest = /jest/.test(`${target?.executor ?? ''} ${file.slice(file.lastIndexOf('/') + 1)}`);
   const text = tree.read(file, 'utf8') ?? '';
   const code = blankCommentsAndStrings(text);
   const decided = OPTION.exec(code);
@@ -146,6 +149,7 @@ export function passWithNoTests(tree: Tree, root: string): PassWithNoTestsResult
   const project = projects.find((candidate) => normalizedPath(candidate.root) === normalizedPath(root)) ?? { root };
   return statePassWithNoTests(tree, project, {
     configReadingExecutors: CONFIG_READING_EXECUTORS,
+    readsItsConfig: runsRunnerFromItsConfig,
     runnerConfigs: RUNNER_CONFIGS,
     note: NOTE,
     stops: otherProjectRoots(projects, root),

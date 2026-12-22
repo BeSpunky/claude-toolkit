@@ -18,6 +18,7 @@ import { coherentPair, firebaseToolsAdvice, majorOf, renderAdvice, tableOf } fro
 import { configFacts } from './nx-tools/src/generators/supabase/toml-lines.ts';
 import { type MoveFacts, whatCannotMove } from './nx-tools/src/generators/supabase/refusals.ts';
 import { claudeCodePin, HOUSE_SETTINGS, parseHouseSettings } from './nx-tools/src/generators/_utils/claude-code-pin.ts';
+import { inferTargetsChoice } from './nx-tools/src/generators/_utils/infer-targets-setting.ts';
 
 const arg = (name: string) => (process.argv.find((a) => a.startsWith(`--${name}=`))?.split('=')[1] ?? '').split(',').filter(Boolean);
 const layers = new Set([...arg('ensure'), ...arg('evident')]);
@@ -39,12 +40,14 @@ const refuse = (code: string, text: string) => refusals.push([code, `[preflight]
 // The project's Node as this probe resolved it (and where from) — the Firebase judge never chooses a firebase it cannot install.
 let projectNodeFact: { major: number; from: string } | null = null;
 
-// ---- .bespunky/house.json: a pin the generators would throw on (house-doc reads it on every project) ------------------
+// ---- .bespunky/house.json: a pin or a choice the generators would throw on (house-doc reads it on every project) ------------------
 {
   const text = read(HOUSE_SETTINGS);
   if (text !== undefined) {
     try {
-      claudeCodePin(parseHouseSettings(text));
+      const settings = parseHouseSettings(text);
+      claudeCodePin(settings);
+      inferTargetsChoice(settings);
     } catch (error) {
       refuse('house-settings-invalid', (error as Error).message.replace(/^\[house\] /, ''));
     }

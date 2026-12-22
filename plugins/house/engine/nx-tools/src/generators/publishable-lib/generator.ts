@@ -90,7 +90,7 @@ export default async function publishableLibGenerator(
   const platform   = libraryPlatform(options, stack.platform);
 
   // 1) Delegate. skipFormat on the delegate; one formatFiles at the end over base output + our mutations.
-  await stack.libs.create(tree, {
+  const created = await stack.libs.create(tree, {
     name,
     directory,
     importPath,
@@ -124,7 +124,11 @@ export default async function publishableLibGenerator(
   }
 
   // 6) Re-install (always — the new lib's runtime deps must resolve into node_modules).
-  return () => installPackagesTask(tree, true);
+  // The stack's own callback runs after: it may finish the project from what is now installed (a stated test target).
+  return async () => {
+    installPackagesTask(tree, true);
+    await created?.();
+  };
 }
 
 /**

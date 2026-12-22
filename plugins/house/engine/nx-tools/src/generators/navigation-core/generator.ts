@@ -74,8 +74,8 @@ export default async function navigationCoreGenerator(
 
   // The vendored navigation-x kernel imports type utilities from this package.
   const install = declareDependencies(tree, 'navigation-core', { '@bespunky/typescript-utils': TYPESCRIPT_UTILS_VERSION });
-  return () => {
-    callback();
+  return async () => {
+    await callback();
     install();
   };
 }

@@ -6,6 +6,7 @@ import { angularGeneratorCall, stateAngularCompilerContract } from './ts-solutio
 import { withPlatform, csvTags } from '../../platform/platform';
 import { stateAnalogTsconfig } from './analog-tsconfig';
 import { convertBareLint } from '../../generators/_utils/lint-inference';
+import { statingTestTarget } from '../../generators/_utils/stating-test-target';
 import { libraryUnitTestRunner } from './workspace-angular';
 import { pruneShimPeers, pruneUnusedPeers } from './library-peers';
 import { aimUnitTestTargets } from './entry-point-specs';
@@ -48,7 +49,7 @@ export const angularLibs: LibPort = {
     // the workspace's Angular major — chosen where every major-dependent choice is (./workspace-angular).
     const { libraryGenerator } = await import('@nx/angular/generators');
     const callback =
-      (await angularGeneratorCall(tree, () => libraryGenerator(tree, {
+      (await statingTestTarget(tree, libRoot, () => angularGeneratorCall(tree, () => libraryGenerator(tree, {
         name: options.name,
         directory: options.directory,
         importPath: options.importPath,
@@ -64,7 +65,7 @@ export const angularLibs: LibPort = {
         skipFormat: true,
         tags: withPlatform(csvTags(options.tags), options.platform).join(','),
         skipTsConfig: !ownAlias,
-      } as Parameters<typeof libraryGenerator>[1]))) ?? noop;
+      } as Parameters<typeof libraryGenerator>[1])))) ?? noop;
     // The Analog test config names its tsconfig, or every graph computation warns about a tsconfig.app.json a
     // library never has (./analog-tsconfig).
     stateAnalogTsconfig(tree, libRoot);

@@ -41,7 +41,8 @@
 //     deleted, where a deleted `src/` file above comes back.
 //   - STRUCTURE.md and the src/index.ts barrel are the PROJECT'S files with a HOUSE REGION (../_utils/house-region):
 //     the house's conventions and the house's exports, rewritten every run, beside the project's own sections and
-//     exports, never touched. A template that declares a region is synced that way; one with no region is seeded.
+//     exports, never touched. A template that declares a region is synced that way (../_utils/house-file, which merges
+//     three ways into a file that has lost its region); one with no region is seeded.
 //     They were wholly owned until 0.56.0, which rewrote a project's own exports and docs away on every upgrade.
 //   - Everything else (the packaging patches, the tags, the app wiring) is GENERATOR-OWNED and re-asserted on every
 //     run, so an upgrade heals drift.
@@ -71,7 +72,8 @@ import type { StackAdapter } from '../../adapters/stack-adapter';
 import { platformTag } from '../../platform/platform';
 import { pluginPointerValues } from '../_utils/plugin-pointers';
 import { DESIGN_SYSTEM_SKILL_POINTERS } from './skill-pointers';
-import { DAMAGED_REGION, regionNames, syncHouseRegions } from '../_utils/house-region';
+import { regionNames } from '../_utils/house-region';
+import { syncHouseFile } from '../_utils/house-file';
 
 interface DesignSystemSchema {
   /** See wireProviders in schema.json — wiring is a BASELINE act, never a sync-time one. */
@@ -103,11 +105,16 @@ export default async function designSystemGenerator(
   const name = options.name ?? 'design-system';
   const tokenPrefix = options.tokenPrefix ?? 'ds';
   const prefix = options.prefix ?? 'bs';
-  const importPath = options.importPath ?? `@${normalizeNpmScope(options.scope ?? resolveWorkspaceScope(tree))}/${name}`;
 
   // The binding: the stack that OWNS an existing design system (it keeps what it was born with), or, for a new
   // one, the workspace's stack that can bind one. None → the neutral core.
   const existing = findDesignSystem(tree);
+  // An existing library's import path is what the workspace links it as (a custom `--importPath` at birth included),
+  // never re-derived from the scope: the docs and the barrel the house renders name the package the project imports.
+  const importPath =
+    options.importPath ??
+    (existing ? workspaceLinking(tree).importPathOf(tree, existing.root) : undefined) ??
+    `@${normalizeNpmScope(options.scope ?? resolveWorkspaceScope(tree))}/${name}`;
   const stack: StackAdapter | null = existing
     ? adapterOf(tree, existing.name)
     : workspaceStackWith(tree, 'designSystem');
@@ -147,10 +154,10 @@ export default async function designSystemGenerator(
   // 4) Seed the neutral core (the sass layer), then the binding's runtime + docs over it, then what only a new library gets.
   //    The skill pointers in the seeded comments and STRUCTURE.md render only where their plugin is enabled.
   const substitutions = { tokenPrefix, importPath, specifier, root, name, prefix, ...pluginPointerValues(tree, DESIGN_SYSTEM_SKILL_POINTERS) };
-  seedTemplates(tree, join(__dirname, 'files'), root, substitutions);
-  seedTemplates(tree, (binding ?? NEUTRAL_BINDING).templates, root, substitutions);
+  await seedTemplates(tree, join(__dirname, 'files'), root, substitutions);
+  await seedTemplates(tree, (binding ?? NEUTRAL_BINDING).templates, root, substitutions);
   const creationTemplates = existing ? undefined : binding?.creationTemplates?.(project);
-  if (creationTemplates) seedTemplates(tree, creationTemplates, root, substitutions);
+  if (creationTemplates) await seedTemplates(tree, creationTemplates, root, substitutions);
 
   // 5) Channel (2): the library's OWN component styles — the binding's packager, when it has one.
   binding?.openLibraryStyles(tree, root, specifier);
@@ -279,14 +286,14 @@ function warnIfDesignSystemMayAlreadyExist(tree: Tree): void {
  * restore placeholder tokens over the project's real design. A template that declares a HOUSE REGION is the exception
  * in one respect only: its region is rewritten in place on every run, and the rest of the file is still the project's.
  */
-function seedTemplates(tree: Tree, templateDir: string, destRoot: string, substitutions: Record<string, string>): void {
-  const walk = (dir: string, relative: string): void => {
+async function seedTemplates(tree: Tree, templateDir: string, destRoot: string, substitutions: Record<string, string>): Promise<void> {
+  const walk = async (dir: string, relative: string): Promise<void> => {
     for (const entry of readdirSync(dir)) {
       const absolute = join(dir, entry);
       const relativePath = relative ? `${relative}/${entry}` : entry;
 
       if (statSync(absolute).isDirectory()) {
-        walk(absolute, relativePath);
+        await walk(absolute, relativePath);
         continue;
       }
 
@@ -297,11 +304,11 @@ function seedTemplates(tree: Tree, templateDir: string, destRoot: string, substi
       }
       if (regionNames(content).length === 0) {
         if (!tree.exists(destPath)) tree.write(destPath, content);
-      } else if (syncHouseRegions(tree, destPath, content) === 'damaged') {
-        logger.warn(DAMAGED_REGION(destPath, regionNames(content)));
+      } else {
+        await syncHouseFile(tree, destPath, content);
       }
     }
   };
 
-  walk(templateDir, '');
+  await walk(templateDir, '');
 }

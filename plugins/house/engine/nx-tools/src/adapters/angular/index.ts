@@ -31,6 +31,7 @@ import { appIsZoneless, workspaceAngular } from './workspace-angular';
 import { angularGeneratorCall, stateAngularCompilerContract } from './ts-solution';
 import { addSkipLink, seedLandmark } from './app-shell';
 import { convertBareLint } from '../../generators/_utils/lint-inference';
+import { statingTestTarget } from '../../generators/_utils/stating-test-target';
 
 /**
  * The executors that make a project an Angular one. Applications build with `@angular/build:` (or the legacy
@@ -116,7 +117,7 @@ export const angular: StackAdapter = {
       const angular = workspaceAngular(tree, undefined, 'declared');
       // Through the TS-solution seam: in a workspaces-linked repo the app is created as a project.json island.
       const callback =
-        (await angularGeneratorCall(tree, () => applicationGenerator(tree, {
+        (await statingTestTarget(tree, options.directory, () => angularGeneratorCall(tree, () => applicationGenerator(tree, {
           directory: options.directory,
           ...(options.name ? { name: options.name } : {}),
           style: options.style ?? 'scss',
@@ -129,7 +130,7 @@ export const angular: StackAdapter = {
           linter: 'eslint',
           skipFormat: true,
           ...(angular ? { zoneless: appIsZoneless(angular.major) } : {}),
-        } as Parameters<typeof applicationGenerator>[1]))) ?? noop;
+        } as Parameters<typeof applicationGenerator>[1])))) ?? noop;
       const project = emittedProjectName(tree, options.directory, options.name);
       // Linted the way Nx recommends (@nx/eslint/plugin's inferred target), not by the deprecated executor @nx/angular writes.
       convertBareLint(tree, project);

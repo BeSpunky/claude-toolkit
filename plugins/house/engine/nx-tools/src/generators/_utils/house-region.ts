@@ -83,7 +83,7 @@ export function inLineEndingsOf(like: string, text: string): string {
  *   - `seeded`    — the file was absent and has been written whole;
  *   - `refreshed` — at least one of its regions changed;
  *   - `current`   — every region already matched;
- *   - `unowned`   — the file exists and carries NONE of the regions: it is wholly the project's, and was not touched;
+ *   - `unowned`   — the file exists and carries NONE of the regions: no region of it was touched (./house-file merges it, where a base is recorded);
  *   - `damaged`   — none is whole, but a marker of one survives (see regionState): not touched, and the caller says so.
  */
 export type RegionSync = 'seeded' | 'refreshed' | 'current' | 'unowned' | 'damaged';
@@ -119,7 +119,8 @@ export function syncHouseRegions(tree: Tree, path: string, rendered: string): Re
 }
 
 /** What a caller says about a `damaged` sync: which file, which markers, and the two ways back. */
-export const DAMAGED_REGION = (path: string, names: readonly string[]): string =>
+export const DAMAGED_REGION = (path: string, names: readonly string[], base: string): string =>
   `${path}: its house region is damaged — a ${names.map((n) => `\`@bespunky/${n}:start\``).join(' / ')} or \`:end\` marker ` +
   `line survives without its pair, so the house no longer maintains this file. Restore the missing marker line around ` +
-  `the house's part, or delete both to make the whole file yours.`;
+  `the house's part, or delete both AND \`${base}\` to make the whole file ` +
+  `yours (with only the markers gone, later upgrades merge the house's changes into it).`;
