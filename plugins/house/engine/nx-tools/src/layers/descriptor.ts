@@ -455,8 +455,10 @@ export interface DevcontainerPortProcess extends Explained {
  *   install   — the project's own dependencies (the Nx wrapper's installation, the package-manager install)
  *   plugins   — the Claude Code plugin pre-install
  *   provision — layer tooling that needs the above (browsers, agent skills, banners)
+ *   verdict   — after everything else, the project's own setup included: the one place a piece may FAIL the create
+ *               step (everywhere else a failure warns), because nothing is left to be cut off by it
  */
-export type PostCreatePhase = 'prepare' | 'install' | 'plugins' | 'provision';
+export type PostCreatePhase = 'prepare' | 'install' | 'plugins' | 'provision' | 'verdict';
 
 export interface PostCreatePiece {
   phase: PostCreatePhase;
@@ -466,6 +468,8 @@ export interface PostCreatePiece {
    * postCreateCommand), best-effort (a failure WARNS, never aborts the container create).
    */
   piece: string;
+  /** Literal values the generator writes into the piece: `{{NAME}}` → value. */
+  values?: Readonly<Record<string, string>>;
 }
 
 /**

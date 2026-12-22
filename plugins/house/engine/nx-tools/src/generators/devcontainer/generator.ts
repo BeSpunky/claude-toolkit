@@ -21,7 +21,7 @@
 // destructive thing this tool could do. So: a file we wrote is regenerated (we own it), and a file we did NOT
 // write is treated as the user's, and we only ADD what's missing — of the ACTIVE layers' fragments only.
 import { type Tree, logger, parseJson } from '@nx/devkit';
-import { applyEdits, modify } from 'jsonc-parser';
+import { applyEdits, findNodeAtLocation, modify, parseTree } from 'jsonc-parser';
 import { insertJsoncMember } from '../_utils/jsonc-insert';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, posix } from 'node:path';
@@ -55,6 +55,8 @@ import { assertNodeImage, nodeVersionFile, projectNodeMajor, LIVE_NODE_FACTS } f
 import { devcontainerNode } from '../_utils/node-spec';
 import { packageManagerSpec } from '../_utils/package-manager';
 import { HOST_STATE_DIR } from '../_utils/container-state';
+import { CLAUDE_CODE_PIN_ENV } from '../_utils/house-settings';
+import { removeMemberWithLeadingComment } from '../_utils/jsonc-remove-member';
 import { reportToUpgrade } from '../_utils/upgrade-report';
 
 type Json = Record<string, unknown>;
@@ -186,6 +188,7 @@ export default async function devcontainerGenerator(
   // Both paths now go through the same additive, comment-preserving merge. The only difference is what
   // happens on a key BOTH declare: an owned devcontainer takes the house value (that is what ownership
   // means), an adopted one keeps the project's. Keys the house does not know about survive in both.
+  const pinEnv = settlePinEnv(tree, composition, marker?.claudeCodePinEnv);
   let skipped: string[] = [];
   let houseAdded: HouseWrite[] = [];
   if (!exists) {
@@ -237,6 +240,8 @@ export default async function devcontainerGenerator(
     // voice intent, which has nothing in the workspace to detect it by (layers/agent.ts reads it back).
     layers: layerIds,
     voice,
+    // The env a Claude Code pin put here — so removing the pin removes exactly it, and never a value of the project's.
+    ...(pinEnv.length ? { claudeCodePinEnv: pinEnv } : {}),
   };
   if (!owning) {
     record.adopted = {
@@ -254,6 +259,38 @@ export default async function devcontainerGenerator(
     };
   }
   tree.write(MARKER, `${JSON.stringify(record, null, 2)}\n`);
+}
+
+/**
+ * The Claude Code pin's environment, across runs. The merge below only ever adds, so un-pinning would leave the updater
+ * off for good with nothing saying why: what the pin added earlier is removed here. Returns the names the pin owns now —
+ * those this run adds or an earlier one did; a variable the project had already set is its own and stays its own. A
+ * project value that keeps the updater ON while pinned (an adopted devcontainer) is reported, never overwritten.
+ */
+function settlePinEnv(tree: Tree, composition: Composition, recorded: readonly string[] = []): string[] {
+  const text = tree.read(DEVCONTAINER, 'utf8') ?? '';
+  const env = (tryParse(text)?.containerEnv ?? {}) as Json;
+  const wanted = CLAUDE_CODE_PIN_ENV.filter(({ name }) => composition.containerEnv.some((entry) => entry.name === name));
+  if (!wanted.length) {
+    let next = text;
+    for (const name of recorded.filter((key) => env[key] === '1')) {
+      const root = parseTree(next);
+      const node = root && findNodeAtLocation(root, ['containerEnv', name]);
+      if (node) next = removeMemberWithLeadingComment(next, node);
+    }
+    if (next !== text) tree.write(DEVCONTAINER, next);
+    return [];
+  }
+  if (readMarker(tree)?.owned !== true) {
+    for (const { name, value } of wanted.filter(({ name, value }) => name in env && env[name] !== value)) {
+      reportToUpgrade(
+        'devcontainer',
+        `Claude Code is pinned, but ${DEVCONTAINER} sets containerEnv.${name}=${JSON.stringify(env[name])} (yours, left alone): ` +
+          `set it to "${value}" or the pin is not held as described.`,
+      );
+    }
+  }
+  return wanted.map(({ name }) => name).filter((name) => !(name in env) || recorded.includes(name));
 }
 
 /**
@@ -356,6 +393,7 @@ function writeImageFiles(tree: Tree, composition: Composition): void {
 
 interface Marker {
   owned?: boolean;
+  claudeCodePinEnv?: string[];
   adopted?: { houseAdded?: unknown };
 }
 

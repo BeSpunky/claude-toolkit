@@ -16,7 +16,7 @@
 //                  (house.packages.sh) the image build runs as a cached layer — and post-create, for what is missing
 //   archives       ONE list by id (first contributor wins), installed by that same installer after the packages
 //   packageManager any contributor asks: the workspace's spec is rendered into the image, in a layer of its own
-//   postCreate     pieces run by phase (prepare → OS packages (missing only) → install → plugins → provision), registry order,
+//   postCreate     pieces run by phase (prepare → OS packages (missing only) → install → plugins → provision → the footer → verdict), registry order,
 //                  after ONE derived section that reclaims every volume's ownership (see `volumeOwnership`)
 //
 // It is pure: no Tree, no filesystem writes. The generator decides ownership and merging; this decides content.
@@ -513,13 +513,21 @@ export function renderPostCreate(layers: readonly string[], c: Composition, plug
   const sections: string[] = [piece('header').split('{{LAYERS}}').join(layers.join(', '))];
 
   const inPhase = (phase: PostCreatePhase) =>
-    c.postCreate.filter((entry) => entry.phase === phase).map((entry) => renderPiece(piece(entry.piece), plugins, c.imageSource));
+    c.postCreate
+      .filter((entry) => entry.phase === phase)
+      .map((entry) =>
+        Object.entries(entry.values ?? {}).reduce(
+          (text, [name, value]) => text.split(`{{${name}}}`).join(value),
+          renderPiece(piece(entry.piece), plugins, c.imageSource),
+        ),
+      );
 
   if (c.volumes.length) sections.push(renderVolumeOwnership(piece('volume-ownership'), c.volumes));
   sections.push(...inPhase('prepare'));
   sections.push(piece('os-packages'));
   for (const phase of PHASES.slice(1)) sections.push(...inPhase(phase));
   sections.push(piece('footer'));
+  sections.push(...inPhase('verdict'));
 
   const script = `${sections.join('\n\n')}\n`;
   proveShell(script, 'bash', 'post-create.sh');
