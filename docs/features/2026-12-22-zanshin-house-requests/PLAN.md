@@ -247,3 +247,8 @@ The dogfood (~45 min each) and integration are mine, not counted as agents.
   `HOUSE.md`), never a hidden file. (3) as is. (4) report absolute worktrees only on a detected host/container split.
   (5) document the `allowedExternalImports` limit. (6) as is, provided the consumer run lints a real project with the real
   `@nx/eslint-plugin` and shows the firewall biting there.
+
+
+## Correction at build time (6b)
+
+A rebuild alone does not move the pin: the version is written into the generated post-create by the upgrade. To move or remove it: edit `.bespunky/house.json`, run the house upgrade, then rebuild. Post-create says so, and fails last, when the file and the script disagree.

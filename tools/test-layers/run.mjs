@@ -26,6 +26,7 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdirSync, rmSync, existsSync, readFileSync, readdirSync, writeFileSync, mkdtempSync, readlinkSync, lstatSync, symlinkSync, chmodSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
+import { shellCommands } from '../test-support/shell-commands.mjs';
 import { tmpdir } from 'node:os';
 import { ASSETS, PAYLOAD, compilePayload, requireFromRepo, requireInstalled } from '../test-support/payload.mjs';
 
@@ -324,8 +325,8 @@ check('bare repo, add-layer agent: the floor\'s gitignore, the agent trio, then 
   const want = [
     'gitignore --layers=nx,agent,node',
     'platform-firewall',
-    'devcontainer --name=shop --layers=nx,agent,node',
     'claude-settings --layers=nx,agent,node',
+    'devcontainer --name=shop --layers=nx,agent,node',
     'window-identity --name=shop',
     'house-doc --nxToolsVersion=9.9.9 --pluginVersion=1.0.0 --packageManager=yarn --layers=nx,agent,node',
   ];
@@ -375,7 +376,7 @@ check('voice is carried forward from the devcontainer marker', (ok) => {
 check('full house sync: per-app steps first, then workspace steps in registry order, stamp last', (ok) => {
   const got = render(plan(ctxFor(FIXTURES['angular web app with firebase and a design system'](), { ensured: ['nx', 'firebase'], staging: true }), STAMP));
   const order = got.map((l) => l.split(' ')[0]);
-  const want = ['serve', 'serve-options', 'worktree-tab-label', 'design-system-styles', 'firebase-client', 'gitignore', 'platform-firewall', 'devcontainer', 'claude-settings', 'window-identity', 'playwright', 'port-claim', 'shared-browser', 'worktree-domains', 'dev', 'angular-ai', 'design-system', 'firebase-emulators', 'house-doc'];
+  const want = ['serve', 'serve-options', 'worktree-tab-label', 'design-system-styles', 'firebase-client', 'gitignore', 'platform-firewall', 'claude-settings', 'devcontainer', 'window-identity', 'playwright', 'port-claim', 'shared-browser', 'worktree-domains', 'dev', 'angular-ai', 'design-system', 'firebase-emulators', 'house-doc'];
   ok(JSON.stringify(order) === JSON.stringify(want), `order ${order.join(',')}`);
   ok(got.includes('serve --project=shop'), 'serve takes only the project');
   ok(got.includes('worktree-tab-label --project=shop --workspaceName=shop'), 'the tab label gets no --wireProviders on a detect-only angular');
@@ -756,6 +757,64 @@ checkAsync('agent: Claude Code installed ONCE, natively, before the plugin pre-i
   ok(bashParses(a.post), 'post-create parses');
 });
 
+// THE CLAUDE CODE PIN (`.bespunky/house.json`): opt-in, and visible — nothing changes for a project that pins nothing.
+const pinned = (version) => {
+  const tree = createTreeWithEmptyWorkspace();
+  if (version !== undefined) writeJson(tree, '.bespunky/house.json', { claudeCode: { version }, somethingElse: true });
+  return tree;
+};
+
+checkAsync('claude pin: unpinned composes no updater env and installs the latest, as before', async (ok) => {
+  const a = await artifacts(pinned(undefined), ['nx', 'agent']);
+  ok(!('DISABLE_AUTOUPDATER' in a.dc.containerEnv) && !('FORCE_AUTOUPDATE_PLUGINS' in a.dc.containerEnv), `env ${JSON.stringify(a.dc.containerEnv)}`);
+  ok(a.post.includes('curl -fsSL https://claude.ai/install.sh | bash; then'), 'the unpinned installer line');
+  ok(!a.post.includes('bash -s') && !a.post.includes('claude_failed'), 'a pinned piece leaked into an unpinned script');
+});
+
+checkAsync('claude pin: the updater off, the version literal in the installer line, the verdict after everything', async (ok) => {
+  const a = await artifacts(pinned('2.1.89'), ['nx', 'agent']);
+  ok(a.dc.containerEnv.DISABLE_AUTOUPDATER === '1' && a.dc.containerEnv.FORCE_AUTOUPDATE_PLUGINS === '1', `env ${JSON.stringify(a.dc.containerEnv)}`);
+  ok(/^ {2}curl -fsSL https:\/\/claude\.ai\/install\.sh \| bash -s 2\.1\.89 \\$/m.test(a.post), 'the installer line is not the literal');
+  ok(!a.post.includes('{{') && bashParses(a.post), 'post-create does not render clean');
+  ok(a.post.indexOf('claude_failed=0') > a.post.indexOf('echo "[post-create] done"'), 'the verdict is not last');
+});
+
+checkAsync('claude pin: the verdict passes on the pin and fails — naming the pin — on a mismatch, or a moved file', async (ok) => {
+  const a = await artifacts(pinned('2.1.89'), ['nx', 'agent']);
+  const verdict = a.post.slice(a.post.indexOf('# --- Did this container end up'));
+  const run = (installed, declared) => {
+    const dir = mkdtempSync(join(tmpdir(), 'claude-pin-'));
+    try {
+      mkdirSync(join(dir, '.local/bin'), { recursive: true });
+      mkdirSync(join(dir, '.bespunky'), { recursive: true });
+      writeFileSync(join(dir, '.local/bin/claude'), `#!/bin/sh\necho "${installed} (Claude Code)"\n`);
+      chmodSync(join(dir, '.local/bin/claude'), 0o755);
+      writeFileSync(join(dir, '.bespunky/house.json'), JSON.stringify(declared ? { claudeCode: { version: declared } } : {}));
+      return spawnSync('bash', ['-c', `set -euo pipefail\n${verdict}`], { cwd: dir, env: { PATH: process.env.PATH, HOME: dir }, encoding: 'utf8' });
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  };
+  const good = run('2.1.89', '2.1.89');
+  ok(good.status === 0 && good.stdout === '', `on the pin: ${good.status} ${good.stdout}${good.stderr}`);
+  const off = run('2.1.90', '2.1.89');
+  ok(off.status === 1 && /THE PIN is why/.test(off.stdout) && /installed: 2\.1\.90/.test(off.stdout), `mismatch: ${off.status} ${off.stdout}`);
+  const moved = run('2.1.89', '2.2.0');
+  ok(moved.status === 1 && /now says 2\.2\.0/.test(moved.stdout), `moved: ${moved.status} ${moved.stdout}`);
+});
+
+checkAsync('claude pin: anything but one exact version is refused, naming the file', async (ok) => {
+  for (const version of ['latest', '^2.1.89', '2.1', 'v2.1.89', '2.1.89; rm -rf /', 2, null]) {
+    let said = '';
+    try {
+      await artifacts(pinned(version), ['nx', 'agent']);
+    } catch (error) {
+      said = String(error.message);
+    }
+    ok(said.includes('.bespunky/house.json') && said.includes('claudeCode.version'), `${JSON.stringify(version)}: ${said || 'accepted'}`);
+  }
+});
+
 checkAsync('full house shape (angular+firebase+design system, web): the 0.34 container, bespunky-angular enabled', async (ok) => {
   const tree = FIXTURES['angular web app with firebase and a design system']();
   tree.write('yarn.lock', '');
@@ -983,17 +1042,20 @@ checkAsync('the probe never carries a former place the written devcontainer.json
 
 // `movedFrom` names a folder the probe EMPTIES on every machine: a slip there moves something nobody meant to move.
 checkAsync('movedFrom is refused where the probe would move the wrong thing', async (ok) => {
-  const home = registry.layer('agent').devcontainer.mounts.find((m) => m.movedFrom);
-  const original = home.movedFrom;
+  const entry = registry.layer('agent');
+  const original = entry.devcontainer;
   const refused = async (movedFrom) => {
-    home.movedFrom = movedFrom;
+    entry.devcontainer = (tree) => {
+      const fragment = original(tree);
+      return { ...fragment, mounts: fragment.mounts.map((m) => (m.movedFrom ? { ...m, movedFrom } : m)) };
+    };
     try {
       await artifacts(wrapperRepo(), ['nx', 'agent']);
       return undefined;
     } catch (error) {
       return String(error.message);
     } finally {
-      home.movedFrom = original;
+      entry.devcontainer = original;
     }
   };
   for (const [movedFrom, why] of [
@@ -1031,6 +1093,144 @@ checkAsync('every workspace bind source a devcontainer can declare is container 
   });
   ok(sources.includes(HOME_SOURCE) && sources.includes('.devcontainer/.host/pulse'), `the check would pass on nothing: ${sources}`);
   for (const source of sources) ok(isContainerState(source), `${source} is not in CONTAINER_STATE_DIRS`);
+});
+
+// ── the declarations a project reads instead of parsing: house.mounts.json and house.runs.json ──────────────────────
+const mountsOf = (tree) => JSON.parse(tree.read('.devcontainer/house.mounts.json', 'utf8'));
+const runsOf = (tree) => JSON.parse(tree.read('.devcontainer/house.runs.json', 'utf8'));
+
+checkAsync('house.mounts.json: every mount of devcontainer.json, machine-local ones marked, moved sources exactly as the probe carries them', async (ok) => {
+  const tree = wrapperRepo();
+  const a = await artifacts(tree, ['nx', 'agent'], { voice: true });
+  const file = mountsOf(tree);
+  ok(file.version === 1 && /Generated by @bespunky\/nx-tools/.test(file.description), 'version / description');
+  ok(file.mounts.length === a.dc.mounts.length && file.mounts.every((m, i) => a.dc.mounts[i].includes(`source=${m.source},target=${m.target}`) && m.owner === 'house'), `not the devcontainer's mounts: ${JSON.stringify(file.mounts)}`);
+  const local = file.mounts.filter((m) => m.machineLocal).map((m) => m.source.replace('${localWorkspaceFolder}/', ''));
+  ok(JSON.stringify(local.sort()) === JSON.stringify(['.devcontainer/.claude-home', '.devcontainer/.host/pulse']), `machine-local: ${local}`);
+  // Every bind source in the workspace holds this machine's state today: one that is not marked is a forgotten flag.
+  ok(file.mounts.every((m) => m.type !== 'bind' || m.machineLocal), 'a bind mount is not marked machineLocal');
+  const probe = tree.read('.devcontainer/host-probe.sh', 'utf8');
+  const carries = [...probe.matchAll(/^carry '([^']+)' '([^']+)'$/gm)].map(([, from, to]) => `${from} ${to}`);
+  const declared = file.mounts.flatMap((m) => (m.movedFrom ?? []).map((from) => `${from} ${m.source.replace('${localWorkspaceFolder}/', '')}`));
+  ok(carries.length > 0 && JSON.stringify(carries) === JSON.stringify(declared), `probe ${carries} vs file ${declared}`);
+  await artifacts(tree, ['nx', 'agent'], { voice: true });
+  ok(JSON.stringify(mountsOf(tree)) === JSON.stringify(file), 'not idempotent');
+});
+
+checkAsync('house.mounts.json on an adopted devcontainer: the project\'s own mounts, object and string form, and a former place it still mounts is not declared moved', async (ok) => {
+  const tree = wrapperRepo();
+  tree.write(
+    '.devcontainer/devcontainer.json',
+    JSON.stringify({
+      image: 'python:3.12',
+      mounts: [
+        { type: 'bind', source: '/srv/data', target: '/data' },
+        'src=cache,dst=/var/cache/x',
+        'source=${localWorkspaceFolder}/.claude/data,target=/old,type=bind',
+      ],
+    }),
+  );
+  await artifacts(tree, ['nx', 'agent']);
+  const { mounts } = mountsOf(tree);
+  const theirs = mounts.filter((m) => m.owner === 'project');
+  ok(theirs.length === 3 && theirs.every((m) => m.machineLocal === null), JSON.stringify(theirs));
+  ok(theirs.some((m) => m.source === '/srv/data' && m.target === '/data' && m.type === 'bind'), 'the object form was missed');
+  ok(theirs.some((m) => m.source === 'cache' && m.target === '/var/cache/x' && m.type === 'volume'), 'the alias keys were missed');
+  const home = mounts.find((m) => m.target === '/root/.claude');
+  ok(home?.owner === 'house' && home.machineLocal === true && !home.movedFrom, `the home: ${JSON.stringify(home)}`);
+});
+
+// DRIFT: every rendered script is read, and whatever it starts must be in its declaration — and the other way round.
+const SHELL_BUILTINS = new Set('[ [[ : . break cd command continue echo exec exit export false hash local printf pwd read return set shift source test trap true type umask unset wait eval'.split(' '));
+const scriptPath = (word) => word.replace(/["']/g, '').replace(/^\$WS\//, '').replace(/^\/tmp\/bespunky-[a-z-]+\//, '.devcontainer/');
+const startsIn = (text) => {
+  const { commands, functions } = shellCommands(text);
+  const programs = new Set();
+  const scripts = new Set();
+  const computed = new Set();
+  for (const { name, args } of commands) {
+    if (functions.has(name)) continue;
+    // `bash -s …` / `bash -c …` take their script from stdin or a string: the next word is an argument, not a path.
+    if (['sh', 'bash', '.', 'source'].includes(name) && !args.some((arg) => arg === '-s' || arg === '-c')) {
+      const target = args.find((arg) => !arg.startsWith('-'));
+      if (target) scripts.add(scriptPath(target));
+    }
+    if (SHELL_BUILTINS.has(name)) continue;
+    // A program started by its path in the home directory, as house.runs.json spells it.
+    const home = name.replace(/["']/g, '').match(/^\$(?:HOME|\{HOME\})(\/.+)$/);
+    if (home) programs.add(`~${home[1]}`);
+    else if (name.startsWith('$') && name.includes('/')) scripts.add(scriptPath(name));
+    else if (name.startsWith('$')) computed.add(name);
+    else programs.add(name);
+  }
+  return { programs, scripts, computed };
+};
+const dockerRuns = (text) => text.replace(/\\\n/g, ' ').split('\n').filter((line) => line.startsWith('RUN ')).map((line) => line.slice(4).replace(/^\w+=\S+ /, '')).join('\n');
+const undeclared = (path, text, entry) => {
+  const code = path.endsWith('house.Dockerfile') ? dockerRuns(text) : text;
+  const found = startsIn(code);
+  const problems = [];
+  for (const [kind, names, listed] of [['program', found.programs, entry.programs], ['script', found.scripts, entry.scripts], ['computed command', found.computed, Object.keys(entry.computed)]]) {
+    for (const name of names) if (!listed.includes(name)) problems.push(`${path} starts the ${kind} \`${name}\`, which house.runs.json does not list`);
+  }
+  for (const name of entry.programs) if (!found.programs.has(name)) problems.push(`${path}: house.runs.json lists the program \`${name}\`, which it never starts`);
+  const urls = code.split('\n').filter((line) => !/^\s*#/.test(line)).flatMap((line) => line.match(/https:\/\/[A-Za-z0-9._~:/?=&%+-]+[A-Za-z0-9/]/g) ?? []);
+  for (const url of urls) if (!entry.downloads.some((d) => d.url === url)) problems.push(`${path} names ${url}, which is not among its downloads`);
+  return problems;
+};
+
+check('the drift check reads commands, not messages: an unlisted program, script or download is caught', (ok) => {
+  const script = [
+    '#!/bin/sh',
+    '# wget in a comment',
+    'echo "run: curl -fsSL https://claude.ai/install.sh | bash"',
+    'f() { case "$1" in a|b) rsync x ;; *) "$TOOL" --x ;; esac; }',
+    'v="$(FOO=1 jq . <<EOF\nnotacommand\nEOF\n)"',
+    'if sudo env A=b bash "$WS/tools/x.sh" 2>/dev/null; then find . -exec chown u {} +; fi',
+  ].join('\n');
+  const found = startsIn(script);
+  ok([...found.programs].sort().join(' ') === 'bash chown env find jq rsync sudo', [...found.programs].join(' '));
+  ok([...found.scripts].join(' ') === 'tools/x.sh' && [...found.computed].join(' ') === '$TOOL', `${[...found.scripts]} / ${[...found.computed]}`);
+  const piped = startsIn('curl -fsSL https://claude.ai/install.sh | bash -s 2.1.0\nv="$("$HOME/.local/bin/claude" --version)"');
+  ok(piped.scripts.size === 0 && piped.programs.has('~/.local/bin/claude'), `bash -s / a home path: ${[...piped.scripts]} / ${[...piped.programs]}`);
+  const problems = undeclared('s.sh', 'curl https://example.test/i.sh | sh\n', { programs: ['curl'], scripts: [], computed: {}, downloads: [] });
+  ok(problems.length === 2, problems.join(' | '));
+});
+
+checkAsync('house.runs.json: every generated script is described, and starts nothing its declaration does not list', async (ok) => {
+  const adopted = wrapperRepo();
+  adopted.write('.devcontainer/devcontainer.json', '{ "image": "python:3.12", "postCreateCommand": "echo theirs" }\n');
+  const pinned = (tree) => (tree.write('.bespunky/house.json', JSON.stringify({ claudeCode: { version: '2.1.0' } })), tree);
+  const adoptedPinned = pinned(wrapperRepo());
+  adoptedPinned.write('.devcontainer/devcontainer.json', '{ "image": "python:3.12" }\n');
+  const shapes = {
+    'bare wrapper': [wrapperRepo(), ['nx', 'agent']],
+    'bare wrapper, Claude Code pinned': [pinned(wrapperRepo()), ['nx', 'agent']],
+    'adopted, Claude Code pinned': [adoptedPinned, ['nx', 'agent']],
+    'angular, firebase, design system, postgres, voice': [FIXTURES['angular web app with firebase and a design system'](), ['nx', 'agent', 'node', 'js', 'web', 'angular', 'design-system', 'firebase', 'postgres'], { voice: true }],
+    'supabase': [FIXTURES['angular web app with firebase and a design system'](), ['nx', 'agent', 'node', 'postgres', 'supabase']],
+    'adopted, foreign image': [adopted, ['nx', 'agent', 'web', 'firebase', 'postgres']],
+  };
+  for (const [label, [tree, layers, extra = {}]] of Object.entries(shapes)) {
+    if (!tree.exists('.nvmrc')) tree.write('.nvmrc', '22\n');
+    await generator('devcontainer')(tree, { name: 'shop', layers, ...extra });
+    const file = runsOf(tree);
+    ok(file.version === 1 && file.limits.some((l) => l.includes('post-create.local.sh')), `${label}: version / limits`);
+    const described = file.scripts.map((entry) => entry.path);
+    const generated = tree
+      .listChanges()
+      .map((change) => change.path)
+      .filter((path) => path.startsWith('.devcontainer/') && (path.endsWith('.sh') || path.endsWith('house.Dockerfile')) && !path.endsWith('post-create.local.sh'));
+    for (const path of generated) ok(described.includes(path), `${label}: ${path} is generated and not described`);
+    for (const path of described) ok(tree.exists(path), `${label}: ${path} is described and not there`);
+    for (const entry of file.scripts) for (const problem of undeclared(entry.path, tree.read(entry.path, 'utf8'), entry)) ok(false, `${label}: ${problem}`);
+    const installer = file.scripts.find((entry) => entry.path === '.devcontainer/house.packages.sh');
+    for (const [, sha, url] of tree.read(installer.path, 'utf8').matchAll(/([0-9a-f]{64}) (https:\/\/\S+)/g)) {
+      ok(installer.downloads.some((d) => d.url === url && d.sha256 === sha), `${label}: ${url} is fetched and not listed with its sha256`);
+    }
+  }
+  const beside = runsOf(adopted).scripts.map((entry) => entry.path);
+  ok(beside.includes('.devcontainer/post-create.bespunky.sh') && !beside.includes('.devcontainer/post-create.sh'), `adopted: ${beside}`);
 });
 
 // The image is BUILT from the house Dockerfile so the OS packages are one cached layer; ONE installer serves the image

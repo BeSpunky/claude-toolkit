@@ -1,0 +1,16 @@
+{
+  "programs": [
+    "bash",
+    "sleep"
+  ],
+  "scripts": [
+    "tools/shared-browser/shared-browser"
+  ],
+  "downloads": [
+    {
+      "url": "the npm registry and https://cdn.playwright.dev",
+      "pin": "playwright-core {{PLAYWRIGHT_VERSION}}",
+      "what": "The shared browser's own runtime and its Chromium."
+    }
+  ]
+}

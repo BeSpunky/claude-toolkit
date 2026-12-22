@@ -8,6 +8,7 @@
   },
   "suites": [
     { "name": "test-angular-ts-solution", "dir": "tools/test-angular-ts-solution", "command": ["bash", "tools/test-angular-ts-solution/run.sh"], "project": "bespunky-house", "needs": ["network"] },
+    { "name": "test-claude-pin-check", "dir": "tools/test-claude-pin-check", "command": ["node", "tools/test-claude-pin-check/run.mjs"], "project": "bespunky-house", "needs": ["none"] },
     { "name": "test-branches", "dir": "tools/test-branches", "command": ["node", "tools/test-branches/run.mjs"], "project": "bespunky-workflow", "needs": ["none"] },
     { "name": "test-firebase-tools", "dir": "tools/test-firebase-tools", "command": ["node", "tools/test-firebase-tools/run.mjs"], "project": "bespunky-house", "needs": ["network"] },
     { "name": "test-generators", "dir": "tools/test-generators", "command": ["node", "tools/test-generators/run.mjs"], "project": "bespunky-house", "needs": ["workspace"] },

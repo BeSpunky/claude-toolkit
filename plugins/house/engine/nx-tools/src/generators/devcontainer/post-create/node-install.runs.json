@@ -1,0 +1,31 @@
+{
+  "programs": [
+    "sh",
+    "grep",
+    "head",
+    "sed"
+  ],
+  "scripts": [
+    ".devcontainer/house.package-manager.sh"
+  ],
+  "computed": {
+    "$PM": "yarn, npm or pnpm (its --version)",
+    "$PM_INSTALL": "`yarn install`, `npm install` or `pnpm install`: the project's dependencies, lifecycle scripts included"
+  },
+  "downloads": [
+    {
+      "url": "the package registry the project's lockfile and rc files name",
+      "pin": "the lockfile",
+      "what": "The project's dependencies."
+    }
+  ],
+  "reads": [
+    "package.json",
+    "pnpm-lock.yaml",
+    "yarn.lock",
+    "package-lock.json",
+    ".yarnrc.yml",
+    ".yarnrc",
+    ".npmrc"
+  ]
+}

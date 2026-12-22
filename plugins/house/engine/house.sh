@@ -1552,7 +1552,8 @@ if _git_versions .; then
   fi
 fi
 # PROJECT FACTS the generators would otherwise trip on mid-run, after the migrations committed: a Node the house cannot
-# resolve or build an image for, an Angular the firebase client cannot pair @angular/fire with. house-probe.mts reads
+# resolve or build an image for, an Angular the firebase client cannot pair @angular/fire with, a Claude Code pin in
+# .bespunky/house.json that is not one exact version. house-probe.mts reads
 # them with the payload's OWN pure modules (the same code the generators throw from), so the two cannot disagree. It
 # only reads; each line it prints is one refusal: <code><TAB><text, \\n-escaped>.
 _probe_out=\"\$(node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON \"\$HOUSE_ENGINE_ROOT/house-probe.mts\" --ensure=\"\${HOUSE_ENSURE_LAYERS:-}\" --evident=\"\${HOUSE_EVIDENT_LAYERS:-}\")\" \\

@@ -12,9 +12,41 @@
 // owned and the adopted path and is committed; the window-identity marker is the second witness.
 import { DEVCONTAINER_FEATURE_GITHUB_CLI, DEVCONTAINER_FEATURE_NODE } from '../generators/_utils/versions';
 import { CLAUDE_HOME_SOURCE } from '../generators/_utils/container-state';
-import type { LayerDescriptor, PlanContext } from './descriptor';
+import { CLAUDE_CODE_PIN_ENV, claudeCodeVersion } from '../generators/_utils/house-settings';
+import { pluginPointerValues, type PluginPointers } from '../generators/_utils/plugin-pointers';
+import type { Tree } from '@nx/devkit';
+import type { DevcontainerFragment, LayerDescriptor, PlanContext } from './descriptor';
 
 const DEVCONTAINER_MARKER = '.devcontainer/.bespunky-devcontainer.json';
+
+// The pinned pieces' one pointer, the means to move a pin: the command where the plugin is on, house.sh where it is not.
+// Values land inside double-quoted shell `echo`s, so their backticks are escaped.
+const CLAUDE_CODE_PIN_POINTERS: PluginPointers = {
+  UPGRADE_COMMAND: ['bespunky-house', '\\`/bespunky-house:upgrade\\` (in Claude Code)', '\\`house.sh upgrade .\\`'],
+};
+
+/**
+ * The pin, applied to the agent's share of the container: the updater off, exactly that version installed — the literal
+ * is rendered into the script — and a verdict, run last, that fails the create step when the container did not end up on
+ * it. No pin: the container as declared, untouched.
+ */
+function withClaudeCodePin(tree: Tree, container: DevcontainerFragment): DevcontainerFragment {
+  const pin = claudeCodeVersion(tree);
+  if (!pin) return container;
+  const values = { CLAUDE_CODE_VERSION: pin, ...pluginPointerValues(tree, CLAUDE_CODE_PIN_POINTERS) };
+  return {
+    ...container,
+    containerEnv: [...(container.containerEnv ?? []), ...CLAUDE_CODE_PIN_ENV],
+    postCreate: (container.postCreate ?? []).flatMap((entry) =>
+      entry.piece === 'claude-code'
+        ? [
+            { phase: 'install' as const, piece: 'claude-code-pinned', values },
+            { phase: 'verdict' as const, piece: 'claude-code-verdict', values },
+          ]
+        : [entry],
+    ),
+  };
+}
 
 export const agent: LayerDescriptor = {
   id: 'agent',
@@ -26,6 +58,9 @@ export const agent: LayerDescriptor = {
   brings: 'the devcontainer, the Claude settings and the window identity',
   generators: {
     workspace: [
+      // FIRST: what it enables is what the files written after it may point at (the devcontainer's pinned pieces name
+      // `/bespunky-house:upgrade` only where the plugin is on) — after them, a first run would differ from the next.
+      { generator: 'claude-settings', args: (ctx) => [`--layers=${[...ctx.active].join(',')}`] },
       {
         generator: 'devcontainer',
         // The devcontainer is COMPOSED from the active layers' fragments (descriptor.devcontainer), so it is
@@ -37,14 +72,14 @@ export const agent: LayerDescriptor = {
           ...(wantsVoice(ctx) ? ['--voice=true'] : []),
         ],
       },
-      { generator: 'claude-settings', args: (ctx) => [`--layers=${[...ctx.active].join(',')}`] },
       // Runs BEFORE the design system, so at scaffold time the colour is a stable hash of the project name;
       // it upgrades to the brand colour later (the window-identity ratchet never downgrades it).
       { generator: 'window-identity', args: (ctx) => [`--name=${ctx.project}`] },
     ],
   },
   docSections: ['agent'],
-  devcontainer: {
+  // A project that pins Claude Code (`.bespunky/house.json`) gets the same container with the pin applied — see below.
+  devcontainer: (tree) => withClaudeCodePin(tree, {
     // THE NEUTRAL BASE. A repo with no stack layer that brings its own image (no package.json → no `node`)
     // still needs Node at RUNTIME — the Nx floor runs on it, and so does the house tooling (`./nx`, the hooks,
     // the generators) — but it is not a Node project, so Node arrives as a FEATURE on a plain Debian base
@@ -67,7 +102,7 @@ export const agent: LayerDescriptor = {
       {
         dir: '{{home}}/.local/bin',
         why:
-          'the native Claude Code install, first — the copy `claude update` and the auto-updater keep current, so\n' +
+          'the native Claude Code install, first — the copy `claude update` and its updater manage, so\n' +
           'no other `claude` (an image\'s, a feature\'s) can shadow it.',
       },
     ],
@@ -89,6 +124,7 @@ export const agent: LayerDescriptor = {
     mounts: [
       {
         mount: `source=\${localWorkspaceFolder}/${CLAUDE_HOME_SOURCE},target={{home}}/.claude,type=bind,consistency=cached`,
+        machineLocal: true,
         // It lived at `.claude/data` until 0.57.0, where the desktop app's worktree copies of `.claude/` duplicated it.
         movedFrom: ['.claude/data'],
         why:
@@ -108,7 +144,7 @@ export const agent: LayerDescriptor = {
         onHouseImageOnly: true,
         why:
           "The user's local install home (XDG data, state and bin), persisted across container rebuilds — so the native\n" +
-          'Claude Code (~/.local/bin, kept current by its own updater) and anything else installed per user is not\n' +
+          'Claude Code (~/.local/bin) and anything else installed per user is not\n' +
           'downloaded again on every rebuild. Deliberately NOT baked into the image: a cached layer would hand back the\n' +
           'build-day version.',
       },
@@ -160,7 +196,7 @@ export const agent: LayerDescriptor = {
       { phase: 'plugins', piece: 'claude-plugins' },
       { phase: 'provision', piece: 'gh-git-credentials' },
     ],
-  },
+  }),
   // The house plugins every agent-DX project carries. The stack-specific ones arrive with their layers
   // (`nx`, `web`, `angular`, `design-system`).
   claudePlugins: [

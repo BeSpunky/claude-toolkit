@@ -44,3 +44,4 @@ Without Supabase, the Postgres major is .bespunky/postgres.json: match it to you
 tools/dev/dev ps --json is the public shape for a script: every running stack, its state and its ports
 The devcontainer reaches your host clipboard: gh auth login copies its code, and Ctrl+V pastes a screenshot into Claude Code
 A spec that needs a test harness its project may not import? Declare it in NEVER_SHIPS in eslint.config.mjs — tests and tool configs only, shipping code stays held
+A project can pin Claude Code: {"claudeCode":{"version":"x.y.z"}} in .bespunky/house.json, then /bespunky-house:upgrade and rebuild the container

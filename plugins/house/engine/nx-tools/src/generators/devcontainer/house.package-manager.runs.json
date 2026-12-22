@@ -1,0 +1,15 @@
+{
+  "programs": [
+    "head",
+    "tr",
+    "awk",
+    "id",
+    "npm",
+    "stat",
+    "find",
+    "chown"
+  ],
+  "computed": {
+    "$pm": "yarn, pnpm or npm (its --version)"
+  }
+}

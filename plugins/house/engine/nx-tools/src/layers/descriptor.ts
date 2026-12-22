@@ -455,8 +455,13 @@ export interface DevcontainerPortProcess extends Explained {
  *   install   — the project's own dependencies (the Nx wrapper's installation, the package-manager install)
  *   plugins   — the Claude Code plugin pre-install
  *   provision — layer tooling that needs the above (browsers, agent skills, banners)
+ *   verdict   — after everything else, the project's own setup included: the one place a piece may FAIL the create
+ *               step (everywhere else a failure warns), because nothing is left to be cut off by it. Where the house
+ *               script is chained from an adopted devcontainer (the bespunky-house-setup feature), the feature turns
+ *               that failure into its WARNING: a feature runs BEFORE the project's own postCreateCommand, which a
+ *               failure there would cut off
  */
-export type PostCreatePhase = 'prepare' | 'install' | 'plugins' | 'provision';
+export type PostCreatePhase = 'prepare' | 'install' | 'plugins' | 'provision' | 'verdict';
 
 export interface PostCreatePiece {
   phase: PostCreatePhase;
@@ -466,6 +471,8 @@ export interface PostCreatePiece {
    * postCreateCommand), best-effort (a failure WARNS, never aborts the container create).
    */
   piece: string;
+  /** Literal values the generator writes into the piece: `{{NAME}}` → value. */
+  values?: Readonly<Record<string, string>>;
 }
 
 /**
@@ -517,6 +524,11 @@ export interface DevcontainerFragment {
      * on an adopted devcontainer's foreign image.
      */
     onHouseImageOnly?: true;
+    /**
+     * This BIND mount's host folder holds THIS machine's own state (logins, a socket): never committed, and not to be
+     * shared or copied. Listed as such in `.devcontainer/house.mounts.json`, which projects read to protect it.
+     */
+    machineLocal?: true;
     /**
      * Where this workspace BIND mount's source used to live (workspace-relative paths). Such a source is machine-local
      * and gitignored: it exists only in the checkout a container mounts, on each machine, so no migration can move it —

@@ -14,6 +14,17 @@
             "statusMessage": "Checking house tooling version..."
           }
         ]
+      },
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if command -v node >/dev/null 2>&1; then node \"${CLAUDE_PLUGIN_ROOT}/hooks/check-claude-pin.mjs\"; elif grep -qs '\"claudeCode\"' \"${CLAUDE_PROJECT_DIR}/.bespunky/house.json\"; then echo '[bespunky-house] Claude Code is pinned in .bespunky/house.json; could not check the pin, because node is not on PATH here. Relay this to the user.'; fi",
+            "timeout": 10,
+            "statusMessage": "Checking the Claude Code pin..."
+          }
+        ]
       }
     ]
   }

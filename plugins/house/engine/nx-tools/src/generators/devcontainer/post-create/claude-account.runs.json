@@ -1,0 +1,11 @@
+{
+  "programs": [
+    "ls",
+    "head",
+    "cp",
+    "basename"
+  ],
+  "reads": [
+    "$CLAUDE_CONFIG_DIR/backups"
+  ]
+}

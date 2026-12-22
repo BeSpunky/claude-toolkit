@@ -1,0 +1,11 @@
+{
+  "programs": [
+    "sh"
+  ],
+  "scripts": [
+    ".devcontainer/house.packages.sh"
+  ],
+  "reads": [
+    ".devcontainer/os-packages.txt"
+  ]
+}

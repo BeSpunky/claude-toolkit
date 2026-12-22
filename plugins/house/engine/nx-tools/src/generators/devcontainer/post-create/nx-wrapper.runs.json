@@ -1,0 +1,16 @@
+{
+  "scripts": [
+    "nx"
+  ],
+  "downloads": [
+    {
+      "url": "the npm registry",
+      "pin": "nx.json installation",
+      "what": "The Nx wrapper's pinned packages (.nx/installation)."
+    }
+  ],
+  "reads": [
+    "nx.json",
+    ".nx/nxw.js"
+  ]
+}

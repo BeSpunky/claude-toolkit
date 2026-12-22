@@ -1,0 +1,19 @@
+{
+  "programs": [
+    "grep",
+    "sleep"
+  ],
+  "computed": {
+    "$PW_EXEC": "`yarn`, `pnpm exec` or `npx --no-install`, running the project's own `playwright install chromium`"
+  },
+  "downloads": [
+    {
+      "url": "https://cdn.playwright.dev",
+      "pin": "the project's @playwright/test version",
+      "what": "Chromium, when package.json names @playwright/test."
+    }
+  ],
+  "reads": [
+    "package.json"
+  ]
+}

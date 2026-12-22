@@ -16,7 +16,7 @@
 //                  (house.packages.sh) the image build runs as a cached layer — and post-create, for what is missing
 //   archives       ONE list by id (first contributor wins), installed by that same installer after the packages
 //   packageManager any contributor asks: the workspace's spec is rendered into the image, in a layer of its own
-//   postCreate     pieces run by phase (prepare → OS packages (missing only) → install → plugins → provision), registry order,
+//   postCreate     pieces run by phase (prepare → OS packages (missing only) → install → plugins → provision → the footer → verdict), registry order,
 //                  after ONE derived section that reclaims every volume's ownership (see `volumeOwnership`)
 //
 // It is pure: no Tree, no filesystem writes. The generator decides ownership and merging; this decides content.
@@ -65,7 +65,7 @@ export interface Composition {
   features: ({ id: string; options: Record<string, DevcontainerJson> } & Why)[];
   extensions: string[];
   settings: ({ key: string; value: DevcontainerJson } & Why)[];
-  mounts: ({ mount: string; ownership?: VolumeOwnership } & Why)[];
+  mounts: ({ mount: string; ownership?: VolumeOwnership; machineLocal?: true } & Why)[];
   /** Every `type=volume` mount point and its ownership policy — what the post-create's first section reclaims. */
   volumes: ComposedVolume[];
   remoteEnv: ({ name: string; value: string } & Why)[];
@@ -204,8 +204,13 @@ export function compose(
     all('mounts')
       .filter(({ item }) => !(source.kind === 'foreign' && (item as { onHouseImageOnly?: boolean }).onHouseImageOnly))
       .map(({ item }) => {
-        const entry = item as { mount: string; ownership?: VolumeOwnership; why?: string };
-        return { mount: sub(entry.mount), ...(entry.ownership ? { ownership: entry.ownership } : {}), why: entry.why };
+        const entry = item as { mount: string; ownership?: VolumeOwnership; machineLocal?: true; why?: string };
+        return {
+          mount: sub(entry.mount),
+          ...(entry.ownership ? { ownership: entry.ownership } : {}),
+          ...(entry.machineLocal ? { machineLocal: entry.machineLocal } : {}),
+          why: entry.why,
+        };
       }),
     (entry) => mountField(entry.mount, 'target') ?? entry.mount,
   );
@@ -508,18 +513,38 @@ function inline(value: DevcontainerJson): string {
  *   - a layer that leaves takes its steps with it on the next sync, with no stale piece to garbage-collect;
  *   - the whole script is checked with `bash -n` here, before it is written.
  */
+/** One post-create piece in script order: its template name and the values the layer filled into it. */
+export interface PostCreatePieceUse {
+  readonly piece: string;
+  readonly values?: Readonly<Record<string, string>>;
+}
+
+/** The post-create pieces, in the order the script runs them: the one list the renderer and `house.runs.json` both read. */
+export function postCreatePieces(c: Composition): PostCreatePieceUse[] {
+  const inPhase = (phase: PostCreatePhase) => c.postCreate.filter((entry) => entry.phase === phase).map(({ piece, values }) => ({ piece, values }));
+  return [
+    { piece: 'header' },
+    ...(c.volumes.length ? [{ piece: 'volume-ownership' }] : []),
+    ...inPhase('prepare'),
+    { piece: 'os-packages' },
+    ...PHASES.slice(1).flatMap(inPhase),
+    { piece: 'footer' },
+    ...inPhase('verdict'),
+  ];
+}
+
+/** A piece's text with the values its layer filled in. */
+export function fillPiece(text: string, values: PostCreatePieceUse['values']): string {
+  return Object.entries(values ?? {}).reduce((out, [name, value]) => out.split(`{{${name}}}`).join(value), text);
+}
+
 export function renderPostCreate(layers: readonly string[], c: Composition, plugins: ClaudePlugins): string {
   const piece = (name: string) => readFileSync(join(__dirname, 'post-create', `${name}.sh.tpl`), 'utf8').trimEnd();
-  const sections: string[] = [piece('header').split('{{LAYERS}}').join(layers.join(', '))];
-
-  const inPhase = (phase: PostCreatePhase) =>
-    c.postCreate.filter((entry) => entry.phase === phase).map((entry) => renderPiece(piece(entry.piece), plugins, c.imageSource));
-
-  if (c.volumes.length) sections.push(renderVolumeOwnership(piece('volume-ownership'), c.volumes));
-  sections.push(...inPhase('prepare'));
-  sections.push(piece('os-packages'));
-  for (const phase of PHASES.slice(1)) sections.push(...inPhase(phase));
-  sections.push(piece('footer'));
+  const sections = postCreatePieces(c).map(({ piece: name, values }) => {
+    if (name === 'header') return piece(name).split('{{LAYERS}}').join(layers.join(', '));
+    if (name === 'volume-ownership') return renderVolumeOwnership(piece(name), c.volumes);
+    return fillPiece(renderPiece(piece(name), plugins, c.imageSource), values);
+  });
 
   const script = `${sections.join('\n\n')}\n`;
   proveShell(script, 'bash', 'post-create.sh');
@@ -567,20 +592,50 @@ function renderVolumeOwnership(template: string, volumes: readonly ComposedVolum
   return template.split('{{VOLUMES}}').join(lines.join('\n'));
 }
 
+function archivesByKind(archives: Composition['archives']) {
+  return {
+    tarballs: archives.filter((tool): tool is TarballTool & Why => tool.format === undefined || tool.format === 'tar.gz'),
+    binaries: archives.filter((tool): tool is BinaryTool & Why => tool.format === 'binary'),
+    debClosures: archives.filter((tool): tool is DebClosureTool & Why => tool.format === 'deb'),
+  };
+}
+
+/** The apt package groups the installer is rendered with: the layers', and what fetching an archive itself needs. */
+export function aptGroups({ osPackages, archives }: Pick<Composition, 'osPackages' | 'archives'>): Composition['osPackages'] {
+  const { tarballs, binaries } = archivesByKind(archives);
+  // An archive is fetched with curl over TLS: the mechanism's own needs, LAST — so it lists only what no layer already does.
+  const fetchedLists = [...(tarballs.length + binaries.length ? ['HOUSE_ARCHIVES'] : []), ...(archivesByKind(archives).debClosures.length ? ['HOUSE_DEB_ARCHIVES'] : [])].join(', ');
+  return archives.length
+    ? [...osPackages, { packages: ['curl', 'ca-certificates'], why: `Fetch the versioned archives (${fetchedLists}, below) over TLS.` }]
+    : osPackages;
+}
+
+/** Which `{{#…}}` sections of house.packages.sh.tpl this composition renders. */
+export function osPackagesSections({ osPackages, archives }: Pick<Composition, 'osPackages' | 'archives'>): Set<string> {
+  const { tarballs, binaries, debClosures } = archivesByKind(archives);
+  const perRelease = osPackages.some((group) => group.byCodename);
+  const sections: [string, boolean][] = [
+    ['BINARY_ARCHIVES', binaries.length > 0],
+    ['TARBALLS_ONLY', binaries.length === 0],
+    ['ARCHIVES', tarballs.length + binaries.length > 0],
+    ['DEB_ARCHIVES', debClosures.length > 0],
+    ['ARCHIVE_TOOLS', archives.length > 0],
+    // A project with neither reads no release: its installer's bytes, and so its cached image layer, do not move.
+    ['CODENAME_PACKAGES', perRelease],
+    ['CODENAME', perRelease || debClosures.length > 0],
+  ];
+  return new Set(sections.filter(([, on]) => on).map(([name]) => name));
+}
+
 /**
  * `.devcontainer/house.packages.sh` — the ONE installer the image build and post-create both run (see the template).
  * The house's packages are embedded, grouped by capability with each group's `why` as a comment, de-duplicated
  * across groups; the project's own list is the file it is handed. Then the archive tools, one line per architecture.
  */
 export function renderOsPackagesScript({ osPackages, archives }: Pick<Composition, 'osPackages' | 'archives'>): string {
-  const tarballs = archives.filter((tool): tool is TarballTool & Why => tool.format === undefined || tool.format === 'tar.gz');
-  const binaries = archives.filter((tool): tool is BinaryTool & Why => tool.format === 'binary');
-  const debClosures = archives.filter((tool): tool is DebClosureTool & Why => tool.format === 'deb');
-  // An archive is fetched with curl over TLS: the mechanism's own needs, LAST — so it lists only what no layer already does.
-  const fetchedLists = [...(tarballs.length + binaries.length ? ['HOUSE_ARCHIVES'] : []), ...(debClosures.length ? ['HOUSE_DEB_ARCHIVES'] : [])].join(', ');
-  const groups = archives.length
-    ? [...osPackages, { packages: ['curl', 'ca-certificates'], why: `Fetch the versioned archives (${fetchedLists}, below) over TLS.` }]
-    : osPackages;
+  const { tarballs, binaries, debClosures } = archivesByKind(archives);
+  const groups = aptGroups({ osPackages, archives });
+  const sections = osPackagesSections({ osPackages, archives });
   const seen = new Set<string>();
   const lines: string[] = [];
   // Per-release groups, one each (two layers may share one): `<id> <codename> <names…>`. The installer's own list de-duplicates
@@ -639,9 +694,10 @@ export function renderOsPackagesScript({ osPackages, archives }: Pick<Compositio
   // The archive machinery (the list and its installer) is rendered only when a layer declares an archive tool: a
   // project with none gets no empty list and no code that would loop over it.
   const template = readFileSync(join(__dirname, 'house.packages.sh.tpl'), 'utf8');
-  const script0 = renderSection(renderSection(renderSection(renderSection(renderSection(template, 'BINARY_ARCHIVES', binaries.length > 0), 'TARBALLS_ONLY', binaries.length === 0), 'ARCHIVES', tarballs.length + binaries.length > 0), 'DEB_ARCHIVES', debClosures.length > 0), 'ARCHIVE_TOOLS', archives.length > 0)
-  // A project with neither reads no release: its installer's bytes, and so its cached image layer, do not move.
-  const rendered = renderSection(renderSection(script0, 'CODENAME_PACKAGES', perRelease.size > 0), 'CODENAME', perRelease.size > 0 || debClosures.length > 0);
+  const rendered = ['BINARY_ARCHIVES', 'TARBALLS_ONLY', 'ARCHIVES', 'DEB_ARCHIVES', 'ARCHIVE_TOOLS', 'CODENAME_PACKAGES', 'CODENAME'].reduce(
+    (text, name) => renderSection(text, name, sections.has(name)),
+    template,
+  );
   const script = rendered
     .split('{{HOUSE_PACKAGES_BY_CODENAME}}')
     .join(codenameLines.join('\n').split("'").join("'\\''"))

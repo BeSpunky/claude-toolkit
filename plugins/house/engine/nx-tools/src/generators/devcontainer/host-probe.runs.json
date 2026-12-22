@@ -1,0 +1,13 @@
+{
+  "programs": [
+    "dirname",
+    "ls",
+    "rmdir",
+    "mkdir",
+    "mv",
+    "id",
+    "rm",
+    "ln",
+    "date"
+  ]
+}
