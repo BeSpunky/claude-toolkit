@@ -43,6 +43,7 @@ import {
   renderPackageManagerScript,
   renderPostCreate,
 } from './compose';
+import { MOUNTS_FILE, RUNS_FILE, type BindSource, renderMountsFile, renderRunsFile } from './manifests';
 import { featureIdentity } from '../_utils/devcontainer-feature';
 import {
   DEVCONTAINER,
@@ -107,6 +108,7 @@ const VOICE: DevcontainerFragment = {
   mounts: [
     {
       mount: `source=\${localWorkspaceFolder}/${HOST_STATE_DIR}/pulse,target=/run/bespunky/host/pulse,type=bind`,
+      machineLocal: true,
       why:
         'Host audio (bespunky-voice). The source is the FIXED path the host probe just pointed at this machine\'s\n' +
         'socket folder — or an empty dir when the host has no audio — so the mount is valid on every host.',
@@ -208,7 +210,7 @@ export default async function devcontainerGenerator(
     );
   }
 
-  writeImageFiles(tree, composition);
+  const written = writeImageFiles(tree, composition);
 
   // The LOCAL feature — the thing that makes the house script run in a project whose devcontainer we do
   // not own. Written on BOTH paths (see the function), and after the merge, which is what may have just
@@ -220,9 +222,16 @@ export default async function devcontainerGenerator(
   // never says so: the worst kind of output, because it LOOKS like the setup happened. So the house script
   // only takes that filename when something will actually call it.
   const invoked = owning || !foreignPostCreate || foreignPostCreate.includes('post-create.sh');
-  writePostCreate(tree, renderPostCreate(layerIds, composition, claudePlugins(layers)), invoked, owning);
+  const plugins = claudePlugins(layers);
+  const postCreatePath = writePostCreate(tree, renderPostCreate(layerIds, composition, plugins), invoked, owning);
 
-  if (bindSources.length) writeHostProbe(tree, bindSources, voice);
+  const carried = bindSources.length ? writeHostProbe(tree, bindSources, voice) : [];
+  if (bindSources.length) written.add(HOST_PROBE_PATH);
+  written.add(postCreatePath).add(`${HOUSE_FEATURE_DIR}/install.sh`);
+
+  // THE DECLARATIONS, last: they describe the files as this run left them.
+  writeMountsFile(tree, composition, carried);
+  writeOwned(tree, RUNS_FILE, renderRunsFile({ composition, plugins, postCreatePath, written }));
 
   // The ADOPTION REPORT. An adopted devcontainer diverges from the house spec on every key it already
   // declared, permanently and by design — the merge is additive and never argues with the project's own
@@ -326,13 +335,10 @@ const OS_PACKAGES_STUB = `# This project's own OS (Debian) packages. THIS FILE I
  * An owned path holding a file the house did not write is never overwritten: it is reported and left.
  * `.devcontainer/.gitattributes` gains the LF lines it lacks (its other lines are the project's).
  */
-function writeImageFiles(tree: Tree, composition: Composition): void {
+function writeImageFiles(tree: Tree, composition: Composition): Set<string> {
+  const written = new Set<string>();
   const owned = (path: string, content: string, mode?: number) => {
-    if (!isHouseFile(tree, path)) {
-      logger.warn(`[devcontainer] ${path} exists and the house did not write it — left untouched. Rename it to let the house write its own.`);
-      return;
-    }
-    tree.write(path, content, mode === undefined ? undefined : { mode });
+    if (writeOwned(tree, path, content, mode)) written.add(path);
   };
   // 0o755 so the shebang/mode rule holds in the output; it is invoked as `sh <path>`, so the mode is not load-bearing.
   owned(OS_PACKAGES_SCRIPT, renderOsPackagesScript(composition), 0o755);
@@ -352,6 +358,31 @@ function writeImageFiles(tree: Tree, composition: Composition): void {
     const heading = attributes.includes('# BeSpunky house') ? '' : '# BeSpunky house — LF in every checkout: the image build runs these with /bin/sh, which a CRLF line breaks.\n';
     tree.write(GITATTRIBUTES, `${attributes}${sep}${heading}${lacking.join('\n')}\n`);
   }
+  return written;
+}
+
+/** Write a house-owned file — never over one the house did not write, which is reported and left. */
+function writeOwned(tree: Tree, path: string, content: string, mode?: number): boolean {
+  if (!isHouseFile(tree, path)) {
+    logger.warn(`[devcontainer] ${path} exists and the house did not write it — left untouched. Rename it to let the house write its own.`);
+    return false;
+  }
+  tree.write(path, content, mode === undefined ? undefined : { mode });
+  return true;
+}
+
+/**
+ * `house.mounts.json`, from devcontainer.json AS LEFT (the house's mounts and the project's own). When that file cannot
+ * be parsed, its mounts are unknown: a list of the house's alone would read as complete, so none is left behind.
+ */
+function writeMountsFile(tree: Tree, composition: Composition, bindSources: readonly BindSource[]): void {
+  const parsed = tryParse(tree.read(DEVCONTAINER, 'utf8') ?? '');
+  if (parsed) {
+    writeOwned(tree, MOUNTS_FILE, renderMountsFile(Array.isArray(parsed.mounts) ? parsed.mounts : [], composition, bindSources));
+    return;
+  }
+  if (tree.exists(MOUNTS_FILE) && isHouseFile(tree, MOUNTS_FILE)) tree.delete(MOUNTS_FILE);
+  logger.warn(`[devcontainer] ${MOUNTS_FILE} is not written: ${DEVCONTAINER} cannot be parsed, so its mounts are unknown.`);
 }
 
 interface Marker {
@@ -396,7 +427,7 @@ function readMarker(tree: Tree): Marker | null {
  * printed for a human to place. Same "detect, don't execute" line the SessionStart hook holds: report the
  * fact, let the person who owns the file make the edit.
  */
-function writePostCreate(tree: Tree, house: string, invoked: boolean, owning: boolean): void {
+function writePostCreate(tree: Tree, house: string, invoked: boolean, owning: boolean): string {
   const HOUSE_PATH = '.devcontainer/post-create.sh';
   const BESIDE_PATH = '.devcontainer/post-create.bespunky.sh';
 
@@ -424,7 +455,7 @@ function writePostCreate(tree: Tree, house: string, invoked: boolean, owning: bo
     // The extension point's other half: create it ONCE so it is discoverable, and never touch it again.
     // An empty seam nobody knows about is not a seam.
     if (!tree.exists(LOCAL_PATH)) tree.write(LOCAL_PATH, LOCAL_STUB);
-    return;
+    return HOUSE_PATH;
   }
 
   tree.write(BESIDE_PATH, house);
@@ -436,6 +467,7 @@ function writePostCreate(tree: Tree, house: string, invoked: boolean, owning: bo
       `\n    Chain it by adding this line to whatever your postCreateCommand does run:\n` +
       `    bash .devcontainer/post-create.bespunky.sh`
   );
+  return BESIDE_PATH;
 }
 
 const LOCAL_PATH = '.devcontainer/post-create.local.sh';
@@ -478,12 +510,6 @@ const HOST_PROBE: DevcontainerFragment = {
     },
   ],
 };
-
-/** A workspace bind source (workspace-relative) and the places it used to live, which the probe carries it from. */
-interface BindSource {
-  source: string;
-  movedFrom: readonly string[];
-}
 
 /**
  * The workspace-relative sources of every BIND mount the contributors declare (`source=${localWorkspaceFolder}/…`)
@@ -567,11 +593,11 @@ function stillMounted(tree: Tree, bindSources: readonly BindSource[]): Set<strin
  * Its audio output is a machine fact (this host's socket, or none), so `.devcontainer/.host/` is ignored —
  * committing it would hand one developer's symlink to every teammate's host.
  */
-function writeHostProbe(tree: Tree, bindSources: readonly BindSource[], audio: boolean): void {
+function writeHostProbe(tree: Tree, bindSources: readonly BindSource[], audio: boolean): BindSource[] {
   const kept = stillMounted(tree, bindSources);
-  const carries = bindSources.flatMap(({ source, movedFrom }) =>
-    movedFrom.filter((from) => !kept.has(from)).map((from) => `carry '${from}' '${source}'`),
-  );
+  // ONE list, for the probe and for house.mounts.json: what is carried is what is declared as moved.
+  const carried = bindSources.map(({ source, movedFrom }) => ({ source, movedFrom: movedFrom.filter((from) => !kept.has(from)) }));
+  const carries = carried.flatMap(({ source, movedFrom }) => movedFrom.map((from) => `carry '${from}' '${source}'`));
   // split/join, not `.replace(string, string)`: a replacement string's `$&` / `$'` are patterns, never literal text.
   const fill = (text: string, slot: string, value: string) => text.split(`{{${slot}}}`).join(value);
   let rendered = readFileSync(join(__dirname, 'host-probe.sh.tpl'), 'utf8');
@@ -583,15 +609,16 @@ function writeHostProbe(tree: Tree, bindSources: readonly BindSource[], audio: b
   // 0o755: the probe is invoked as `sh <path>`, so the mode is not load-bearing — it is set so a human can
   // run it directly when debugging, and so the shebang/mode checker's rule holds in the output.
   tree.write(HOST_PROBE_PATH, rendered, { mode: 0o755 });
-  if (!audio) return;
+  if (!audio) return carried;
 
   const gitignore = tree.exists('.gitignore') ? (tree.read('.gitignore', 'utf8') ?? '') : '';
-  if (gitignore.includes(`${HOST_STATE_DIR}/`)) return;
+  if (gitignore.includes(`${HOST_STATE_DIR}/`)) return carried;
   const sep = gitignore === '' || gitignore.endsWith('\n') ? '' : '\n';
   tree.write(
     '.gitignore',
     `${gitignore}${sep}\n# Devcontainer host probe — this machine's audio-socket link (machine-local, never shared)\n${HOST_STATE_DIR}/\n`
   );
+  return carried;
 }
 
 /**

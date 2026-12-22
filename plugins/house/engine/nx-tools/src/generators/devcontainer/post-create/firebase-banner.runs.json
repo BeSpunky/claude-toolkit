@@ -1,0 +1,13 @@
+{
+  "programs": [
+    "sed",
+    "sudo",
+    "tee"
+  ],
+  "scripts": [
+    "tools/firebase-welcome.sh"
+  ],
+  "reads": [
+    "firebase.json"
+  ]
+}

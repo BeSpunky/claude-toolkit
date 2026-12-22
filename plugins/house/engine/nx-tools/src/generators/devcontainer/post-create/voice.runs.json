@@ -1,0 +1,10 @@
+{
+  "programs": [
+    "find",
+    "head",
+    "claude"
+  ],
+  "reads": [
+    "/run/bespunky/host/pulse"
+  ]
+}

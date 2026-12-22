@@ -1,0 +1,19 @@
+{
+  "programs": [
+    "sh",
+    "rm"
+  ],
+  "scripts": [
+    ".devcontainer/house.packages.sh"
+  ],
+  "reads": [
+    ".devcontainer/os-packages.txt"
+  ],
+  "when": {
+    "PACKAGE_MANAGER": {
+      "scripts": [
+        ".devcontainer/house.package-manager.sh"
+      ]
+    }
+  }
+}

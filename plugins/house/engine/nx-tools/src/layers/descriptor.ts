@@ -518,6 +518,11 @@ export interface DevcontainerFragment {
      */
     onHouseImageOnly?: true;
     /**
+     * This BIND mount's host folder holds THIS machine's own state (logins, a socket): never committed, and not to be
+     * shared or copied. Listed as such in `.devcontainer/house.mounts.json`, which projects read to protect it.
+     */
+    machineLocal?: true;
+    /**
      * Where this workspace BIND mount's source used to live (workspace-relative paths). Such a source is machine-local
      * and gitignored: it exists only in the checkout a container mounts, on each machine, so no migration can move it —
      * the ladder runs once, in the upgrade's own fresh worktree, which has none of it, and never on another clone. The

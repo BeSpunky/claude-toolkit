@@ -89,6 +89,7 @@ export const agent: LayerDescriptor = {
     mounts: [
       {
         mount: `source=\${localWorkspaceFolder}/${CLAUDE_HOME_SOURCE},target={{home}}/.claude,type=bind,consistency=cached`,
+        machineLocal: true,
         // It lived at `.claude/data` until 0.57.0, where the desktop app's worktree copies of `.claude/` duplicated it.
         movedFrom: ['.claude/data'],
         why:

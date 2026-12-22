@@ -1,0 +1,8 @@
+{
+  "programs": [
+    "bash"
+  ],
+  "scripts": [
+    ".devcontainer/post-create.local.sh"
+  ]
+}
