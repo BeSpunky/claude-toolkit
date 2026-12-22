@@ -613,9 +613,11 @@ done
 # own end), show what the suite said since the stop.
 for _ in $(seq 1 20); do kill -0 "$TAIL_PID" 2>/dev/null || break; nap 0.1; done
 TAIL_STATUS=0
-if kill -0 "$TAIL_PID" 2>/dev/null; then
-  # `tail --pid` takes an unreaped keeper for a live one (see is_proc) and would follow the finished log forever. It has
-  # had the whole log by now: ended here, and nothing is shown again.
+proc_stat "$KEEPER_PID"
+if [ "$PROC_STATE" = Z ] && kill -0 "$TAIL_PID" 2>/dev/null; then
+  # `tail --pid` takes an unreaped keeper for a live one (see is_proc) and would follow the finished log forever: ended
+  # here. Only then: any other tail ends by itself, and one still going is behind (a busy machine, a slow reader) and is
+  # waited for, or the end of the log, where a crash says why, would be lost.
   kill -TERM "$TAIL_PID" 2>/dev/null || true
   wait "$TAIL_PID" 2>/dev/null || true
 else

@@ -326,8 +326,8 @@ kill -TERM "$(script "$P")"; gone "$P" 100
 # ── 11. A stop whose handling outlasts the script's nap ────────────────────────────────────────────────────────────
 # Bash runs a trap inside the `read -t` it interrupted, and past that read's timeout it drops the REST of the handler. The
 # script once did the whole stop in its trap: on a busy machine it was cut off after "stopping" was noted and before the
-# keeper was told, and the stop sat there for STOP_TIMEOUT + 30 s (CI run 51070055269: 150 s). Made certain, not likely:
-# the signal is sent just as a nap begins, and the first `stat` the script runs after it takes longer than any nap.
+# keeper was told, and the stop sat there for STOP_TIMEOUT + 30 s (CI run 51070055269: 150 s). Made to happen, not hoped for:
+# the signal is sent inside a nap, and the `stat` the stop runs after it takes longer than any nap.
 real_stat="$(command -v stat)"
 cat > "$TMP/bin/stat" <<STUB
 #!/usr/bin/env bash
@@ -335,18 +335,15 @@ rm "\$PWD/slow-stat" 2>/dev/null && sleep 1
 exec "$real_stat" "\$@"
 STUB
 chmod +x "$TMP/bin/stat"
-# Bash blocks SIGCHLD (bit 0x10000 of SigBlk) for the length of a timed read: seen clear, then set, a nap has just begun.
+# Bash blocks SIGCHLD (bit 0x10000 of SigBlk) for the length of a timed read, and for an instant while it forks: seen
+# blocked twice, 40 ms apart, it is a nap.
 napping() { local k v; while read -r k v; do [ "$k" = SigBlk: ] && { (( 0x$v & 0x10000 )); return; }; done < "/proc/$1/status"; }
-nap_begins() {
-  local until=$((SECONDS + 10))
-  while napping "$1"; do [ "$SECONDS" -lt "$until" ] || return 1; done
-  until napping "$1"; do [ "$SECONDS" -lt "$until" ] || return 1; done
-}
+in_a_nap() { for _ in $(seq 1 200); do napping "$1" && sleep 0.04 && napping "$1" && return 0; sleep 0.01; done; return 1; }
 W="$(mkws cutshort)"; P="$(start "$W")"; STARTED+=("$P")
 ready "$W" >/dev/null
 RUNNER="$(pgrep -P "$P" -f 'dev.mjs run firebase')"; SCRIPT="$(script "$RUNNER")"
 : > "$W/slow-stat"
-ok "slow stop: the signal is sent as a nap begins" "$(nap_begins "$SCRIPT" && kill -TERM "$SCRIPT" && echo 1 || echo 0)"
+ok "slow stop: the signal is sent inside a nap" "$(in_a_nap "$SCRIPT" && kill -TERM "$SCRIPT" && echo 1 || echo 0)"
 gone "$P" 100
 ok "slow stop: the keeper is told all the same — saved, exit 0 (got '$(rc "$W")'), no waiting out the deadline" "$([ ! -e "$W/slow-stat" ] && exported "$W" && [ "$(rc "$W")" = 0 ] && grep -q 'done in' "$W/out.log" && echo 1 || echo 0)"
 rm "$TMP/bin/stat"

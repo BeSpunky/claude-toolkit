@@ -45,6 +45,7 @@ import {
   RUN_DIR,
   ClaimError,
   claimStack,
+  commandLine,
   describe,
   detachedWork,
   groupMembers,
@@ -799,18 +800,27 @@ async function stopOne(record, { abandon = false, timeoutMs = DETACHED_TIMEOUT_M
   // ports say nothing (a process can close them seconds before it ends), and a stop that reported on them alone left the next start, or an
   // `emulator-data.sh reset`, refused by the stack it had just called stopped. Detached work that has written its result is on its way out
   // and still holds the lock: it is waited for and never signalled, since its last act is to release the stack. Any other holder is the
-  // rest of the stack, with no claimer left to stop it: told once, as a claimer would, and waited for.
+  // rest of the stack, with no claimer left to stop it (a daemon one of its processes started, say): named, told once, as a claimer
+  // would, and waited for.
   if (isHeld(record.lock)) {
     const leaving = new Set(detached.finished.filter((w) => w.status === 'exited').flatMap((w) => [w.pid, ...groupMembers(w.pid)]));
     for (const pid of lockHolders(record.lock).filter((holder) => holder !== process.pid && !leaving.has(holder))) {
+      const what = commandLine(pid);
       try {
         process.kill(pid, 'SIGTERM');
+        say(`stopping what it left running: pid ${pid}${what ? ` (${what})` : ''}`);
       } catch {
         /* gone */
       }
     }
-    const until = Date.now() + timeoutMs;
-    while (isHeld(record.lock) && Date.now() < until) await sleep(200);
+    const since = Date.now();
+    let report = since + 5000;
+    while (isHeld(record.lock) && Date.now() - since < timeoutMs) {
+      await sleep(200);
+      if (Date.now() < report) continue;
+      report += 5000;
+      say(`…waiting for pid ${lockHolders(record.lock).join(', ')} to let go of the stack (${Math.round((Date.now() - since) / 1000)}s)`);
+    }
     if (isHeld(record.lock)) return { ok: false, why: `nothing of it is left to wait for, but pid ${lockHolders(record.lock).join(', ')} still holds the stack after ${Math.round(timeoutMs / 1000)}s — nothing was killed; check again with tools/dev/dev ps` };
   }
   // Its last holder removes the record as it leaves; one that died first left that to us.
