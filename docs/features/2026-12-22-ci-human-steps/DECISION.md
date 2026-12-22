@@ -27,7 +27,7 @@ summary: The CI set-up steps a person must do are always told, and told in a for
     fails until it is set" would be false, and would ask for a production URL in a secret nobody uses.
   - *Rejected: a "pending step" field in the marker.* The absence of a record already says it.
 - **A rollback does not wait for a workflow**: what was set up is live. It needs only the tool it runs.
-- **A migration is owed** (0.59.1 `retell-ci-setup-steps`). Markers already hold unprinted steps, and printed ones that could not
+- **A migration is owed** (0.60.1 `retell-ci-setup-steps`). Markers already hold unprinted steps, and printed ones that could not
   work, and cannot say which is which. Every Postgres and Supabase record goes, so the step is told once more; the
   cost for someone who set the secret properly is one redundant step, and the log says to ignore it. Firebase's goes only
   where the project's own file sat at `tools/setup-gcp.sh`, and never for an environment set up or retired, whose record is
@@ -37,3 +37,12 @@ summary: The CI set-up steps a person must do are always told, and told in a for
   recorded again even though nothing was told this run: the review found that it otherwise dropped out for good.
 - **The generator test harness filled `ctx.logs` only after a case finished**, so every `ctx.mark` taken mid-run was 0 and
   one assertion compared an always-empty list. It is live now.
+
+## Dogfood (0.59.1, on throwaway branches, before the bump was committed)
+
+- The reported scenario on a real project: created and given the `ci` layer by the released 0.59.0 beside its own
+  workflow, which recorded the Postgres step and printed nothing; upgraded with this branch (record dropped, nothing
+  printed); own workflow deleted and upgraded (the step printed once, in its terminal form); upgraded again (quiet).
+- The toolkit's own `upgrade --local`: only what 0.57.3 → 0.59.x already owed this repo.
+- `tools/dogfood-consumer`: no failures on the consumer, Postgres, Supabase and four preset roads. The real database boots were
+  skipped: this machine's OS has no pinned server build. The change touches no boot code.

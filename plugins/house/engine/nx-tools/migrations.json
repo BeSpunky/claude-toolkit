@@ -365,6 +365,12 @@
       "layer": "design-system",
       "description": "A file the house shares with a project (the design system's src/index.ts and STRUCTURE.md, an Angular app's worktree-tab-label.ts) that has no house region was wholly the project's and never changed again. What the house changes inside its region now merges three ways against .bespunky/house-files/<path>.base, and this writes the first base for each such file: the shape the house shipped there that the file is closest to, in region shape. Records nothing, and says so, for a file that resembles none. Never overwrites a record, and leaves the files themselves alone.",
       "implementation": "./src/migrations/0.60.0/record-house-file-bases"
+    },
+    "retell-ci-setup-steps": {
+      "version": "0.60.1",
+      "layer": "ci",
+      "description": "Deploy setup steps recorded in .bespunky/ci.json as told, that may never have been, count as not told, so the upgrade tells them. Postgres and Supabase: every record, because beside a project's own deploy workflow the step was recorded without being printed, and where printed it asked for `gh secret set` through Claude Code's `!`, which has no terminal to prompt in. Firebase: only where the house does not own tools/setup-gcp.sh, and never an environment that is set up or retired, whose record its rollback needs.",
+      "implementation": "./src/migrations/0.60.1/retell-ci-setup-steps"
     }
   }
 }
