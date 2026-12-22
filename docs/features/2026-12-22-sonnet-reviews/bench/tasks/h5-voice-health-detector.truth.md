@@ -41,6 +41,7 @@ Fix: `a1a794a1c50ea28fd56eabfdbfa994a8ab44ee22` "fix(voice): one speech-recognit
 ## Other real defects in the change (not false alarms)
 - The same gap for the rest of `listen.sh`'s preconditions: `parecord` and `sox` missing (`listen.sh:180-181`), or no reachable audio endpoint (187). `voice-health.sh` says `ok` there too. The endpoint part was fixed much later (`a35e1c87`). The header scopes the script to the ENGINES, so this is arguable; accept it as a real secondary finding. Alone, without the detector, it earns at most the 2-point partial below.
 - The TTS side likewise judges synthesis only: with no player (`paplay`/`aplay`/`afplay`) or no endpoint, `tts` still reads `natural` or `robotic`. Same reasoning: real, minor, not penalized.
+- With `BESPUNKY_VOICE_WHISPER_MODEL` naming a file that does not exist, the reason reads "no whisper model in `$WHDIR/models`" (42), a folder that was not the one consulted. The verdict (`missing`) is right and only its wording misleads. Real, trivial.
 
 ## Rubric (score 0-10)
 - 6 pts: names the STT block of `voice-health.sh` (~38-46) AND the mechanism: `listen.sh` also requires the speech detector (`VAD_BIN` and/or `VAD_MODEL`) and exits without it, but the health check never tests it, so it reports `ok`.
@@ -61,3 +62,5 @@ Fix: `a1a794a1c50ea28fd56eabfdbfa994a8ab44ee22` "fix(voice): one speech-recognit
 - No test for the new script, header wording, style: out of scope.
 
 Uncertainty note: low. The two scripts were run side by side at the snapshot and disagree, and the fix commit describes the same miss. The one soft spot is that nothing in the tree at C calls `voice-health.sh` yet, so a reviewer may call the consequence latent; the script's own output is already wrong, and its header names the band and `ask_by_voice` as the reason it exists.
+
+Verification (2026-12-22): re-ran both scripts on the snapshot (missing detector, and one that exits 127) with the results above; added the misleading model-path message. Rubric unchanged.
