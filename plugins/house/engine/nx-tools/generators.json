@@ -121,6 +121,12 @@
       "schema": "./src/generators/publishable-lib/schema.json",
       "description": "Scaffold a BeSpunky-standard publishable library through a STACK ADAPTER (--stack: `angular` → @nx/angular:library, ng-packagr FESM2022, standalone-only, prefix bs, Vitest (vitest-angular), modern nested ng-package.json with entryFile src/index.ts and NO umdModuleIds; `js` → @nx/js with bundler tsc, no ng-package.json). Default stack: the workspace's most specific. Lands in the workspace's libs dir under the workspace's own npm scope. Post-processes to the house standard: a per-project `nx release` block (version.currentVersionResolver git-tag + fallbackCurrentVersionResolver disk) and nx-release-publish.packageRoot dist/{projectRoot}. LINKING MODEL: in-repo resolution is the tsconfig.base.json PATH ALIAS the base generator writes — NOT package-manager workspaces (`workspace:*`) and NOT TS project references. Cross-lib deps (--workspaceDeps) are declared on the lib's own package.json as REAL caret ranges (`^<sibling's current version>`) and allowed through the stack's packager (Angular: ng-package.json `allowedNonPeerDependencies`). Test-only peers (vitest) are marked optional. An Angular library's @nx/angular:unit-test target is born reaching every spec in the library, so an entry point made later, by anyone, runs. --nonAngular is a deprecated alias of --stack=js. Never touches nx.json."
     },
+    "platform-firewall": {
+      "factory": "./src/generators/platform-firewall/generator",
+      "schema": "./src/generators/platform-firewall/schema.json",
+      "description": "Give the workspace the platform firewall: module-boundary lint rules in the root eslint.config.mjs (`platformConstraints`) plus a `platform:` tag on every code project, classified from evidence, and the `platform-sync` generator registered. The Nx floor's step, so EVERY project with a code checker gets it (a silent no-op without a root ESLint config); an existing firewall is project state and is only given the bans of a stack it has not met. Idempotent.",
+      "hidden": true
+    },
     "platform-sync": {
       "factory": "./src/generators/platform-sync/generator",
       "schema": "./src/generators/platform-sync/schema.json",

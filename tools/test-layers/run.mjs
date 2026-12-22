@@ -323,6 +323,7 @@ check('bare repo, add-layer agent: the floor\'s gitignore, the agent trio, then 
   const got = render(plan(ctxFor(FIXTURES['bare nx workspace'](), { ensured: ['nx', 'agent'] }), STAMP));
   const want = [
     'gitignore --layers=nx,agent,node',
+    'platform-firewall',
     'devcontainer --name=shop --layers=nx,agent,node',
     'claude-settings --layers=nx,agent,node',
     'window-identity --name=shop',
@@ -330,9 +331,9 @@ check('bare repo, add-layer agent: the floor\'s gitignore, the agent trio, then 
   ];
   ok(JSON.stringify(got) === JSON.stringify(want), `got\n           ${got.join('\n           ')}`);
 });
-check('a plain sync on a bare repo runs only the floor (gitignore + the stamp; everything above it is opt-in)', (ok) => {
+check('a plain sync on a bare repo runs only the floor (gitignore, the platform firewall + the stamp; everything above it is opt-in)', (ok) => {
   const got = render(plan(ctxFor(FIXTURES['HOUSE.md only (the floor stamp, no agent tooling)']()), STAMP));
-  ok(got.length === 2 && got[0] === 'gitignore --layers=nx' && got[1].startsWith('house-doc ') && got[1].endsWith('--layers=nx'), `got ${got.join(' | ')}`);
+  ok(got.length === 3 && got[0] === 'gitignore --layers=nx' && got[1] === 'platform-firewall' && got[2].startsWith('house-doc ') && got[2].endsWith('--layers=nx'), `got ${got.join(' | ')}`);
 });
 // The branch model a sync RESOLVED reaches house-doc as ONE argument, spaces and JSON intact — the rendered sequence
 // reads the plan's TAB-separated fields into an array, so nothing is word-split; only control characters are refused.
@@ -374,7 +375,7 @@ check('voice is carried forward from the devcontainer marker', (ok) => {
 check('full house sync: per-app steps first, then workspace steps in registry order, stamp last', (ok) => {
   const got = render(plan(ctxFor(FIXTURES['angular web app with firebase and a design system'](), { ensured: ['nx', 'firebase'], staging: true }), STAMP));
   const order = got.map((l) => l.split(' ')[0]);
-  const want = ['serve', 'serve-options', 'worktree-tab-label', 'design-system-styles', 'firebase-client', 'gitignore', 'devcontainer', 'claude-settings', 'window-identity', 'playwright', 'port-claim', 'shared-browser', 'worktree-domains', 'dev', 'angular-ai', 'design-system', 'firebase-emulators', 'house-doc'];
+  const want = ['serve', 'serve-options', 'worktree-tab-label', 'design-system-styles', 'firebase-client', 'gitignore', 'platform-firewall', 'devcontainer', 'claude-settings', 'window-identity', 'playwright', 'port-claim', 'shared-browser', 'worktree-domains', 'dev', 'angular-ai', 'design-system', 'firebase-emulators', 'house-doc'];
   ok(JSON.stringify(order) === JSON.stringify(want), `order ${order.join(',')}`);
   ok(got.includes('serve --project=shop'), 'serve takes only the project');
   ok(got.includes('worktree-tab-label --project=shop --workspaceName=shop'), 'the tab label gets no --wireProviders on a detect-only angular');
