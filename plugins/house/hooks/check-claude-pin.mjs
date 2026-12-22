@@ -136,9 +136,15 @@ async function main() {
   const facts = [];
   if (pin.problem) facts.push(pin.problem);
   else {
+    const check = claimTodaysCheck(projectDir, pin.version);
     const installed = installedVersion();
     const container = inContainer();
-    if (!installed) {
+    // The pin governs the container, where a mismatch is said every session. On the host it is context, not a fault
+    // (the desktop app or a self-updating CLI runs there): said with the day's check, so it is seen without becoming noise.
+    const sayHere = container || check.due || check.unwritable;
+    if (!sayHere) {
+      // the host fact was said today
+    } else if (!installed) {
       facts.push(
         container
           ? `Claude Code is pinned at ${pin.version}, but no \`claude\` answers \`--version\` on PATH here, so the pinned install likely failed. Once online, re-run \`bash ${generatedScript(projectDir) ?? '.devcontainer/post-create.sh'}\` or rebuild the container; its last lines say why.`
@@ -148,7 +154,6 @@ async function main() {
       facts.push(container ? containerOffPin(projectDir, installed, pin.version) : `This machine runs Claude Code ${installed}, not the pin ${pin.version}. The pin applies to the project's devcontainer: open the project in it (if the pin changed, run ${UPGRADE} first, then rebuild it).`);
     }
 
-    const check = claimTodaysCheck(projectDir, pin.version);
     if (check.unwritable) {
       facts.push(`Claude Code is pinned at ${pin.version}; could not check for a newer version, because ${check.unwritable} cannot be written.`);
     } else if (check.due) {

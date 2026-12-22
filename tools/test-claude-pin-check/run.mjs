@@ -101,10 +101,11 @@ const cases = {
       assert.doesNotMatch(said, /upgrade/);
     }
   },
-  async 'installed differs, outside a container: does not call it one'() {
+  async 'installed differs, outside a container: does not call it one, and says it once a day, not every session'() {
     if (REAL_CONTAINER) return;
-    const said = await fixture({ installed: '2.0.0' }).run();
-    assert.match(said, /This machine runs Claude Code 2\.0\.0, not the pin 2\.1\.0/);
+    const f = fixture({ installed: '2.0.0' });
+    assert.match(await f.run(), /This machine runs Claude Code 2\.0\.0, not the pin 2\.1\.0/);
+    assert.equal(await f.run(), '', 'the host mismatch is said with the day\'s check, not again the same day');
   },
   async 'no claude on PATH: says it could not check, and in a container what to do'() {
     if (!REAL_CONTAINER) assert.match(await fixture({ installed: null }).run(), /could not check which version this machine runs/);
