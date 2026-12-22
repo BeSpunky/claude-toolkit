@@ -51,6 +51,8 @@ case "$1 ${2:-}" in
 esac
 echo "$what" >> "$CALLS"
 echo "$what image=$image args=$before" >> "$CALLS.argv"
+home="$(sed -n 's/.* -v \([^ ]*\):\/home\/house .*/\1/p' <<< "$before ")"
+[ -z "$home" ] || echo "$what home=$(stat -c %a "$home") owner=$(stat -c %u "$home") $home" >> "$CALLS.homes"
 case "$what" in
   probe)   [ "$4" = "_" ] && echo "tool=$5" >> "$CALLS.argv"; exit "${FAKE_PROBE_RC:-0}" ;;
   version) [ -z "${FAKE_LOCK_DIR:-}" ] || [ ! -e "$FAKE_LOCK_DIR" ] || echo "lock held when asked" >> "$CALLS.argv"
@@ -66,7 +68,7 @@ chmod +x "$TMP/bin/"*
 
 # One scaffold on the Docker path; its output lands in $out, its exit code in $rc.
 scaffold() {
-  : > "$CALLS"; : > "$CALLS.argv"
+  : > "$CALLS"; : > "$CALLS.argv"; : > "$CALLS.homes"
   out="$(env PATH="$TMP/bin:$PATH" "$@" bash "$HOUSE_SH" new --docker --github --preset=angular "$TMP/projects/shop" 2>&1)"
   rc=$?
 }
@@ -107,10 +109,14 @@ called gh && ok "the GitHub step runs" || fail "the GitHub step never ran, so 'n
 p="$(argv probe)"; g="$(argv program)"
 [ "${p%% args=*}" = "probe image=${IMAGE_REF:=mcr.microsoft.com/devcontainers/typescript-node:$major}" ] && [ "${g%% args=*}" = "program image=$IMAGE_REF" ] \
   && ok "probe and program use the house image" || fail "images: $p / $g"
-# A uid other than the image's 1000 has to be able to write it, so never /home/node (the program's first act on a
-# scaffold is `git config --global`, under set -e).
+# Writable by whatever uid runs it, so never /home/node (the program's first act on a scaffold is `git config --global`,
+# under set -e), and private to it, so never /tmp: Nx 24 refuses to install below a directory others can write.
 container_home="$(. "$ENGINE/container-engine.sh"; echo "$CONTAINER_HOME")"
-[ "$container_home" = "/tmp" ] && ok "HOME is somewhere every uid can write" || fail "CONTAINER_HOME is $container_home"
+case "$container_home/" in /tmp/* | /home/node/*) fail "CONTAINER_HOME is $container_home" ;; *) ok "HOME is neither the shared /tmp nor the image user's" ;; esac
+grep -q "^program home=700 owner=$(id -u) " "$CALLS.homes" && ok "it is a directory of this user's own, closed to others" || fail "homes: $(cat "$CALLS.homes")"
+[ "$(sed 's/.* //' "$CALLS.homes" | sort -u | wc -l)" = "$(wc -l < "$CALLS.homes")" ] && ok "every container gets its own" || fail "a home was shared: $(cat "$CALLS.homes")"
+homes_left() { sed 's/.* //' "$CALLS.homes" | while read -r dir; do [ ! -e "$dir" ] || echo "$dir"; done; }
+[ -z "$(homes_left)" ] && ok "…and none is left behind" || fail "left behind: $(homes_left)"
 case "$p" in *"-u $(id -u):$(id -g)"*"-e HOME=$container_home"*) ok "the probe has the program's user and HOME" ;; *) fail "probe: $p" ;; esac
 case "$g" in *"-e NPM_CONFIG_PREFIX=$container_home/"*) ok "the program's global prefix is one its user can write" ;; *) fail "program prefix: $g" ;; esac
 case "$g" in *"-u $(id -u):$(id -g)"*"-e HOME=$container_home"*) ok "…and so does the program" ;; *) fail "program: $g" ;; esac
@@ -143,6 +149,7 @@ called program && fail "the program ran anyway" || ok "the program never started
 echo "── the program dies having created nothing"
 scaffold FAKE_PROGRAM_RC=127
 [ "$rc" -eq 127 ] && ok "the program's own exit code" || fail "exit $rc, not 127"
+[ -s "$CALLS.homes" ] && [ -z "$(homes_left)" ] && ok "its home is gone too" || fail "the dead run left its home behind: $(homes_left)"
 grep -q "^NEW_FAILED $TMP/projects/shop (exit 127)" <<< "$out" && ok "NEW_FAILED, naming the project" || fail "no NEW_FAILED: $out"
 grep -qF "not created" <<< "$out" && ok "says nothing was created" || fail "does not say what is left: $out"
 grep -qF "UPGRADE_FAILED" <<< "$out" && fail "a scaffold reported as an upgrade" || ok "no upgrade advice"
@@ -183,7 +190,7 @@ mkdir -p "$proj"
 ( cd "$proj" && git init -q -b feature && git config user.email t@t && git config user.name t \
   && echo '{"packageManager":"npm@10.0.0"}' > package.json && echo '{}' > nx.json && git add -A && git commit -qm init )
 upgrade() {
-  : > "$CALLS"; : > "$CALLS.argv"
+  : > "$CALLS"; : > "$CALLS.argv"; : > "$CALLS.homes"
   out="$(env PATH="$TMP/bin:$PATH" "$@" bash "$HOUSE_SH" upgrade --docker --yes "$proj" 2>&1)"
   rc=$?
 }
@@ -392,7 +399,7 @@ rm -rf "$TMP/projects/shop"
 echo "── extract-tool"
 mkdir -p "$TMP/projects/from" "$TMP/projects/into"
 extract() {
-  : > "$CALLS"; : > "$CALLS.argv"
+  : > "$CALLS"; : > "$CALLS.argv"; : > "$CALLS.homes"
   out="$(env PATH="$TMP/bin:$PATH" PROJECTS_DIR="$TMP/projects" "$@" bash "$EXTRACT_SH" --from from --into into 2>&1)"
   rc=$?
 }

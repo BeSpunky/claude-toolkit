@@ -53,9 +53,9 @@ printf "%s" "${FAKE_NPM_STATUS:-200}"
 CURL
 chmod +x "$TMP/bin/"*
 
-image_with() {   # <yarn path> <yarn version> <corepack path> <pnpm path> [home.writable] [node path]
-  printf 'node.path=%s\nnode.version=v24.0.0\nyarn.path=%s\nyarn.version=%s\ncorepack.path=%s\ncorepack.version=%s\npnpm.path=%s\npnpm.version=%s\nhome.writable=%s\nuid=4242\nprobe=done\n' \
-    "${6-/usr/local/bin/node}" "$1" "$2" "$3" "${3:+0.30.0}" "$4" "${4:+9.0.0}" "${5:-yes}"
+image_with() {   # <yarn path> <yarn version> <corepack path> <pnpm path> [home.writable] [node path] [home.private]
+  printf 'node.path=%s\nnode.version=v24.0.0\nyarn.path=%s\nyarn.version=%s\ncorepack.path=%s\ncorepack.version=%s\npnpm.path=%s\npnpm.version=%s\nhome.writable=%s\nhome.private=%s\nuid=4242\nprobe=done\n' \
+    "${6-/usr/local/bin/node}" "$1" "$2" "$3" "${3:+0.30.0}" "$4" "${4:+9.0.0}" "${5:-yes}" "${7:-yes}"
 }
 
 check_case() {   # <name> <expected rc> <must say> <must NOT say> [ENV=VAL…]
@@ -79,6 +79,7 @@ check_case "yarn 4: wrong major is broken" 1 "has yarn 4.1.0" "" FAKE_PROBE_STDO
 check_case "yarn that prints no version: broken" 1 "printed nothing" "" FAKE_PROBE_STDOUT="$(image_with /y '' '' '')"
 check_case "no node: broken" 1 "has no node" "COULD NOT RUN" FAKE_PROBE_STDOUT="$(image_with /y 1.22.22 '' '' yes '')"
 check_case "an unwritable HOME: broken, for the container's uid" 1 "not writable by uid 4242" "COULD NOT RUN" FAKE_PROBE_STDOUT="$(image_with /y 1.22.22 '' '' no)"
+check_case "a HOME others can write: broken, naming what is open" 1 "others can write /home" "COULD NOT RUN" FAKE_PROBE_STDOUT="$(image_with /y 1.22.22 '' '' yes /n 'no, others can write /home')"
 check_case "a broken image does not offer a digest pin as the way out" 1 "rejected" "pins this major" FAKE_PROBE_STDOUT="$(image_with '' '' '' '')"
 check_case "engine error 125: could not run, no finding about yarn" 2 "COULD NOT RUN" "has no yarn" FAKE_RUN_RC=125 FAKE_RUN_STDERR="manifest unknown"
 check_case "engine error 125: shows the engine's words" 2 "manifest unknown" "" FAKE_RUN_RC=125 FAKE_RUN_STDERR="manifest unknown"

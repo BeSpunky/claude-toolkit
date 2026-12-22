@@ -61,13 +61,14 @@ container_run_as_host_user() {
   fi
 }
 
-# The HOME of everything run in the image as the host user, and it has to be writable by whoever that is: git, npm and
-# yarn all write there, and `git config --global` under `set -e` is the program's first act on a scaffold. /home/node
-# belongs to the image's uid 1000 and is not writable by anyone else (a GitHub runner is 1001, a Mac 501). /tmp exists in
-# every image and every uid can write it, and nothing there outlives the `--rm` container. What it gives up is
-# /home/node's profile files; PATH does not come from them, and container_require_command asks the same way, so a tool
-# only they provided would be reported up front.
-CONTAINER_HOME=/tmp
+# The HOME of everything run in the image as the host user. git, npm and yarn all write there (`git config --global` under
+# `set -e` is the program's first act on a scaffold), and it has to be PRIVATE as well as writable: Nx 24 installs only
+# into a directory that is its user's own, below parents nobody else can write, and never under /tmp, because package
+# managers read config from every parent. No place in the image is both for every uid: /home/node is uid 1000's (a GitHub
+# runner is 1001, a Mac 501), and /tmp, the home until 2026-12-22, is everyone's (docs/features/2026-12-22-docker-new-fallback/).
+# So container_run_program mounts one here for each run. What it gives up is /home/node's profile files; PATH does not come
+# from them, and container_require_command asks the same way, so a tool only they provided would be reported up front.
+CONTAINER_HOME=/home/house
 
 # The global package prefix of the same programs, for the same reason. The image points it at
 # /usr/local/share/npm-global, also uid 1000's, and `yarn create` linked its binary there before it ran anything: on a
@@ -79,9 +80,16 @@ CONTAINER_NPM_PREFIX="$CONTAINER_HOME/.npm-global"
 
 # `docker run --rm` the way every launcher runs its program in the image, so a check made through this answers for the
 # program. Takes every other `docker run` argument.
-container_run_program() {
-  container_run_as_host_user -e HOME="$CONTAINER_HOME" -e NPM_CONFIG_PREFIX="$CONTAINER_NPM_PREFIX" "$@"
-}
+#
+# Its HOME is a directory made for this one run: mktemp gives it to the invoking user with mode 0700, which is who the
+# container runs as on either kind of engine, and it goes when the run ends, however it ends. A subshell, so the trap is
+# this run's and never replaces the launcher's.
+container_run_program() (
+  home="$(mktemp -d)" || { echo "ERROR: could not make a home directory for the container." >&2; exit 1; }
+  trap 'rm -rf "$home" 2>/dev/null || echo "note: could not fully remove $home, the container'"'"'s home" >&2' EXIT
+  container_run_as_host_user -v "$home":"$CONTAINER_HOME" \
+    -e HOME="$CONTAINER_HOME" -e NPM_CONFIG_PREFIX="$CONTAINER_NPM_PREFIX" "$@"
+)
 
 # Hand container-written files back to the invoking host user. Rootful only; a no-op when rootless.
 #   $1 image   $2 host dir to mount at /work   $3.. paths under /work to chown (recursively)
