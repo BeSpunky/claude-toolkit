@@ -884,6 +884,7 @@ async function stepUpgrade() {
   console.log(`        (first upgrade printed ${reports} report line(s) — read them in ${r1.log})`);
   await verify(step, c.dir, '', baseline);
   await verifyDsComponent(step, c.dir);
+  await verifyFirewallBites(step, c.dir, c.app);
   return (ok.upgrade = true);
 }
 
@@ -912,6 +913,25 @@ async function verify(step, dir, prefix = '', before = null) {
     record(step, `${prefix}nx run-many -t ${target}`, r.code === 0, { ms: r.ms, log: r.log, detail, reference: !!prefix, released: prefix ? r.out : null });
   }
   return failedSets;
+}
+/** What a green lint cannot show: the firewall BITES, with the real `@nx/eslint-plugin`. A browser app's shipping file that imports
+ *  a server-only package is red, naming the rule; the same import in a spec (a file that never ships) is green. Leaves no trace. */
+async function verifyFirewallBites(step, dir, app) {
+  const [bin, pre] = nx(dir);
+  const lint = (name) => run(`${step}-firewall-${name}`, bin, [...pre, 'lint', app, '--skip-nx-cache', '--output-style=static'], { cwd: dir, timeoutMs: 20 * 60_000 });
+  const probe = `apps/${app}/src/app/firewall-probe`;
+  writeFileSync(join(dir, `${probe}.ts`), "import 'firebase-admin';\n");
+  const shipping = await lint('shipping');
+  const named = /enforce-module-boundaries/.test(shipping.out) && /firebase-admin/.test(shipping.out);
+  record(step, 'the firewall is red on a server-only import in a web app\'s shipping file', shipping.code !== 0 && named, {
+    ms: shipping.ms, log: shipping.log, detail: shipping.code === 0 ? 'lint passed past the import' : named ? '' : `red, but not by the firewall: ${why(shipping.out)}`,
+  });
+  rmSync(join(dir, `${probe}.ts`));
+  writeFileSync(join(dir, `${probe}.spec.ts`), "import 'firebase-admin';\nit('probes', () => undefined);\n");
+  const spec = await lint('never-ships');
+  record(step, 'the same import in a spec (never ships) is green', spec.code === 0, { ms: spec.ms, log: spec.log, detail: spec.code ? why(spec.out) : '' });
+  gitOut(dir, 'checkout', '-q', '.');
+  gitOut(dir, 'clean', '-fdq');
 }
 /** What `verify` cannot see: the first ds-component builds, lints and tests, and `nx test` is red on a failing spec in it. It runs after
  *  the road's checks and leaves no trace. It installs nothing, so it tests this checkout even before the version bump. */
