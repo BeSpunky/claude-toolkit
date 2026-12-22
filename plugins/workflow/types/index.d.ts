@@ -80,7 +80,9 @@ export type Standing = {
   /**
    * Worktrees registered by ABSOLUTE path (git's default; `--relative-paths` records a relative one), named as `worktree` is.
    * Unreachable from a machine that sees the repository elsewhere, and what a prune there drops. The fix is
-   * `git worktree repair --relative-paths` (git >= 2.48 on every machine that opens the repo); detected, never run.
+   * `git worktree repair --relative-paths` on the machine that made them (elsewhere it repairs only a tree named by its path
+   * there); it sets `extensions.relativeWorktrees`, so every git that opens the repo must then be >= 2.48. Detected, never
+   * run. A registration whose tree is gone from under this checkout is git's `prunable`, not listed here.
    */
   absoluteWorktrees: string[]
 }

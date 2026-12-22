@@ -356,7 +356,7 @@
     },
     "scope-never-ships-policy": {
       "version": "0.58.0",
-      "layer": "agent",
+      "layer": "nx",
       "description": "The platform firewall's tests and tool-config blocks were held to the workspace's own constraints (a spec could not import a type:tooling harness, a vitest config could not reach it by relative path) and the only escape loosened shipping code too. They now take a NEVER_SHIPS policy the project declares beside its own options (files, mayUse, allow: empty until filled). Declares it and moves the two blocks the house shipped onto it; a block the project changed is left and reported by name.",
       "implementation": "./src/migrations/0.58.0/scope-never-ships-policy"
     }

@@ -42,13 +42,14 @@ export function plan(git, model, gate, args, opts = {}) {
   const prStyle = model.landing.prStyle;
   /** Print `git worktree add` — relative-linked when this git can read such a repository (and say what that requires). */
   const addWorktree = (slug, branch, base) => {
-    const [maj, min] = git.version() ?? [0, 0];
-    if (maj > RELATIVE_PATHS_FROM[0] || (maj === RELATIVE_PATHS_FROM[0] && min >= RELATIVE_PATHS_FROM[1])) {
+    const version = git.version();
+    const [maj, min] = version ?? [0, 0];
+    if (version && (maj > RELATIVE_PATHS_FROM[0] || (maj === RELATIVE_PATHS_FROM[0] && min >= RELATIVE_PATHS_FROM[1]))) {
       run(`git worktree add --relative-paths ${WORKTREES}/${slug} -b ${branch} ${R}/${base}`);
       note('--relative-paths keeps the worktree reachable from the host and from a container sharing this .git; it needs git >= 2.48 on EVERY machine that opens the repo (an older git refuses it)');
     } else {
       run(`git worktree add ${WORKTREES}/${slug} -b ${branch} ${R}/${base}`);
-      note(`git ${maj}.${min} here is older than 2.48, so this prints the absolute form (unreachable from a container or host that does not share this path); upgrade git and use --relative-paths`);
+      note(`${version ? `git ${maj}.${min} here is older than 2.48` : "git's version could not be read here"}, so this prints the absolute form (unreachable from a container or host that does not share this path); upgrade git and use --relative-paths`);
     }
   };
 

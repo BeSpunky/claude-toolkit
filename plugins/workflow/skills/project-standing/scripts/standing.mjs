@@ -427,9 +427,11 @@ function orphanedCheckouts({ mainRoot, commonDir, registered, branchNamed }) {
  * The worktrees whose registration records an ABSOLUTE path (`.git/worktrees/<id>/gitdir`; git 2.48's `--relative-paths`
  * writes a relative one). An absolute one is unreachable from a machine that sees the repository under another path (a
  * host and its container), and is what an explicit `git worktree prune` there deletes. Named as `whereOf` names a path;
- * one that fails the charset is not echoed. Detect only: the fix is `git worktree repair --relative-paths`, a human's to run.
+ * one that fails the charset is not echoed. A registration whose tree is gone from under THIS checkout is not one: git
+ * already lists it `prunable`, and no repair can reach it. Detect only: the fix is `git worktree repair --relative-paths`
+ * on the machine that made the trees (elsewhere it repairs only a tree named by its path there), a human's to run.
  */
-function absoluteRegistrations(commonDir, whereOf) {
+function absoluteRegistrations(commonDir, whereOf, topReal) {
   let ids;
   try {
     ids = fs.readdirSync(path.join(commonDir, 'worktrees'), { withFileTypes: true }).filter(entry => entry.isDirectory()).map(entry => entry.name).sort();
@@ -445,7 +447,10 @@ function absoluteRegistrations(commonDir, whereOf) {
       continue;
     }
     if (!path.isAbsolute(recorded)) continue;
-    const where = whereOf(path.dirname(recorded));
+    const dir = path.dirname(recorded);
+    const real = realpath(dir);
+    if (real === undefined && (dir === topReal || dir.startsWith(topReal + path.sep))) continue;
+    const where = whereOf(real ?? dir);
     if (where !== undefined) found.push(where);
   }
 
@@ -773,7 +778,7 @@ export function derive(projectDir, env = process.env, now = Math.floor(Date.now(
   for (const orphan of orphans) {
     if (orphan.reason !== 'no-git-link') trees.push({ project: path.join(orphan.full, sub), where: orphan.path, orphaned: true });
   }
-  const report = { ...base, orphans: orphans.map(({ full, ...orphan }) => orphan), absoluteWorktrees: absoluteRegistrations(commonDir, whereOf) };
+  const report = { ...base, orphans: orphans.map(({ full, ...orphan }) => orphan), absoluteWorktrees: absoluteRegistrations(commonDir, whereOf, topReal) };
 
   const scanned = trees.filter(tree => fs.existsSync(path.join(tree.project, 'docs', 'features')));
   if (!hasFeatures && scanned.length === 0 && refs.length === 0) return { ...report, repo };
