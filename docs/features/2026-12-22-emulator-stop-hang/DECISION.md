@@ -1,6 +1,9 @@
 ---
 effort: emulator-stop-hang
+status: concluded
+concluded: 2026-12-23
 summary: Stopping the emulators sometimes hung for 150 s and left the stack listed as running; the launcher dropped its own stop half-way, and dev stop reported before the stack was free. Both fixed at the source.
+tags: [nx-tools, house, dev-engine, firebase, emulators, bash, ci]
 ---
 
 # The emulator stop that hung for 150 s
