@@ -69,11 +69,23 @@ No timeout was raised and nothing is retried.
 
 ## Release
 
-Nothing to migrate: `tools/emulators.sh`, `tools/dev`, `shared-browser` and `worktree-domains` are owned templates, rewritten by every upgrade. Nothing is versioned
-or released here; that is Shy's call.
+Prepared on this branch at Shy's request: `@bespunky/nx-tools` 0.60.2 and `bespunky-house` 0.59.2, above 0.60.1 / 0.59.1, which
+`ci-human-steps` landed first. Nothing to migrate: `tools/emulators.sh`, `tools/dev`, `shared-browser` and `worktree-domains`
+are owned templates, rewritten by every upgrade. Landing and publishing are Shy's call.
 
 ## Final verification (on the reviewed code)
 
 All 30 scaffold files, the layer, generator and migration tests pass; the stress run above. The real Supabase tripwire on a
 laptop: 155 passed, 5 failed, all from that machine (no `psql`; and the case about a tree under `/tmp` ran under `~/.cache`,
 because `/tmp` was at its quota). The real Postgres tripwire refuses to run there (no closure for that Ubuntu). CI covers both.
+
+## Release verification (rebased on `8d4ab42a`)
+
+- **Consumer dogfood:** 189 passed, 0 failed, 6 skipped (real database boots: no closure for this Ubuntu). Baseline: the released 0.60.0.
+- **This repo's own upgrade**, on the build before the last rebase: `UPGRADE_OK`, whole diff read, nothing unexpected. It lands only
+  once npm has 0.60.2.
+- **A real firebase-tools 15.32.1 suite** (auth, functions, ui; no Java here, so no firestore or storage), same build, through
+  `nx run firebase:emulators`: 4 of 4 `dev stop`s took about 2 s, exported, and left nothing listed.
+- **Suites:** all 30 scaffold files; generators 533 passed (38 skipped); migrations 518; layers 126. Release invariants and the publish dry run pass.
+- The dry run first refused a stale Firebase table: npm had moved `re2js` 2.12.0 to 2.13.0. Refreshed, with no version or Node
+  requirement changed; the generator, migration and layer tests and a new Firebase app (24 passed) were rerun on it.
