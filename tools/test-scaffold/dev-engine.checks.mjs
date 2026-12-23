@@ -16,7 +16,7 @@
 // The engine ships as .tpl files in the payload; this copies them into a temp tools/dev/ as .mjs — exactly
 // what the `dev` generator writes — and imports them.
 import { execFileSync, spawn } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, symlinkSync, utimesSync, writeFileSync } from 'node:fs';
+import { closeSync, cpSync, existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, readdirSync, realpathSync, rmSync, symlinkSync, utimesSync, writeFileSync } from 'node:fs';
 import { connect, createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -591,6 +591,7 @@ const start = () => { const s = fs.readFileSync('/proc/self/stat', 'utf8'); retu
 const owner = Number(process.argv[1]);
 const saveMs = Number(process.argv[2]);
 const deaf = process.argv[3] === 'deaf';
+if (process.argv[3] === 'lingers') process.on('SIGTERM', () => fs.writeFileSync('saver-signalled', ''));
 process.on('SIGUSR1', () => { if (deaf) return; write({ status: 'exited', code: 1, result: 'ABANDONED (dev stop --abandon)' }); process.exit(1); });
 const write = (e) => { fs.writeFileSync(file + '.tmp', JSON.stringify({ id: 'saver', pid: process.pid, procStart: start(), log: '/tmp/saver.log', ...e })); fs.renameSync(file + '.tmp', file); };
 write({ status: 'running' });
@@ -598,12 +599,14 @@ const tick = setInterval(() => {
   try { process.kill(owner, 0); return; } catch {}
   clearInterval(tick);
   write({ status: 'stopping', doing: 'saving test data' });
-  setTimeout(() => { write({ status: 'exited', code: 0, result: 'saved to the test dir' }); process.exit(0); }, saveMs);
+  // 'lingers': its result is written, and it is still on its way out, holding the lock, as a keeper releasing its stack is.
+  setTimeout(() => { write({ status: 'exited', code: 0, result: 'saved to the test dir' }); setTimeout(() => process.exit(0), process.argv[3] === 'lingers' ? 1500 : 0); }, saveMs);
 }, 100);
 \`;
 const saveMs = mode === 'slow' || mode === 'deaf' ? 60000 : 1500;
 spawn(process.execPath, ['-e', work, String(process.pid), String(saveMs), mode], { detached: true, stdio: 'ignore' }).unref();
 const server = createServer((_, res) => res.end('ok')).listen(Number(port), '127.0.0.1');
+if (mode === 'daemon') spawn('sleep', ['300'], { detached: true, stdio: ['ignore', 'ignore', 'ignore', 3] }).unref(); // fd 3: the stack's lock, as a shell's child inherits it
 if (mode === 'crash') setTimeout(() => process.exit(3), 600);
 process.on('SIGTERM', () => { server.close(); process.exit(0); });
 `,
@@ -646,6 +649,41 @@ process.on('SIGTERM', () => { server.close(); process.exit(0); });
       const waited = await run(['stop']);
       ok('dev stop on a finishing stack signals nothing, waits for the save, reports it', waited.code === 0 && /already stopped and finishing/.test(waited.out) && /saved to the test dir/.test(waited.out));
       ok('…and the record is gone after', JSON.parse((await run(['ps', '--json'])).out).length === 0);
+
+      // STOPPED MEANS NOBODY HOLDS THE STACK, whichever way it was stopped. The work has written its result, the claimer is gone,
+      // the ports are free, and the lock is still held for a moment: a stop that returned then had called stopped a stack that
+      // `ps` still listed, and the emulator reset right after it was refused (CI run 51070055269).
+      declare('lingers');
+      const signalled = join(repo, 'saver-signalled');
+      for (const how of ['live', 'finishing']) {
+        eng = spawn('sh', [join(engine, 'dev'), 'serve', '--no-shared-browser', '--port-offset=0'], { cwd: repo, detached: true, stdio: 'ignore', env: { ...process.env, ...human } });
+        await until(() => listening(port), 10000);
+        await until(() => existsSync(entry), 5000);
+        if (how === 'finishing') {
+          process.kill(-eng.pid, 'SIGKILL');
+          await until(async () => JSON.parse((await run(['ps', '--json'])).out)[0]?.state === 'finishing', 5000);
+        }
+        // Whoever asks whether the stack is alive has its lock file OPEN for a moment (ps, another stop, a start waiting its turn).
+        const asked = openSync(JSON.parse(readFileSync(join(repo, '.bespunky', 'run', 'site@0.json'), 'utf8')).lock, 'r');
+        const asker = spawn('sleep', ['60'], { stdio: ['ignore', 'ignore', 'ignore', asked] });
+        closeSync(asked);
+        const over = await run(['stop']);
+        ok(`dev stop of a ${how} stack signals its holders only: a process that merely has the lock file open is left alone`, asker.exitCode === null && asker.signalCode === null);
+        asker.kill('SIGKILL');
+        const still = JSON.parse((await run(['ps', '--json'])).out);
+        ok(`dev stop of a ${how} stack whose work is on its way out: when it says stopped, ps lists nothing`, over.code === 0 && /ports free/.test(over.out) && still.length === 0);
+        ok('…and the work was left to end by itself, not signalled', !existsSync(signalled));
+        await until(async () => JSON.parse((await run(['ps', '--json'])).out).length === 0, 5000);
+        rmSync(signalled, { force: true });
+      }
+
+      // What outlived the claimer and still holds the stack (a daemon a served command started) is stopped with it, by name.
+      declare('daemon');
+      eng = spawn('sh', [join(engine, 'dev'), 'serve', '--no-shared-browser', '--port-offset=0'], { cwd: repo, detached: true, stdio: 'ignore', env: { ...process.env, ...human } });
+      await until(() => listening(port), 10000);
+      await until(() => existsSync(entry), 5000);
+      const swept = await run(['stop']);
+      ok('dev stop of a live stack that left a daemon: names it, ends it, and ps lists nothing', swept.code === 0 && /stopping what it left running: pid \d+ \(sleep 300\)/.test(swept.out) && JSON.parse((await run(['ps', '--json'])).out).length === 0);
 
       // R3-3: a save that would take a minute (or never end) is not waited on forever: --abandon ends it now. Work
       // that honours SIGUSR1 records the abandonment itself; work that ignores it has its process group killed.

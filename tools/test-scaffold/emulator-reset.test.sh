@@ -158,8 +158,8 @@ reset "$MAIN" >/dev/null; rc=$?
 ok "a running suite of another tree stops nothing here" "$([ "$rc" = 0 ] && [ "$(is "$MAIN/.emulator-data" default-seed)" = 1 ] && echo 1 || echo 0)"
 
 # The stop is checked, not assumed: a reset refused afterwards ("a running suite…") once read as a reset fault while the
-# stop's own report — the one thing that says why the stack was still there — went to /dev/null. Not reproduced since
-# (DECISION.md of docs/features/2026-11-25-scaffold-suite-reliable); if it comes back, this line says what the stop said.
+# stop's own report — the one thing that says why the stack was still there — went to /dev/null. Printing it is what found
+# the two faults behind it (DECISION.md of docs/features/2026-12-22-emulator-stop-hang).
 stopped="$(node "$WT/tools/dev/dev.mjs" stop firebase --offset=6000 --worktree="$WT" 2>&1)"; rc=$?
 ok 'dev stop stops the running suite (exit 0)' "$([ "$rc" = 0 ] && echo 1 || echo 0)" "$stopped"
 for _ in $(seq 1 100); do kill -0 "$pid" 2>/dev/null || break; sleep 0.1; done

@@ -1,0 +1,1433 @@
+test	Run scaffolder behaviour tests	﻿2026-12-22T13:31:06.8089499Z ##[group]Run bash tools/test-scaffold/run.sh
+test	Run scaffolder behaviour tests	2026-12-22T13:31:06.8091166Z [36;1mbash tools/test-scaffold/run.sh[0m
+test	Run scaffolder behaviour tests	2026-12-22T13:31:06.8137156Z shell: /usr/bin/bash -e {0}
+test	Run scaffolder behaviour tests	2026-12-22T13:31:06.8138406Z ##[endgroup]
+test	Run scaffolder behaviour tests	2026-12-22T13:31:06.8294692Z ── cli.test.sh
+test	Run scaffolder behaviour tests	2026-12-22T13:31:06.8598902Z ── the command comes first, and only the real ones are understood
+test	Run scaffolder behaviour tests	2026-12-22T13:31:06.9134287Z   ok   no command: usage + an error
+test	Run scaffolder behaviour tests	2026-12-22T13:31:06.9307170Z   ok   an unknown command is named
+test	Run scaffolder behaviour tests	2026-12-22T13:31:06.9476240Z   ok   --sync is not a command
+test	Run scaffolder behaviour tests	2026-12-22T13:31:06.9644037Z   ok   a bare path is not a command
+test	Run scaffolder behaviour tests	2026-12-22T13:31:06.9819304Z   ok   --ensure is not a flag of new
+test	Run scaffolder behaviour tests	2026-12-22T13:31:07.0351530Z   ok   'help' prints the usage
+test	Run scaffolder behaviour tests	2026-12-22T13:31:07.0904357Z   ok   '--help' prints the usage
+test	Run scaffolder behaviour tests	2026-12-22T13:31:07.1468274Z   ok   '-h' prints the usage
+test	Run scaffolder behaviour tests	2026-12-22T13:31:07.2009252Z   ok   'upgrade --help' prints the usage
+test	Run scaffolder behaviour tests	2026-12-22T13:31:07.2012063Z ── upgrade adds no layer
+test	Run scaffolder behaviour tests	2026-12-22T13:31:07.2184079Z   ok   upgrade refuses --add-layer=agent, naming add-layer
+test	Run scaffolder behaviour tests	2026-12-22T13:31:07.2353000Z   ok   upgrade refuses --preset=angular, naming add-layer
+test	Run scaffolder behaviour tests	2026-12-22T13:31:07.2524048Z   ok   upgrade refuses --firebase, naming add-layer
+test	Run scaffolder behaviour tests	2026-12-22T13:31:07.2695808Z   ok   upgrade refuses the space form too
+test	Run scaffolder behaviour tests	2026-12-22T13:31:07.6409719Z   ok   --staging on upgrade names the firebase layer
+test	Run scaffolder behaviour tests	2026-12-22T13:31:07.8907432Z   ok   upgrade renders, ensuring only the floor
+test	Run scaffolder behaviour tests	2026-12-22T13:31:07.8909232Z ── add-layer takes its layers first
+test	Run scaffolder behaviour tests	2026-12-22T13:31:07.9073825Z   ok   add-layer with nothing
+test	Run scaffolder behaviour tests	2026-12-22T13:31:07.9239743Z   ok   add-layer with only one positional
+test	Run scaffolder behaviour tests	2026-12-22T13:31:07.9405010Z   ok   add-layer --preset without layers: the list is always required
+test	Run scaffolder behaviour tests	2026-12-22T13:31:08.1997820Z   ok   add-layer --preset + layers: they union
+test	Run scaffolder behaviour tests	2026-12-22T13:31:08.2206133Z   ok   add-layer with an empty list
+test	Run scaffolder behaviour tests	2026-12-22T13:31:08.2371596Z   ok   add-layer refuses --add-layer
+test	Run scaffolder behaviour tests	2026-12-22T13:31:08.2992025Z   ok   an unknown layer is refused
+test	Run scaffolder behaviour tests	2026-12-22T13:31:08.3160947Z   ok   a flag after the layers is caught
+test	Run scaffolder behaviour tests	2026-12-22T13:31:08.3329285Z   ok   a flag after the path is caught
+test	Run scaffolder behaviour tests	2026-12-22T13:31:08.3531989Z   ok   too many positionals
+test	Run scaffolder behaviour tests	2026-12-22T13:31:08.5952848Z   ok   add-layer agent
+test	Run scaffolder behaviour tests	2026-12-22T13:31:08.8393588Z   ok   add-layer --firebase = the firebase layer
+test	Run scaffolder behaviour tests	2026-12-22T13:31:09.0857623Z   ok   add-layer --staging firebase
+test	Run scaffolder behaviour tests	2026-12-22T13:31:09.0858516Z ── new: layers by preset and --add-layer
+test	Run scaffolder behaviour tests	2026-12-22T13:31:09.2312284Z   ok   new --add-layer=nx,agent
+test	Run scaffolder behaviour tests	2026-12-22T13:31:09.3861931Z   ok   new --add-layer node (space form)
+test	Run scaffolder behaviour tests	2026-12-22T13:31:09.4023752Z   ok   new --add-layer swallowing a flag
+test	Run scaffolder behaviour tests	2026-12-22T13:31:09.5800237Z   ok   new --preset=angular --firebase --staging
+test	Run scaffolder behaviour tests	2026-12-22T13:31:09.5837373Z   ok   nothing was created under PROJECTS_DIR
+test	Run scaffolder behaviour tests	2026-12-22T13:31:09.5838072Z house.sh command line: all cases passed
+test	Run scaffolder behaviour tests	2026-12-22T13:31:09.5870234Z ── dev-engine.test.sh
+test	Run scaffolder behaviour tests	2026-12-22T13:31:09.6880421Z port blocks
+test	Run scaffolder behaviour tests	2026-12-22T13:31:09.6883777Z   ok   Firebase suite: step 6000 × 9 blocks (the old constants, unchanged)
+test	Run scaffolder behaviour tests	2026-12-22T13:31:09.6884358Z   ok   one declared port: step 1000, dozens of blocks
+test	Run scaffolder behaviour tests	2026-12-22T13:31:09.6884924Z   ok   no room for a block is not an error by itself (blocks = 0)
+test	Run scaffolder behaviour tests	2026-12-22T13:31:09.6887969Z   ok   …the base stack still serves (--port-offset=0)
+test	Run scaffolder behaviour tests	2026-12-22T13:31:09.6889125Z   ok   …the main tree still takes the free base ports on auto
+test	Run scaffolder behaviour tests	2026-12-22T13:31:09.6894266Z   ok   …and a serve that must SHIFT is refused plainly
+test	Run scaffolder behaviour tests	2026-12-22T13:31:09.6900587Z   ok   avoidPorts: auto never offers a block that lands in the range, and offers the rest
+test	Run scaffolder behaviour tests	2026-12-22T13:31:09.6902269Z   ok   avoidPorts: a block is out from where it first touches the range to where it last does
+test	Run scaffolder behaviour tests	2026-12-22T13:31:09.6903722Z   ok   avoidPorts: an explicit offset inside is refused, by name
+test	Run scaffolder behaviour tests	2026-12-22T13:31:09.6904866Z   ok   avoidPorts: an explicit offset clear of it is honoured
+test	Run scaffolder behaviour tests	2026-12-22T13:31:09.8921508Z   ok   holdWhile: with none declared, the bound is the bound
+test	Run scaffolder behaviour tests	2026-12-22T13:31:10.8472092Z   ok   holdWhile: the bound does not run while the file exists, and runs out after
+test	Run scaffolder behaviour tests	2026-12-22T13:31:11.4622628Z   ok   holdWhile: a probe that answers meanwhile is answered
+test	Run scaffolder behaviour tests	2026-12-22T13:31:12.6832045Z   ok   holdWhile: the bound starts whole when the file goes
+test	Run scaffolder behaviour tests	2026-12-22T13:31:13.5992425Z   ok   holdWhile: a file that appears after the wait began holds it too
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0496996Z   ok   holdWhile: a marker left behind is capped, and says so
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0499750Z   ok   avoidPorts: it is the ports that must stay out, not the span between them
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0501008Z   ok   avoidPorts: a range is <low>-<high>, in order, of ports
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0508699Z   ok   avoidPorts: the declaration holds it to that
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0513504Z   ok   avoidPorts: the flag on `dev run`
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0514242Z   ok   '0' → base stack
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0515079Z   ok   an EMPTY offset is refused, never read as the base stack
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0515786Z   ok   a pinned integer is honoured
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0516604Z   ok   a bad spec throws rather than guessing
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0517866Z   ok   a pin past 65535 throws
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0518518Z   ok   auto + main + base free → 0
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0520006Z   ok   auto + main + base BUSY → shifts onto a real block (THE regression guard)
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0520933Z   ok   auto + worktree is stable and is its key block
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0521726Z   ok   a busy block walks to the next
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0524611Z   ok   nothing free throws, never collides
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0525146Z   ok   main + nothing free throws, never falls back to 0
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0525484Z declaration
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0538915Z   ok   base: cmd substituted, URL clean
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0539562Z   ok   env: declared + PORT_<NAME>, no bare PORT, PORT_OFFSET=0 at base
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0543329Z   ok   a nested base stack gets its own PORT_OFFSET/DEV_STACK_*, and no outer DEV_URL_QUERY
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0544984Z   ok   …and a variable this stack does not set is removed, never left at the outer value
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0549550Z   ok   exports: BASE_URL, DEV_URL, PORT_OFFSET, PORT_<NAME> and the declared emulator host, all shifted
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0550903Z   ok   …a skipped process's exports are not given
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0551811Z   ok   a non-string export is refused
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0562568Z   ok   shifted: every port moves, the offset url param added, PORT_OFFSET exported
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0563661Z   ok   passthrough lands on the primary only
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0564555Z   ok   skipped: not run, ?emulate=none, the offset url param kept
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0565470Z   ok   an unknown --skip is reported, not fatal
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0566531Z   ok   skipped: every process is told the URL switches (DEV_URL_QUERY)
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0567637Z   ok   no URL switches → no DEV_URL_QUERY
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0568434Z   ok   a skipped process's advice is not given
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0569213Z   ok   skipping the primary throws
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0569986Z   ok   a string cmd runs through sh, passthrough shell-quoted
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0573725Z   ok   two apps → one must be named
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0574259Z   ok   an unknown ${PORT:x} throws
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0574773Z   ok   duplicate port names are refused
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0575316Z   ok   an app with no port is refused
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0576024Z   ok   two primaries are refused
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0577013Z argv + worktrees
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0577703Z   ok   flags parse
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0578318Z   ok   bare --worktree means "pick"
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0579255Z   ok   --worktree <x> (space form) takes x as the tree, not the app
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0580456Z   ok   a bare --port-offset is refused, never silently 0
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0581103Z   ok   --port-offset <n> (space form) parses
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0581643Z   ok   an unknown flag is refused
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0584722Z   ok   porcelain: main first, current flagged
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.0585299Z end to end (dry run, a non-JS repo)
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.1512924Z   ok   the shim runs the engine with no node_modules and no git
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.1513820Z a workspace in a SUBDIRECTORY of its repository
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.2778111Z   ok   cwd is the workspace, not the git root
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.2778737Z   ok   the main tree is reached at the workspace name
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.3686569Z   ok   another worktree serves from the SAME subdirectory inside it
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.4601938Z   ok   invoked through a SYMLINKED path, the engine still runs (it printed the plan)
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.4642564Z the free-port probe
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.4753711Z   ok   a server on ::1 (where `localhost` resolves first) reads as BUSY
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.4754552Z   ok   a server on 127.0.0.1 reads as busy
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.4755160Z   ok   a server on every interface reads as busy
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.4759414Z   ok   …and a released port reads as free
+test	Run scaffolder behaviour tests	2026-12-22T13:31:14.4759969Z signals (real processes)
+test	Run scaffolder behaviour tests	2026-12-22T13:31:15.0503109Z   ok   SIGTERM to the engine alone (argv child): engine exits, child got ONE SIGTERM, nothing listening
+test	Run scaffolder behaviour tests	2026-12-22T13:31:15.2214041Z   ok   SIGTERM to the engine alone (sh -c child): engine exits, child got ONE SIGTERM, nothing listening
+test	Run scaffolder behaviour tests	2026-12-22T13:31:15.8472698Z   ok   SIGHUP to the engine alone: child got ONE SIGTERM, nothing listening
+test	Run scaffolder behaviour tests	2026-12-22T13:31:16.4238712Z   ok   Ctrl+C (SIGINT to the group): child got exactly ONE SIGINT — nothing forwarded — engine exits 130 (interrupted)
+test	Run scaffolder behaviour tests	2026-12-22T13:31:16.9969155Z   ok   Ctrl+C then SIGTERM to the engine: the second stop is absorbed — child saw only the SIGINT
+test	Run scaffolder behaviour tests	2026-12-22T13:31:17.1847708Z   ok   a SIGKILLed child makes the engine exit NON-ZERO
+test	Run scaffolder behaviour tests	2026-12-22T13:31:17.1848366Z stack handles: run records, ps, stop (real processes)
+test	Run scaffolder behaviour tests	2026-12-22T13:31:17.1850767Z   ok   the free-port probe covers EVERY port the stack binds, not only the primary
+test	Run scaffolder behaviour tests	2026-12-22T13:31:17.1851818Z   ok   …but not a --skip-ped process
+test	Run scaffolder behaviour tests	2026-12-22T13:31:17.1852471Z   ok   the main tree does NOT take the base block when only the hub is held
+test	Run scaffolder behaviour tests	2026-12-22T13:31:17.3390052Z   ok   the stack came up
+test	Run scaffolder behaviour tests	2026-12-22T13:31:17.3391260Z   ok   the run record names the serve, its owner, its ports and its child
+test	Run scaffolder behaviour tests	2026-12-22T13:31:17.3392981Z   ok   the stack's TMPDIR is short whatever the tree (/tmp/bespunky-52a75eb61f76: 26 ≤ 60) and exists
+test	Run scaffolder behaviour tests	2026-12-22T13:31:17.3394265Z   ok   …and is the stack's own (keyed by tree and stack)
+test	Run scaffolder behaviour tests	2026-12-22T13:31:17.3395672Z   ok   .bespunky/run ignores itself
+test	Run scaffolder behaviour tests	2026-12-22T13:31:17.4279662Z   ok   ps lists it as live and listening
+test	Run scaffolder behaviour tests	2026-12-22T13:31:17.5245811Z   ok   the same stack twice is refused, naming the running one
+test	Run scaffolder behaviour tests	2026-12-22T13:31:17.6063868Z   ok   another owner's stop is REFUSED (exit non-zero) and nothing is signalled
+test	Run scaffolder behaviour tests	2026-12-22T13:31:18.2987703Z   ok   the owner stops it by handle: exit 0, ports confirmed free
+test	Run scaffolder behaviour tests	2026-12-22T13:31:18.2988778Z   ok   …the child got ONE SIGTERM (the graceful path)
+test	Run scaffolder behaviour tests	2026-12-22T13:31:18.2989595Z   ok   …and the record, state dir and TMPDIR are gone
+test	Run scaffolder behaviour tests	2026-12-22T13:31:18.2990200Z   ok   …and the engine exited 0 (a clean stop)
+test	Run scaffolder behaviour tests	2026-12-22T13:31:18.3767819Z   ok   a record whose lock is free is pruned (record and lock), whatever its PID names now
+test	Run scaffolder behaviour tests	2026-12-22T13:31:18.3768597Z claims: one identity for everything that binds this project's ports (R3-1, R3-7, R3-9, D4)
+test	Run scaffolder behaviour tests	2026-12-22T13:31:18.9589444Z   ok   five concurrent auto serves: five stacks, five blocks, every one with its handle (0, 1000, 2000, 3000, 4000)
+test	Run scaffolder behaviour tests	2026-12-22T13:31:18.9591011Z   ok   …the main tree's base block went to exactly one of them
+test	Run scaffolder behaviour tests	2026-12-22T13:31:19.0771850Z   ok   an explicit offset someone holds is refused, naming the holder and its stop command
+test	Run scaffolder behaviour tests	2026-12-22T13:31:19.1508784Z   ok   --all-mine under a shared session owner is refused (a subagent would stop its siblings)
+test	Run scaffolder behaviour tests	2026-12-22T13:31:19.2257132Z   ok   …so is "my stack here" without naming it
+test	Run scaffolder behaviour tests	2026-12-22T13:31:20.4117053Z   ok   an owner label of its own may stop all of its stacks
+test	Run scaffolder behaviour tests	2026-12-22T13:31:20.4188899Z   ok   a held record of another container is FOREIGN — kept however old (nothing to go stale)
+test	Run scaffolder behaviour tests	2026-12-22T13:31:20.5129932Z   ok   …and every claim is REFUSED, naming the shared workspace (even an auto one on a free block)
+test	Run scaffolder behaviour tests	2026-12-22T13:31:20.5960218Z   ok   …the moment its lock is free (that container stopped), it is dead — and pruned by the next ps
+test	Run scaffolder behaviour tests	2026-12-22T13:31:20.9191898Z   ok   a SIGSTOPped serve is still its stack (live), not pruned
+test	Run scaffolder behaviour tests	2026-12-22T13:31:21.1581416Z   ok   kill -9 of a serve's group: the base block is reclaimed at once (238 ms), no takeover, no wait
+test	Run scaffolder behaviour tests	2026-12-22T13:31:22.2081561Z   ok   kill -9 of the serve alone: its server still holds the lock — the stack is ORPHANED, kept
+test	Run scaffolder behaviour tests	2026-12-22T13:31:22.5949798Z   ok   …and dev stop ends what it left, then the block is free
+test	Run scaffolder behaviour tests	2026-12-22T13:31:22.5957810Z   ok   a claim whose lock is not held is refused
+test	Run scaffolder behaviour tests	2026-12-22T13:31:22.7038827Z   ok   a run claims its stack, the base block by default for a human
+test	Run scaffolder behaviour tests	2026-12-22T13:31:22.7954558Z   ok   …a serve on the same ports is refused, naming the run's stack
+test	Run scaffolder behaviour tests	2026-12-22T13:31:22.8750148Z   ok   …a release while the lock is still held keeps it (the last one out removes it)
+test	Run scaffolder behaviour tests	2026-12-22T13:31:23.0153118Z   ok   …once nothing holds it, release gives it up (record, lock, state dir)
+test	Run scaffolder behaviour tests	2026-12-22T13:31:23.3650508Z   ok   S3-8: a late release of the key's OLD claim leaves the new claim alone (record, state dir, TMPDIR)
+test	Run scaffolder behaviour tests	2026-12-22T13:31:23.5910270Z   ok   an agent asking for --port-offset=0 is REFUSED, with the reason
+test	Run scaffolder behaviour tests	2026-12-22T13:31:23.6906055Z   ok   an agent's auto never resolves to offset 0 in the main tree, though it is free
+test	Run scaffolder behaviour tests	2026-12-22T13:31:23.7943625Z   ok   …and a launcher it runs (a direct emulator run, no offset given) lands off the base block
+test	Run scaffolder behaviour tests	2026-12-22T13:31:23.8807391Z   ok   a pre-existing TMPDIR that is not this user's private dir (mode 755) is refused, named
+test	Run scaffolder behaviour tests	2026-12-22T13:31:23.9628895Z   ok   an orphan TMPDIR whose lock is free is swept
+test	Run scaffolder behaviour tests	2026-12-22T13:31:27.2218702Z   ok   `with` and no dev-stack running: refused after its timeout, saying how to get one
+test	Run scaffolder behaviour tests	2026-12-22T13:31:28.9210750Z   ok   with: the e2e is told ITS stack's address (http://localhost:44225, offset 1000), not the developer's :43225
+test	Run scaffolder behaviour tests	2026-12-22T13:31:28.9212639Z   ok   …it waited until that stack answered, reached it, and its exit status is the command's
+test	Run scaffolder behaviour tests	2026-12-22T13:31:28.9213907Z detached work: a stop waits for what a process detached (an emulator export), and a crash is named
+test	Run scaffolder behaviour tests	2026-12-22T13:31:29.1340490Z   ok   a stack with detached work came up
+test	Run scaffolder behaviour tests	2026-12-22T13:31:31.0345803Z   ok   dev stop returns only AFTER the detached work finished (not in 0.7 s)
+test	Run scaffolder behaviour tests	2026-12-22T13:31:31.0347869Z   ok   …the serve reported the work and its result
+test	Run scaffolder behaviour tests	2026-12-22T13:31:31.0348596Z   ok   …and then removed the record and state dir
+test	Run scaffolder behaviour tests	2026-12-22T13:31:31.6360260Z   ok   a stack whose serve was SIGKILLed mid-save is FINISHING — kept, not pruned
+test	Run scaffolder behaviour tests	2026-12-22T13:31:32.9879263Z   ok   dev stop on a finishing stack signals nothing, waits for the save, reports it
+test	Run scaffolder behaviour tests	2026-12-22T13:31:33.0702371Z   ok   …and the record is gone after
+test	Run scaffolder behaviour tests	2026-12-22T13:31:33.6569663Z   ok   --abandon on a finishing stack whose save honours SIGUSR1: ended in 0s, not a minute; the work is gone
+test	Run scaffolder behaviour tests	2026-12-22T13:31:33.7401643Z   ok   …its own result reported, and the record pruned
+test	Run scaffolder behaviour tests	2026-12-22T13:31:44.1725912Z   ok   --abandon on a finishing stack whose save IGNORES SIGUSR1: ended in 10s, not a minute; the work is gone
+test	Run scaffolder behaviour tests	2026-12-22T13:31:44.2476641Z   ok   …its process group killed, said so, and the record pruned
+test	Run scaffolder behaviour tests	2026-12-22T13:31:46.7676878Z   ok   a crashed process: the engine exits non-zero and names it, its exit code and its command
+test	Run scaffolder behaviour tests	2026-12-22T13:31:46.7677818Z dependencies: the declaration
+test	Run scaffolder behaviour tests	2026-12-22T13:31:46.7679064Z   ok   legal: a dependency beside a primary, each readiness kind
+test	Run scaffolder behaviour tests	2026-12-22T13:31:46.7679899Z   ok   legal: tcp and cmd readiness on a primary
+test	Run scaffolder behaviour tests	2026-12-22T13:31:46.7682036Z   ok   refused: dependency is not a boolean
+test	Run scaffolder behaviour tests	2026-12-22T13:31:46.7682913Z   ok   refused: a dependency with no readiness
+test	Run scaffolder behaviour tests	2026-12-22T13:31:46.7683722Z   ok   refused: ready with no kind
+test	Run scaffolder behaviour tests	2026-12-22T13:31:46.7684549Z   ok   refused: holdWhile on tcp, where nothing would honour it
+test	Run scaffolder behaviour tests	2026-12-22T13:31:46.7685735Z   ok   refused: holdWhile on http, where nothing would honour it
+test	Run scaffolder behaviour tests	2026-12-22T13:31:46.7686576Z   ok   refused: holdWhile on what is not a dependency
+test	Run scaffolder behaviour tests	2026-12-22T13:31:46.7687134Z   ok   refused: ready with two kinds
+test	Run scaffolder behaviour tests	2026-12-22T13:31:46.7687995Z   ok   refused: ready with an unknown key (a mistyped timeout must not silently mean the default)
+test	Run scaffolder behaviour tests	2026-12-22T13:31:46.7688780Z   ok   refused: ready is not an object
+test	Run scaffolder behaviour tests	2026-12-22T13:31:46.7689481Z   ok   refused: an empty cmd
+test	Run scaffolder behaviour tests	2026-12-22T13:31:46.7690021Z   ok   refused: tcp naming a port this process does not declare
+test	Run scaffolder behaviour tests	2026-12-22T13:31:46.7690664Z   ok   refused: http on a dependency with no port
+test	Run scaffolder behaviour tests	2026-12-22T13:31:46.7691232Z   ok   refused: a timeout on what nothing waits for
+test	Run scaffolder behaviour tests	2026-12-22T13:31:46.7691761Z   ok   refused: a zero timeout
+test	Run scaffolder behaviour tests	2026-12-22T13:31:46.7692212Z   ok   refused: a timeout that is not a number
+test	Run scaffolder behaviour tests	2026-12-22T13:31:46.7692725Z   ok   refused: a primary dependency
+test	Run scaffolder behaviour tests	2026-12-22T13:31:46.7693224Z   ok   refused: an app of dependencies only
+test	Run scaffolder behaviour tests	2026-12-22T13:31:46.7693873Z   ok   refused: an app whose only process with a port is a dependency
+test	Run scaffolder behaviour tests	2026-12-22T13:31:46.7695394Z   ok   refused: two dependencies exporting one name
+test	Run scaffolder behaviour tests	2026-12-22T13:31:46.7696261Z   ok   refused: another process exporting what a dependency exports
+test	Run scaffolder behaviour tests	2026-12-22T13:31:46.7707265Z   ok   refused: a dependency exporting what the engine sets
+test	Run scaffolder behaviour tests	2026-12-22T13:31:46.7707807Z   ok   refused: a dependency exporting a port variable
+test	Run scaffolder behaviour tests	2026-12-22T13:31:46.7708393Z   ok   with no primary marked, the primary is never a dependency
+test	Run scaffolder behaviour tests	2026-12-22T13:31:46.7709127Z   ok   a dependency's exports reach a sibling, at the stack's ports
+test	Run scaffolder behaviour tests	2026-12-22T13:31:46.7710590Z   ok   …another dependency's too, and its own: a readiness command and a launcher's own steps run in that environment
+test	Run scaffolder behaviour tests	2026-12-22T13:31:46.7711752Z   ok   …a process's own env wins: it is the project's word
+test	Run scaffolder behaviour tests	2026-12-22T13:31:46.7712337Z   ok   …what a process that is not a dependency exports does not
+test	Run scaffolder behaviour tests	2026-12-22T13:31:46.7712805Z   ok   …and they reach a dependent of the stack as well
+test	Run scaffolder behaviour tests	2026-12-22T13:31:46.7713253Z   ok   probes resolve: tcp at the shifted port, cmd substituted, the primary still http
+test	Run scaffolder behaviour tests	2026-12-22T13:31:46.7713714Z   ok   a timeout is honoured, and there is a default
+test	Run scaffolder behaviour tests	2026-12-22T13:31:46.7714332Z   ok   --skip of a dependency: it does not run, and its exports reach nobody
+test	Run scaffolder behaviour tests	2026-12-22T13:31:46.7714747Z dependencies: the stack (real processes)
+test	Run scaffolder behaviour tests	2026-12-22T13:31:46.9245809Z   ok   the dependency starts first, wherever it is declared
+test	Run scaffolder behaviour tests	2026-12-22T13:31:47.0178599Z   ok   …while it is not ready, nothing else has started
+test	Run scaffolder behaviour tests	2026-12-22T13:31:47.1104815Z   ok   …and ps says what the stack is waiting on
+test	Run scaffolder behaviour tests	2026-12-22T13:31:47.7141108Z   ok   tcp readiness: the sibling starts only once the port accepts
+test	Run scaffolder behaviour tests	2026-12-22T13:31:47.7144471Z   ok   …and receives what the dependency exports
+test	Run scaffolder behaviour tests	2026-12-22T13:31:48.1543869Z   ok   …ps reads up once nothing is waited on
+test	Run scaffolder behaviour tests	2026-12-22T13:31:48.4451056Z   ok   dev stop stops both, confirms the ports free, and the stack exits clean
+test	Run scaffolder behaviour tests	2026-12-22T13:31:48.4452158Z   ok   …each got one SIGTERM
+test	Run scaffolder behaviour tests	2026-12-22T13:31:49.2002308Z   ok   cmd readiness: the sibling starts only after the command passes
+test	Run scaffolder behaviour tests	2026-12-22T13:31:49.2968794Z   ok   …and a SIGTERM to the serve stops the stack clean
+test	Run scaffolder behaviour tests	2026-12-22T13:31:50.1032799Z   ok   http readiness: the sibling starts only after it answers
+test	Run scaffolder behaviour tests	2026-12-22T13:31:50.2013459Z   ok   …and a Ctrl+C stops the stack as interrupted (130)
+test	Run scaffolder behaviour tests	2026-12-22T13:31:50.8066120Z   ok   a primary with tcp readiness is announced Up by it
+test	Run scaffolder behaviour tests	2026-12-22T13:31:50.8968796Z   ok   …and `with` runs once it is ready
+test	Run scaffolder behaviour tests	2026-12-22T13:31:51.4383542Z   ok   a dependency that ends before it is ready (with code 3): the stack fails, non-zero
+test	Run scaffolder behaviour tests	2026-12-22T13:31:51.4386976Z   ok   …nothing else ever started
+test	Run scaffolder behaviour tests	2026-12-22T13:31:51.5137617Z   ok   …and nothing is left of it
+test	Run scaffolder behaviour tests	2026-12-22T13:31:51.7773863Z   ok   a dependency that ends before it is ready (with code 0): the stack fails, non-zero
+test	Run scaffolder behaviour tests	2026-12-22T13:31:51.7777197Z   ok   …nothing else ever started
+test	Run scaffolder behaviour tests	2026-12-22T13:31:51.8570453Z   ok   …and nothing is left of it
+test	Run scaffolder behaviour tests	2026-12-22T13:31:52.9693241Z   ok   never ready, tcp: the stack fails at its timeout, naming what it waited on
+test	Run scaffolder behaviour tests	2026-12-22T13:31:53.0456704Z   ok   …nothing else started, and the dependency was stopped
+test	Run scaffolder behaviour tests	2026-12-22T13:31:54.1561527Z   ok   never ready, a command that hangs: fails on time, with what it said
+test	Run scaffolder behaviour tests	2026-12-22T13:31:54.1562650Z   ok   …and the probe does not outlive the wait
+test	Run scaffolder behaviour tests	2026-12-22T13:31:55.3374878Z   ok   a probe that backgrounds something leaves nothing behind, attempt after attempt
+test	Run scaffolder behaviour tests	2026-12-22T13:31:55.5718490Z   ok   a primary whose probe hangs: the stack still comes up
+test	Run scaffolder behaviour tests	2026-12-22T13:31:57.6521640Z   ok   …`with` gives up at its --timeout, and says so
+test	Run scaffolder behaviour tests	2026-12-22T13:31:58.0179320Z   ok   …and a clean stop leaves no probe behind
+test	Run scaffolder behaviour tests	2026-12-22T13:31:58.3420174Z   ok   a stack an older engine started: `with` says so at once, with the way out
+test	Run scaffolder behaviour tests	2026-12-22T13:32:00.3545133Z   ok   a child exiting 130 with no SIGINT at the engine stops the rest and fails the stack
+test	Run scaffolder behaviour tests	2026-12-22T13:32:00.9239129Z   ok   a dependency exiting 0 after it was ready stops the stack, which fails
+test	Run scaffolder behaviour tests	2026-12-22T13:32:00.9995485Z   ok   …its sibling started, then got one SIGTERM
+test	Run scaffolder behaviour tests	2026-12-22T13:32:01.5697096Z   ok   a dependency exiting 4 after it was ready stops the stack, which fails
+test	Run scaffolder behaviour tests	2026-12-22T13:32:01.6466911Z   ok   …its sibling started, then got one SIGTERM
+test	Run scaffolder behaviour tests	2026-12-22T13:32:02.9059346Z   ok   two dependencies: all three come up
+test	Run scaffolder behaviour tests	2026-12-22T13:32:02.9060397Z   ok   …in declaration order, each behind the one before
+test	Run scaffolder behaviour tests	2026-12-22T13:32:02.9062908Z   ok   …the sibling received both, and the second dependency the first's
+test	Run scaffolder behaviour tests	2026-12-22T13:32:03.1997422Z   ok   …dev stop stops all three, every port free
+test	Run scaffolder behaviour tests	2026-12-22T13:32:03.5321046Z   ok   the first of two failing: the second never starts, nor anything else
+test	Run scaffolder behaviour tests	2026-12-22T13:32:04.0376834Z   ok   the second failing: the first is stopped, and the app never starts
+test	Run scaffolder behaviour tests	2026-12-22T13:32:04.1913574Z   ok   --skip of a dependency: nothing waits for it, it never runs, its export is absent
+test	Run scaffolder behaviour tests	2026-12-22T13:32:05.0960580Z   ok   dev stop during the wait: the stack ends (0) at once, never starting the rest
+test	Run scaffolder behaviour tests	2026-12-22T13:32:05.4440942Z   ok   Ctrl+C during the wait: the stack ends (130) at once, never starting the rest
+test	Run scaffolder behaviour tests	2026-12-22T13:32:05.7872379Z   ok   the serve SIGKILLed during the wait: the stack is ORPHANED, the dependency its survivor
+test	Run scaffolder behaviour tests	2026-12-22T13:32:06.1721821Z   ok   …dev stop ends it, and the rest never started
+test	Run scaffolder behaviour tests	2026-12-22T13:32:06.6250553Z   ok   the serve SIGKILLed once up: ORPHANED, both still running
+test	Run scaffolder behaviour tests	2026-12-22T13:32:07.0165134Z   ok   …dev stop ends both, ports free
+test	Run scaffolder behaviour tests	2026-12-22T13:32:08.2699134Z   ok   dev with waits past the dependency, and runs with its export
+test	Run scaffolder behaviour tests	2026-12-22T13:32:09.2030147Z   ok   a dependent whose shutdown fails: dev stop says so, by name and how it ended, non-zero
+test	Run scaffolder behaviour tests	2026-12-22T13:32:09.2031597Z   ok   …the serve reports it too, never "stopped cleanly", and exits non-zero
+test	Run scaffolder behaviour tests	2026-12-22T13:32:09.2826924Z   ok   …the stack is still down, its ports free, the report consumed
+test	Run scaffolder behaviour tests	2026-12-22T13:32:09.7353718Z   ok   a dependency SIGKILLed during the stop is not clean either: a stop aimed at the serve reports it
+test	Run scaffolder behaviour tests	2026-12-22T13:32:10.1910128Z   ok   …nor is a failed exit on a Ctrl+C
+test	Run scaffolder behaviour tests	2026-12-22T13:32:10.8446196Z   ok   a crash that stops the stack still fails it, and a dependent failing its shutdown under it is named as well
+test	Run scaffolder behaviour tests	2026-12-22T13:32:11.4958913Z   ok   an exit of 143 and a death on the SIGTERM itself are a clean stop: dev stop 0, "stopped cleanly", exit 0
+test	Run scaffolder behaviour tests	2026-12-22T13:32:11.9411409Z   ok   ps --json prints exactly the public keys of a serve, none of the record's internals
+test	Run scaffolder behaviour tests	2026-12-22T13:32:11.9412898Z   ok   …the tree, the app, the offset and the resolved ports
+test	Run scaffolder behaviour tests	2026-12-22T13:32:11.9413720Z   ok   …the exports, names and values, as `dev with` hands them
+test	Run scaffolder behaviour tests	2026-12-22T13:32:11.9414197Z   ok   …each process by id and pid alone
+test	Run scaffolder behaviour tests	2026-12-22T13:32:12.3224748Z   ok   a dry run shows the dependency, its readiness, and the export in the sibling's env
+test	Run scaffolder behaviour tests	2026-12-22T13:32:12.3226532Z dev run: a launcher as a stack of its own (real processes)
+test	Run scaffolder behaviour tests	2026-12-22T13:32:12.4655535Z   ok   run without --ports, or without a command, is refused
+test	Run scaffolder behaviour tests	2026-12-22T13:32:12.5403913Z   ok   run takes no flag of another command
+test	Run scaffolder behaviour tests	2026-12-22T13:32:12.6413998Z   ok   the command gets what a process of a serve gets, plus DEV_RUN
+test	Run scaffolder behaviour tests	2026-12-22T13:32:12.7238308Z   ok   …and the stack is gone with it (record, lock)
+test	Run scaffolder behaviour tests	2026-12-22T13:32:12.8268982Z   ok   the command's exit status is the run's
+test	Run scaffolder behaviour tests	2026-12-22T13:32:12.9242113Z   ok   …a command that cannot start fails it
+test	Run scaffolder behaviour tests	2026-12-22T13:32:12.9257644Z   ok   …and a nested stack does not inherit DEV_RUN
+test	Run scaffolder behaviour tests	2026-12-22T13:32:13.0778175Z   ok   a running launcher is bound on its claimed port
+test	Run scaffolder behaviour tests	2026-12-22T13:32:13.1637922Z   ok   …ps names it by its --label, its claimer the run, one process
+test	Run scaffolder behaviour tests	2026-12-22T13:32:13.2585649Z   ok   …a second run of it is refused, naming the first, and leaves no lock behind
+test	Run scaffolder behaviour tests	2026-12-22T13:32:13.5487415Z   ok   …dev stop stops it by handle, one SIGTERM, ports free, and says its shutdown failed (it exits 5 on the stop)
+test	Run scaffolder behaviour tests	2026-12-22T13:32:13.6284159Z   ok   …the run exits with its status, and the stack is gone
+test	Run scaffolder behaviour tests	2026-12-22T13:32:13.7226684Z   ok   a launcher re-executing itself through run keeps its arguments, and runs once
+test	Run scaffolder behaviour tests	2026-12-22T13:32:13.9649052Z   ok   ps --json addresses a dev run stack: tree, app, offset, shifted ports, exports
+test	Run scaffolder behaviour tests	2026-12-22T13:32:13.9649921Z   ok   …the same public keys as a serve, and nothing of the record
+test	Run scaffolder behaviour tests	2026-12-22T13:32:17.2579258Z   ok   dev stop: a dependency's shutdown is given its bound, the engine kills nothing
+test	Run scaffolder behaviour tests	2026-12-22T13:32:17.3337024Z   ok   …the stack ended clean, and nothing holds its ports
+test	Run scaffolder behaviour tests	2026-12-22T13:32:20.1622277Z   ok   SIGTERM to the serve: a dependency's shutdown is given its bound, the engine kills nothing
+test	Run scaffolder behaviour tests	2026-12-22T13:32:20.2420528Z   ok   …the stack ended clean, and nothing holds its ports
+test	Run scaffolder behaviour tests	2026-12-22T13:32:23.0689206Z   ok   Ctrl+C: a dependency's shutdown is given its bound, the engine kills nothing
+test	Run scaffolder behaviour tests	2026-12-22T13:32:23.1506759Z   ok   …the stack ended clean, and nothing holds its ports
+test	Run scaffolder behaviour tests	2026-12-22T13:32:23.5618338Z   ok   a serve whose launcher is killed outright fails, naming it
+test	Run scaffolder behaviour tests	2026-12-22T13:32:23.6516823Z   ok   …its server, holding fd 3, keeps the stack visible: ps says ORPHANED, the port listening
+test	Run scaffolder behaviour tests	2026-12-22T13:32:26.4425025Z   ok   …dev stop reaches the server, one signal, its bound honoured, the port free
+test	Run scaffolder behaviour tests	2026-12-22T13:32:26.7982095Z   ok   dev run: a launcher killed outright, its server holding fd 3: ps says ORPHANED, the port listening
+test	Run scaffolder behaviour tests	2026-12-22T13:32:27.3835737Z   ok   …dev stop ends it and frees the port
+test	Run scaffolder behaviour tests	2026-12-22T13:32:27.7182169Z   ok   …without fd 3 the server holds the port and NOTHING can see it: why 6a requires the fd
+test	Run scaffolder behaviour tests	2026-12-22T13:32:27.7928850Z   ok   a bare --label is refused
+test	Run scaffolder behaviour tests	2026-12-22T13:32:27.8023748Z ── docker-fallback.test.sh
+test	Run scaffolder behaviour tests	2026-12-22T13:32:27.8200387Z ── the image
+test	Run scaffolder behaviour tests	2026-12-22T13:32:27.8282865Z   ok   the runner is HOUSE_NODE_MAJOR (24)
+test	Run scaffolder behaviour tests	2026-12-22T13:32:27.8299062Z   ok   …and MCR publishes an image for it
+test	Run scaffolder behaviour tests	2026-12-22T13:32:27.8375745Z   ok   …and choosing it asks no registry
+test	Run scaffolder behaviour tests	2026-12-22T13:32:27.8376583Z   ok   the major is one known to ship yarn
+test	Run scaffolder behaviour tests	2026-12-22T13:32:27.8526460Z   ok   a constant it cannot read stops it: 'empty'
+test	Run scaffolder behaviour tests	2026-12-22T13:32:27.8603435Z   ok   a constant it cannot read stops it: 'export const HOUSE_NODE_MAJOR: string = '24';'
+test	Run scaffolder behaviour tests	2026-12-22T13:32:27.8679363Z   ok   a constant it cannot read stops it: 'export const HOUSE_NODE_MAJOR = "24";'
+test	Run scaffolder behaviour tests	2026-12-22T13:32:27.8680780Z ── --print-inner runs nothing
+test	Run scaffolder behaviour tests	2026-12-22T13:32:28.0002472Z   ok   exits 0
+test	Run scaffolder behaviour tests	2026-12-22T13:32:28.0002941Z   ok   no container started
+test	Run scaffolder behaviour tests	2026-12-22T13:32:28.0003452Z ── a run that works
+test	Run scaffolder behaviour tests	2026-12-22T13:32:28.2395188Z   ok   exit 0
+test	Run scaffolder behaviour tests	2026-12-22T13:32:28.2412187Z   ok   NEW_OK
+test	Run scaffolder behaviour tests	2026-12-22T13:32:28.2426844Z   ok   the GitHub step runs
+test	Run scaffolder behaviour tests	2026-12-22T13:32:28.2504074Z   ok   probe and program use the house image
+test	Run scaffolder behaviour tests	2026-12-22T13:32:28.2512714Z   ok   HOME is neither the shared /tmp nor the image user's
+test	Run scaffolder behaviour tests	2026-12-22T13:32:28.2560218Z   ok   it is a directory of this user's own, closed to others
+test	Run scaffolder behaviour tests	2026-12-22T13:32:28.2643687Z   ok   every container gets its own
+test	Run scaffolder behaviour tests	2026-12-22T13:32:28.2666651Z   ok   …and none is left behind
+test	Run scaffolder behaviour tests	2026-12-22T13:32:28.2730417Z   ok   the probe has the program's user and HOME
+test	Run scaffolder behaviour tests	2026-12-22T13:32:28.2731125Z   ok   the program's global prefix is one its user can write
+test	Run scaffolder behaviour tests	2026-12-22T13:32:28.2796275Z   ok   …and so does the program
+test	Run scaffolder behaviour tests	2026-12-22T13:32:28.2834826Z   ok   the chown asks for root, not for the image's default user
+test	Run scaffolder behaviour tests	2026-12-22T13:32:28.2850422Z   ok   it asks for yarn
+test	Run scaffolder behaviour tests	2026-12-22T13:32:28.2864208Z ── a rootless engine
+test	Run scaffolder behaviour tests	2026-12-22T13:32:28.4742817Z   ok   exit 0
+test	Run scaffolder behaviour tests	2026-12-22T13:32:28.4781017Z   ok   the probe runs as container root
+test	Run scaffolder behaviour tests	2026-12-22T13:32:28.4796782Z   ok   no chown
+test	Run scaffolder behaviour tests	2026-12-22T13:32:28.4809888Z ── the image has no package manager
+test	Run scaffolder behaviour tests	2026-12-22T13:32:28.6480846Z   ok   non-zero exit (1)
+test	Run scaffolder behaviour tests	2026-12-22T13:32:28.6496204Z   ok   names the image and the tool
+test	Run scaffolder behaviour tests	2026-12-22T13:32:28.6513950Z   ok   NEW_FAILED
+test	Run scaffolder behaviour tests	2026-12-22T13:32:28.6529851Z   ok   says the way around it
+test	Run scaffolder behaviour tests	2026-12-22T13:32:28.6546093Z   ok   the program never started
+test	Run scaffolder behaviour tests	2026-12-22T13:32:28.6561139Z   ok   no chown
+test	Run scaffolder behaviour tests	2026-12-22T13:32:28.6561612Z   ok   nothing was created
+test	Run scaffolder behaviour tests	2026-12-22T13:32:28.6562289Z ── the image cannot be run at all
+test	Run scaffolder behaviour tests	2026-12-22T13:32:28.8281805Z   ok   says so, non-zero (1)
+test	Run scaffolder behaviour tests	2026-12-22T13:32:28.8296971Z   ok   the program never started
+test	Run scaffolder behaviour tests	2026-12-22T13:32:28.8297987Z ── the program dies having created nothing
+test	Run scaffolder behaviour tests	2026-12-22T13:32:29.0384506Z   ok   the program's own exit code
+test	Run scaffolder behaviour tests	2026-12-22T13:32:29.0407802Z   ok   its home is gone too
+test	Run scaffolder behaviour tests	2026-12-22T13:32:29.0425229Z   ok   NEW_FAILED, naming the project
+test	Run scaffolder behaviour tests	2026-12-22T13:32:29.0442006Z   ok   says nothing was created
+test	Run scaffolder behaviour tests	2026-12-22T13:32:29.0457414Z   ok   no upgrade advice
+test	Run scaffolder behaviour tests	2026-12-22T13:32:29.0472212Z   ok   no chown
+test	Run scaffolder behaviour tests	2026-12-22T13:32:29.0487126Z   ok   nothing published
+test	Run scaffolder behaviour tests	2026-12-22T13:32:29.0487812Z ── the program dies part-way
+test	Run scaffolder behaviour tests	2026-12-22T13:32:29.2817947Z   ok   the program's own exit code
+test	Run scaffolder behaviour tests	2026-12-22T13:32:29.2831892Z   ok   the partial tree is handed back
+test	Run scaffolder behaviour tests	2026-12-22T13:32:29.2847257Z   ok   says what is left
+test	Run scaffolder behaviour tests	2026-12-22T13:32:29.2861483Z   ok   nothing published
+test	Run scaffolder behaviour tests	2026-12-22T13:32:29.2875014Z ── the program dies and the chown fails too
+test	Run scaffolder behaviour tests	2026-12-22T13:32:29.5363315Z   ok   the program's failure is the one reported
+test	Run scaffolder behaviour tests	2026-12-22T13:32:29.5379700Z   ok   NEW_FAILED still printed
+test	Run scaffolder behaviour tests	2026-12-22T13:32:29.5395484Z   ok   …and the repair, for the partial tree
+test	Run scaffolder behaviour tests	2026-12-22T13:32:29.5408472Z ── the program succeeds and the chown fails
+test	Run scaffolder behaviour tests	2026-12-22T13:32:29.7864881Z   ok   ends the run with the chown's exit code
+test	Run scaffolder behaviour tests	2026-12-22T13:32:29.7881624Z   ok   the completed run's NEW_OK still prints
+test	Run scaffolder behaviour tests	2026-12-22T13:32:29.7898283Z   ok   says the ownership was not restored
+test	Run scaffolder behaviour tests	2026-12-22T13:32:29.7973640Z   ok   gives the exact repair
+test	Run scaffolder behaviour tests	2026-12-22T13:32:29.8025526Z   ok   the repair comes last, under the report
+test	Run scaffolder behaviour tests	2026-12-22T13:32:29.8041368Z   ok   no NEW_FAILED
+test	Run scaffolder behaviour tests	2026-12-22T13:32:29.8055122Z   ok   nothing published
+test	Run scaffolder behaviour tests	2026-12-22T13:32:29.8070002Z   ok   says why it was not published
+test	Run scaffolder behaviour tests	2026-12-22T13:32:29.8255410Z ── upgrade: the image has no package manager
+test	Run scaffolder behaviour tests	2026-12-22T13:32:30.0409246Z   ok   exit 1
+test	Run scaffolder behaviour tests	2026-12-22T13:32:30.0424381Z   ok   UPGRADE_REFUSED: runner-image
+test	Run scaffolder behaviour tests	2026-12-22T13:32:30.0439436Z   ok   no UPGRADE_FAILED
+test	Run scaffolder behaviour tests	2026-12-22T13:32:30.0453532Z   ok   asks for the project's own package manager
+test	Run scaffolder behaviour tests	2026-12-22T13:32:30.0467110Z   ok   the program never started
+test	Run scaffolder behaviour tests	2026-12-22T13:32:30.0498892Z   ok   the tree is untouched, no lock
+test	Run scaffolder behaviour tests	2026-12-22T13:32:30.0518226Z   ok   no backup tag
+test	Run scaffolder behaviour tests	2026-12-22T13:32:30.0518816Z ── upgrade: the program dies and the chown fails too
+test	Run scaffolder behaviour tests	2026-12-22T13:32:30.3508191Z   ok   the program's own exit code
+test	Run scaffolder behaviour tests	2026-12-22T13:32:30.3524986Z   ok   UPGRADE_FAILED
+test	Run scaffolder behaviour tests	2026-12-22T13:32:30.3540270Z   ok   no NEW_FAILED
+test	Run scaffolder behaviour tests	2026-12-22T13:32:30.3541117Z ── upgrade: the program succeeds and the chown fails
+test	Run scaffolder behaviour tests	2026-12-22T13:32:30.7177575Z   ok   ends with the chown's exit code
+test	Run scaffolder behaviour tests	2026-12-22T13:32:30.7194050Z   ok   UPGRADE_NEXT still prints
+test	Run scaffolder behaviour tests	2026-12-22T13:32:30.7211192Z   ok   UPGRADE_OK still prints
+test	Run scaffolder behaviour tests	2026-12-22T13:32:30.7229463Z   ok   no UPGRADE_FAILED
+test	Run scaffolder behaviour tests	2026-12-22T13:32:30.7280181Z   ok   the ownership line is last
+test	Run scaffolder behaviour tests	2026-12-22T13:32:30.7360966Z   ok   …with the exact repair
+test	Run scaffolder behaviour tests	2026-12-22T13:32:30.7362082Z   ok   the lock is released
+test	Run scaffolder behaviour tests	2026-12-22T13:32:30.7363485Z ── upgrade: a declared yarn the image cannot reach
+test	Run scaffolder behaviour tests	2026-12-22T13:32:31.0439222Z   ok   yarn 4 on image yarn 1: exit 1
+test	Run scaffolder behaviour tests	2026-12-22T13:32:31.0456641Z   ok   yarn 4 on image yarn 1: UPGRADE_REFUSED: runner-image
+test	Run scaffolder behaviour tests	2026-12-22T13:32:31.0474787Z   ok   yarn 4 on image yarn 1: the program never started
+test	Run scaffolder behaviour tests	2026-12-22T13:32:31.0512606Z   ok   yarn 4 on image yarn 1: the tree is untouched, no lock
+test	Run scaffolder behaviour tests	2026-12-22T13:32:31.0550585Z   ok   names the declaration and what the image answered
+test	Run scaffolder behaviour tests	2026-12-22T13:32:31.0567947Z   ok   names the native route, with the yarn it takes
+test	Run scaffolder behaviour tests	2026-12-22T13:32:31.3517934Z   ok   the version is the answer's last line: exit 1
+test	Run scaffolder behaviour tests	2026-12-22T13:32:31.3536594Z   ok   the version is the answer's last line: UPGRADE_REFUSED: runner-image
+test	Run scaffolder behaviour tests	2026-12-22T13:32:31.3553341Z   ok   the version is the answer's last line: the program never started
+test	Run scaffolder behaviour tests	2026-12-22T13:32:31.3580689Z   ok   the version is the answer's last line: the tree is untouched, no lock
+test	Run scaffolder behaviour tests	2026-12-22T13:32:31.3598067Z   ok   …and not the shell's noise
+test	Run scaffolder behaviour tests	2026-12-22T13:32:31.6551222Z   ok   yarn 4, with the lock watched: exit 1
+test	Run scaffolder behaviour tests	2026-12-22T13:32:31.6568628Z   ok   yarn 4, with the lock watched: UPGRADE_REFUSED: runner-image
+test	Run scaffolder behaviour tests	2026-12-22T13:32:31.6584650Z   ok   yarn 4, with the lock watched: the program never started
+test	Run scaffolder behaviour tests	2026-12-22T13:32:31.6612993Z   ok   yarn 4, with the lock watched: the tree is untouched, no lock
+test	Run scaffolder behaviour tests	2026-12-22T13:32:31.6630095Z   ok   the refusal comes before the lock
+test	Run scaffolder behaviour tests	2026-12-22T13:32:31.6645911Z   ok   …and that watch saw the question asked
+test	Run scaffolder behaviour tests	2026-12-22T13:32:31.6694505Z   ok   the version is asked with the program's HOME
+test	Run scaffolder behaviour tests	2026-12-22T13:32:31.9515968Z   ok   the version cannot be asked: exit 1
+test	Run scaffolder behaviour tests	2026-12-22T13:32:31.9533300Z   ok   the version cannot be asked: UPGRADE_REFUSED: runner-image
+test	Run scaffolder behaviour tests	2026-12-22T13:32:31.9549679Z   ok   the version cannot be asked: the program never started
+test	Run scaffolder behaviour tests	2026-12-22T13:32:31.9577653Z   ok   the version cannot be asked: the tree is untouched, no lock
+test	Run scaffolder behaviour tests	2026-12-22T13:32:31.9595053Z   ok   says it could not ask
+test	Run scaffolder behaviour tests	2026-12-22T13:32:32.2396615Z   ok   an empty answer: exit 1
+test	Run scaffolder behaviour tests	2026-12-22T13:32:32.2413887Z   ok   an empty answer: UPGRADE_REFUSED: runner-image
+test	Run scaffolder behaviour tests	2026-12-22T13:32:32.2429982Z   ok   an empty answer: the program never started
+test	Run scaffolder behaviour tests	2026-12-22T13:32:32.2457600Z   ok   an empty answer: the tree is untouched, no lock
+test	Run scaffolder behaviour tests	2026-12-22T13:32:32.6367346Z   ok   the image's real yarn is the declared major: runs
+test	Run scaffolder behaviour tests	2026-12-22T13:32:32.9213859Z   ok   .yarnrc.yml without a yarnPath: exit 1
+test	Run scaffolder behaviour tests	2026-12-22T13:32:32.9231875Z   ok   .yarnrc.yml without a yarnPath: UPGRADE_REFUSED: runner-image
+test	Run scaffolder behaviour tests	2026-12-22T13:32:32.9247480Z   ok   .yarnrc.yml without a yarnPath: the program never started
+test	Run scaffolder behaviour tests	2026-12-22T13:32:32.9278600Z   ok   .yarnrc.yml without a yarnPath: the tree is untouched, no lock
+test	Run scaffolder behaviour tests	2026-12-22T13:32:33.2093768Z   ok   a commented-out yarnPath: exit 1
+test	Run scaffolder behaviour tests	2026-12-22T13:32:33.2110699Z   ok   a commented-out yarnPath: UPGRADE_REFUSED: runner-image
+test	Run scaffolder behaviour tests	2026-12-22T13:32:33.2125737Z   ok   a commented-out yarnPath: the program never started
+test	Run scaffolder behaviour tests	2026-12-22T13:32:33.2155515Z   ok   a commented-out yarnPath: the tree is untouched, no lock
+test	Run scaffolder behaviour tests	2026-12-22T13:32:33.4912729Z   ok   a yarnPath with no value: exit 1
+test	Run scaffolder behaviour tests	2026-12-22T13:32:33.4928946Z   ok   a yarnPath with no value: UPGRADE_REFUSED: runner-image
+test	Run scaffolder behaviour tests	2026-12-22T13:32:33.4943462Z   ok   a yarnPath with no value: the program never started
+test	Run scaffolder behaviour tests	2026-12-22T13:32:33.4975458Z   ok   a yarnPath with no value: the tree is untouched, no lock
+test	Run scaffolder behaviour tests	2026-12-22T13:32:33.8388833Z   ok   a quoted yarnPath: runs
+test	Run scaffolder behaviour tests	2026-12-22T13:32:34.1166171Z   ok   a commented-out yarn-path: exit 1
+test	Run scaffolder behaviour tests	2026-12-22T13:32:34.1182545Z   ok   a commented-out yarn-path: UPGRADE_REFUSED: runner-image
+test	Run scaffolder behaviour tests	2026-12-22T13:32:34.1197629Z   ok   a commented-out yarn-path: the program never started
+test	Run scaffolder behaviour tests	2026-12-22T13:32:34.1225215Z   ok   a commented-out yarn-path: the tree is untouched, no lock
+test	Run scaffolder behaviour tests	2026-12-22T13:32:34.4607644Z   ok   yarn-path with a colon: runs
+test	Run scaffolder behaviour tests	2026-12-22T13:32:34.7298617Z   ok   yarn@1, which yarn 1's own check refuses: exit 1
+test	Run scaffolder behaviour tests	2026-12-22T13:32:34.7314560Z   ok   yarn@1, which yarn 1's own check refuses: UPGRADE_REFUSED: runner-image
+test	Run scaffolder behaviour tests	2026-12-22T13:32:34.7329487Z   ok   yarn@1, which yarn 1's own check refuses: the program never started
+test	Run scaffolder behaviour tests	2026-12-22T13:32:34.7357998Z   ok   yarn@1, which yarn 1's own check refuses: the tree is untouched, no lock
+test	Run scaffolder behaviour tests	2026-12-22T13:32:35.0060830Z   ok   yarn@stable, which yarn 1's own check refuses: exit 1
+test	Run scaffolder behaviour tests	2026-12-22T13:32:35.0076960Z   ok   yarn@stable, which yarn 1's own check refuses: UPGRADE_REFUSED: runner-image
+test	Run scaffolder behaviour tests	2026-12-22T13:32:35.0092188Z   ok   yarn@stable, which yarn 1's own check refuses: the program never started
+test	Run scaffolder behaviour tests	2026-12-22T13:32:35.0120409Z   ok   yarn@stable, which yarn 1's own check refuses: the tree is untouched, no lock
+test	Run scaffolder behaviour tests	2026-12-22T13:32:35.2832409Z   ok   yarn@^4, which yarn 1's own check refuses: exit 1
+test	Run scaffolder behaviour tests	2026-12-22T13:32:35.2848189Z   ok   yarn@^4, which yarn 1's own check refuses: UPGRADE_REFUSED: runner-image
+test	Run scaffolder behaviour tests	2026-12-22T13:32:35.2862891Z   ok   yarn@^4, which yarn 1's own check refuses: the program never started
+test	Run scaffolder behaviour tests	2026-12-22T13:32:35.2891575Z   ok   yarn@^4, which yarn 1's own check refuses: the tree is untouched, no lock
+test	Run scaffolder behaviour tests	2026-12-22T13:32:35.5571201Z   ok   yarn@2.4.3, which yarn 1's own check refuses: exit 1
+test	Run scaffolder behaviour tests	2026-12-22T13:32:35.5587076Z   ok   yarn@2.4.3, which yarn 1's own check refuses: UPGRADE_REFUSED: runner-image
+test	Run scaffolder behaviour tests	2026-12-22T13:32:35.5601125Z   ok   yarn@2.4.3, which yarn 1's own check refuses: the program never started
+test	Run scaffolder behaviour tests	2026-12-22T13:32:35.5629830Z   ok   yarn@2.4.3, which yarn 1's own check refuses: the tree is untouched, no lock
+test	Run scaffolder behaviour tests	2026-12-22T13:32:35.9380238Z   ok   another yarn 1 with a hash: runs
+test	Run scaffolder behaviour tests	2026-12-22T13:32:36.3210166Z   ok   yarn 0, which yarn 1's own check accepts: runs
+test	Run scaffolder behaviour tests	2026-12-22T13:32:36.6009950Z   ok   undeclared, on a .yarnrc.yml: exit 1
+test	Run scaffolder behaviour tests	2026-12-22T13:32:36.6026147Z   ok   undeclared, on a .yarnrc.yml: UPGRADE_REFUSED: runner-image
+test	Run scaffolder behaviour tests	2026-12-22T13:32:36.6041631Z   ok   undeclared, on a .yarnrc.yml: the program never started
+test	Run scaffolder behaviour tests	2026-12-22T13:32:36.6070882Z   ok   undeclared, on a .yarnrc.yml: the tree is untouched, no lock
+test	Run scaffolder behaviour tests	2026-12-22T13:32:36.6103109Z   ok   says why, and how to declare yarn 1
+test	Run scaffolder behaviour tests	2026-12-22T13:32:36.9454891Z   ok   undeclared, with a yarnPath: runs
+test	Run scaffolder behaviour tests	2026-12-22T13:32:37.2237318Z   ok   undeclared, on a yarn 2+ lockfile: exit 1
+test	Run scaffolder behaviour tests	2026-12-22T13:32:37.2253329Z   ok   undeclared, on a yarn 2+ lockfile: UPGRADE_REFUSED: runner-image
+test	Run scaffolder behaviour tests	2026-12-22T13:32:37.2268510Z   ok   undeclared, on a yarn 2+ lockfile: the program never started
+test	Run scaffolder behaviour tests	2026-12-22T13:32:37.2298188Z   ok   undeclared, on a yarn 2+ lockfile: the tree is untouched, no lock
+test	Run scaffolder behaviour tests	2026-12-22T13:32:37.6051659Z   ok   undeclared yarn 2+ on a runner with yarn 2+: runs
+test	Run scaffolder behaviour tests	2026-12-22T13:32:37.9590766Z   ok   yarnPath in .yarnrc.yml: runs
+test	Run scaffolder behaviour tests	2026-12-22T13:32:37.9605916Z   ok   …asking the image nothing
+test	Run scaffolder behaviour tests	2026-12-22T13:32:38.3201410Z   ok   yarn-path in .yarnrc: runs
+test	Run scaffolder behaviour tests	2026-12-22T13:32:38.6707852Z   ok   yarnPath in the directory above, which the container mounts: runs
+test	Run scaffolder behaviour tests	2026-12-22T13:32:39.0591198Z   ok   yarn 1 on image yarn 1: runs
+test	Run scaffolder behaviour tests	2026-12-22T13:32:39.4081871Z   ok   a yarn.lock with no declaration: runs
+test	Run scaffolder behaviour tests	2026-12-22T13:32:39.4097077Z   ok   …asking the image nothing
+test	Run scaffolder behaviour tests	2026-12-22T13:32:39.7532479Z   ok   npm is not refused by version: runs
+test	Run scaffolder behaviour tests	2026-12-22T13:32:40.0935280Z   ok   pnpm present in the image is not refused by version: runs
+test	Run scaffolder behaviour tests	2026-12-22T13:32:40.0949111Z   ok   …asking no version
+test	Run scaffolder behaviour tests	2026-12-22T13:32:40.0949749Z ── native: the program dies
+test	Run scaffolder behaviour tests	2026-12-22T13:32:40.3098444Z   ok   takes the native path
+test	Run scaffolder behaviour tests	2026-12-22T13:32:40.3099150Z   ok   the program's own exit code
+test	Run scaffolder behaviour tests	2026-12-22T13:32:40.3127572Z   ok   …from its first command, the create on the pinned Nx
+test	Run scaffolder behaviour tests	2026-12-22T13:32:40.3143916Z   ok   NEW_FAILED, naming the project
+test	Run scaffolder behaviour tests	2026-12-22T13:32:40.3159621Z   ok   says nothing was created
+test	Run scaffolder behaviour tests	2026-12-22T13:32:40.3174154Z   ok   no upgrade advice
+test	Run scaffolder behaviour tests	2026-12-22T13:32:40.3188911Z   ok   no ownership line
+test	Run scaffolder behaviour tests	2026-12-22T13:32:40.3202866Z   ok   nothing published
+test	Run scaffolder behaviour tests	2026-12-22T13:32:40.5144898Z   ok   a partial project is named
+test	Run scaffolder behaviour tests	2026-12-22T13:32:40.5159802Z   ok   nothing published
+test	Run scaffolder behaviour tests	2026-12-22T13:32:40.5160490Z ── native: a yarn the host's yarn cannot reach
+test	Run scaffolder behaviour tests	2026-12-22T13:32:40.7684594Z   ok   takes the native path
+test	Run scaffolder behaviour tests	2026-12-22T13:32:40.7700578Z   ok   a declared yarn 4 on a host yarn 1 is refused
+test	Run scaffolder behaviour tests	2026-12-22T13:32:40.7715636Z   ok   names the machine, not an image
+test	Run scaffolder behaviour tests	2026-12-22T13:32:40.7732449Z   ok   gives the native way out
+test	Run scaffolder behaviour tests	2026-12-22T13:32:40.7747604Z   ok   yarn never ran
+test	Run scaffolder behaviour tests	2026-12-22T13:32:40.7784559Z   ok   asked from inside the project, where a corepack shim answers for it
+test	Run scaffolder behaviour tests	2026-12-22T13:32:40.7815047Z   ok   the tree is untouched
+test	Run scaffolder behaviour tests	2026-12-22T13:32:41.0406532Z   ok   an undeclared yarn 2+ repo on a host yarn 1 is refused
+test	Run scaffolder behaviour tests	2026-12-22T13:32:41.0421232Z   ok   …and its lockfile is still its own
+test	Run scaffolder behaviour tests	2026-12-22T13:32:41.0434136Z ── extract-tool
+test	Run scaffolder behaviour tests	2026-12-22T13:32:41.1240965Z   ok   an image with no yarn stops it
+test	Run scaffolder behaviour tests	2026-12-22T13:32:41.1254846Z   ok   the tool never started
+test	Run scaffolder behaviour tests	2026-12-22T13:32:41.2638236Z   ok   otherwise it runs on the house image
+test	Run scaffolder behaviour tests	2026-12-22T13:32:41.2980582Z   ok   an unreadable constant stops it, before any image
+test	Run scaffolder behaviour tests	2026-12-22T13:32:41.2982028Z ── publish.sh
+test	Run scaffolder behaviour tests	2026-12-22T13:32:41.2995821Z   ok   takes the house image
+test	Run scaffolder behaviour tests	2026-12-22T13:32:41.3011088Z   ok   and names no registry of its own
+test	Run scaffolder behaviour tests	2026-12-22T13:32:41.3091707Z ── emulator-project.test.sh
+test	Run scaffolder behaviour tests	2026-12-22T13:32:41.4764114Z   ok   everything emulated → the offline twin
+test	Run scaffolder behaviour tests	2026-12-22T13:32:41.5971622Z   ok   a trailing `// auth: false` comment is not a commitment
+test	Run scaffolder behaviour tests	2026-12-22T13:32:41.7141392Z   ok   a commented-out `// auth: false,` is not a commitment
+test	Run scaffolder behaviour tests	2026-12-22T13:32:41.8327811Z   ok   a TYPED EMULATE map committing auth real → the real id
+test	Run scaffolder behaviour tests	2026-12-22T13:32:41.9502292Z   ok   partial-real (auth + storage) → the real id, both named
+test	Run scaffolder behaviour tests	2026-12-22T13:32:42.0435119Z   ok   earlier `auth: {…}` / `google: { projectId }` blocks do not shadow the real values
+test	Run scaffolder behaviour tests	2026-12-22T13:32:42.1374563Z   ok   values from an extensionless import and a computed default are evaluated
+test	Run scaffolder behaviour tests	2026-12-22T13:32:42.2542435Z   ok   an id that is already demo- stays offline (as the browser decides)
+test	Run scaffolder behaviour tests	2026-12-22T13:32:42.2924365Z   ok   no environment file → the workspace fallback, offline
+test	Run scaffolder behaviour tests	2026-12-22T13:32:42.3729148Z   ok   a file Node cannot evaluate (an enum) → exit 2
+test	Run scaffolder behaviour tests	2026-12-22T13:32:42.3792798Z   ok   …naming the reason
+test	Run scaffolder behaviour tests	2026-12-22T13:32:42.4603350Z   ok   an import Node cannot resolve → exit 2
+test	Run scaffolder behaviour tests	2026-12-22T13:32:42.5369345Z   ok   no `environment` export → exit 2
+test	Run scaffolder behaviour tests	2026-12-22T13:32:42.6320509Z   ok   offline, no storageBucket: both real default buckets are the candidates
+test	Run scaffolder behaviour tests	2026-12-22T13:32:42.7019349Z   ok   data under the real project default (.firebasestorage.app) is moved to the offline bucket
+test	Run scaffolder behaviour tests	2026-12-22T13:32:42.7675079Z   ok   two candidates holding files: nothing moves, and that is said
+test	Run scaffolder behaviour tests	2026-12-22T13:32:42.8330383Z   ok   an unreadable export is reported, never swallowed
+test	Run scaffolder behaviour tests	2026-12-22T13:32:42.9104881Z   ok   real, no storageBucket: no bucket is invented, the gap is flagged for the banner
+test	Run scaffolder behaviour tests	2026-12-22T13:32:42.9161672Z ── emulator-reset.test.sh
+test	Run scaffolder behaviour tests	2026-12-22T13:32:43.1602060Z   ok   in a worktree with no seeds of its own, reset uses main's, as a serve there does
+test	Run scaffolder behaviour tests	2026-12-22T13:32:43.1677433Z   ok   reset reaches the data dir an isolated stack of this tree reads
+test	Run scaffolder behaviour tests	2026-12-22T13:32:43.1682615Z   ok   it says which directories it reset
+test	Run scaffolder behaviour tests	2026-12-22T13:32:43.1722991Z   ok   main's seed is not touched by it
+test	Run scaffolder behaviour tests	2026-12-22T13:32:43.2866721Z   ok   PORT_OFFSET=<n> resets that stack, to the named seed
+test	Run scaffolder behaviour tests	2026-12-22T13:32:43.2909097Z   ok   …and leaves the others
+test	Run scaffolder behaviour tests	2026-12-22T13:32:43.4229287Z   ok   a named seed reaches every data dir of this tree
+test	Run scaffolder behaviour tests	2026-12-22T13:32:43.4270491Z   ok   another tree's data is not touched
+test	Run scaffolder behaviour tests	2026-12-22T13:32:43.4312228Z   ok   a directory that is no stack's data is not touched
+test	Run scaffolder behaviour tests	2026-12-22T13:32:43.4481932Z   ok   a PORT_OFFSET that is no number is refused, and creates nothing
+test	Run scaffolder behaviour tests	2026-12-22T13:32:43.4717037Z   ok   no dev engine: refused, naming the upgrade, and the data stays
+test	Run scaffolder behaviour tests	2026-12-22T13:32:43.5232841Z   ok   the engine's ps fails: refused, and the data stays
+test	Run scaffolder behaviour tests	2026-12-22T13:32:43.5472755Z   ok   an unknown seed is refused, and the data stays
+test	Run scaffolder behaviour tests	2026-12-22T13:32:44.1915531Z   ok   reset under a running suite is refused
+test	Run scaffolder behaviour tests	2026-12-22T13:32:44.1992124Z   ok   …the data is not touched
+test	Run scaffolder behaviour tests	2026-12-22T13:32:44.1998732Z   ok   …and it names the stack and how to stop it
+test	Run scaffolder behaviour tests	2026-12-22T13:32:44.3274966Z   ok   a reset of ANOTHER stack of this tree is not stopped by it
+test	Run scaffolder behaviour tests	2026-12-22T13:32:44.4537710Z   ok   a running suite of another tree stops nothing here
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.0031841Z   FAIL dev stop stops the running suite (exit 0)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.0032980Z        [stop] stopping firebase@6000 (pid 16726, /tmp/tmp.diQSomnFkp/wt)…
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.0033782Z [stop] firebase@6000: …emulators: running (5s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.0034739Z [stop] firebase@6000: …emulators: running (10s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.0035407Z [stop] firebase@6000: …emulators: running (15s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.0036059Z [stop] firebase@6000: …emulators: running (20s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.0037001Z [stop] firebase@6000: …emulators: running (25s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.0037646Z [stop] firebase@6000: …emulators: running (30s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.0038340Z [stop] firebase@6000: …emulators: running (35s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.0038989Z [stop] firebase@6000: …emulators: running (40s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.0039539Z [stop] firebase@6000: …emulators: running (45s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.0039934Z [stop] firebase@6000: …emulators: running (50s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.0040350Z [stop] firebase@6000: …emulators: running (55s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.0040728Z [stop] firebase@6000: …emulators: running (60s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.0041073Z [stop] firebase@6000: …emulators: running (65s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.0041421Z [stop] firebase@6000: …emulators: running (70s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.0041767Z [stop] firebase@6000: …emulators: running (75s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.0042116Z [stop] firebase@6000: …emulators: running (80s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.0042462Z [stop] firebase@6000: …emulators: running (85s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.0042822Z [stop] firebase@6000: …emulators: running (90s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.0043171Z [stop] firebase@6000: …emulators: running (95s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.0043526Z [stop] firebase@6000: …emulators: running (100s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.0043882Z [stop] firebase@6000: …emulators: running (105s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.0044234Z [stop] firebase@6000: …emulators: running (110s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.0044581Z [stop] firebase@6000: …emulators: running (115s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.0044934Z [stop] firebase@6000: …emulators: running (120s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.0045292Z [stop] firebase@6000: …emulators: running (125s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.0045646Z [stop] firebase@6000: …emulators: running (130s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.0046011Z [stop] firebase@6000: …emulators: running (135s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.0047028Z [stop] firebase@6000: …emulators: running (140s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.0047472Z [stop] firebase@6000: …emulators: running (145s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.0047845Z [stop] firebase@6000: …emulators: running (150s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.0048364Z [stop] firebase@6000: did not shut down cleanly: firebase exited with code 1. Its serve's output says more.
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.0048970Z [stop] firebase@6000: exported to /tmp/tmp.diQSomnFkp/wt/.emulator-data-6000
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.0049477Z [stop] firebase@6000: stopped and its ports are free, but not cleanly (above)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.0145134Z   ok   the stopped suite exported, as a stop always does
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1316231Z   FAIL once it has stopped, reset goes through, and the world is the seed
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1317789Z        [emulator-data] Nothing was reset: a running suite exports over its data when it stops, so the reset would be undone.
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1319197Z [emulator-data]   firebase@6000 — stop it with: tools/dev/dev stop firebase --offset=6000 --worktree=/tmp/tmp.diQSomnFkp/wt
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1319822Z [emulator-data] Stop it, then reset again.
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1320332Z        (the stop before it said: [stop] stopping firebase@6000 (pid 16726, /tmp/tmp.diQSomnFkp/wt)…
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1321264Z [stop] firebase@6000: …emulators: running (5s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1321630Z [stop] firebase@6000: …emulators: running (10s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1321989Z [stop] firebase@6000: …emulators: running (15s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1322351Z [stop] firebase@6000: …emulators: running (20s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1322714Z [stop] firebase@6000: …emulators: running (25s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1323061Z [stop] firebase@6000: …emulators: running (30s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1323565Z [stop] firebase@6000: …emulators: running (35s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1323908Z [stop] firebase@6000: …emulators: running (40s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1324252Z [stop] firebase@6000: …emulators: running (45s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1324601Z [stop] firebase@6000: …emulators: running (50s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1324951Z [stop] firebase@6000: …emulators: running (55s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1325293Z [stop] firebase@6000: …emulators: running (60s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1325644Z [stop] firebase@6000: …emulators: running (65s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1326005Z [stop] firebase@6000: …emulators: running (70s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1326608Z [stop] firebase@6000: …emulators: running (75s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1326978Z [stop] firebase@6000: …emulators: running (80s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1327338Z [stop] firebase@6000: …emulators: running (85s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1327683Z [stop] firebase@6000: …emulators: running (90s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1328028Z [stop] firebase@6000: …emulators: running (95s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1328390Z [stop] firebase@6000: …emulators: running (100s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1328750Z [stop] firebase@6000: …emulators: running (105s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1329105Z [stop] firebase@6000: …emulators: running (110s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1329455Z [stop] firebase@6000: …emulators: running (115s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1329813Z [stop] firebase@6000: …emulators: running (120s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1330206Z [stop] firebase@6000: …emulators: running (125s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1330624Z [stop] firebase@6000: …emulators: running (130s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1331093Z [stop] firebase@6000: …emulators: running (135s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1331473Z [stop] firebase@6000: …emulators: running (140s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1331827Z [stop] firebase@6000: …emulators: running (145s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1332266Z [stop] firebase@6000: …emulators: running (150s)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1332762Z [stop] firebase@6000: did not shut down cleanly: firebase exited with code 1. Its serve's output says more.
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1333363Z [stop] firebase@6000: exported to /tmp/tmp.diQSomnFkp/wt/.emulator-data-6000
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1333882Z [stop] firebase@6000: stopped and its ports are free, but not cleanly (above))
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1509598Z   ok   ensure primes an isolated stack from the resolved seed
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1572367Z   ok   dir answers for an isolated stack
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1633679Z   ok   dir answers for the base stack
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.1800618Z ── emulator-secrets.test.sh
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.9226256Z   ok   offline by default: --project=demo-<app id>                     
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.9232352Z   ok   the banner says OFFLINE                                         
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.9238912Z   ok   inert by default (banner says so)                               
+test	Run scaffolder behaviour tests	2026-12-22T13:35:15.9633498Z   ok   documented key gets a placeholder                               
+test	Run scaffolder behaviour tests	2026-12-22T13:35:16.0014535Z   ok   production-only key gets a placeholder                          
+test	Run scaffolder behaviour tests	2026-12-22T13:35:16.0401648Z   ok   defineSecret key gets a placeholder                             
+test	Run scaffolder behaviour tests	2026-12-22T13:35:16.1178130Z   ok   string-form secrets: [...] keys get placeholders                
+test	Run scaffolder behaviour tests	2026-12-22T13:35:16.1222010Z   ok   commented example key is not declared                           
+test	Run scaffolder behaviour tests	2026-12-22T13:35:16.1262838Z   ok   no production value reaches the bundle                          
+test	Run scaffolder behaviour tests	2026-12-22T13:35:16.1269077Z   ok   undocumented bundle secret is called out                        
+test	Run scaffolder behaviour tests	2026-12-22T13:35:16.1289801Z   ok   Secret Manager is sunk for the emulator                         
+test	Run scaffolder behaviour tests	2026-12-22T13:35:16.1296126Z   ok   .env without .env.local: says how to override                   
+test	Run scaffolder behaviour tests	2026-12-22T13:35:16.1341420Z   ok   firebase-refused keys are not written                           
+test	Run scaffolder behaviour tests	2026-12-22T13:35:16.1660082Z   ok   …the placed file passes firebase's strict parse               
+test	Run scaffolder behaviour tests	2026-12-22T13:35:16.1666878Z   ok   …and each refused key is named                                
+test	Run scaffolder behaviour tests	2026-12-22T13:35:16.7834950Z   ok   worktree: no main-worktree borrowing                            
+test	Run scaffolder behaviour tests	2026-12-22T13:35:16.8228523Z   ok   worktree: bundle secret still inert                             
+test	Run scaffolder behaviour tests	2026-12-22T13:35:17.4853408Z   ok   ambiguous sandbox values refuse the launch (exit 2)             
+test	Run scaffolder behaviour tests	2026-12-22T13:35:17.4860661Z   ok   …naming each key with the shape to write                      
+test	Run scaffolder behaviour tests	2026-12-22T13:35:17.4867796Z   ok   …and printing no value                                        
+test	Run scaffolder behaviour tests	2026-12-22T13:35:18.1030498Z   ok   sandbox file arms the run, loudly                               
+test	Run scaffolder behaviour tests	2026-12-22T13:35:18.1401297Z   ok   sandbox value is placed, as firebase parses it                  
+test	Run scaffolder behaviour tests	2026-12-22T13:35:18.1771398Z   ok   a quoted value with # and quotes round-trips                    
+test	Run scaffolder behaviour tests	2026-12-22T13:35:18.2220616Z   ok   a production copy refused                                       
+test	Run scaffolder behaviour tests	2026-12-22T13:35:18.2597227Z   ok   production value under another key refused                      
+test	Run scaffolder behaviour tests	2026-12-22T13:35:18.2975903Z   ok   keys absent from sandbox stay inert                             
+test	Run scaffolder behaviour tests	2026-12-22T13:35:18.2982834Z   ok   the refusal says it catches exact copies only                   
+test	Run scaffolder behaviour tests	2026-12-22T13:35:18.9467086Z   ok   EMULATOR_SECRETS=inert disarms the sandbox                      
+test	Run scaffolder behaviour tests	2026-12-22T13:35:19.5705761Z   ok   the sandbox file is not borrowed by a worktree                  
+test	Run scaffolder behaviour tests	2026-12-22T13:35:19.8677284Z   ok   EMULATOR_SECRETS=sandbox without a file fails                   
+test	Run scaffolder behaviour tests	2026-12-22T13:35:20.5181948Z   ok   worktree: main tree's production value refused                  
+test	Run scaffolder behaviour tests	2026-12-22T13:35:20.5577110Z   ok   worktree: its own sandbox value is placed                       
+test	Run scaffolder behaviour tests	2026-12-22T13:35:21.1755808Z   ok   .env.local overrides are named                                  
+test	Run scaffolder behaviour tests	2026-12-22T13:35:21.7265150Z   ok   auth-only run prints no secrets banner                          
+test	Run scaffolder behaviour tests	2026-12-22T13:35:22.3944502Z   ok   a firebase-tools that honours the sink: launches                
+test	Run scaffolder behaviour tests	2026-12-22T13:35:22.7221998Z   ok   placed file fails firebase's own parse: exit 2                  
+test	Run scaffolder behaviour tests	2026-12-22T13:35:23.0472684Z   ok   placed file does not round-trip: exit 2                         
+test	Run scaffolder behaviour tests	2026-12-22T13:35:23.6918894Z   ok   firebase-tools below configDir support: exit 2                  
+test	Run scaffolder behaviour tests	2026-12-22T13:35:24.9690757Z   ok   sink ignored where it dials (getter honours it), offline: launches, says so
+test	Run scaffolder behaviour tests	2026-12-22T13:35:25.8151691Z   ok   sink ignored under the real id: exit 2                          
+test	Run scaffolder behaviour tests	2026-12-22T13:35:26.5225069Z   ok   EMULATE auth:false: --project=<real id>                         
+test	Run scaffolder behaviour tests	2026-12-22T13:35:26.5231612Z   ok   …and the banner says REAL, and why                            
+test	Run scaffolder behaviour tests	2026-12-22T13:35:26.5630272Z   ok   build: inert file written beside the bundle                     
+test	Run scaffolder behaviour tests	2026-12-22T13:35:26.5650215Z   ok   build: no production key name (not a build input)               
+test	Run scaffolder behaviour tests	2026-12-22T13:35:26.5669776Z   ok   build: firebase-refused keys left out                           
+test	Run scaffolder behaviour tests	2026-12-22T13:35:27.2049149Z   ok   storage: moved to the offline id's default bucket               
+test	Run scaffolder behaviour tests	2026-12-22T13:35:27.2055661Z   ok   storage: …and said so                                         
+test	Run scaffolder behaviour tests	2026-12-22T13:35:27.2150915Z ── emulator-seeds.test.sh
+test	Run scaffolder behaviour tests	2026-12-22T13:35:27.3342110Z   ok   worktree starts with no seeds of its own      
+test	Run scaffolder behaviour tests	2026-12-22T13:35:27.9881757Z   ok   primes from the main worktree seed            
+test	Run scaffolder behaviour tests	2026-12-22T13:35:27.9926656Z   ok   isolated data dir now holds that world        
+test	Run scaffolder behaviour tests	2026-12-22T13:35:27.9965475Z   ok   main seed unaffected by the worktree          
+test	Run scaffolder behaviour tests	2026-12-22T13:35:28.5573679Z   ok   this tree's own seed shadows main's           
+test	Run scaffolder behaviour tests	2026-12-22T13:35:28.5618154Z   ok   primed from the worktree seed, not main       
+test	Run scaffolder behaviour tests	2026-12-22T13:35:29.2047641Z   ok   an existing data dir is left alone            
+test	Run scaffolder behaviour tests	2026-12-22T13:35:29.2125066Z ── emulators-only.test.sh
+test	Run scaffolder behaviour tests	2026-12-22T13:35:29.7914243Z   ok   full run passes a derived --only        
+test	Run scaffolder behaviour tests	2026-12-22T13:35:29.7914738Z   ok   singleProjectMode is not an emulator    
+test	Run scaffolder behaviour tests	2026-12-22T13:35:29.7915260Z   ok   full run still exports (persistence)    
+test	Run scaffolder behaviour tests	2026-12-22T13:35:30.3645719Z   ok   hub/logging excluded from --only        
+test	Run scaffolder behaviour tests	2026-12-22T13:35:30.3646620Z   ok   hub not passed as an emulator           
+test	Run scaffolder behaviour tests	2026-12-22T13:35:30.3647207Z   ok   logging not passed as an emulator       
+test	Run scaffolder behaviour tests	2026-12-22T13:35:30.9383510Z   ok   explicit --only is honoured verbatim    
+test	Run scaffolder behaviour tests	2026-12-22T13:35:30.9384234Z   ok   explicit --only does NOT export         
+test	Run scaffolder behaviour tests	2026-12-22T13:35:32.6620119Z   ok   committed-real auth: the real project id
+test	Run scaffolder behaviour tests	2026-12-22T13:35:32.6620878Z   ok   committed-real auth: not in the derived --only
+test	Run scaffolder behaviour tests	2026-12-22T13:35:33.1944509Z   ok   committed-real auth: dropped from an explicit --only too
+test	Run scaffolder behaviour tests	2026-12-22T13:35:33.1945785Z   ok   …auth is not passed                   
+test	Run scaffolder behaviour tests	2026-12-22T13:35:33.4576069Z   ok   an explicit --only of only real services starts nothing
+test	Run scaffolder behaviour tests	2026-12-22T13:35:33.7168252Z   ok   FIREBASE_EMULATOR_PROJECT set: refused (exit 2)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:33.7169121Z   ok   …saying it was removed                
+test	Run scaffolder behaviour tests	2026-12-22T13:35:33.7169664Z   ok   …why: one project id, derived from environment.ts
+test	Run scaffolder behaviour tests	2026-12-22T13:35:33.7170456Z   ok   …and what to do instead               
+test	Run scaffolder behaviour tests	2026-12-22T13:35:33.7171490Z   ok   …or unset it                          
+test	Run scaffolder behaviour tests	2026-12-22T13:35:33.8979094Z   ok   set but EMPTY is still set: refused     
+test	Run scaffolder behaviour tests	2026-12-22T13:35:34.4633486Z   ok   empty emulators block warns             
+test	Run scaffolder behaviour tests	2026-12-22T13:35:34.4670573Z   ok   empty block passes no --only            
+test	Run scaffolder behaviour tests	2026-12-22T13:35:34.4758721Z ── emulators-stop.test.sh
+test	Run scaffolder behaviour tests	2026-12-22T13:35:34.9894485Z   ok   nx: the suite came up                                                         
+test	Run scaffolder behaviour tests	2026-12-22T13:35:35.0538741Z   ok   nx: the keeper records its OWN identity (pid + kernel start time)             
+test	Run scaffolder behaviour tests	2026-12-22T13:35:36.1029104Z   ok   nx: no emulator child was in the script's tree to be signalled                
+test	Run scaffolder behaviour tests	2026-12-22T13:35:37.0535263Z   ok   nx: the suite finished its save after its supervisor was SIGKILLed            
+test	Run scaffolder behaviour tests	2026-12-22T13:35:37.0622477Z   ok   nx: firebase-tools got exactly ONE SIGTERM (got: TERM)                        
+test	Run scaffolder behaviour tests	2026-12-22T13:35:37.0692754Z   ok   nx: run directly, its stack (record, state dir, TMPDIR) is released once the save is done
+test	Run scaffolder behaviour tests	2026-12-22T13:35:37.0714199Z   ok   nx: the stop was announced while it ran                                       
+test	Run scaffolder behaviour tests	2026-12-22T13:35:37.0739725Z   ok   the suite's TMPDIR is the stack's own, and SHORT (a Functions worker socket must fit 107 bytes): /tmp/bespunky-810adb694e26
+test	Run scaffolder behaviour tests	2026-12-22T13:35:37.6642525Z   ok   direct: ps names it by the label the script passed                            
+test	Run scaffolder behaviour tests	2026-12-22T13:35:37.6892706Z   ok   direct: the engine is the claimer, and the script runs once, under it         
+test	Run scaffolder behaviour tests	2026-12-22T13:35:40.8082515Z   ok   direct: dev stop: exported, exit 0, the script exits 0, the stack released (got 0)
+test	Run scaffolder behaviour tests	2026-12-22T13:35:44.2180054Z   ok   Ctrl+C: the script waits for the save and exits 0 (got 0)                     
+test	Run scaffolder behaviour tests	2026-12-22T13:35:44.2289143Z   ok   Ctrl+C: firebase-tools got exactly ONE SIGTERM, no SIGINT (got: TERM)         
+test	Run scaffolder behaviour tests	2026-12-22T13:35:44.2295627Z   ok   Ctrl+C: run directly, the script read the result, then released the state dir 
+test	Run scaffolder behaviour tests	2026-12-22T13:35:47.6513929Z   ok   kill: exported, announced, and 'done' printed                                 
+test	Run scaffolder behaviour tests	2026-12-22T13:35:47.6534817Z   ok   kill: the suite's own export lines streamed through                           
+test	Run scaffolder behaviour tests	2026-12-22T13:35:49.9511798Z   ok   SIGKILL of the script: the keeper notices, stops the suite once, and it saves 
+test	Run scaffolder behaviour tests	2026-12-22T13:35:50.5506768Z   ok   restart: the killed run's stack is FINISHING (its keeper still saving)        
+test	Run scaffolder behaviour tests	2026-12-22T13:35:53.0802839Z   ok   restart: the new start's claim waited for the previous suite's save           
+test	Run scaffolder behaviour tests	2026-12-22T13:35:53.0822478Z   ok   restart: then it holds the stack itself (a live record, its own keeper)       
+test	Run scaffolder behaviour tests	2026-12-22T13:35:53.3048839Z   ok   twice: a second direct run while the first runs is refused (exit 1), naming it
+test	Run scaffolder behaviour tests	2026-12-22T13:35:58.4026579Z   ok   crash: the script exits non-zero (got 1) and names the suite's log            
+test	Run scaffolder behaviour tests	2026-12-22T13:36:10.7148947Z   ok   orphan: a JVM left by a crashed firebase-tools is ended by the keeper, and said so
+test	Run scaffolder behaviour tests	2026-12-22T13:36:12.4135738Z   ok   orphan: a keeper killed outright leaves the stack ORPHANED (its record the handle), not forgotten
+test	Run scaffolder behaviour tests	2026-12-22T13:36:12.7496734Z   ok   orphan: dev stop ends exactly what it left, and the stack is released         
+test	Run scaffolder behaviour tests	2026-12-22T13:36:15.0685360Z   ok   serve gone: the keeper saves, then removes the stack's record and state dir   
+test	Run scaffolder behaviour tests	2026-12-22T13:36:17.4071881Z   ok   serve live (or a new stack on the key): the keeper leaves its record and state dir
+test	Run scaffolder behaviour tests	2026-12-22T13:36:20.4055324Z   ok   hung export: the script ends within the deadline, non-zero (got 1), saying ABANDONED
+test	Run scaffolder behaviour tests	2026-12-22T13:36:20.4207179Z   ok   hung export: nothing of the suite is left running, and the stack is released  
+test	Run scaffolder behaviour tests	2026-12-22T13:36:21.1223088Z   ok   abandon: dev ps shows the stack FINISHING, with the --abandon command         
+test	Run scaffolder behaviour tests	2026-12-22T13:36:21.6106224Z   ok   abandon: dev stop --abandon returns at once, the keeper's ABANDONED result reported
+test	Run scaffolder behaviour tests	2026-12-22T13:36:24.3282396Z   ok   flip: committing auth real under the running offline suite is said (RESTART NEEDED)
+test	Run scaffolder behaviour tests	2026-12-22T13:36:24.3302741Z   ok   flip: …with the exact restart command for a direct run                      
+test	Run scaffolder behaviour tests	2026-12-22T13:36:26.4339114Z   ok   flip: a file that no longer evaluates is said, the suite kept                 
+test	Run scaffolder behaviour tests	2026-12-22T13:36:28.5351521Z   ok   flip: back in step is said too                                                
+test	Run scaffolder behaviour tests	2026-12-22T13:36:31.5357326Z ── firebase-banner.test.sh
+test	Run scaffolder behaviour tests	2026-12-22T13:36:31.5616155Z   ok   dash sources the hook from a path with a space and a quote, and the banner shows
+test	Run scaffolder behaviour tests	2026-12-22T13:36:31.5658147Z   ok   bash sources the hook from a path with a space and a quote, and the banner shows
+test	Run scaffolder behaviour tests	2026-12-22T13:36:31.5699340Z   ok   the pending banner names the first-deploy road
+test	Run scaffolder behaviour tests	2026-12-22T13:36:31.5716215Z   ok   silent once .firebaserc exists (no client to wire)
+test	Run scaffolder behaviour tests	2026-12-22T13:36:31.5734234Z ── house-hook.test.sh
+test	Run scaffolder behaviour tests	2026-12-22T13:36:31.6420988Z   ok   older stamp: no "grown a layer" for a layer the old registry lacked
+test	Run scaffolder behaviour tests	2026-12-22T13:36:31.6426140Z   ok   older stamp: the version notice speaks instead              
+test	Run scaffolder behaviour tests	2026-12-22T13:36:31.7246131Z   ok   same version: a grown layer (web) is still reported         
+test	Run scaffolder behaviour tests	2026-12-22T13:36:31.8053699Z   ok   current stamp, no new layer: silent                         
+test	Run scaffolder behaviour tests	2026-12-22T13:36:31.8451878Z   ok   --json: older stamp → toolkit-moved, offers an upgrade    
+test	Run scaffolder behaviour tests	2026-12-22T13:36:31.9283631Z   ok   --json: grown layer → layer-drift, offers an upgrade      
+test	Run scaffolder behaviour tests	2026-12-22T13:36:32.0184449Z   ok   --json: current → no notices                              
+test	Run scaffolder behaviour tests	2026-12-22T13:36:32.0608989Z   ok   --json: project ahead of machine → update the toolkit, never an upgrade
+test	Run scaffolder behaviour tests	2026-12-22T13:36:32.0704607Z   ok   --json: plugin root inside the project → silent           
+test	Run scaffolder behaviour tests	2026-12-22T13:36:32.1671654Z   ok   writable mount points: silent                               
+test	Run scaffolder behaviour tests	2026-12-22T13:36:32.2752862Z   ok   root-owned volume mount point: one fact, path + owner       
+test	Run scaffolder behaviour tests	2026-12-22T13:36:32.2758327Z   ok   root-owned volume mount point: the exact remedy             
+test	Run scaffolder behaviour tests	2026-12-22T13:36:32.2802539Z   ok   root-owned volume mount point: a single line                
+test	Run scaffolder behaviour tests	2026-12-22T13:36:32.2824858Z ── local-reinstall.test.sh
+test	Run scaffolder behaviour tests	2026-12-22T13:36:32.9914706Z ── --local re-runs on its own output
+test	Run scaffolder behaviour tests	2026-12-22T13:36:33.6452307Z   ok   npm: re-installs the working tree over an unpublished pin
+test	Run scaffolder behaviour tests	2026-12-22T13:36:33.6766956Z   ok   npm: node_modules holds the working-tree build
+test	Run scaffolder behaviour tests	2026-12-22T13:36:34.2504727Z   ok   yarn: re-installs the working tree over an unpublished pin
+test	Run scaffolder behaviour tests	2026-12-22T13:36:34.2819719Z   ok   yarn: node_modules holds the working-tree build
+test	Run scaffolder behaviour tests	2026-12-22T13:36:34.2871718Z ── machine-output.test.sh
+test	Run scaffolder behaviour tests	2026-12-22T13:36:34.3591130Z   ok   ports: one plain number per line (FORCE_COLOR=1)                      
+test	Run scaffolder behaviour tests	2026-12-22T13:36:34.3623343Z   ok   ports: lists the declared ports                                       
+test	Run scaffolder behaviour tests	2026-12-22T13:36:34.4292743Z   ok   claim: name=port pairs, plain (FORCE_COLOR=1) — got 'auth=9099\,firestore=8080\,firestore-websocket=9150\,ui=4000\,hub=4400\,logging=4500'
+test	Run scaffolder behaviour tests	2026-12-22T13:36:34.5319927Z   ok   dev run: a plain shifted offset (FORCE_COLOR=1) — got '30000'       
+test	Run scaffolder behaviour tests	2026-12-22T13:36:34.5973917Z   ok   shift <claimed offset>: accepted and applied (auth 39099)             
+test	Run scaffolder behaviour tests	2026-12-22T13:36:34.6034430Z   ok   no generator template prints a bare value with console.log            
+test	Run scaffolder behaviour tests	2026-12-22T13:36:34.6060696Z ── new-target.test.sh
+test	Run scaffolder behaviour tests	2026-12-22T13:36:34.6140727Z ── new <absolute path>
+test	Run scaffolder behaviour tests	2026-12-22T13:36:34.7779730Z   ok   the app is named after the last segment
+test	Run scaffolder behaviour tests	2026-12-22T13:36:34.7797399Z   ok   no path joined onto apps/ or PROJECTS_DIR (the old apps//<abs path>)
+test	Run scaffolder behaviour tests	2026-12-22T13:36:34.7832262Z   ok   the parent path is in no name
+test	Run scaffolder behaviour tests	2026-12-22T13:36:34.7833019Z ── new <relative/path>
+test	Run scaffolder behaviour tests	2026-12-22T13:36:34.9354138Z   ok   a relative path names the app after its last segment
+test	Run scaffolder behaviour tests	2026-12-22T13:36:34.9355055Z ── new <path whose parent does not exist>
+test	Run scaffolder behaviour tests	2026-12-22T13:36:34.9566964Z   ok   refused, naming the missing parent
+test	Run scaffolder behaviour tests	2026-12-22T13:36:34.9567733Z ── the GitHub repository is opt-in
+test	Run scaffolder behaviour tests	2026-12-22T13:36:35.0878665Z   ok   --github is accepted
+test	Run scaffolder behaviour tests	2026-12-22T13:36:35.0974000Z   ok   --no-github is retired (unknown)
+test	Run scaffolder behaviour tests	2026-12-22T13:36:35.0988163Z   ok   the default creates no repository
+test	Run scaffolder behaviour tests	2026-12-22T13:36:35.1003187Z ── own-repository.test.sh
+test	Run scaffolder behaviour tests	2026-12-22T13:36:35.3985756Z ── new, wrapper host: the target becomes its own repository
+test	Run scaffolder behaviour tests	2026-12-22T13:36:35.4127952Z   ok   _own_repository runs after the floor's cd (line 38 → 40) and before any nx (44)
+test	Run scaffolder behaviour tests	2026-12-22T13:36:35.4164241Z   ok   no git init/add/commit outside the shipped functions
+test	Run scaffolder behaviour tests	2026-12-22T13:36:35.4181118Z   ok   the scaffold commit goes through _commit_scaffold
+test	Run scaffolder behaviour tests	2026-12-22T13:36:35.4181998Z ── new, node host: the target becomes its own repository
+test	Run scaffolder behaviour tests	2026-12-22T13:36:35.4316085Z   ok   _own_repository runs after the floor's cd (line 86 → 87) and before any nx (89)
+test	Run scaffolder behaviour tests	2026-12-22T13:36:35.4352796Z   ok   no git init/add/commit outside the shipped functions
+test	Run scaffolder behaviour tests	2026-12-22T13:36:35.4370020Z   ok   the scaffold commit goes through _commit_scaffold
+test	Run scaffolder behaviour tests	2026-12-22T13:36:35.4391569Z   ok   create-nx-workspace is told --skipGit (its own check skips the init inside any enclosing repo)
+test	Run scaffolder behaviour tests	2026-12-22T13:36:35.4392593Z ── new into a subfolder of a repository with a dirty and a staged file
+test	Run scaffolder behaviour tests	2026-12-22T13:36:35.4867351Z   ok   the scaffold's git steps succeed
+test	Run scaffolder behaviour tests	2026-12-22T13:36:35.4894218Z   ok   a new repository at the target
+test	Run scaffolder behaviour tests	2026-12-22T13:36:35.4915587Z   ok   on main (nx.json's defaultBase), not the machine's default
+test	Run scaffolder behaviour tests	2026-12-22T13:36:35.4955871Z   ok   the scaffold commit is in the project's repository
+test	Run scaffolder behaviour tests	2026-12-22T13:36:35.4973416Z   ok   the outer HEAD is untouched
+test	Run scaffolder behaviour tests	2026-12-22T13:36:35.5008440Z   ok   the outer index is untouched
+test	Run scaffolder behaviour tests	2026-12-22T13:36:35.5048747Z   ok   the dirty file is still unstaged
+test	Run scaffolder behaviour tests	2026-12-22T13:36:35.5068592Z   ok   the staged file is still staged, uncommitted
+test	Run scaffolder behaviour tests	2026-12-22T13:36:35.5069641Z ── the commit refuses a folder that is not its repository's top
+test	Run scaffolder behaviour tests	2026-12-22T13:36:35.5207056Z   ok   refused, outer HEAD untouched
+test	Run scaffolder behaviour tests	2026-12-22T13:36:35.5208245Z ── _own_repository leaves an existing repository alone
+test	Run scaffolder behaviour tests	2026-12-22T13:36:35.5278005Z   ok   no re-init of a repository's top
+test	Run scaffolder behaviour tests	2026-12-22T13:36:35.5278665Z ── upgrade of a project nested in another repository
+test	Run scaffolder behaviour tests	2026-12-22T13:36:35.7381601Z   ok   a folder the enclosing repository ignores is refused as unversioned
+test	Run scaffolder behaviour tests	2026-12-22T13:36:35.9463650Z   ok   a tracked subfolder is upgraded against its repository
+test	Run scaffolder behaviour tests	2026-12-22T13:36:35.9518677Z   ok   the upgrade program asks _git_versions, never a bare walk-up
+test	Run scaffolder behaviour tests	2026-12-22T13:36:35.9572993Z ── pm-add-dev.test.sh
+test	Run scaffolder behaviour tests	2026-12-22T13:36:35.9807155Z ── the add is rendered as a function and called, in every node-hosted program
+test	Run scaffolder behaviour tests	2026-12-22T13:36:36.2040288Z   ok   upgrade — _pm_add_dev is defined (line 2) before its first call (line 709)
+test	Run scaffolder behaviour tests	2026-12-22T13:36:36.2109376Z   ok   upgrade — no package-manager add is composed outside _pm_add_dev
+test	Run scaffolder behaviour tests	2026-12-22T13:36:36.2139109Z   ok   upgrade — the toolkit install is _pm_add_dev yarn @bespunky/nx-tools@<version>
+test	Run scaffolder behaviour tests	2026-12-22T13:36:36.2166946Z   ok   upgrade — the @nx/devkit floor goes through _pm_add_dev
+test	Run scaffolder behaviour tests	2026-12-22T13:36:36.3662281Z   ok   scaffold --preset=node — _pm_add_dev is defined (line 2) before its first call (line 89)
+test	Run scaffolder behaviour tests	2026-12-22T13:36:36.3715411Z   ok   scaffold --preset=node — no package-manager add is composed outside _pm_add_dev
+test	Run scaffolder behaviour tests	2026-12-22T13:36:36.5351030Z   ok   scaffold --preset=angular --linking=workspaces — _pm_add_dev is defined (line 2) before its first call (line 90)
+test	Run scaffolder behaviour tests	2026-12-22T13:36:36.5401233Z   ok   scaffold --preset=angular --linking=workspaces — no package-manager add is composed outside _pm_add_dev
+test	Run scaffolder behaviour tests	2026-12-22T13:36:36.5402928Z ── the root flag is the workspace's and the package manager's answer, at call time
+test	Run scaffolder behaviour tests	2026-12-22T13:36:36.6067041Z   ok   yarn 1, workspaces root → yarn add -D -E -W @bespunky/nx-tools@1.2.3
+test	Run scaffolder behaviour tests	2026-12-22T13:36:36.6475938Z   ok   yarn 1, plain repo → yarn add -D -E @bespunky/nx-tools@1.2.3
+test	Run scaffolder behaviour tests	2026-12-22T13:36:36.6883503Z   ok   yarn 1, "workspaces" only in a string → yarn add -D -E @bespunky/nx-tools@1.2.3
+test	Run scaffolder behaviour tests	2026-12-22T13:36:36.7038844Z   ok   yarn berry, workspaces root → yarn add -D -E @bespunky/nx-tools@1.2.3
+test	Run scaffolder behaviour tests	2026-12-22T13:36:36.7145625Z   ok   pnpm, pnpm-workspace.yaml → pnpm add -D -w -E @bespunky/nx-tools@1.2.3
+test	Run scaffolder behaviour tests	2026-12-22T13:36:36.7254302Z   ok   pnpm, plain repo → pnpm add -D -E @bespunky/nx-tools@1.2.3
+test	Run scaffolder behaviour tests	2026-12-22T13:36:36.7361601Z   ok   npm, workspaces root → npm install --save-dev --save-exact @bespunky/nx-tools@1.2.3
+test	Run scaffolder behaviour tests	2026-12-22T13:36:36.7367953Z   ok   an unknown package manager is refused, not guessed
+test	Run scaffolder behaviour tests	2026-12-22T13:36:36.7368661Z the dev-dependency add is decided at run time
+test	Run scaffolder behaviour tests	2026-12-22T13:36:36.7401587Z ── port-claim.test.sh
+test	Run scaffolder behaviour tests	2026-12-22T13:36:38.3476629Z ── postgres-launcher.test.sh
+test	Run scaffolder behaviour tests	2026-12-22T13:36:38.3894179Z   ok   refused: ***host:/db
+test	Run scaffolder behaviour tests	2026-12-22T13:36:38.3897372Z   ok   refused: ***/db
+test	Run scaffolder behaviour tests	2026-12-22T13:36:38.3898101Z   ok   refused: postgresql:///db
+test	Run scaffolder behaviour tests	2026-12-22T13:36:38.3898845Z   ok   refused: postgresql://a:1,b:2/db
+test	Run scaffolder behaviour tests	2026-12-22T13:36:38.3899590Z   ok   refused: postgresql://host:5432
+test	Run scaffolder behaviour tests	2026-12-22T13:36:38.3900300Z   ok   refused: postgresql://host:99999/db
+test	Run scaffolder behaviour tests	2026-12-22T13:36:38.3901257Z   ok   refused: postgresql://host:abc/db
+test	Run scaffolder behaviour tests	2026-12-22T13:36:38.3902191Z   ok   refused: postgresql://host:5432/db?host=other
+test	Run scaffolder behaviour tests	2026-12-22T13:36:38.3906839Z   ok   refused: postgresql://host:5432/db?hostaddr=1.2.3.4
+test	Run scaffolder behaviour tests	2026-12-22T13:36:38.3907804Z   ok   refused: postgresql://host:5432/db?service=prod
+test	Run scaffolder behaviour tests	2026-12-22T13:36:38.3908944Z   ok   refused: ***host:5432/db?socket=/tmp
+test	Run scaffolder behaviour tests	2026-12-22T13:36:38.3910320Z   ok   refused: ***host:5432/db?SOCKET=/tmp
+test	Run scaffolder behaviour tests	2026-12-22T13:36:38.3911594Z   ok   refused: postgresql://u@host:5432/db?***
+test	Run scaffolder behaviour tests	2026-12-22T13:36:38.3912774Z   ok   refused: postgresql://u@host:5432/db?sslpassword=SECRETQ
+test	Run scaffolder behaviour tests	2026-12-22T13:36:38.3914016Z   ok   refused: ***host:5432/db?%68ost=other
+test	Run scaffolder behaviour tests	2026-12-22T13:36:38.3915329Z   ok   refused: ***host:5432/db?sslmode=disable
+test	Run scaffolder behaviour tests	2026-12-22T13:36:38.3916680Z   ok   refused: ***host:5432/db?sslmode=prefer
+test	Run scaffolder behaviour tests	2026-12-22T13:36:38.3917684Z   ok   refused: ***host%zz/db
+test	Run scaffolder behaviour tests	2026-12-22T13:36:38.3918645Z   ok   refused: postgresql://admin:1234/abc@prod.example.com/db
+test	Run scaffolder behaviour tests	2026-12-22T13:36:38.3919748Z   ok   refused: mysql://host/db
+test	Run scaffolder behaviour tests	2026-12-22T13:36:38.3920564Z   ok   refused: (empty)
+test	Run scaffolder behaviour tests	2026-12-22T13:36:38.3921433Z   ok   a good URL: host, port, database, and a display with no password
+test	Run scaffolder behaviour tests	2026-12-22T13:36:38.3922220Z   ok   no port is the default said out loud, not an error
+test	Run scaffolder behaviour tests	2026-12-22T13:36:38.3922811Z   ok   an IPv6 host
+test	Run scaffolder behaviour tests	2026-12-22T13:36:38.3923231Z   ok   a password holding @ and :
+test	Run scaffolder behaviour tests	2026-12-22T13:36:38.3923864Z   ok   a transaction pooler is recognised: postgres://u@h:6543/d
+test	Run scaffolder behaviour tests	2026-12-22T13:36:38.3925086Z   ok   a transaction pooler is recognised: postgres://u@h/d?pgbouncer=true
+test	Run scaffolder behaviour tests	2026-12-22T13:36:38.3926074Z   ok   a transaction pooler is recognised: postgres://u@ep-x-pooler.neon.tech/d
+test	Run scaffolder behaviour tests	2026-12-22T13:36:38.3927098Z   ok   a session pooler on 5432 is not
+test	Run scaffolder behaviour tests	2026-12-22T13:36:38.4699893Z   ok   none running: names the target that starts one
+test	Run scaffolder behaviour tests	2026-12-22T13:36:38.5433152Z   ok   another tree's stack is not this tree's
+test	Run scaffolder behaviour tests	2026-12-22T13:36:38.6185118Z   ok   a stack with no Postgres port is not addressed
+test	Run scaffolder behaviour tests	2026-12-22T13:36:38.7275092Z   ok   several: refused, listing each, asking for --offset
+test	Run scaffolder behaviour tests	2026-12-22T13:36:38.8055572Z   ok   an offset that is not running: refused, listing what is
+test	Run scaffolder behaviour tests	2026-12-22T13:36:38.8457088Z   ok   a non-numeric offset: refused
+test	Run scaffolder behaviour tests	2026-12-22T13:36:38.9507932Z   ok   an orphan is not usable, and dev ps is named
+test	Run scaffolder behaviour tests	2026-12-22T13:36:39.0607023Z   ok   a live stack whose launcher is still bringing it up: try again
+test	Run scaffolder behaviour tests	2026-12-22T13:36:39.1697885Z   ok   no recorded identity: fails closed
+test	Run scaffolder behaviour tests	2026-12-22T13:36:39.2929922Z   ok   a different identifier: refused, and nothing was dropped
+test	Run scaffolder behaviour tests	2026-12-22T13:36:39.4107085Z   ok   no answer: refused
+test	Run scaffolder behaviour tests	2026-12-22T13:36:39.5028438Z   ok   migrate succeeds
+test	Run scaffolder behaviour tests	2026-12-22T13:36:39.5028997Z   ok   dbmate gets the stack's complete URL
+test	Run scaffolder behaviour tests	2026-12-22T13:36:39.5029545Z   ok   an empty env file, explicit paths, no schema dump, the lock, strict
+test	Run scaffolder behaviour tests	2026-12-22T13:36:39.5909921Z   ok   psql --sql reads no startup file, where a \connect would leave the server just checked
+test	Run scaffolder behaviour tests	2026-12-22T13:36:39.5910538Z   ok   its cwd is outside the tree
+test	Run scaffolder behaviour tests	2026-12-22T13:36:39.5912681Z   ok   nothing of PG*, DBMATE_* or a URL reaches any child
+test	Run scaffolder behaviour tests	2026-12-22T13:36:39.6357057Z   ok   migrate --url=postgresql://prod/x: refused
+test	Run scaffolder behaviour tests	2026-12-22T13:36:39.6808006Z   ok   reset --host=prod: refused
+test	Run scaffolder behaviour tests	2026-12-22T13:36:39.7238029Z   ok   seed --database-url=x: refused
+test	Run scaffolder behaviour tests	2026-12-22T13:36:39.7655139Z   ok   psql --host=prod: refused
+test	Run scaffolder behaviour tests	2026-12-22T13:36:39.8074572Z   ok   psql -h: refused
+test	Run scaffolder behaviour tests	2026-12-22T13:36:39.8509647Z   ok   deploy --url=x: refused
+test	Run scaffolder behaviour tests	2026-12-22T13:36:39.9365399Z   ok   refused before dbmate: 2026_short.sql
+test	Run scaffolder behaviour tests	2026-12-22T13:36:40.0284257Z   ok   refused before dbmate: 20260102000000_Upper.sql
+test	Run scaffolder behaviour tests	2026-12-22T13:36:40.1144085Z   ok   refused before dbmate: 20260102000000_noup.sql
+test	Run scaffolder behaviour tests	2026-12-22T13:36:40.2007768Z   ok   refused before dbmate: 20260102000000_down.sql
+test	Run scaffolder behaviour tests	2026-12-22T13:36:40.2863392Z   ok   refused before dbmate: 20260102000000_order.sql
+test	Run scaffolder behaviour tests	2026-12-22T13:36:40.3324720Z   ok   stamped after every migration before it, even when the clock disagrees
+test	Run scaffolder behaviour tests	2026-12-22T13:36:40.3760839Z   ok   a bare positional name works too
+test	Run scaffolder behaviour tests	2026-12-22T13:36:40.4180895Z   ok   a name that is not lower_snake: refused
+test	Run scaffolder behaviour tests	2026-12-22T13:36:40.4181404Z   ok   the file's down is empty
+test	Run scaffolder behaviour tests	2026-12-22T13:36:40.4184858Z   ok   loopback may say sslmode=disable: nothing crosses a network
+test	Run scaffolder behaviour tests	2026-12-22T13:36:40.4185560Z   ok   a hosted provider's usual parameters pass
+test	Run scaffolder behaviour tests	2026-12-22T13:36:40.4619722Z   ok   no URL: refused, naming the variable
+test	Run scaffolder behaviour tests	2026-12-22T13:36:40.5069745Z   ok   outside CI with no terminal: refused
+test	Run scaffolder behaviour tests	2026-12-22T13:36:40.5536175Z   ok   under Claude Code, with CI set: refused, saying a human runs it or CI does
+test	Run scaffolder behaviour tests	2026-12-22T13:36:40.5537246Z   ok   …and names no secret
+test	Run scaffolder behaviour tests	2026-12-22T13:36:40.5996099Z   ok   under Claude Code, with no CI: the same refusal, not the terminal question
+test	Run scaffolder behaviour tests	2026-12-22T13:36:40.6432188Z   ok   a URL in .env: refused
+test	Run scaffolder behaviour tests	2026-12-22T13:36:40.6852696Z   ok   a URL in .env.local: refused
+test	Run scaffolder behaviour tests	2026-12-22T13:36:40.7280370Z   ok   a URL in .local.env: refused
+test	Run scaffolder behaviour tests	2026-12-22T13:36:40.7707603Z   ok   a URL in .deploy.env: refused
+test	Run scaffolder behaviour tests	2026-12-22T13:36:40.8129410Z   ok   a URL in postgres/.env: refused
+test	Run scaffolder behaviour tests	2026-12-22T13:36:40.8538537Z   ok   dotenv's other spelling in .env: refused
+test	Run scaffolder behaviour tests	2026-12-22T13:36:40.8985212Z   ok   dotenv's other spelling in .env.local: refused
+test	Run scaffolder behaviour tests	2026-12-22T13:36:40.9403518Z   ok   CI set in a file: refused, because it would skip the confirmation
+test	Run scaffolder behaviour tests	2026-12-22T13:36:40.9822603Z   ok   CI=false is not CI: it asks a human
+test	Run scaffolder behaviour tests	2026-12-22T13:36:41.2575688Z   ok   a wrong answer at the prompt: nothing ran
+test	Run scaffolder behaviour tests	2026-12-22T13:36:41.5305462Z   ok   the database's name at the prompt: it runs
+test	Run scaffolder behaviour tests	2026-12-22T13:36:41.5842253Z   ok   a bin in node_modules/.bin is not the pinned tool
+test	Run scaffolder behaviour tests	2026-12-22T13:36:41.6286558Z   ok   no dbmate in CI: says what installs it, not to rebuild a devcontainer
+test	Run scaffolder behaviour tests	2026-12-22T13:36:41.6808393Z   ok   dbmate echoing its URL: the password is masked
+test	Run scaffolder behaviour tests	2026-12-22T13:36:41.7238957Z   ok   a transaction pooler: refused, with no password said
+test	Run scaffolder behaviour tests	2026-12-22T13:36:41.7817240Z   ok   in CI: runs
+test	Run scaffolder behaviour tests	2026-12-22T13:36:41.7817780Z   ok   says where, with no password
+test	Run scaffolder behaviour tests	2026-12-22T13:36:41.7818425Z   ok   the URL is in dbmate's environment, and not on its command line
+test	Run scaffolder behaviour tests	2026-12-22T13:36:41.7819169Z   ok   and only that: the rest of a hostile environment is gone
+test	Run scaffolder behaviour tests	2026-12-22T13:36:41.8259011Z   ok   `serve` outside a dev stack: refused, naming the target
+test	Run scaffolder behaviour tests	2026-12-22T13:36:41.8706615Z   ok   postgres:start through a silent Nx, under an agent: refused, naming what prints the port and the handle
+test	Run scaffolder behaviour tests	2026-12-22T13:36:41.9450120Z   ok   …not with Nx streaming
+test	Run scaffolder behaviour tests	2026-12-22T13:36:42.0250274Z   ok   …not with a human
+test	Run scaffolder behaviour tests	2026-12-22T13:36:42.0997997Z   ok   …not when it is not Nx running it
+test	Run scaffolder behaviour tests	2026-12-22T13:36:42.1759654Z   ok   …not on an Nx with no summary renderer, which streams
+test	Run scaffolder behaviour tests	2026-12-22T13:36:42.2510089Z   ok   under an agent, a verb with no server names the command that prints its handle
+test	Run scaffolder behaviour tests	2026-12-22T13:36:42.3591182Z   ok   reset with nothing running: boots through dev run, on the offset asked
+test	Run scaffolder behaviour tests	2026-12-22T13:36:42.4679846Z   ok   reset of an offset nothing runs on, another running: boots for that one too
+test	Run scaffolder behaviour tests	2026-12-22T13:36:42.5761738Z   ok   reset of an orphan is refused, never booted over
+test	Run scaffolder behaviour tests	2026-12-22T13:36:42.6854696Z   ok   reset of the offset a serve failed on: boots THAT stack's cluster
+test	Run scaffolder behaviour tests	2026-12-22T13:36:42.7913100Z   ok   …and by its key
+test	Run scaffolder behaviour tests	2026-12-22T13:36:42.8691341Z   ok   two stacks with data on that offset: asks which, and boots nothing
+test	Run scaffolder behaviour tests	2026-12-22T13:36:42.9453420Z   ok   a stack with no data: refused, listing those with some
+test	Run scaffolder behaviour tests	2026-12-22T13:36:42.9898239Z   ok   --stack and --offset together: refused
+test	Run scaffolder behaviour tests	2026-12-22T13:36:43.0323095Z   ok   a --stack that is no key: refused
+test	Run scaffolder behaviour tests	2026-12-22T13:36:43.1106147Z   ok   the main tree: no block asked for, so the engine's base block
+test	Run scaffolder behaviour tests	2026-12-22T13:36:43.1846484Z   ok   a linked worktree: auto, never the base block
+test	Run scaffolder behaviour tests	2026-12-22T13:36:43.2955186Z   ok   …and a reset with no data and nothing running: auto too
+test	Run scaffolder behaviour tests	2026-12-22T13:36:43.3728039Z   ok   …unless a block was asked for
+test	Run scaffolder behaviour tests	2026-12-22T13:36:43.4184377Z   ok   the sweep ran
+test	Run scaffolder behaviour tests	2026-12-22T13:36:43.4185945Z   ok   a removed worktree, its parent here: set aside, not deleted
+test	Run scaffolder behaviour tests	2026-12-22T13:36:43.4187344Z   ok   …and reported, naming the tree and the mv that restores it
+test	Run scaffolder behaviour tests	2026-12-22T13:36:43.4188165Z   ok   a tree another host recorded: kept, though it looks removed from here
+test	Run scaffolder behaviour tests	2026-12-22T13:36:43.4188824Z   ok   a parent on another device than recorded (an unmounted disk): kept
+test	Run scaffolder behaviour tests	2026-12-22T13:36:43.4189230Z   ok   no record of who wrote it: kept
+test	Run scaffolder behaviour tests	2026-12-22T13:36:43.4189576Z   ok   a tree that is here: kept, with nothing said
+test	Run scaffolder behaviour tests	2026-12-22T13:36:43.4189900Z   ok   a tree whose parent is not here: kept
+test	Run scaffolder behaviour tests	2026-12-22T13:36:43.4190349Z   ok   …and reported as kept, naming the tree and the directory to remove
+test	Run scaffolder behaviour tests	2026-12-22T13:36:43.4190751Z   ok   a path under a file proves nothing: kept
+test	Run scaffolder behaviour tests	2026-12-22T13:36:43.4191257Z   ok   a record that is no absolute path proves nothing: kept, though it reads as a removed worktree from here
+test	Run scaffolder behaviour tests	2026-12-22T13:36:43.4191804Z   ok   nothing was set aside but the removed worktree
+test	Run scaffolder behaviour tests	2026-12-22T13:36:43.4624215Z   ok   a parent that cannot be read proves nothing: kept
+test	Run scaffolder behaviour tests	2026-12-22T13:36:43.5063022Z   ok   an entry the sweep cannot read does not stop the sweep
+test	Run scaffolder behaviour tests	2026-12-22T13:36:43.5514080Z   ok   the sweep: a tree proven gone with a fresh heartbeat from another host: kept
+test	Run scaffolder behaviour tests	2026-12-22T13:36:43.5515203Z   ok   …and named, with the host
+test	Run scaffolder behaviour tests	2026-12-22T13:36:43.5515737Z   ok   the sweep: its heartbeat stale: set aside
+test	Run scaffolder behaviour tests	2026-12-22T13:36:43.5517120Z   ok   the sweep: its heartbeat this host's own: set aside, no server being there
+test	Run scaffolder behaviour tests	2026-12-22T13:36:43.5974730Z   ok   set aside under 7 days: still there
+test	Run scaffolder behaviour tests	2026-12-22T13:36:43.5975414Z   ok   set aside over 7 days: deleted, and said
+test	Run scaffolder behaviour tests	2026-12-22T13:36:43.6521751Z   ok   a fresh heartbeat from another host: refused
+test	Run scaffolder behaviour tests	2026-12-22T13:36:43.6522548Z   ok   …naming the cause and the way out
+test	Run scaffolder behaviour tests	2026-12-22T13:36:43.6523133Z   ok   …with postmaster.pid and the owner left alone, and no server started
+test	Run scaffolder behaviour tests	2026-12-22T13:36:43.7644809Z   ok   a stale heartbeat from another host, as after a rebuild: taken over, the server started
+test	Run scaffolder behaviour tests	2026-12-22T13:36:43.7645914Z   ok   …with the dead postmaster.pid gone first
+test	Run scaffolder behaviour tests	2026-12-22T13:36:43.7646779Z   ok   …and letting go when it ended
+test	Run scaffolder behaviour tests	2026-12-22T13:36:43.8727690Z   ok   a fresh heartbeat of this very host: no refusal: a launcher killed outright here is recovered
+test	Run scaffolder behaviour tests	2026-12-22T13:36:43.8753947Z ok
+test	Run scaffolder behaviour tests	2026-12-22T13:36:43.8798742Z ── preflight-gate.test.sh
+test	Run scaffolder behaviour tests	2026-12-22T13:36:44.1045661Z   ok   not a git repo                   PASS
+test	Run scaffolder behaviour tests	2026-12-22T13:36:44.3126664Z   ok   git repo, no commits             PASS
+test	Run scaffolder behaviour tests	2026-12-22T13:36:44.7630426Z   ok   undeclared, lone main            UPGRADE_REFUSED: protected-branch | undeclared
+test	Run scaffolder behaviour tests	2026-12-22T13:36:44.9743971Z   ok   undeclared names only existing  
+test	Run scaffolder behaviour tests	2026-12-22T13:36:45.4220267Z   ok   undeclared, on develop           UPGRADE_REFUSED: protected-branch | undeclared
+test	Run scaffolder behaviour tests	2026-12-22T13:36:45.8669806Z   ok   undeclared, feature branch       PASS | undeclared
+test	Run scaffolder behaviour tests	2026-12-22T13:36:46.3140915Z   ok   undeclared, development exists   UPGRADE_REFUSED: protected-branch | undeclared
+test	Run scaffolder behaviour tests	2026-12-22T13:36:46.7517863Z   ok   undeclared, development, feat    PASS | undeclared
+test	Run scaffolder behaviour tests	2026-12-22T13:36:46.9636070Z   ok   undeclared lists main+development
+test	Run scaffolder behaviour tests	2026-12-22T13:36:47.2082854Z   ok   undeclared, origin-only staging 
+test	Run scaffolder behaviour tests	2026-12-22T13:36:47.8020800Z   ok   declared, on develop             UPGRADE_REFUSED: protected-branch | declared
+test	Run scaffolder behaviour tests	2026-12-22T13:36:48.3407245Z   ok   declared, on main (no copy here) UPGRADE_REFUSED: protected-branch | declared
+test	Run scaffolder behaviour tests	2026-12-22T13:36:48.8799879Z   ok   declared, glob release/1.2       UPGRADE_REFUSED: protected-branch | declared
+test	Run scaffolder behaviour tests	2026-12-22T13:36:49.1422642Z   ok   release line: base + why        
+test	Run scaffolder behaviour tests	2026-12-22T13:36:49.6949194Z   ok   declared, unlisted staging       PASS | declared
+test	Run scaffolder behaviour tests	2026-12-22T13:36:50.2579051Z   ok   declared, work branch            PASS | declared
+test	Run scaffolder behaviour tests	2026-12-22T13:36:50.8155188Z   ok   declared, glob vs on-disk path   UPGRADE_REFUSED: protected-branch | declared
+test	Run scaffolder behaviour tests	2026-12-22T13:36:51.3545944Z   ok   declared on a branch, not landed PASS | undeclared
+test	Run scaffolder behaviour tests	2026-12-22T13:36:51.5895324Z   ok   stale local dev, fresh origin    declared via refs/remotes/origin/dev
+test	Run scaffolder behaviour tests	2026-12-22T13:36:52.1459555Z   ok   stale local dev, HEAD on prod    UPGRADE_REFUSED: protected-branch | declared
+test	Run scaffolder behaviour tests	2026-12-22T13:36:52.2666013Z   ok   not landed                       undeclared via -
+test	Run scaffolder behaviour tests	2026-12-22T13:36:52.7658931Z   ok   not landed, HEAD on its prod     UPGRADE_REFUSED: protected-branch | undeclared
+test	Run scaffolder behaviour tests	2026-12-22T13:36:53.0050944Z   ok   not landed: base is its dev     
+test	Run scaffolder behaviour tests	2026-12-22T13:36:53.5119016Z   ok   not landed, its glob rel/1       UPGRADE_REFUSED: protected-branch | undeclared
+test	Run scaffolder behaviour tests	2026-12-22T13:36:54.0065903Z   ok   not landed, work branch          PASS | undeclared
+test	Run scaffolder behaviour tests	2026-12-22T13:36:54.2050154Z   ok   both hold, identical             declared via refs/heads/dev
+test	Run scaffolder behaviour tests	2026-12-22T13:36:54.3565076Z   ok   both hold, origin descends       declared via refs/remotes/origin/dev
+test	Run scaffolder behaviour tests	2026-12-22T13:36:54.9106010Z   ok   both hold, origin adds qa        UPGRADE_REFUSED: protected-branch | declared
+test	Run scaffolder behaviour tests	2026-12-22T13:36:55.0399187Z   ok   both hold, local descends        declared via refs/heads/dev
+test	Run scaffolder behaviour tests	2026-12-22T13:36:55.1917240Z   ok   both hold, diverged              declared via refs/heads/dev
+test	Run scaffolder behaviour tests	2026-12-22T13:36:55.4043043Z   ok   self-confirm via origin only     declared via refs/remotes/origin/development
+test	Run scaffolder behaviour tests	2026-12-22T13:36:55.9353471Z   ok   self-confirm, HEAD on prod       UPGRADE_REFUSED: protected-branch | declared
+test	Run scaffolder behaviour tests	2026-12-22T13:36:56.0058373Z   ok   unparseable working copy         unreadable via working-tree
+test	Run scaffolder behaviour tests	2026-12-22T13:36:56.2121842Z   ok   unparseable working copy         UPGRADE_REFUSED: branch-model-unreadable
+test	Run scaffolder behaviour tests	2026-12-22T13:36:56.3665522Z   ok   tip schema unknown               unreadable via refs/heads/dev
+test	Run scaffolder behaviour tests	2026-12-22T13:36:56.4955497Z   ok   schema 1.1 accepted              declared via refs/heads/dev
+test	Run scaffolder behaviour tests	2026-12-22T13:36:56.7502054Z   ok   unknown projection schema        UPGRADE_REFUSED: branch-model-unreadable
+test	Run scaffolder behaviour tests	2026-12-22T13:36:57.3401401Z   ok   --staging, two-line              UPGRADE_REFUSED: staging-without-stage | declared
+test	Run scaffolder behaviour tests	2026-12-22T13:36:57.9268919Z   ok   --staging, three-line            PASS | declared
+test	Run scaffolder behaviour tests	2026-12-22T13:36:58.3650984Z   ok   --staging, undeclared            PASS | undeclared
+test	Run scaffolder behaviour tests	2026-12-22T13:36:58.6046610Z   ok   feature branch, clean            PASS
+test	Run scaffolder behaviour tests	2026-12-22T13:36:58.8390108Z   ok   detached HEAD                    UPGRADE_REFUSED: detached-head
+test	Run scaffolder behaviour tests	2026-12-22T13:36:59.0897346Z   ok   dirty tree, feature branch       UPGRADE_REFUSED: dirty-tree
+test	Run scaffolder behaviour tests	2026-12-22T13:36:59.3158215Z   ok   untracked counted per file       staged=1  modified=1  untracked=3
+test	Run scaffolder behaviour tests	2026-12-22T13:36:59.5649896Z   ok   dirty + protected together       UPGRADE_REFUSED: dirty-tree protected-branch
+test	Run scaffolder behaviour tests	2026-12-22T13:36:59.7983417Z   ok   writable node_modules            PASS
+test	Run scaffolder behaviour tests	2026-12-22T13:37:00.0493604Z   ok   root-owned node_modules          UPGRADE_REFUSED: unwritable-mounts
+test	Run scaffolder behaviour tests	2026-12-22T13:37:00.0553808Z   ok   refusal wrote nothing           
+test	Run scaffolder behaviour tests	2026-12-22T13:37:00.3113137Z   ok   remedy names paths + fix        
+test	Run scaffolder behaviour tests	2026-12-22T13:37:00.3602530Z ── project-identity.test.sh
+test	Run scaffolder behaviour tests	2026-12-22T13:37:00.3935962Z ── an upgrade inside a linked worktree names the repository, not the worktree
+test	Run scaffolder behaviour tests	2026-12-22T13:37:00.6118381Z   ok   the plan is told --project=myrepo
+test	Run scaffolder behaviour tests	2026-12-22T13:37:00.6145524Z   ok   the fallback app name is myrepo
+test	Run scaffolder behaviour tests	2026-12-22T13:37:00.6174246Z   ok   the worktree's directory name appears nowhere in the program
+test	Run scaffolder behaviour tests	2026-12-22T13:37:00.6201330Z   ok   the program reaches its directory through the environment
+test	Run scaffolder behaviour tests	2026-12-22T13:37:00.6202333Z ── the identity is the directory's name in the main worktree
+test	Run scaffolder behaviour tests	2026-12-22T13:37:00.6368340Z   ok   the main worktree → myrepo
+test	Run scaffolder behaviour tests	2026-12-22T13:37:00.6482937Z   ok   a linked worktree → myrepo
+test	Run scaffolder behaviour tests	2026-12-22T13:37:00.6566569Z   ok   a subdirectory workspace (main) → web
+test	Run scaffolder behaviour tests	2026-12-22T13:37:00.6649459Z   ok   a subdirectory workspace (linked) → web
+test	Run scaffolder behaviour tests	2026-12-22T13:37:00.6717433Z   ok   a directory outside git → plain-dir
+test	Run scaffolder behaviour tests	2026-12-22T13:37:00.6717933Z an upgrade names the project, not its directory
+test	Run scaffolder behaviour tests	2026-12-22T13:37:00.6751530Z ── push-secrets.test.sh
+test	Run scaffolder behaviour tests	2026-12-22T13:37:00.9822109Z   ok   plain value pushed as is                                        
+test	Run scaffolder behaviour tests	2026-12-22T13:37:00.9841191Z   ok   a # inside double quotes is the value                           
+test	Run scaffolder behaviour tests	2026-12-22T13:37:00.9859542Z   ok   a # inside single quotes is the value                           
+test	Run scaffolder behaviour tests	2026-12-22T13:37:00.9877802Z   ok   a literal multi-line quoted value, newlines and all             
+test	Run scaffolder behaviour tests	2026-12-22T13:37:00.9895741Z   ok   edge whitespace kept when quoted                                
+test	Run scaffolder behaviour tests	2026-12-22T13:37:00.9913787Z   ok   an inner apostrophe in a bare value is the value                
+test	Run scaffolder behaviour tests	2026-12-22T13:37:00.9935073Z   ok   unfilled values skipped, by name                                
+test	Run scaffolder behaviour tests	2026-12-22T13:37:00.9974480Z   ok   exactly six secrets set                                         
+test	Run scaffolder behaviour tests	2026-12-22T13:37:00.9980520Z   ok   no value appears in the output                                  
+test	Run scaffolder behaviour tests	2026-12-22T13:37:01.2263403Z   ok   dry run sets nothing                                            
+test	Run scaffolder behaviour tests	2026-12-22T13:37:01.2269669Z   ok   dry run names every key, with a length class                    
+test	Run scaffolder behaviour tests	2026-12-22T13:37:01.2276575Z   ok   dry run shows no part of a value, no hash                       
+test	Run scaffolder behaviour tests	2026-12-22T13:37:01.2662797Z   ok   refused: an unquoted # (p@ss#w0rd would push p@ss)              
+test	Run scaffolder behaviour tests	2026-12-22T13:37:01.3048982Z   ok   refused: a # comment on the value line                          
+test	Run scaffolder behaviour tests	2026-12-22T13:37:01.3433612Z   ok   refused: a quoted value followed by a comment                   
+test	Run scaffolder behaviour tests	2026-12-22T13:37:01.3822295Z   ok   refused: quotes Firebase strips                                 
+test	Run scaffolder behaviour tests	2026-12-22T13:37:01.4198825Z   ok   refused: `export`                                               
+test	Run scaffolder behaviour tests	2026-12-22T13:37:01.4583210Z   ok   refused: escapes Firebase decodes                               
+test	Run scaffolder behaviour tests	2026-12-22T13:37:01.4967059Z   ok   refused: an escaped newline (literal or a line break?)          
+test	Run scaffolder behaviour tests	2026-12-22T13:37:01.5348325Z   ok   refused: an unbalanced quote (A="abc)                           
+test	Run scaffolder behaviour tests	2026-12-22T13:37:01.5730284Z   ok   a malformed line refuses the whole push                         
+test	Run scaffolder behaviour tests	2026-12-22T13:37:01.6123113Z   ok   a key Firebase refuses stops the push, named                    
+test	Run scaffolder behaviour tests	2026-12-22T13:37:01.6144824Z ── render.test.sh
+test	Run scaffolder behaviour tests	2026-12-22T13:37:01.6635212Z ── rendering every block-selecting combination
+test	Run scaffolder behaviour tests	2026-12-22T13:37:01.8819830Z   ok   upgrade — render exits 0
+test	Run scaffolder behaviour tests	2026-12-22T13:37:01.8820548Z   ok   upgrade — rendered a non-empty program
+test	Run scaffolder behaviour tests	2026-12-22T13:37:01.8852035Z   ok   upgrade — rendered program parses
+test	Run scaffolder behaviour tests	2026-12-22T13:37:01.8866763Z   ok   upgrade — nothing in a block string was evaluated
+test	Run scaffolder behaviour tests	2026-12-22T13:37:01.8880489Z   ok   upgrade — carries the payload version (0.59.0)
+test	Run scaffolder behaviour tests	2026-12-22T13:37:01.8947688Z   ok   upgrade — every generator flag has exactly one author
+test	Run scaffolder behaviour tests	2026-12-22T13:37:02.1097851Z   ok   upgrade --local — render exits 0
+test	Run scaffolder behaviour tests	2026-12-22T13:37:02.1099236Z   ok   upgrade --local — rendered a non-empty program
+test	Run scaffolder behaviour tests	2026-12-22T13:37:02.1132075Z   ok   upgrade --local — rendered program parses
+test	Run scaffolder behaviour tests	2026-12-22T13:37:02.1146633Z   ok   upgrade --local — nothing in a block string was evaluated
+test	Run scaffolder behaviour tests	2026-12-22T13:37:02.1160624Z   ok   upgrade --local — carries the payload version (0.59.0)
+test	Run scaffolder behaviour tests	2026-12-22T13:37:02.1230365Z   ok   upgrade --local — every generator flag has exactly one author
+test	Run scaffolder behaviour tests	2026-12-22T13:37:02.3428595Z   ok   add-layer nx,agent — render exits 0
+test	Run scaffolder behaviour tests	2026-12-22T13:37:02.3429427Z   ok   add-layer nx,agent — rendered a non-empty program
+test	Run scaffolder behaviour tests	2026-12-22T13:37:02.3461543Z   ok   add-layer nx,agent — rendered program parses
+test	Run scaffolder behaviour tests	2026-12-22T13:37:02.3476161Z   ok   add-layer nx,agent — nothing in a block string was evaluated
+test	Run scaffolder behaviour tests	2026-12-22T13:37:02.3489995Z   ok   add-layer nx,agent — carries the payload version (0.59.0)
+test	Run scaffolder behaviour tests	2026-12-22T13:37:02.3556483Z   ok   add-layer nx,agent — every generator flag has exactly one author
+test	Run scaffolder behaviour tests	2026-12-22T13:37:02.5803616Z   ok   add-layer --firebase — render exits 0
+test	Run scaffolder behaviour tests	2026-12-22T13:37:02.5804459Z   ok   add-layer --firebase — rendered a non-empty program
+test	Run scaffolder behaviour tests	2026-12-22T13:37:02.5837033Z   ok   add-layer --firebase — rendered program parses
+test	Run scaffolder behaviour tests	2026-12-22T13:37:02.5852185Z   ok   add-layer --firebase — nothing in a block string was evaluated
+test	Run scaffolder behaviour tests	2026-12-22T13:37:02.5866239Z   ok   add-layer --firebase — carries the payload version (0.59.0)
+test	Run scaffolder behaviour tests	2026-12-22T13:37:02.5934241Z   ok   add-layer --firebase — every generator flag has exactly one author
+test	Run scaffolder behaviour tests	2026-12-22T13:37:02.8161346Z   ok   add-layer --staging firebase — render exits 0
+test	Run scaffolder behaviour tests	2026-12-22T13:37:02.8162538Z   ok   add-layer --staging firebase — rendered a non-empty program
+test	Run scaffolder behaviour tests	2026-12-22T13:37:02.8191858Z   ok   add-layer --staging firebase — rendered program parses
+test	Run scaffolder behaviour tests	2026-12-22T13:37:02.8205724Z   ok   add-layer --staging firebase — nothing in a block string was evaluated
+test	Run scaffolder behaviour tests	2026-12-22T13:37:02.8219235Z   ok   add-layer --staging firebase — carries the payload version (0.59.0)
+test	Run scaffolder behaviour tests	2026-12-22T13:37:02.8284563Z   ok   add-layer --staging firebase — every generator flag has exactly one author
+test	Run scaffolder behaviour tests	2026-12-22T13:37:02.9557112Z   ok   new — render exits 0
+test	Run scaffolder behaviour tests	2026-12-22T13:37:02.9557814Z   ok   new — rendered a non-empty program
+test	Run scaffolder behaviour tests	2026-12-22T13:37:02.9578536Z   ok   new — rendered program parses
+test	Run scaffolder behaviour tests	2026-12-22T13:37:02.9592213Z   ok   new — nothing in a block string was evaluated
+test	Run scaffolder behaviour tests	2026-12-22T13:37:02.9605232Z   ok   new — carries the payload version (0.59.0)
+test	Run scaffolder behaviour tests	2026-12-22T13:37:02.9645492Z   ok   new — every generator flag has exactly one author
+test	Run scaffolder behaviour tests	2026-12-22T13:37:03.1114361Z   ok   new --preset=angular — render exits 0
+test	Run scaffolder behaviour tests	2026-12-22T13:37:03.1115414Z   ok   new --preset=angular — rendered a non-empty program
+test	Run scaffolder behaviour tests	2026-12-22T13:37:03.1136112Z   ok   new --preset=angular — rendered program parses
+test	Run scaffolder behaviour tests	2026-12-22T13:37:03.1150600Z   ok   new --preset=angular — nothing in a block string was evaluated
+test	Run scaffolder behaviour tests	2026-12-22T13:37:03.1164234Z   ok   new --preset=angular — carries the payload version (0.59.0)
+test	Run scaffolder behaviour tests	2026-12-22T13:37:03.1205524Z   ok   new --preset=angular — every generator flag has exactly one author
+test	Run scaffolder behaviour tests	2026-12-22T13:37:03.2772596Z   ok   new --firebase — render exits 0
+test	Run scaffolder behaviour tests	2026-12-22T13:37:03.2773846Z   ok   new --firebase — rendered a non-empty program
+test	Run scaffolder behaviour tests	2026-12-22T13:37:03.2794768Z   ok   new --firebase — rendered program parses
+test	Run scaffolder behaviour tests	2026-12-22T13:37:03.2809080Z   ok   new --firebase — nothing in a block string was evaluated
+test	Run scaffolder behaviour tests	2026-12-22T13:37:03.2822414Z   ok   new --firebase — carries the payload version (0.59.0)
+test	Run scaffolder behaviour tests	2026-12-22T13:37:03.2864122Z   ok   new --firebase — every generator flag has exactly one author
+test	Run scaffolder behaviour tests	2026-12-22T13:37:03.4175184Z   ok   new --voice — render exits 0
+test	Run scaffolder behaviour tests	2026-12-22T13:37:03.4175996Z   ok   new --voice — rendered a non-empty program
+test	Run scaffolder behaviour tests	2026-12-22T13:37:03.4198836Z   ok   new --voice — rendered program parses
+test	Run scaffolder behaviour tests	2026-12-22T13:37:03.4212942Z   ok   new --voice — nothing in a block string was evaluated
+test	Run scaffolder behaviour tests	2026-12-22T13:37:03.4226506Z   ok   new --voice — carries the payload version (0.59.0)
+test	Run scaffolder behaviour tests	2026-12-22T13:37:03.4267220Z   ok   new --voice — every generator flag has exactly one author
+test	Run scaffolder behaviour tests	2026-12-22T13:37:03.5559310Z   ok   new --local — render exits 0
+test	Run scaffolder behaviour tests	2026-12-22T13:37:03.5560063Z   ok   new --local — rendered a non-empty program
+test	Run scaffolder behaviour tests	2026-12-22T13:37:03.5583716Z   ok   new --local — rendered program parses
+test	Run scaffolder behaviour tests	2026-12-22T13:37:03.5598083Z   ok   new --local — nothing in a block string was evaluated
+test	Run scaffolder behaviour tests	2026-12-22T13:37:03.5613784Z   ok   new --local — carries the payload version (0.59.0)
+test	Run scaffolder behaviour tests	2026-12-22T13:37:03.5653733Z   ok   new --local — every generator flag has exactly one author
+test	Run scaffolder behaviour tests	2026-12-22T13:37:03.7209870Z   ok   new --local angular — render exits 0
+test	Run scaffolder behaviour tests	2026-12-22T13:37:03.7210672Z   ok   new --local angular — rendered a non-empty program
+test	Run scaffolder behaviour tests	2026-12-22T13:37:03.7234599Z   ok   new --local angular — rendered program parses
+test	Run scaffolder behaviour tests	2026-12-22T13:37:03.7248990Z   ok   new --local angular — nothing in a block string was evaluated
+test	Run scaffolder behaviour tests	2026-12-22T13:37:03.7262516Z   ok   new --local angular — carries the payload version (0.59.0)
+test	Run scaffolder behaviour tests	2026-12-22T13:37:03.7307376Z   ok   new --local angular — every generator flag has exactly one author
+test	Run scaffolder behaviour tests	2026-12-22T13:37:03.9242483Z   ok   upgrade (wrapper host) — render exits 0
+test	Run scaffolder behaviour tests	2026-12-22T13:37:03.9243301Z   ok   upgrade (wrapper host) — rendered a non-empty program
+test	Run scaffolder behaviour tests	2026-12-22T13:37:03.9275454Z   ok   upgrade (wrapper host) — rendered program parses
+test	Run scaffolder behaviour tests	2026-12-22T13:37:03.9290104Z   ok   upgrade (wrapper host) — nothing in a block string was evaluated
+test	Run scaffolder behaviour tests	2026-12-22T13:37:03.9303721Z   ok   upgrade (wrapper host) — carries the payload version (0.59.0)
+test	Run scaffolder behaviour tests	2026-12-22T13:37:03.9368538Z   ok   upgrade (wrapper host) — every generator flag has exactly one author
+test	Run scaffolder behaviour tests	2026-12-22T13:37:04.1400380Z   ok   add-layer --local (wrapper) — render exits 0
+test	Run scaffolder behaviour tests	2026-12-22T13:37:04.1402029Z   ok   add-layer --local (wrapper) — rendered a non-empty program
+test	Run scaffolder behaviour tests	2026-12-22T13:37:04.1433671Z   ok   add-layer --local (wrapper) — rendered program parses
+test	Run scaffolder behaviour tests	2026-12-22T13:37:04.1449881Z   ok   add-layer --local (wrapper) — nothing in a block string was evaluated
+test	Run scaffolder behaviour tests	2026-12-22T13:37:04.1464625Z   ok   add-layer --local (wrapper) — carries the payload version (0.59.0)
+test	Run scaffolder behaviour tests	2026-12-22T13:37:04.1531891Z   ok   add-layer --local (wrapper) — every generator flag has exactly one author
+test	Run scaffolder behaviour tests	2026-12-22T13:37:04.2830516Z   ok   new --add-layer=nx,agent — render exits 0
+test	Run scaffolder behaviour tests	2026-12-22T13:37:04.2831444Z   ok   new --add-layer=nx,agent — rendered a non-empty program
+test	Run scaffolder behaviour tests	2026-12-22T13:37:04.2853594Z   ok   new --add-layer=nx,agent — rendered program parses
+test	Run scaffolder behaviour tests	2026-12-22T13:37:04.2867793Z   ok   new --add-layer=nx,agent — nothing in a block string was evaluated
+test	Run scaffolder behaviour tests	2026-12-22T13:37:04.2881527Z   ok   new --add-layer=nx,agent — carries the payload version (0.59.0)
+test	Run scaffolder behaviour tests	2026-12-22T13:37:04.2922435Z   ok   new --add-layer=nx,agent — every generator flag has exactly one author
+test	Run scaffolder behaviour tests	2026-12-22T13:37:04.2923280Z ── the scaffold bootstrap is the ensure set's
+test	Run scaffolder behaviour tests	2026-12-22T13:37:04.4367886Z   ok   default scaffold = the agent preset: wrapper floor, no create-nx-workspace, no plugin, no app
+test	Run scaffolder behaviour tests	2026-12-22T13:37:04.5794245Z   ok   --add-layer=nx,agent bootstraps no stack
+test	Run scaffolder behaviour tests	2026-12-22T13:37:04.7530911Z   ok   --preset=angular --firebase: package.json host, @nx/angular, the first app through the adapter
+test	Run scaffolder behaviour tests	2026-12-22T13:37:04.8073389Z   ok   an app name with nothing that creates an app is refused
+test	Run scaffolder behaviour tests	2026-12-22T13:37:05.0254282Z   ok   wrapper host: nx init through the wrapper, no package-manager add
+test	Run scaffolder behaviour tests	2026-12-22T13:37:05.1671084Z   ok   wrapper host: the not-upgrade-addable hint says ./nx
+test	Run scaffolder behaviour tests	2026-12-22T13:37:05.1672111Z ── the floor is laid on the pinned Nx
+test	Run scaffolder behaviour tests	2026-12-22T13:37:05.3376733Z   ok   node scaffold: 24.1.0, nothing else
+test	Run scaffolder behaviour tests	2026-12-22T13:37:05.5079733Z   ok   TS-solution scaffold: 24.1.0, nothing else
+test	Run scaffolder behaviour tests	2026-12-22T13:37:05.6506100Z   ok   wrapper scaffold: 24.1.0, nothing else
+test	Run scaffolder behaviour tests	2026-12-22T13:37:05.8681665Z   ok   wrapper upgrade: 24.1.0, nothing else
+test	Run scaffolder behaviour tests	2026-12-22T13:37:06.0978299Z   ok   node-host upgrade: 24.1.0, nothing else
+test	Run scaffolder behaviour tests	2026-12-22T13:37:06.2664724Z   ok   NX_CHANNEL=next, node scaffold: next, nothing else
+test	Run scaffolder behaviour tests	2026-12-22T13:37:06.4126464Z   ok   NX_CHANNEL=<version>, wrapper scaffold: 24.0.2, nothing else
+test	Run scaffolder behaviour tests	2026-12-22T13:37:06.4228788Z   ok   an NX_CHANNEL that is not a tag or a version is refused
+test	Run scaffolder behaviour tests	2026-12-22T13:37:06.6654643Z   ok   upgrade: the app is inferred in the program by the package (layers/cli.js apps), fallback = the project name
+test	Run scaffolder behaviour tests	2026-12-22T13:37:06.8839066Z   ok   upgrade: an app given on the command line is handed to the program as given
+test	Run scaffolder behaviour tests	2026-12-22T13:37:06.8839719Z house.sh renders cleanly in every mode
+test	Run scaffolder behaviour tests	2026-12-22T13:37:06.8886834Z ── resolve-plugin-root.test.sh
+test	Run scaffolder behaviour tests	2026-12-22T13:37:06.8962993Z resolve-plugin-root
+test	Run scaffolder behaviour tests	2026-12-22T13:37:06.9681496Z   ok   resolves the JUST-INSTALLED version, not the session's
+test	Run scaffolder behaviour tests	2026-12-22T13:37:07.0085903Z   ok   ignores a CACHED version that is not installed      
+test	Run scaffolder behaviour tests	2026-12-22T13:37:07.0510802Z   ok   picks the highest installed scope (semver, not string)
+test	Run scaffolder behaviour tests	2026-12-22T13:37:07.0884202Z   ok   skips an installPath that no longer exists          
+test	Run scaffolder behaviour tests	2026-12-22T13:37:07.1628217Z   ok   REFUSES to resolve older than the running session   
+test	Run scaffolder behaviour tests	2026-12-22T13:37:07.1693021Z   ok   …and says why (names both versions)               
+test	Run scaffolder behaviour tests	2026-12-22T13:37:07.2403066Z   ok   an EQUAL version resolves normally                  
+test	Run scaffolder behaviour tests	2026-12-22T13:37:07.2463360Z   ok   fails loudly when nothing is installed              
+test	Run scaffolder behaviour tests	2026-12-22T13:37:07.2622085Z   ok   falls back to the newest CACHED version, sorted -V  
+test	Run scaffolder behaviour tests	2026-12-22T13:37:07.2667670Z   ok   …and says it fell back (never silently)           
+test	Run scaffolder behaviour tests	2026-12-22T13:37:07.2796199Z   ok   fallback sorts by VERSION, not lexically            
+test	Run scaffolder behaviour tests	2026-12-22T13:37:07.2796945Z   resolve-plugin-root: all cases passed
+test	Run scaffolder behaviour tests	2026-12-22T13:37:07.2836635Z ── seed-build-stop.test.sh
+test	Run scaffolder behaviour tests	2026-12-22T13:37:07.7006906Z   ok   the seed build claimed its stack and started its suite                        
+test	Run scaffolder behaviour tests	2026-12-22T13:37:07.9952752Z   ok   dev stop seed-build: exit 0, ports confirmed free (got 0)                     
+test	Run scaffolder behaviour tests	2026-12-22T13:37:07.9973418Z   ok   …the suite was told to stop (firebase got its SIGTERM)                      
+test	Run scaffolder behaviour tests	2026-12-22T13:37:08.0040284Z   ok   …and nothing of it is left running: not firebase, not its JVM               
+test	Run scaffolder behaviour tests	2026-12-22T13:37:08.0080925Z   ok   …and the stack is released (record and lock gone)                           
+test	Run scaffolder behaviour tests	2026-12-22T13:37:08.0180749Z ── supabase-launcher.test.sh
+test	Run scaffolder behaviour tests	2026-12-22T13:37:08.0616227Z the one reader of the CLI
+test	Run scaffolder behaviour tests	2026-12-22T13:37:08.0619676Z   ok   portGap names what came back other than asked
+test	Run scaffolder behaviour tests	2026-12-22T13:37:08.0620401Z   ok   …and an endpoint a service has not got yet is no gap
+test	Run scaffolder behaviour tests	2026-12-22T13:37:08.0621418Z   ok   loopbackPort refuses a remote host
+test	Run scaffolder behaviour tests	2026-12-22T13:37:08.0622279Z   ok   loopbackPort refuses an empty port
+test	Run scaffolder behaviour tests	2026-12-22T13:37:08.0622996Z   ok   loopbackPort refuses not a URL
+test	Run scaffolder behaviour tests	2026-12-22T13:37:08.0628431Z   ok   seedPatterns reads an array over lines, by line
+test	Run scaffolder behaviour tests	2026-12-22T13:37:08.0629568Z   ok   the launcher's base ports are the fragment's block
+test	Run scaffolder behaviour tests	2026-12-22T13:37:08.0630422Z every call
+test	Run scaffolder behaviour tests	2026-12-22T13:37:08.1718656Z   ok   migrate runs
+test	Run scaffolder behaviour tests	2026-12-22T13:37:08.1721614Z   ok   --agent no, so the shape does not depend on who runs it
+test	Run scaffolder behaviour tests	2026-12-22T13:37:08.1722345Z   ok   --workdir, with no ancestor search
+test	Run scaffolder behaviour tests	2026-12-22T13:37:08.1723110Z   ok   SUPABASE_HOME is computed, never read: a literal, on the persisted home
+test	Run scaffolder behaviour tests	2026-12-22T13:37:08.1724253Z   ok   no keyring, no telemetry
+test	Run scaffolder behaviour tests	2026-12-22T13:37:08.1730396Z   ok   the shell's SUPABASE_*, PG* and DATABASE_URL do not reach it
+test	Run scaffolder behaviour tests	2026-12-22T13:37:08.1730919Z   ok   a pin never goes with anything but start
+test	Run scaffolder behaviour tests	2026-12-22T13:37:08.1731220Z identity
+test	Run scaffolder behaviour tests	2026-12-22T13:37:08.2608612Z   ok   the CLI answering on another port than the stack's is refused
+test	Run scaffolder behaviour tests	2026-12-22T13:37:08.3601337Z   ok   a server keeping its data elsewhere is refused
+test	Run scaffolder behaviour tests	2026-12-22T13:37:08.3608162Z the doors
+test	Run scaffolder behaviour tests	2026-12-22T13:37:08.4394934Z   ok   .env setting SUPABASE_* is refused, by name
+test	Run scaffolder behaviour tests	2026-12-22T13:37:08.5201820Z   ok   .env.local setting SUPABASE_* is refused, by name
+test	Run scaffolder behaviour tests	2026-12-22T13:37:08.6022577Z   ok   supabase/.env setting SUPABASE_* is refused, by name
+test	Run scaffolder behaviour tests	2026-12-22T13:37:08.7134646Z   ok   another name in .env is the project's
+test	Run scaffolder behaviour tests	2026-12-22T13:37:08.7135247Z migrations
+test	Run scaffolder behaviour tests	2026-12-22T13:37:08.8241735Z   ok   the moved shape, markers and all, is accepted
+test	Run scaffolder behaviour tests	2026-12-22T13:37:08.9218710Z   ok   a file the CLI would skip in silence is refused
+test	Run scaffolder behaviour tests	2026-12-22T13:37:09.0195866Z   ok   a non-empty down is refused: the CLI would run it as part of the migration
+test	Run scaffolder behaviour tests	2026-12-22T13:37:09.0683352Z   ok   new-migration writes into the CLI's folder, later than the last
+test	Run scaffolder behaviour tests	2026-12-22T13:37:09.0684152Z seed and client
+test	Run scaffolder behaviour tests	2026-12-22T13:37:09.1727746Z   ok   seed: it records what it ran, as the CLI's own seeding does, so a start does not run them again
+test	Run scaffolder behaviour tests	2026-12-22T13:37:09.1728892Z   ok   seed: what config.toml names, in order, in one transaction, in its database
+test	Run scaffolder behaviour tests	2026-12-22T13:37:09.2697282Z   ok   psql: its database, the stack's port, the local password
+test	Run scaffolder behaviour tests	2026-12-22T13:37:09.2698006Z the deploy
+test	Run scaffolder behaviour tests	2026-12-22T13:37:09.3450273Z   ok   db push --remote --yes
+test	Run scaffolder behaviour tests	2026-12-22T13:37:09.3450772Z   ok   the password is not in argv
+test	Run scaffolder behaviour tests	2026-12-22T13:37:09.3451398Z   ok   a private passfile, the password decoded and escaped
+test	Run scaffolder behaviour tests	2026-12-22T13:37:09.3452003Z   ok   what it says back is masked
+test	Run scaffolder behaviour tests	2026-12-22T13:37:09.3452478Z   ok   the passfile is gone
+test	Run scaffolder behaviour tests	2026-12-22T13:37:09.3904041Z   ok   an agent cannot, whatever CI says
+test	Run scaffolder behaviour tests	2026-12-22T13:37:09.4347194Z   ok   the transaction pooler is refused
+test	Run scaffolder behaviour tests	2026-12-22T13:37:09.4825420Z   ok   outside CI, with no terminal, it asks and cannot
+test	Run scaffolder behaviour tests	2026-12-22T13:37:09.5538800Z   ok   a failed push fails the deploy
+test	Run scaffolder behaviour tests	2026-12-22T13:37:09.5539256Z what a deploy and a reset refuse before any CLI call
+test	Run scaffolder behaviour tests	2026-12-22T13:37:09.6015562Z   ok   --project-ref=main is refused: the CLI reads it as a branch of the link
+test	Run scaffolder behaviour tests	2026-12-22T13:37:09.6483172Z   ok   --project-ref=yes is refused: the CLI reads it as the link itself
+test	Run scaffolder behaviour tests	2026-12-22T13:37:09.6934046Z   ok   --project-ref=1 is refused: the CLI reads it as the link itself
+test	Run scaffolder behaviour tests	2026-12-22T13:37:09.7439429Z   ok   a URL showing another project than --project-ref is refused, naming both
+test	Run scaffolder behaviour tests	2026-12-22T13:37:09.7912132Z   ok   …and through a session pooler's user
+test	Run scaffolder behaviour tests	2026-12-22T13:37:09.8610163Z   ok   [db.vault] is named in the log, before the push
+test	Run scaffolder behaviour tests	2026-12-22T13:37:09.8700391Z   ok   and in the prompt
+test	Run scaffolder behaviour tests	2026-12-22T13:37:09.9369889Z   ok   the same project goes through
+test	Run scaffolder behaviour tests	2026-12-22T13:37:09.9373822Z   ok   the prompt asks for the host, since every database here is called postgres
+test	Run scaffolder behaviour tests	2026-12-22T13:37:09.9376998Z   ok   a custom domain shows no project, so nothing to compare
+test	Run scaffolder behaviour tests	2026-12-22T13:37:09.9978296Z   ok   a deploy refuses a filled-in down, before any push
+test	Run scaffolder behaviour tests	2026-12-22T13:37:10.1321521Z   ok   a reset refuses it too, with no reset run
+test	Run scaffolder behaviour tests	2026-12-22T13:37:10.1853960Z   ok   .env with PGPORT=1 is refused: the CLI would read it over what the URL leaves unsaid
+test	Run scaffolder behaviour tests	2026-12-22T13:37:10.2395274Z   ok   .env with PGSSLMODE=disable is refused: the CLI would read it over what the URL leaves unsaid
+test	Run scaffolder behaviour tests	2026-12-22T13:37:10.2937128Z   ok   supabase/.env with export PGHOST=evil is refused: the CLI would read it over what the URL leaves unsaid
+test	Run scaffolder behaviour tests	2026-12-22T13:37:10.3472032Z   ok   .env.development.local with PGPASSWORD: x is refused: the CLI would read it over what the URL leaves unsaid
+test	Run scaffolder behaviour tests	2026-12-22T13:37:10.4160250Z   ok   .env.example is the project's: the CLI never opens it
+test	Run scaffolder behaviour tests	2026-12-22T13:37:10.4972895Z   ok   every addressed verb has the refusal, before the identity check reaches the CLI
+test	Run scaffolder behaviour tests	2026-12-22T13:37:10.5624044Z   ok   the push's own words are masked, the whole URL with them
+test	Run scaffolder behaviour tests	2026-12-22T13:37:10.5625827Z the keeper
+test	Run scaffolder behaviour tests	2026-12-22T13:37:10.7192516Z   ok   it reaches ready
+test	Run scaffolder behaviour tests	2026-12-22T13:37:10.7195327Z   ok   start: native, never eager, every port pinned
+test	Run scaffolder behaviour tests	2026-12-22T13:37:10.7199119Z   ok   a start applies what is pending forward, seeds included, by the CLI's own non-destructive road
+test	Run scaffolder behaviour tests	2026-12-22T13:37:10.7199892Z   ok   it names the local MCP, not a hosted one
+test	Run scaffolder behaviour tests	2026-12-22T13:37:10.7364898Z   ok   a signal stops the stack, exit 0
+test	Run scaffolder behaviour tests	2026-12-22T13:37:10.7365348Z   ok   the lock is let go
+test	Run scaffolder behaviour tests	2026-12-22T13:37:10.7432391Z   ok   …its marker is held: a FIFO nobody reads
+test	Run scaffolder behaviour tests	2026-12-22T13:37:10.8942233Z   ok   what it says about the ready stack is said before it marks the stack ready
+test	Run scaffolder behaviour tests	2026-12-22T13:37:11.0885680Z   ok   a stack on other ports, with no claim on them, is moved
+test	Run scaffolder behaviour tests	2026-12-22T13:37:11.2412390Z   ok   ports that will not move are a refusal, with the stack stopped
+test	Run scaffolder behaviour tests	2026-12-22T13:37:11.4059365Z   ok   no ledger after it: refused, with the exact reset, no reset run, and stopped
+test	Run scaffolder behaviour tests	2026-12-22T13:37:11.5712054Z   ok   the check answering [{}] is a refusal, never ready
+test	Run scaffolder behaviour tests	2026-12-22T13:37:11.7427435Z   ok   the check answering [] is a refusal, never ready
+test	Run scaffolder behaviour tests	2026-12-22T13:37:11.8975842Z   ok   no migrations, no ledger: nothing is missing
+test	Run scaffolder behaviour tests	2026-12-22T13:37:12.0658945Z   ok   migrations disabled: no ledger is expected
+test	Run scaffolder behaviour tests	2026-12-22T13:37:12.1336848Z   ok   serve refuses 20990101000000_bad.sql before the CLI starts anything
+test	Run scaffolder behaviour tests	2026-12-22T13:37:12.1877801Z   ok   serve-reset refuses 20990101000000_bad.sql before the CLI starts anything
+test	Run scaffolder behaviour tests	2026-12-22T13:37:12.2437619Z   ok   serve refuses init.sql before the CLI starts anything
+test	Run scaffolder behaviour tests	2026-12-22T13:37:12.2983706Z   ok   serve-reset refuses init.sql before the CLI starts anything
+test	Run scaffolder behaviour tests	2026-12-22T13:37:12.4539866Z   ok   what cannot be applied: a refusal with the reset named, no reset run, no ready mark, one stop
+test	Run scaffolder behaviour tests	2026-12-22T13:37:12.5685866Z   ok   a stack on another runtime is refused, and stopped
+test	Run scaffolder behaviour tests	2026-12-22T13:37:12.6806958Z   ok   a start that exited 0 and cannot be read: refused, and stopped, since no keeper would be left to
+test	Run scaffolder behaviour tests	2026-12-22T13:37:12.8211707Z   ok   a foreign data directory on serve: refused, and stopped
+test	Run scaffolder behaviour tests	2026-12-22T13:37:12.9736654Z   ok   a stop failing after that adds to the cause, and does not replace it
+test	Run scaffolder behaviour tests	2026-12-22T13:37:14.1379489Z   ok   a signal during a start: it runs out, no ready mark, and the stack stops
+test	Run scaffolder behaviour tests	2026-12-22T13:37:14.2951375Z   ok   a start downloads first, native, holding the ready bound while it does
+test	Run scaffolder behaviour tests	2026-12-22T13:37:14.2952187Z   ok   and lets go of it after
+test	Run scaffolder behaviour tests	2026-12-22T13:37:14.4041629Z   ok   a failed download: refused, nothing started
+test	Run scaffolder behaviour tests	2026-12-22T13:37:14.4992109Z   ok   and its reason, which only stdout had, is printed
+test	Run scaffolder behaviour tests	2026-12-22T13:37:14.6103652Z   ok   a failed start prints why, which only stdout had
+test	Run scaffolder behaviour tests	2026-12-22T13:37:14.7896988Z   ok   [db.seed] enabled = false: no --include-seed, which would override it
+test	Run scaffolder behaviour tests	2026-12-22T13:37:14.9147757Z   ok   a stop ends a download at once, and nothing starts
+test	Run scaffolder behaviour tests	2026-12-22T13:37:16.0355786Z   ok   a stalled start is ended at the deadline, said, and stopped
+test	Run scaffolder behaviour tests	2026-12-22T13:37:17.2068701Z   ok   a stop cutting a migration says it was the stop, and advises nothing destructive
+test	Run scaffolder behaviour tests	2026-12-22T13:37:17.3879469Z   ok   a running reset is declared as the stack's detached work, by the CLI's own pid
+test	Run scaffolder behaviour tests	2026-12-22T13:37:20.4159037Z   ok   and a stop's deadline does not reach it: it finished
+test	Run scaffolder behaviour tests	2026-12-22T13:37:20.5226490Z   ok   a start that cannot recover names postgres:reset
+test	Run scaffolder behaviour tests	2026-12-22T13:37:20.7468041Z   ok   a reset rebuilds it, and stops
+test	Run scaffolder behaviour tests	2026-12-22T13:37:20.8012517Z   ok   a port in what the runtime keeps is refused
+test	Run scaffolder behaviour tests	2026-12-22T13:37:20.8564987Z   ok   a stack declaring too few ports is refused, naming the upgrade
+test	Run scaffolder behaviour tests	2026-12-22T13:37:20.9399372Z   ok   a second stack in a tree is refused, naming the one that runs
+test	Run scaffolder behaviour tests	2026-12-22T13:37:20.9951805Z   ok   another CLI than the pin is refused
+test	Run scaffolder behaviour tests	2026-12-22T13:37:21.4022079Z   ok   the owner gone unasked ends the keeper as a failure, without a stop
+test	Run scaffolder behaviour tests	2026-12-22T13:37:21.4022928Z types, functions, hosted secrets
+test	Run scaffolder behaviour tests	2026-12-22T13:37:21.5116783Z   ok   gen-types: stdout alone, to the default path
+test	Run scaffolder behaviour tests	2026-12-22T13:37:21.5118139Z   ok   …in the language asked, through the launcher's address
+test	Run scaffolder behaviour tests	2026-12-22T13:37:21.6179707Z   ok   the project's declared path, language and schemas
+test	Run scaffolder behaviour tests	2026-12-22T13:37:21.7276152Z   ok   a flag wins, for one run
+test	Run scaffolder behaviour tests	2026-12-22T13:37:21.8298579Z   ok   a path outside the tree is refused: ../outside.ts
+test	Run scaffolder behaviour tests	2026-12-22T13:37:21.9289967Z   ok   a path outside the tree is refused: /etc/outside.ts
+test	Run scaffolder behaviour tests	2026-12-22T13:37:22.0418987Z   ok   a failed run keeps the old file
+test	Run scaffolder behaviour tests	2026-12-22T13:37:22.1197674Z   ok   no stack: says which verb starts one
+test	Run scaffolder behaviour tests	2026-12-22T13:37:22.1840150Z   ok   new-function: the CLI's own, declining its offer to rewrite .vscode
+test	Run scaffolder behaviour tests	2026-12-22T13:37:22.2292282Z   ok   …and a name is a name
+test	Run scaffolder behaviour tests	2026-12-22T13:37:22.2738304Z   ok   secrets-set: refused under an agent
+test	Run scaffolder behaviour tests	2026-12-22T13:37:22.3302705Z   ok   …refused with no terminal
+test	Run scaffolder behaviour tests	2026-12-22T13:37:22.3836123Z   ok   …needs a project named
+test	Run scaffolder behaviour tests	2026-12-22T13:37:22.4410345Z   ok   …a ref, never a URL
+test	Run scaffolder behaviour tests	2026-12-22T13:37:22.4940633Z   ok   …refuses the name SUPABASE_X
+test	Run scaffolder behaviour tests	2026-12-22T13:37:22.5463986Z   ok   …refuses the name A=b
+test	Run scaffolder behaviour tests	2026-12-22T13:37:25.5556752Z   ok   the value goes down the pipe, for the CLI's /dev/stdin
+test	Run scaffolder behaviour tests	2026-12-22T13:37:25.5557584Z   ok   never argv
+test	Run scaffolder behaviour tests	2026-12-22T13:37:25.5558053Z   ok   never echoed, never printed
+test	Run scaffolder behaviour tests	2026-12-22T13:37:25.5558690Z   ok   the shell's token is handed on
+test	Run scaffolder behaviour tests	2026-12-22T13:37:25.5560629Z   ok   a value with all three quotes is refused: the CLI's env file has no escape
+test	Run scaffolder behaviour tests	2026-12-22T13:37:25.5561528Z   ok   a value with a line break is refused
+test	Run scaffolder behaviour tests	2026-12-22T13:37:25.5562411Z   ok   a value ending in a backslash is refused: it would escape the closing quote
+test	Run scaffolder behaviour tests	2026-12-22T13:37:25.5563560Z   ok   a backslash under double quotes is refused: `\n` would become a line break
+test	Run scaffolder behaviour tests	2026-12-22T13:37:25.5564228Z   ok   a backslash mid-value under single quotes is itself
+test	Run scaffolder behaviour tests	2026-12-22T13:37:25.5564860Z   ok   a typed line ends at its break
+test	Run scaffolder behaviour tests	2026-12-22T13:37:25.5565211Z   ok   a pasted line with its own break is one line
+test	Run scaffolder behaviour tests	2026-12-22T13:37:25.5565627Z   ok   several lines at once are refused, not cut to the first
+test	Run scaffolder behaviour tests	2026-12-22T13:37:25.5566210Z   ok   Ctrl+C cancels, and backspace edits
+test	Run scaffolder behaviour tests	2026-12-22T13:37:28.5657381Z   ok   a failed set says so, and masks the value
+test	Run scaffolder behaviour tests	2026-12-22T13:37:28.6189395Z   ok   …refuses a word the CLI would read through the link
+test	Run scaffolder behaviour tests	2026-12-22T13:37:28.6190064Z a deploy with functions
+test	Run scaffolder behaviour tests	2026-12-22T13:37:28.6192295Z   ok   _shared is not a function
+test	Run scaffolder behaviour tests	2026-12-22T13:37:28.6731834Z   ok   no ref: refused before anything is pushed
+test	Run scaffolder behaviour tests	2026-12-22T13:37:28.7264623Z   ok   no token in CI: refused before anything is pushed
+test	Run scaffolder behaviour tests	2026-12-22T13:37:28.7740293Z   ok   an agent cannot, with functions either
+test	Run scaffolder behaviour tests	2026-12-22T13:37:28.8511395Z   ok   the schema, then the functions, bundled on Supabase's side
+test	Run scaffolder behaviour tests	2026-12-22T13:37:28.8512458Z   ok   the database credential does not go with the functions, nor the token with the push
+test	Run scaffolder behaviour tests	2026-12-22T13:37:28.9291334Z   ok   the functions' words are masked too, and a failure says the schema landed
+test	Run scaffolder behaviour tests	2026-12-22T13:37:28.9292431Z the preflight
+test	Run scaffolder behaviour tests	2026-12-22T13:37:29.2046284Z   ok   a project declaring 18 is refused, with the fix
+test	Run scaffolder behaviour tests	2026-12-22T13:37:29.4956010Z   ok   …and only where supabase is in play
+test	Run scaffolder behaviour tests	2026-12-22T13:37:29.7716479Z   ok   17 passes
+test	Run scaffolder behaviour tests	2026-12-22T13:37:29.9105141Z   ok   a config it cannot run, a v2 config, and two folders are refused before anything is written
+test	Run scaffolder behaviour tests	2026-12-22T13:37:30.0481875Z   ok   a comment with a quote is a comment
+test	Run scaffolder behaviour tests	2026-12-22T13:37:30.0482745Z   ok   one version under two names is one migration twice: the ledger keys on the version
+test	Run scaffolder behaviour tests	2026-12-22T13:37:30.3263977Z   ok   15 is refused, with why: nothing is advertised that never ran
+test	Run scaffolder behaviour tests	2026-12-22T13:37:30.6351329Z   ok   a dotted owned key is refused by name
+test	Run scaffolder behaviour tests	2026-12-22T13:37:30.9389051Z   ok   a declaration of {} says nothing, and passes
+test	Run scaffolder behaviour tests	2026-12-22T13:37:31.2437154Z   ok   broken JSON is refused here, as the generators would
+test	Run scaffolder behaviour tests	2026-12-22T13:37:31.2438083Z the lock
+test	Run scaffolder behaviour tests	2026-12-22T13:37:31.5983547Z   ok   one at a time
+test	Run scaffolder behaviour tests	2026-12-22T13:37:31.6999521Z   ok   a holder that is gone does not hold it
+test	Run scaffolder behaviour tests	2026-12-22T13:37:31.7022639Z   ok   a live holder does, and `giveUp` is how to stop waiting
+test	Run scaffolder behaviour tests	2026-12-22T13:37:31.7031370Z   ok   a dead holder's lock is still held while its CLI runs
+test	Run scaffolder behaviour tests	2026-12-22T13:37:31.7041017Z   ok   a child run under the lock is written into it
+test	Run scaffolder behaviour tests	2026-12-22T13:37:31.7041862Z   ok   outside the lock it writes nothing
+test	Run scaffolder behaviour tests	2026-12-22T13:37:31.9087872Z   ok   a zombie holder does not hold it
+test	Run scaffolder behaviour tests	2026-12-22T13:37:31.9153880Z ok
+test	Run scaffolder behaviour tests	2026-12-22T13:37:31.9199207Z ── upgrade-attention.test.sh
+test	Run scaffolder behaviour tests	2026-12-22T13:37:31.9354622Z   ok   no report file: silent
+test	Run scaffolder behaviour tests	2026-12-22T13:37:31.9364080Z   ok   no lock (a new project): silent
+test	Run scaffolder behaviour tests	2026-12-22T13:37:31.9416167Z   ok   a header line that counts them
+test	Run scaffolder behaviour tests	2026-12-22T13:37:31.9448731Z   ok   every line relayed, indented, verbatim
+test	Run scaffolder behaviour tests	2026-12-22T13:37:32.1771284Z   ok   the rendered upgrade exports BESPUNKY_UPGRADE_REPORT into the lock before the ladder
+test	Run scaffolder behaviour tests	2026-12-22T13:37:32.1791302Z   ok   the upgrade summary calls the reporter with the lock
+test	Run scaffolder behaviour tests	2026-12-22T13:37:32.1809542Z   ok   the generators' side names the same variable
+test	Run scaffolder behaviour tests	2026-12-22T13:37:32.1835489Z ── upgrade-next.test.sh
+test	Run scaffolder behaviour tests	2026-12-22T13:37:32.1954176Z UPGRADE_NEXT reporter
+test	Run scaffolder behaviour tests	2026-12-22T13:37:32.2384421Z   ok   an untouched tree needs nothing — survives set -e 
+test	Run scaffolder behaviour tests	2026-12-22T13:37:32.2388792Z   ok   an untouched tree needs nothing                     
+test	Run scaffolder behaviour tests	2026-12-22T13:37:32.2813016Z   ok   an ordinary source change needs nothing — survives set -e
+test	Run scaffolder behaviour tests	2026-12-22T13:37:32.2817432Z   ok   an ordinary source change needs nothing             
+test	Run scaffolder behaviour tests	2026-12-22T13:37:32.3240439Z   ok   a modified .claude/settings.json wants a restart — survives set -e
+test	Run scaffolder behaviour tests	2026-12-22T13:37:32.3245268Z   ok   a modified .claude/settings.json wants a restart    
+test	Run scaffolder behaviour tests	2026-12-22T13:37:32.3665209Z   ok   a NEWLY CREATED .mcp.json wants a restart — survives set -e
+test	Run scaffolder behaviour tests	2026-12-22T13:37:32.3669707Z   ok   a NEWLY CREATED .mcp.json wants a restart           
+test	Run scaffolder behaviour tests	2026-12-22T13:37:32.4215224Z   ok   an UNTRACKED .claude/settings.json wants a restart — survives set -e
+test	Run scaffolder behaviour tests	2026-12-22T13:37:32.4219427Z   ok   an UNTRACKED .claude/settings.json wants a restart  
+test	Run scaffolder behaviour tests	2026-12-22T13:37:32.4625813Z   ok   a changed .devcontainer/ wants a rebuild — survives set -e
+test	Run scaffolder behaviour tests	2026-12-22T13:37:32.4630076Z   ok   a changed .devcontainer/ wants a rebuild            
+test	Run scaffolder behaviour tests	2026-12-22T13:37:32.5039391Z   ok   any NEW file under .devcontainer/ wants a rebuild — survives set -e
+test	Run scaffolder behaviour tests	2026-12-22T13:37:32.5043444Z   ok   any NEW file under .devcontainer/ wants a rebuild   
+test	Run scaffolder behaviour tests	2026-12-22T13:37:32.5449590Z   ok   a rebuild SUBSUMES a restart (never both) — survives set -e
+test	Run scaffolder behaviour tests	2026-12-22T13:37:32.5453771Z   ok   a rebuild SUBSUMES a restart (never both)           
+test	Run scaffolder behaviour tests	2026-12-22T13:37:32.5860225Z   ok   records/comments only (verdict same) are NOT a rebuild — survives set -e
+test	Run scaffolder behaviour tests	2026-12-22T13:37:32.5864186Z   ok   records/comments only (verdict same) are NOT a rebuild
+test	Run scaffolder behaviour tests	2026-12-22T13:37:32.6273041Z   ok   …and the restart boundary still stands behind them — survives set -e
+test	Run scaffolder behaviour tests	2026-12-22T13:37:32.6277483Z   ok   …and the restart boundary still stands behind them
+test	Run scaffolder behaviour tests	2026-12-22T13:37:32.6682647Z   ok   a verdict of changed rebuilds — survives set -e   
+test	Run scaffolder behaviour tests	2026-12-22T13:37:32.6686970Z   ok   a verdict of changed rebuilds                       
+test	Run scaffolder behaviour tests	2026-12-22T13:37:32.7090227Z   ok   an unreadable verdict falls back to rebuild — survives set -e
+test	Run scaffolder behaviour tests	2026-12-22T13:37:32.7094351Z   ok   an unreadable verdict falls back to rebuild         
+test	Run scaffolder behaviour tests	2026-12-22T13:37:32.7523787Z   ok   a machine-local settings file is not a boundary — survives set -e
+test	Run scaffolder behaviour tests	2026-12-22T13:37:32.7527944Z   ok   a machine-local settings file is not a boundary     
+test	Run scaffolder behaviour tests	2026-12-22T13:37:32.7985084Z   ok   plugin-cache churn under .claude/data/ is NOT a boundary — survives set -e
+test	Run scaffolder behaviour tests	2026-12-22T13:37:32.7989318Z   ok   plugin-cache churn under .claude/data/ is NOT a boundary
+test	Run scaffolder behaviour tests	2026-12-22T13:37:32.8540572Z   ok   …even when the project TRACKS .claude/data/ — survives set -e
+test	Run scaffolder behaviour tests	2026-12-22T13:37:32.8544796Z   ok   …even when the project TRACKS .claude/data/       
+test	Run scaffolder behaviour tests	2026-12-22T13:37:32.9080531Z   ok   plugin-cache churn in the IGNORED .devcontainer/.claude-home is NOT a rebuild, even with no verdict — survives set -e
+test	Run scaffolder behaviour tests	2026-12-22T13:37:32.9084513Z   ok   plugin-cache churn in the IGNORED .devcontainer/.claude-home is NOT a rebuild, even with no verdict
+test	Run scaffolder behaviour tests	2026-12-22T13:37:32.9613663Z   ok   …and TRACKED there, the reporter defers to the verdict, which says same (the detector skips the home: test-generators devcontainer-rebuild) — survives set -e
+test	Run scaffolder behaviour tests	2026-12-22T13:37:32.9618363Z   ok   …and TRACKED there, the reporter defers to the verdict, which says same (the detector skips the home: test-generators devcontainer-rebuild)
+test	Run scaffolder behaviour tests	2026-12-22T13:37:33.0064665Z   ok   .devcontainer NOT at the repo root is not a rebuild — survives set -e
+test	Run scaffolder behaviour tests	2026-12-22T13:37:33.0069243Z   ok   .devcontainer NOT at the repo root is not a rebuild 
+test	Run scaffolder behaviour tests	2026-12-22T13:37:33.0491496Z   ok   changed house guidance is NOT a boundary — survives set -e
+test	Run scaffolder behaviour tests	2026-12-22T13:37:33.0495703Z   ok   changed house guidance is NOT a boundary            
+test	Run scaffolder behaviour tests	2026-12-22T13:37:33.0501600Z   ok   changed house guidance is NOT a boundary — reload names HOUSE.md HOUSE.rules.md
+test	Run scaffolder behaviour tests	2026-12-22T13:37:33.0925395Z   ok   guidance is reported ALONGSIDE a boundary — survives set -e
+test	Run scaffolder behaviour tests	2026-12-22T13:37:33.0929737Z   ok   guidance is reported ALONGSIDE a boundary           
+test	Run scaffolder behaviour tests	2026-12-22T13:37:33.0935252Z   ok   guidance is reported ALONGSIDE a boundary — reload names HOUSE.md
+test	Run scaffolder behaviour tests	2026-12-22T13:37:33.1430003Z   ok   subdir project: a modified devcontainer.json wants a rebuild
+test	Run scaffolder behaviour tests	2026-12-22T13:37:33.1656222Z   ok   subdir project: settings change → restart; the repo root's files are not this project's
+test	Run scaffolder behaviour tests	2026-12-22T13:37:33.1910521Z   ok   no git base survives set -e                         
+test	Run scaffolder behaviour tests	2026-12-22T13:37:33.1915463Z   ok   no git base reports 'unknown', never 'none'         
+test	Run scaffolder behaviour tests	2026-12-22T13:37:33.2216951Z   ok   a refused tree survives set -e                      
+test	Run scaffolder behaviour tests	2026-12-22T13:37:33.2222170Z   ok   a refused tree reports 'unknown', never 'none'      
+test	Run scaffolder behaviour tests	2026-12-22T13:37:33.2222883Z   UPGRADE_NEXT reporter: all cases passed
+test	Run scaffolder behaviour tests	2026-12-22T13:37:33.2594645Z ── workspace-shape.test.sh
+test	Run scaffolder behaviour tests	2026-12-22T13:37:33.3203125Z   ok   upgrade refuses --layout=packages (detected, never chosen)
+test	Run scaffolder behaviour tests	2026-12-22T13:37:33.3607285Z   ok   upgrade refuses --linking=workspaces (detected, never chosen)
+test	Run scaffolder behaviour tests	2026-12-22T13:37:33.3961262Z   ok   upgrade refuses --layout under --print-inner too
+test	Run scaffolder behaviour tests	2026-12-22T13:37:33.3992768Z   ok   the refused upgrades wrote nothing
+test	Run scaffolder behaviour tests	2026-12-22T13:37:33.4244855Z   ok   an unknown layout is refused, listing the known ones
+test	Run scaffolder behaviour tests	2026-12-22T13:37:33.4499299Z   ok   an unknown linking is refused, listing the known ones
+test	Run scaffolder behaviour tests	2026-12-22T13:37:33.4577276Z   ok   --layout refuses a flag-shaped value
+test	Run scaffolder behaviour tests	2026-12-22T13:37:33.4971986Z   ok   --linking=workspaces on the wrapper host (no node layer) is refused, naming the fix
+test	Run scaffolder behaviour tests	2026-12-22T13:37:33.6571852Z   ok   defaults: today's bootstrap (apps preset, no workspaces, no layout declared, app under apps/)
+test	Run scaffolder behaviour tests	2026-12-22T13:37:33.8190388Z   ok   --linking=workspaces --layout=packages: TS-solution preset, layout declared, app in packages/, scoped opt-out on nx add
+test	Run scaffolder behaviour tests	2026-12-22T13:37:33.8315672Z   ok   the layout is declared between the toolkit install and the first app
+test	Run scaffolder behaviour tests	2026-12-22T13:37:33.9864360Z   ok   --layout=apps-libs alone: paths linking, app in apps/
+test	Run scaffolder behaviour tests	2026-12-22T13:37:34.1221410Z   ok   --layout on the agent preset (wrapper host): declared, no app
+test	Run scaffolder behaviour tests	2026-12-22T13:37:34.1305166Z   ok   the rendered program parses
+test	Run scaffolder behaviour tests	2026-12-22T13:37:34.1327111Z ── worktree-domains.test.sh
+test	Run scaffolder behaviour tests	2026-12-22T13:37:34.7462281Z   ok   12 concurrent registers → 12 routes
+test	Run scaffolder behaviour tests	2026-12-22T13:37:36.2728641Z   ok   reconcile keeps every live tree's route (shop,fix-foo-bar,feat-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx)
+test	Run scaffolder behaviour tests	2026-12-22T13:37:36.2743336Z   ok   reconcile drops a route no tree answers to
+test	Run scaffolder behaviour tests	2026-12-22T13:37:36.4081763Z   ok   stop: the proxy is gone
+test	Run scaffolder behaviour tests	2026-12-22T13:37:36.4311694Z ── writes-nothing.test.sh
+test	Run scaffolder behaviour tests	2026-12-22T13:37:36.6833804Z   ok   --print-inner wrote nothing (no tag, yarn.lock still there)
+test	Run scaffolder behaviour tests	2026-12-22T13:37:36.7102221Z   ok   the program parses with a quote in the parent path
+test	Run scaffolder behaviour tests	2026-12-22T13:37:36.7149967Z   ok   the parent path is not spelled into the program
+test	Run scaffolder behaviour tests	2026-12-22T13:37:37.1996908Z   ok   a dirty tree is refused
+test	Run scaffolder behaviour tests	2026-12-22T13:37:37.2081807Z   ok   …and the refusal wrote nothing (no tag, yarn.lock kept, only wip.txt dirty)
+test	Run scaffolder behaviour tests	2026-12-22T13:37:37.2097447Z   ok   …and printed no UPGRADE_FAILED or restore advice on top of its own verdict
+test	Run scaffolder behaviour tests	2026-12-22T13:37:37.2145343Z ##[error]Process completed with exit code 1.

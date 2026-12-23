@@ -2499,7 +2499,8 @@ if [ "$MODE" = "upgrade" ]; then
   UPGRADE_LOCK="$TARGET/.bespunky-upgrade.lock"
   if ! mkdir "$UPGRADE_LOCK" 2>/dev/null; then
     _holder="$(cat "$UPGRADE_LOCK/pid" 2>/dev/null || echo '')"
-    if [ -n "$_holder" ] && kill -0 "$_holder" 2>/dev/null; then
+    # A zombie is gone too: where PID 1 reaps nothing, a killed run would hold the project until the container restarts.
+    if [ -n "$_holder" ] && kill -0 "$_holder" 2>/dev/null && ! grep -q '^State:[[:space:]]*Z' "/proc/$_holder/status" 2>/dev/null; then
       echo "ERROR: another upgrade is already running for this project (pid $_holder)." >&2
       echo "       Two upgrades at once can leave the project stamped as migrated when it is not." >&2
       echo "       Wait for it to finish, or stop it, then re-run." >&2

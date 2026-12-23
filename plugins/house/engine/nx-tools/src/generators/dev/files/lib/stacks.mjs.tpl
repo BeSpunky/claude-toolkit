@@ -53,6 +53,7 @@ export class ClaimError extends Error {}
 // ── KERNEL LOCKS ────────────────────────────────────────────────────────────────────────────────────────────
 
 const CONFLICT = 75;
+const SHARED_FLOCK = /^lock:.*\bFLOCK\b.*\bREAD\b/m;
 
 /**
  * flock(2) the open file description behind `fd` — through flock(1), handed the descriptor as its fd 3: the lock
@@ -97,7 +98,12 @@ export function isHeld(path) {
   }
 }
 
-/** The processes of THIS process table that hold the lock file at `path` open — the kernel's list of the stack's members. */
+/**
+ * The processes of THIS process table that HOLD the lock at `path` — the kernel's list of the stack's members. Having the file
+ * open is not holding it: isHeld() opens it to ask, so a `ps`, another stop or a start waiting its turn has it open for a moment,
+ * and taking one for a member would signal it. The kernel shows the lock itself in fdinfo, on every descriptor that shares it
+ * (an inherited one too): a member's is SHARED (READ), the exclusive one a question takes is not.
+ */
 export function lockHolders(path) {
   let target;
   try {
@@ -121,7 +127,7 @@ export function lockHolders(path) {
     }
     for (const f of fds) {
       try {
-        if (readlinkSync(`/proc/${e}/fd/${f}`) === target) {
+        if (readlinkSync(`/proc/${e}/fd/${f}`) === target && SHARED_FLOCK.test(readFileSync(`/proc/${e}/fdinfo/${f}`, 'utf8'))) {
           out.push(Number(e));
           break;
         }

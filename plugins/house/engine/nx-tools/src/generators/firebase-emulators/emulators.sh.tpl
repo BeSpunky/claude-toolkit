@@ -45,8 +45,22 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
 # A process's identity is its PID AND its kernel start time (PIDs are reused) — the dev engine's rule too.
-proc_start() { local s; s="$(cat "/proc/$1/stat" 2>/dev/null)" || return 0; s="${s##*) }"; set -- $s; printf '%s' "${20:-}"; }
-is_proc() { [ -n "${1:-}" ] && kill -0 "$1" 2>/dev/null && { [ -z "${2:-}" ] || [ "$(proc_start "$1")" = "$2" ]; }; }
+# And a ZOMBIE is gone, as it is there: where PID 1 reaps nothing (a container with no init) the exited keeper stays in the
+# process table and answers `kill -0` forever, and every stop waited on it for the whole STOP_TIMEOUT + 30 s.
+# proc_stat sets PROC_STATE and PROC_START ('' for no such process); builtins only, so asking never forks.
+proc_stat() {
+  local s=''
+  { read -r s < "/proc/$1/stat"; } 2>/dev/null || true
+  s="${s##*) }"
+  set -- $s
+  PROC_STATE="${1:-}"
+  PROC_START="${20:-}"
+}
+is_proc() {
+  [ -n "${1:-}" ] || return 1
+  proc_stat "$1"
+  [ -n "$PROC_STATE" ] && [ "$PROC_STATE" != Z ] && { [ -z "${2:-}" ] || [ "$PROC_START" = "$2" ]; }
+}
 
 # ── STACK IDENTITY: ONE CLAIM FOR EVERYTHING THAT BINDS THIS PROJECT'S PORTS ──────────────────────────────────
 # A suite is a STACK: it holds a block of ports, it has a state dir, a TMPDIR and a handle (`tools/dev/dev ps`,
@@ -264,6 +278,11 @@ mkdir -p "$DETACHED_DIR" "$LOG_DIR"
 
 # A sleep with no child process: under a tree-killer a child `sleep` is a leaf that keeps this script from ever
 # being one, and the stop would never reach it.
+#
+# A TRAP THAT CAN FIRE INSIDE A NAP ONLY SETS A VARIABLE. Bash runs a trap inside the `read` it interrupted, with that
+# read's timeout still counting: the first `$(…)` the handler makes past it jumps back out of the `read`, and the REST OF
+# THE HANDLER NEVER RUNS, with no error (bash 5.2 and 5.3). The stop once worked in its trap: cut short on a busy machine,
+# it had marked itself done and never told the keeper, and the stop sat there until it gave up. The loop does the work.
 exec {NAP_FD}<> <(:)
 nap() { read -r -t "$1" -u "$NAP_FD" _ || true; }
 # The keeper's entry, written atomically (the engine and the next start read it). Fields as plain strings.
@@ -410,13 +429,14 @@ release_stack() {
 # the deadline the keeper ends its own process group, records `ABANDONED … after Ns` with a non-zero code, and says
 # so in the log and to whoever is waiting. SIGUSR1 is the same, at once — `tools/dev/dev stop --abandon`.
 keep() {
-  # Its identity, PID and start time, OF THIS PROCESS. Never `$(proc_start "$BASHPID")`: a command substitution is a
-  # fork, and `$BASHPID` expands INSIDE it, so that recorded the start time of a throwaway subshell — the keeper's own
+  # Its identity, PID and start time, OF THIS PROCESS. Never read in a `$(…)` that names `$BASHPID`: a command substitution
+  # is a fork, and `$BASHPID` expands INSIDE it, so that recorded the start time of a throwaway subshell — the keeper's own
   # only when the fork fell in the same clock tick (~9 in 10). Otherwise every reader took the keeper for dead while it
   # saved: the script quit at once, `ps` called the stack ORPHANED (and `dev stop` would kill the export), a restart
   # never waited, and the keeper's own release left the stack behind.
   KEEPER_PID=$BASHPID
-  KEEPER_START="$(proc_start "$KEEPER_PID")"
+  proc_stat "$KEEPER_PID"
+  KEEPER_START="$PROC_START"
   local requested=0 abandon='' signalled=0 stop_at=0 deadline=0 code=0 fb result now abandoned='' partial
   trap 'requested=1' TERM INT HUP
   trap 'abandon="asked for (tools/dev/dev stop --abandon)"; requested=1' USR1
@@ -485,7 +505,8 @@ keep() {
 }
 
 PROXY_PID=$$
-PROXY_START="$(proc_start $$)"
+proc_stat $$
+PROXY_START="$PROC_START"
 KEEPER_PID=''
 KEEPER_START=''
 rm -f "$STOP_FILE" "$ENTRY"
@@ -508,6 +529,7 @@ TAIL_PID=$!
 
 if [ "$DIRECT" -eq 0 ]; then SAVING_WHERE='`tools/dev/dev ps` shows it FINISHING'; else SAVING_WHERE="\`tools/dev/dev ps\` shows $STACK_KEY FINISHING; its log: $LOG"; fi
 
+STOP_ASKED=0   # the trap's only word: see nap. The loop below acts on it
 STOPPING=0
 STOP_SINCE=0
 LOG_AT_STOP=0
@@ -521,7 +543,7 @@ request_stop() {
   echo "[emulators] stopping — ${STOP_DOING} (firebase-tools takes about half a minute; it is given ${STOP_TIMEOUT}s)…" >&2
   if [ "$PERSIST" -eq 1 ]; then echo "[emulators]   If this returns before \"done\", the save still completes in the background: ${SAVING_WHERE}." >&2; fi
 }
-trap request_stop TERM INT HUP
+trap 'STOP_ASKED=1' TERM INT HUP
 
 # ── THE COMMITTED CHOICE MOVED UNDER A RUNNING SUITE ───────────────────────────────────────────────────────────────
 # Flipping a service in environment.ts's EMULATE map hot-reloads the BROWSER at once — onto the real id when a service
@@ -573,6 +595,7 @@ check_committed_choice() {
 TICK=0
 while is_proc "$KEEPER_PID" "$KEEPER_START"; do
   nap 0.5
+  [ "$STOP_ASKED" -eq 1 ] && request_stop
   TICK=$((TICK + 1))
   [ "$STOPPING" -eq 0 ] && [ $((TICK % 4)) -eq 0 ] && check_committed_choice
   if [ "$STOPPING" -eq 1 ]; then
@@ -590,7 +613,16 @@ done
 # own end), show what the suite said since the stop.
 for _ in $(seq 1 20); do kill -0 "$TAIL_PID" 2>/dev/null || break; nap 0.1; done
 TAIL_STATUS=0
-wait "$TAIL_PID" 2>/dev/null || TAIL_STATUS=$?
+proc_stat "$KEEPER_PID"
+if [ "$PROC_STATE" = Z ] && kill -0 "$TAIL_PID" 2>/dev/null; then
+  # `tail --pid` takes an unreaped keeper for a live one (see is_proc) and would follow the finished log forever: ended
+  # here. Only then: any other tail ends by itself, and one still going is behind (a busy machine, a slow reader) and is
+  # waited for, or the end of the log, where a crash says why, would be lost.
+  kill -TERM "$TAIL_PID" 2>/dev/null || true
+  wait "$TAIL_PID" 2>/dev/null || true
+else
+  wait "$TAIL_PID" 2>/dev/null || TAIL_STATUS=$?
+fi
 if [ "$STOPPING" -eq 1 ] && [ "$TAIL_STATUS" -gt 128 ]; then
   tail -c +"$((LOG_AT_STOP + 1))" "$LOG" 2>/dev/null || true
 fi

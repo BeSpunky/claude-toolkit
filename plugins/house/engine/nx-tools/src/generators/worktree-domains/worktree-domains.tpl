@@ -64,7 +64,8 @@ ensure_dirs() {
 }
 
 # ── Process / port primitives (mirrors shared-browser: match by PID *and* cmdline signature) ──────────
-proc_alive()   { kill -0 "$1" 2>/dev/null; }
+# A zombie is gone: where PID 1 reaps nothing it answers `kill -0` forever, and a stop would wait on it and then SIGKILL it.
+proc_alive()   { kill -0 "$1" 2>/dev/null && ! grep -q '^State:[[:space:]]*Z' "/proc/$1/status" 2>/dev/null; }
 proc_cmdline() { local f="/proc/$1/cmdline"; [ -r "$f" ] || return 1; tr '\0' ' ' < "$f"; }
 proc_matches() { proc_cmdline "$1" 2>/dev/null | grep -Fq -- "$2"; }
 
