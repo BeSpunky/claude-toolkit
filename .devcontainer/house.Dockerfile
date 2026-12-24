@@ -8,8 +8,9 @@
 # packages are one layer here, rebuilt only when a package list changes (or on "Rebuild Without Cache" — which is
 # also how to pick up their security updates). Devcontainer features are applied on top of this image.
 #
-# Claude Code is deliberately NOT installed here: its auto-updater updates it inside the running container, so a
-# cached layer would hand back the build-day version on every rebuild. It lives in ~/.local, a persisted volume.
+# Claude Code is deliberately NOT installed here: it lives in ~/.local, a persisted volume, installed by post-create.
+# Unpinned, its auto-updater moves it inside the running container, so a cached layer would hand back the build-day
+# version on every rebuild; pinned (.bespunky/house.json), post-create installs exactly the pin.
 FROM mcr.microsoft.com/devcontainers/typescript-node:22
 
 # `os-packages.tx[t]`: a pattern, so a deleted list cannot fail the build (the installer skips a list that is not there).
